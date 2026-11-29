@@ -11,6 +11,16 @@
   function usd(x, hide) { return hide ? "*****" : sgn(x) + CUR + n(Math.abs(x), 0) }
   function pc(x) { return x === null || x === undefined ? "–" : sgn(x) + "%" + n(Math.abs(x), 2) }
   function cls(x) { return x > 0 ? "up" : x < 0 ? "dn" : "" }
+  /* ⓘ açıklaması (info.js). Etiket + ⓘ + değer + açılır açıklama sırası korunur. */
+  function kvBox(k, lbl, v, cl, key, vals) {
+    // Açıklama ızgarada kartın altına tam genişlikte açılır (dar sütuna sıkışmaz); dense yan kartı yerinde tutar.
+    var x = el("div", "pf-s"); x.appendChild(el("span", "", lbl)); k.appendChild(x);
+    if (key && window.Info) Info.tip(x, key, vals, k);
+    x.appendChild(el("b", cl || "", v)); return x;
+  }
+  function thTip(tr, key, vals) {
+    var pop = el("div"); var th = tr.firstChild; if (th && key && window.Info) Info.tip(th, key, vals, pop); return pop;
+  }
 
   function css() {
     if (document.getElementById("perf-css")) return;
@@ -26,7 +36,8 @@
       ".pf-tb th{color:var(--mut,#7d8798);font-weight:600;text-align:right;padding:6px 4px;border-bottom:1px solid var(--line,#1d2330)}" +
       ".pf-tb th:first-child,.pf-tb td:first-child{text-align:left}.pf-tb td{text-align:right;padding:7px 4px;border-bottom:1px solid var(--line,#1d2330)}" +
       ".pf-tb tr:last-child td{border-bottom:0}.pf-k{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}" +
-      ".pf-k div{background:#151b28;border-radius:12px;padding:10px}.pf-k b{display:block;font-size:16px;margin-top:2px}" +
+      ".pf-k{grid-auto-flow:row dense}.pf-k>div{background:#151b28;border-radius:12px;padding:10px}.pf-k>.ii-p{grid-column:1/-1;margin-top:0;padding:8px 10px;border-radius:8px;background:rgba(90,169,255,.08)}"+
+      ".pf-k b{display:block;font-size:16px;margin-top:2px}" +
       ".pf-chart svg{width:100%;height:auto;display:block;margin-top:8px}";
     document.head.appendChild(s);
   }
@@ -118,26 +129,28 @@
     var rows = [["Önceki gün", back(1)], ["1 hafta", back(7)], ["Bu ay", iso(prevMonthEnd)], ["3 ay", back(91)], ["Yılbaşından", prevYearEnd], ["Başlangıçtan", "0000-00-00"]];
     var tb = el("table", "pf-tb"), hr = el("tr");
     ["Dönem", "Kazanç", "Getiri", "Nakit oranı"].forEach(function (h) { hr.appendChild(el("th", "", h)) }); tb.appendChild(hr);
+    var dpop = thTip(hr, "donem"), startTwr = null;
     rows.forEach(function (r) {
       var p = period(S, r[1]); if (!p) return;
+      if (r[0] === "Başlangıçtan") startTwr = p.twr;
       var tr = el("tr"); tr.appendChild(el("td", "", r[0] + (p.partial ? "*" : "")));
       tr.appendChild(el("td", cls(p.gain), usd(p.gain, hide)));
       tr.appendChild(el("td", cls(p.twr), pc(p.twr)));
       tr.appendChild(el("td", "", "%" + n(p.cashFrom, 1) + " → %" + n(p.cashTo, 1)));
       tb.appendChild(tr);
     });
-    c.appendChild(tb);
+    c.appendChild(tb); c.appendChild(dpop);
     var sn = S.snaps, last = sn[sn.length - 1], dd = last.dd;
     var k = el("div", "pf-k");
-    function kv(lbl, v, cl) { var x = el("div", "pf-s", lbl); x.appendChild(el("b", cl || "", v)); k.appendChild(x) }
-    kv("En büyük düşüş (zirveden)", pc(S.mdd), "dn");
-    kv("Şu an zirveden", pc(dd), dd < 0 ? "dn" : "up");
+    function kv(lbl, v, cl, key, vals) { return kvBox(k, lbl, v, cl, key, vals) }
+    kv("En büyük düşüş (zirveden)", pc(S.mdd), "dn", "mdd", { mdd: S.mdd });
+    kv("Şu an zirveden", pc(dd), dd < 0 ? "dn" : "up", "dd", { dd: dd, start: startTwr });
     var unreal = ctx.total && ctx.cost != null ? (ctx.total - (+ctx.P.cash || 0)) - ctx.cost : null;
-    kv("Açık pozisyon K/Z", unreal === null ? "–" : usd(unreal, hide), cls(unreal));
-    var t = trades(ctx.H); kv("Gerçekleşen K/Z", usd(t.total, hide), cls(t.total));
+    kv("Açık pozisyon K/Z", unreal === null ? "–" : usd(unreal, hide), cls(unreal), "acik");
+    var t = trades(ctx.H); kv("Gerçekleşen K/Z", usd(t.total, hide), cls(t.total), "gercek");
     var tgt = +(ctx.P.monthly_target || 0), mp = period(S, iso(new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 0))));
-    if (tgt && mp) kv("Aylık hedefe ilerleme", (hide ? "*****" : usd(mp.gain) + " / " + CUR + n(tgt, 0)) + " (" + sgn(mp.gain) + "%" + n(Math.abs(mp.gain / tgt * 100), 0) + ")", cls(mp.gain));
-    kv("Hisse / nakit", "%" + n(100 - (last.cashPct || 0), 1) + " / %" + n(last.cashPct, 1));
+    if (tgt && mp) kv("Aylık hedefe ilerleme", (hide ? "*****" : usd(mp.gain) + " / " + CUR + n(tgt, 0)) + " (" + sgn(mp.gain) + "%" + n(Math.abs(mp.gain / tgt * 100), 0) + ")", cls(mp.gain), "hedef");
+    kv("Hisse / nakit", "%" + n(100 - (last.cashPct || 0), 1) + " / %" + n(last.cashPct, 1), "", "nakit");
     c.appendChild(k);
     chart(c, sn, hide);
   }
@@ -168,6 +181,7 @@
     var keys = Object.keys(months).sort().reverse(), tgt = +(P.monthly_target || 0);
     var tb = el("table", "pf-tb"), hr = el("tr");
     ["Ay", "Kazanç", "Getiri", "Hedef", "Nakit (ay sonu)"].forEach(function (h) { hr.appendChild(el("th", "", h)) }); tb.appendChild(hr);
+    var apop = thTip(hr, "aylik");
     keys.forEach(function (m) {
       var e = sn[months[m].last], si = months[m].first > 0 ? months[m].first - 1 : months[m].first, s = sn[si];
       var flow = 0; sn.forEach(function (x) { if (x.date > s.date && x.date <= e.date) flow += x.flow || 0 });
@@ -177,18 +191,21 @@
       tr.appendChild(el("td", tgt && gain >= tgt ? "up" : "", tgt ? "%" + n(gain / tgt * 100, 0) : "–"));
       tr.appendChild(el("td", "", "%" + n(e.cashPct, 1))); tb.appendChild(tr);
     });
-    c.appendChild(tb);
+    c.appendChild(tb); c.appendChild(apop);
   }
 
   function islem(c, H, hide, P, ctx) {
     var t = trades(H), k = el("div", "pf-k");
-    function kv(lbl, v, cl) { var x = el("div", "pf-s", lbl); x.appendChild(el("b", cl || "", v)); k.appendChild(x) }
-    kv("Kapanan işlem", t.n + " (" + t.w + " kazanç / " + t.l + " kayıp)");
-    kv("Kazanma oranı", t.rate === null ? "–" : "%" + n(t.rate, 0), t.rate >= 50 ? "up" : "dn");
-    kv("Ort. kazanç / ort. kayıp", (t.avgW === null ? "–" : usd(t.avgW, hide)) + " / " + (t.avgL === null ? "–" : usd(t.avgL, hide)));
-    kv("Kâr faktörü (kazanç ÷ kayıp)", t.pf === null ? "–" : n(t.pf, 2), t.pf >= 1 ? "up" : "dn");
-    if (t.best) kv("En iyi işlem", t.best.ticker + " " + usd(t.best.realized_pnl, hide), cls(t.best.realized_pnl));
-    if (t.worst) kv("En kötü işlem", t.worst.ticker + " " + usd(t.worst.realized_pnl, hide), cls(t.worst.realized_pnl));
+    function kv(lbl, v, cl, key, vals) { return kvBox(k, lbl, v, cl, key, vals) }
+    var av = { avgW: t.avgW, avgL: t.avgL, pf: t.pf };
+    kv("Kapanan işlem", t.n + " (" + t.w + " kazanç / " + t.l + " kayıp)", "", "islem");
+    kv("Kazanma oranı", t.rate === null ? "–" : "%" + n(t.rate, 0), t.rate >= 50 ? "up" : "dn", "oran", av);
+    kv("Ort. kazanç / ort. kayıp", (t.avgW === null ? "–" : usd(t.avgW, hide)) + " / " + (t.avgL === null ? "–" : usd(t.avgL, hide)), "", "ort", av);
+    kv("Kâr faktörü (kazanç ÷ kayıp)", t.pf === null ? "–" : n(t.pf, 2), t.pf >= 1 ? "up" : "dn", "pf", av);
+    if (t.best) kv("En iyi işlem", t.best.ticker + " " + usd(t.best.realized_pnl, hide), cls(t.best.realized_pnl), "best");
+    var lossSum = t.l && t.avgL ? -t.avgL * t.l : 0;
+    if (t.worst) kv("En kötü işlem", t.worst.ticker + " " + usd(t.worst.realized_pnl, hide), cls(t.worst.realized_pnl), "worst",
+      { share: t.worst.realized_pnl < 0 && lossSum ? -t.worst.realized_pnl / lossSum * 100 : null });
     c.appendChild(k);
     var ms = Object.keys(t.byM).sort().reverse();
     if (ms.length) {
@@ -204,7 +221,8 @@
     // açık pozisyonların kazanç/kayıp dağılımı
     var pos = (P && P.portfolio) || {}, q = (ctx.Q && ctx.Q.quotes) || {}, up = 0, dn = 0;
     Object.keys(pos).forEach(function (s) { var px = q[s] && q[s].c; if (px) { if (px >= pos[s].cost_basis) up++; else dn++ } });
-    c.appendChild(el("div", "pf-s", "Açık pozisyonlar: " + up + " kârda, " + dn + " zararda."));
+    var pz = el("div", "pf-s"); pz.appendChild(el("span", "", "Açık pozisyonlar: " + up + " kârda, " + dn + " zararda."));
+    var ppop = el("div"); if (window.Info) Info.tip(pz, "pozdag", null, ppop); pz.appendChild(ppop); c.appendChild(pz);
   }
 
   window.PerfView = { render: render, series: series, trades: trades };

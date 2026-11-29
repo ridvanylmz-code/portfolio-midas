@@ -54,7 +54,11 @@
       ".sx-out{margin-top:10px;font-size:14px;line-height:1.5}" +
       ".sx-seg{display:flex;gap:4px;background:var(--chip);border-radius:12px;padding:3px;margin:4px 0 10px;width:max-content;max-width:100%;overflow-x:auto}" +
       ".sx-seg button{border:0;background:transparent;color:var(--mut);font:inherit;font-weight:600;padding:7px 12px;border-radius:9px;cursor:pointer;white-space:nowrap}" +
-      ".sx-seg button.on{background:var(--on);color:var(--txt)}";
+      ".sx-seg button.on{background:var(--on);color:var(--txt)}" +
+      ".sx-nt{display:flex;align-items:center;font-weight:700;color:var(--txt,#e8ecf4);font-size:12.5px}" +
+      ".sx-nw{color:var(--warn,#f5b942);font-size:12px;margin-top:4px}" +
+      ".sx-nh{font-weight:700;color:var(--txt,#e8ecf4);margin:9px 0 2px;font-size:13px}" +
+      ".sx-li{padding-left:12px;text-indent:-10px;margin:2px 0;line-height:1.45}";
     document.head.appendChild(s);
   }
 
@@ -83,8 +87,9 @@
     css();
     var b = book(P, Q, M), r = M.regime, lo = r.cash_target[0], hi = r.cash_target[1];
     var c = el("div", "sx-card");
-    var h = el("div", "sx-h"); h.appendChild(el("div", "sx-t", "Nakit %" + n(b.cashPct, 1)));
-    h.appendChild(el("div", "sx-s", "Rejim: " + r.label + " → hedef %" + lo + "–" + hi)); c.appendChild(h);
+    var h = el("div", "sx-h"), ht = el("div", "sx-t"); ht.appendChild(el("span", "", "Nakit %" + n(b.cashPct, 1))); h.appendChild(ht);
+    var npop = el("div"); if (window.Info) Info.tip(ht, "nband", null, npop);
+    h.appendChild(el("div", "sx-s", "Rejim: " + r.label + " → hedef %" + lo + "–" + hi)); c.appendChild(h); c.appendChild(npop);
     var bar = el("div", "sx-bar"), band = el("i"), mk = el("b");
     band.style.left = Math.min(lo, 60) / 60 * 100 + "%"; band.style.width = (Math.min(hi, 60) - Math.min(lo, 60)) / 60 * 100 + "%";
     mk.style.left = "calc(" + Math.min(b.cashPct, 60) / 60 * 100 + "% - 1px)";
@@ -94,12 +99,50 @@
     else if (b.cashPct > hi) msg = "Nakit hedefin üstünde: " + (hide ? "*****" : cfg.cur + n((b.cashPct - hi) / 100 * b.eq, 0)) + " güçlü sektörlerde kademeli kullanılabilir.";
     else msg = "Nakit hedef aralığında.";
     c.appendChild(el("div", "sx-s", msg));
-    var heat = el("div", "sx-s", "Portföy ısısı (tüm stoplar tetiklenirse kayıp): %" + n(b.heatPct, 1) + (hide ? "" : " · " + cfg.cur + n(b.heat, 0)) +
-      (b.heatPct > 8 ? " — yüksek (öneri ≤ %6)" : ""));
+    var below = b.rows.filter(function (x) { return x.below }), nost = b.rows.filter(function (x) { return x.stop === null });
+    var heat = el("div", "sx-s"); heat.appendChild(el("span", "", "Portföy ısısı (tüm stoplar tetiklenirse kayıp): %" + n(b.heatPct, 1) + (hide ? "" : " · " + cfg.cur + n(b.heat, 0)) +
+      (b.heatPct > 8 ? " — yüksek (öneri ≤ %6)" : "")));
+    var hpop = el("div"); if (window.Info) Info.tip(heat, "isi", { below: below.length }, hpop); heat.appendChild(hpop);
     heat.style.marginTop = "6px"; c.appendChild(heat);
+    if (below.length) { var bw = el("div", "sx-s dn", "Stop altında " + below.length + "/" + b.rows.length + " pozisyon: " + below.map(function (x) { return x.t }).join(", ") + " (ısıya 0 girer)"); bw.style.marginTop = "4px"; bw.style.color = "var(--dn)"; c.appendChild(bw) }
+    if (nost.length) { var nw = el("div", "sx-s warn", "Stopu olmayan: " + nost.map(function (x) { return x.t }).join(", ")); nw.style.marginTop = "4px"; nw.style.color = "var(--warn)"; c.appendChild(nw) }
     var big = b.rows.filter(function (x) { return x.w > 25 }).map(function (x) { return x.t + " %" + n(x.w, 0) });
     if (big.length) { var w = el("div", "sx-s warn", "Yoğunlaşma: " + big.join(", ") + " (tek hisse için öneri ≤ %25)"); w.style.marginTop = "4px"; c.appendChild(w) }
     box.appendChild(c);
+  }
+
+  /* ---- piyasa yorumu (sector_notes.json) ----
+     Yeni biçim: N.sections_date = N.updated ve N.sections = { veri:[], piyasa:[], teknik:[], rejim:[], makro:[], sektor:[], takip:[], pozisyon:[], takvim:[] }
+     (her dizi bir satır listesi; sıra ve başlıklar burada sabit). Eski biçim: N.summary tek metin → cümle cümle satıra bölünür. */
+  var SEC = [["veri", "⚠️ Veri notu"], ["piyasa", "📍 Piyasa"], ["teknik", "📉 Teknik seviyeler"], ["rejim", "🧭 Rejim ve aksiyon"],
+    ["makro", "🌍 Makro ve kur"], ["sektor", "🏭 Sektörler"], ["takip", "👀 Takip listesi"], ["pozisyon", "💼 Pozisyonlar"], ["takvim", "📅 Takvim"]];
+  var MON = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"];
+  function dlabel(d) { return d && /^\d{4}-\d{2}-\d{2}/.test(d) ? +d.slice(8, 10) + " " + MON[+d.slice(5, 7) - 1] : (d || "") }
+  function istDay(iso) { try { return new Date(iso).toLocaleDateString("en-CA", { timeZone: "Europe/Istanbul" }) } catch (e) { return null } }
+  function sentences(t) { return String(t).replace(/([.!?])\s+(?=[A-ZÇĞİÖŞÜ0-9(])/g, "$1\u0001").split("\u0001").filter(function (x) { return x.trim() }) }
+  function noteBox(N, M) {
+    var secs = N.sections && typeof N.sections === "object" ? N.sections : null;
+    // Bölümler yalnız kendi tarihleri yorum tarihiyle aynıysa kullanılır; eski biçimde yeni bir summary yazıldıysa o gösterilir.
+    if (secs && N.summary && N.sections_date !== N.updated) secs = null;
+    if (!secs && !N.summary) return null;
+    var box = el("div", "sx-note"), hd = el("div", "sx-nt");
+    hd.appendChild(el("span", "", "Piyasa yorumu" + (N.updated ? " · " + dlabel(N.updated) : "")));
+    var pop = el("div"); if (window.Info) Info.tip(hd, "yorum", null, pop);
+    box.appendChild(hd); box.appendChild(pop);
+    var md = M && M.updated ? istDay(M.updated) : null;
+    if (N.updated && md && md > N.updated)
+      box.appendChild(el("div", "sx-nw", "Yorum " + dlabel(N.updated) + " tarihli; üstteki rejim tablosu " + dlabel(md) + " verisiyle hesaplandı. Sayılar farklıysa tablo daha günceldir."));
+    function lines(title, arr) {
+      arr = (arr || []).filter(function (x) { return x && String(x).trim() }); if (!arr.length) return;
+      box.appendChild(el("div", "sx-nh", title));
+      arr.forEach(function (x) { box.appendChild(el("div", "sx-li", "• " + x)) });
+    }
+    if (secs) {
+      var seen = {};
+      SEC.forEach(function (k) { seen[k[0]] = 1; lines(k[1], [].concat(secs[k[0]] || [])) });
+      Object.keys(secs).forEach(function (k) { if (!seen[k]) lines(k, [].concat(secs[k] || [])) });
+    } else lines("Özet", sentences(N.summary));
+    return box;
   }
 
   /* ---- ana görünüm ---- */
@@ -114,9 +157,10 @@
     var c = el("div", "sx-card");
     var h = el("div", "sx-h"); h.appendChild(el("div", "sx-t " + (r.score / r.max >= .8 ? "up" : r.score / r.max >= .45 ? "warn" : "dn"), r.label || "–"));
     h.appendChild(el("div", "sx-s", "puan " + r.score + "/" + r.max)); c.appendChild(h);
-    c.appendChild(el("div", "sx-s", "Önerilen nakit: %" + (r.cash_target || []).join("–") + " · Genişlik (SMA50 üstü): %" + (r.breadth50 == null ? "–" : r.breadth50)));
+    var rs = el("div", "sx-s"); rs.appendChild(el("span", "", "Önerilen nakit: %" + (r.cash_target || []).join("–") + " · Genişlik (SMA50 üstü): %" + (r.breadth50 == null ? "–" : r.breadth50)));
+    var rpop = el("div"); if (window.Info) Info.tip(rs, "rejim", null, rpop); rs.appendChild(rpop); c.appendChild(rs);
     (r.checks || []).forEach(function (k) { var row = el("div", "sx-ck"); row.appendChild(el("span", k[1] ? "up" : "dn", k[1] ? "✓" : "✗")); row.appendChild(el("span", "", k[0])); c.appendChild(row) });
-    if (N.summary) c.appendChild(el("div", "sx-note", N.summary));
+    var nb = noteBox(N, M); if (nb) c.appendChild(nb);
     box.appendChild(c);
     strip(box.appendChild(el("div")), P, Q, M, hide, ctx);
 

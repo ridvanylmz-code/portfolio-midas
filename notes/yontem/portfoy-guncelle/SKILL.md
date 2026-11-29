@@ -32,7 +32,7 @@ Kullanıcıyla ortak gibi doğrudan konuş; kaçamak ifade ve "yatırım tavsiye
 
 ## Adımlar
 1. Rejim ve nakit: rejim etiketini ve puanı yaz. Direktifi "nakit %X-Y bandında olmalı" biçiminde ver. Düşüş rejiminde üst banda, yükselişte alt banda yaklaş.
-2. Sektör yorumu: `docs/data/sector_notes.json` içinde lider ve zayıf sektörleri haber ve momentum gerekçesiyle güncelle. Her not tarihli olsun.
+2. Sektör yorumu: `docs/data/sector_notes.json` içinde lider ve zayıf sektörleri haber ve momentum gerekçesiyle güncelle. Her not tarihli olsun. Genel yorum **başlıklı bölümlerle** yazılır (`sections` + `sections_date`; `summary` yazılmaz): biçim `notes/yontem/RAPOR-SABLONU.md`. Push'tan önce `python -m pytest tests/test_sector_notes.py -q` geçmeli.
 3. Aday seçimi ve takip listesi: `takip-listesi-tarama` skill'ini Skill aracıyla yükle ve uygula.
 4. Hisse yorumu: `docs/data/analysis.json` içinde `docs/data/symbols.json`'daki **her** hisse için adil değer, teknik yorum ve `dilution` alanını yaz. Kurallar:
    - Her blok kendi tarihini taşır: `technical_date` ve `momentum_date` (YYYY-AA-GG). Teknik bloğu yenileyemediysen eski metni bırakma, bloğu sil.
