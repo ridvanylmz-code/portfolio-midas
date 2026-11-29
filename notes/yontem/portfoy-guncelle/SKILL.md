@@ -32,7 +32,12 @@ Kullanıcıyla ortak gibi doğrudan konuş; kaçamak ifade ve "yatırım tavsiye
 
 ## Adımlar
 1. Rejim ve nakit: rejim etiketini ve puanı yaz. Direktifi "nakit %X-Y bandında olmalı" biçiminde ver. Düşüş rejiminde üst banda, yükselişte alt banda yaklaş.
-2. Sektör yorumu: `docs/data/sector_notes.json` içinde lider ve zayıf sektörleri haber ve momentum gerekçesiyle güncelle. Her not tarihli olsun. Genel yorum **başlıklı bölümlerle** yazılır (`sections` + `sections_date`; `summary` yazılmaz): biçim `notes/yontem/RAPOR-SABLONU.md`. Push'tan önce `python -m pytest tests/test_sector_notes.py -q` geçmeli.
+2. Sektör yorumu: `docs/data/sector_notes.json`. Genel yorum **başlıklı bölümlerle** yazılır (`sections` + `sections_date`; `summary` yazılmaz, varsa sil): biçim `notes/yontem/RAPOR-SABLONU.md`.
+   - Bölümler: veri, piyasa, teknik, rejim, makro, sektor, takip, takvim (ABD'de `pozisyon` bölümüne sembol dışında bilgi yazma). Her satır tek bilgi, en fazla 1–2 kısa cümle, madde işareti yok.
+   - `updated` ve `sections_date` aynı gün (güncellemenin yapıldığı gün). Fiyatların tarihi ve seansı `piyasa` ya da `veri` satırında.
+   - Rejim, puan, genişlik ve nakit bandı **aynı çalışmadaki** market.json'dan.
+   - `groups` ve `stocks` notları: lider ve zayıf sektörler haber ve momentum gerekçesiyle, her not tarihli.
+   - Push öncesi: `python -m pytest tests/test_sector_notes.py -q` geçmeli.
 3. Aday seçimi ve takip listesi: `takip-listesi-tarama` skill'ini Skill aracıyla yükle ve uygula.
 4. Hisse yorumu: `docs/data/analysis.json` içinde `docs/data/symbols.json`'daki **her** hisse için adil değer, teknik yorum ve `dilution` alanını yaz. Kurallar:
    - Her blok kendi tarihini taşır: `technical_date` ve `momentum_date` (YYYY-AA-GG). Teknik bloğu yenileyemediysen eski metni bırakma, bloğu sil.
@@ -57,3 +62,4 @@ Madde sayısına girmeyen ek satırlar: Kaynaklar ve DEVAM.md için tek satır.
 - Veri eskiyken "al" önermek
 - Porsiyon dili dışında belirsiz al-sat ifadesi ("düşünülebilir", "değerlendirilebilir")
 - Tarihsiz analiz bloğu bırakmak; eski fiyattan hesaplanmış yüzdeyi metinde tutmak
+- `sector_notes.json`'da `summary` alanı bırakmak ya da `sections_date`'i güncellemeden yorumu değiştirmek

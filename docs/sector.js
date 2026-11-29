@@ -25,6 +25,29 @@
   }
   function dots(p) { var s = ""; for (var i = 0; i < 7; i++) s += i < p ? "●" : "○"; return s }
 
+  /* ---- açılır/kapanır başlıklar: durum cihazda hatırlanır (piyasa başına) ---- */
+  function lsGet(k) { try { return localStorage.getItem(k) } catch (e) { return null } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v) } catch (e) {} }
+  function fkey(k) { return "pm_fold_" + cfg.bench + "_" + k }
+  function foldable(head, body, key) {
+    head.classList.add("sx-fh"); head.appendChild(el("span", "sx-ar", "▾"));
+    function set(closed) { head.classList.toggle("sx-cl", closed); body.style.display = closed ? "none" : "" }
+    set(lsGet(fkey(key)) === "1");
+    head.onclick = function (e) {
+      if (e.target.closest && e.target.closest(".ii-b,.ii-p")) return;
+      var closed = !head.classList.contains("sx-cl"); set(closed); lsSet(fkey(key), closed ? "1" : "0");
+    };
+  }
+  /* Kartın başlığı dışındaki her şeyi bir gövdeye taşıyıp başlığı açılır/kapanır yapar. */
+  function foldCard(card, head, key) {
+    var body = el("div"), kids = [].slice.call(card.childNodes);
+    kids.forEach(function (x) { if (x !== head) body.appendChild(x) });
+    card.appendChild(body); foldable(head, body, key);
+  }
+  /* Paylaşım modu: ekran görüntüsü için portföye özel her şeyi (nakit, ısı, pozisyon adları, risk) gizler. */
+  var SHARE = "pm_share";
+  function sharing() { return lsGet(SHARE) === "1" }
+
   function css() {
     if (document.getElementById("sector-css")) return;
     var s = document.createElement("style"); s.id = "sector-css";
@@ -58,7 +81,13 @@
       ".sx-nt{display:flex;align-items:center;font-weight:700;color:var(--txt,#e8ecf4);font-size:12.5px}" +
       ".sx-nw{color:var(--warn,#f5b942);font-size:12px;margin-top:4px}" +
       ".sx-nh{font-weight:700;color:var(--txt,#e8ecf4);margin:9px 0 2px;font-size:13px}" +
-      ".sx-li{padding-left:12px;text-indent:-10px;margin:2px 0;line-height:1.45}";
+      ".sx-li{padding-left:12px;text-indent:-10px;margin:2px 0;line-height:1.45}" +
+      ".sx-fh{cursor:pointer;-webkit-user-select:none;user-select:none;display:flex;align-items:center;gap:6px}" +
+      ".sx-ar{margin-left:auto;color:var(--mut);font-size:11px;padding:2px 4px;transition:transform .15s}.sx-fh.sx-cl .sx-ar{transform:rotate(-90deg)}" +
+      ".sx-pt{font-size:15px;font-weight:700}" +
+      ".sx-top{display:flex;justify-content:flex-end;margin:0 0 8px}" +
+      ".sx-share{border:1px solid var(--line);background:#151b28;color:var(--mut);font:inherit;font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:999px;cursor:pointer}" +
+      ".sx-share.on{background:rgba(90,169,255,.15);border-color:#5aa9ff;color:#cfe3ff}";
     document.head.appendChild(s);
   }
 
@@ -108,6 +137,7 @@
     if (nost.length) { var nw = el("div", "sx-s warn", "Stopu olmayan: " + nost.map(function (x) { return x.t }).join(", ")); nw.style.marginTop = "4px"; nw.style.color = "var(--warn)"; c.appendChild(nw) }
     var big = b.rows.filter(function (x) { return x.w > 25 }).map(function (x) { return x.t + " %" + n(x.w, 0) });
     if (big.length) { var w = el("div", "sx-s warn", "Yoğunlaşma: " + big.join(", ") + " (tek hisse için öneri ≤ %25)"); w.style.marginTop = "4px"; c.appendChild(w) }
+    var ph = el("div", "sx-pt", "💼 Portföy durumu"); c.insertBefore(ph, c.firstChild); foldCard(c, ph, "strip");
     box.appendChild(c);
   }
 
@@ -132,16 +162,17 @@
     var md = M && M.updated ? istDay(M.updated) : null;
     if (N.updated && md && md > N.updated)
       box.appendChild(el("div", "sx-nw", "Yorum " + dlabel(N.updated) + " tarihli; üstteki rejim tablosu " + dlabel(md) + " verisiyle hesaplandı. Sayılar farklıysa tablo daha günceldir."));
-    function lines(title, arr) {
+    function lines(title, arr, key) {
       arr = (arr || []).filter(function (x) { return x && String(x).trim() }); if (!arr.length) return;
-      box.appendChild(el("div", "sx-nh", title));
-      arr.forEach(function (x) { box.appendChild(el("div", "sx-li", "• " + x)) });
+      var hd = el("div", "sx-nh", title), body = el("div");
+      arr.forEach(function (x) { body.appendChild(el("div", "sx-li", "• " + x)) });
+      box.appendChild(hd); box.appendChild(body); foldable(hd, body, "n_" + key);
     }
     if (secs) {
       var seen = {};
-      SEC.forEach(function (k) { seen[k[0]] = 1; lines(k[1], [].concat(secs[k[0]] || [])) });
-      Object.keys(secs).forEach(function (k) { if (!seen[k]) lines(k, [].concat(secs[k] || [])) });
-    } else lines("Özet", sentences(N.summary));
+      SEC.forEach(function (k) { seen[k[0]] = 1; if (k[0] === "pozisyon" && sharing()) return; lines(k[1], [].concat(secs[k[0]] || []), k[0]) });
+      Object.keys(secs).forEach(function (k) { if (!seen[k]) lines(k, [].concat(secs[k] || []), k) });
+    } else lines("Özet", sentences(N.summary), "ozet");
     return box;
   }
 
@@ -152,7 +183,11 @@
     setCtx(ctx);
     var M = ctx.M, N = ctx.N || {}, P = ctx.P, Q = ctx.Q, hide = ctx.hide;
     if (!M) { box.appendChild(el("div", "empty", "Sektör verisi henüz yok (Piyasa & Sektör Rotasyonu iş akışı ilk kez çalışınca gelir).")); return }
-    var r = M.regime || {};
+    var r = M.regime || {}, shr = sharing();
+    var top = el("div", "sx-top"), sb = el("button", "sx-share" + (shr ? " on" : ""), shr ? "📷 Paylaşım modu açık · portföy gizli" : "📷 Paylaşım modu");
+    sb.type = "button"; sb.onclick = function () { lsSet(SHARE, shr ? "0" : "1"); render(box, ctx) };
+    top.appendChild(sb); box.appendChild(top);
+    if (shr && view === "risk") view = "sektor";
     // rejim kartı
     var c = el("div", "sx-card");
     var h = el("div", "sx-h"); h.appendChild(el("div", "sx-t " + (r.score / r.max >= .8 ? "up" : r.score / r.max >= .45 ? "warn" : "dn"), r.label || "–"));
@@ -162,33 +197,34 @@
     (r.checks || []).forEach(function (k) { var row = el("div", "sx-ck"); row.appendChild(el("span", k[1] ? "up" : "dn", k[1] ? "✓" : "✗")); row.appendChild(el("span", "", k[0])); c.appendChild(row) });
     var nb = noteBox(N, M); if (nb) c.appendChild(nb);
     box.appendChild(c);
-    strip(box.appendChild(el("div")), P, Q, M, hide, ctx);
+    if (!shr) strip(box.appendChild(el("div")), P, Q, M, hide, ctx);
 
     // olunacak / uzak durulacak
     var G = M.groups || [], gn = N.groups || {};
     function view_of(g) { return (gn[g.sym] && gn[g.sym].view) || g.verdict }
     var go = G.filter(function (g) { return /^(Ol|Erken)/.test(view_of(g)) && !g.bank });
     var avoid = G.filter(function (g) { return /^(Uzak|Azalt)/.test(view_of(g)) }).slice(-8).reverse();
-    var c2 = el("div", "sx-card");
-    c2.appendChild(el("div", "sx-t", "Nerede olmalı?"));
+    var c2 = el("div", "sx-card"), c2h = el("div", "sx-t", "Nerede olmalı?");
+    c2.appendChild(c2h);
     var ch = el("div", "sx-chips"); go.forEach(function (g) { ch.appendChild(el("span", "sx-chip up", g.name + " · " + g.sym)) });
     if (!go.length) ch.appendChild(el("span", "sx-s", "Şu an net lider yok"));
     c2.appendChild(ch);
     var t2 = el("div", "sx-t", "Uzak durulacak"); t2.style.marginTop = "12px"; c2.appendChild(t2);
     var ch2 = el("div", "sx-chips"); avoid.forEach(function (g) { ch2.appendChild(el("span", "sx-chip dn", g.name + " · " + g.sym)) });
     c2.appendChild(ch2);
+    foldCard(c2, c2h, "nerede");
     box.appendChild(c2);
     picksCard(box, M, go);
 
     // alt görünüm seçimi
     var seg = el("div", "sx-seg");
-    [["sektor", "Sektörler"], ["hisse", "Hisseler"], ["risk", "Risk & Boyut"]].forEach(function (x) {
+    [["sektor", "Sektörler"], ["hisse", "Hisseler"], ["risk", "Risk & Boyut"]].filter(function (x) { return !(shr && x[0] === "risk") }).forEach(function (x) {
       var b = el("button", view === x[0] ? "on" : "", x[1]); b.onclick = function () { view = x[0]; render(box, ctx) }; seg.appendChild(b);
     });
     box.appendChild(seg);
     window.__MK = M;
     if (view === "sektor") sectors(box, G, gn);
-    else if (view === "hisse") stocks(box, M, N, P);
+    else if (view === "hisse") stocks(box, M, N, shr ? null : P);
     else risk(box, P, Q, M, hide);
     var ft = el("div", "note", "Veri: " + new Date(M.updated).toLocaleString("tr-TR", { timeZone: "Europe/Istanbul", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) +
       " (İstanbul) · kaynak " + Object.keys(M.sources || {}).map(function (k) { return k + " " + M.sources[k] }).join(", ") +
@@ -209,14 +245,15 @@
   function picksCard(box, M, go) {
     var P = M.picks || {}, groups = go.filter(function (g) { return (P[g.sym] || []).length });
     if (!groups.length) return;
-    var c = el("div", "sx-card");
-    c.appendChild(el("div", "sx-t", "Güçlü sektörlerde aday hisseler"));
+    var c = el("div", "sx-card"), ph = el("div", "sx-t", "Güçlü sektörlerde aday hisseler");
+    c.appendChild(ph);
     c.appendChild(el("div", "sx-s", (cfg.picksNote || ("Her grupta trendi en az 5/7 ve " + cfg.bench + "'den güçlü ilk 3 hisse (banka, alkol ve tercihli hisse hariç; ~1.500 hisse + tema listeleri taranır). ")) +
       "Alım öncesi: sermaye artırımı riski, bilanço tarihi ve giriş noktası ayrıca kontrol edilmeli."));
     groups.forEach(function (g) {
       var h = el("div", "sx-nm", g.name); h.appendChild(el("small", "", g.sym)); h.style.marginTop = "12px"; c.appendChild(h);
       P[g.sym].forEach(function (x) { c.appendChild(pickRow(x)) });
     });
+    foldCard(c, ph, "adaylar");
     box.appendChild(c);
   }
 
