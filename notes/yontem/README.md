@@ -7,6 +7,7 @@ Kopyalanma tarihi: 13.11.2026. Asıl kaynak Claude hesabındaki skill'lerdir.
 | Klasör | Görev |
 |---|---|
 | `portfoy-guncelle/` | Günlük ABD güncellemesi: rejim/nakit bandı, sektör notları, pozisyon momentum kontrolü |
+| `bist-guncelle/` | BIST tam güncellemesi (Bist_Takip): rejim/nakit, başlıklı sektör notları, analiz, teknik plan ATR, pozisyon kontrolü |
 | `takip-listesi-tarama/` | market.json picks → 5 hisselik takip listesi, dilüsyon kontrolü, değiştirme kuralı |
 | `haftalik-teknik-analiz/` | Haftalık teknik analiz giriş noktası (yöntem v2.3) |
 
