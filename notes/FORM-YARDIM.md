@@ -1,5 +1,8 @@
 # Pozisyon Güncelle formu: yardım
 
+> Telefondan en hızlı yol: Cockpit → Portföy → **✍️ İşlem Gir** (docs/islem/). Aynı iş akışını çalıştırır; ilk kullanımda
+> yalnız bu repoda "Actions: Read and write" izinli bir fine-grained GitHub anahtarı ister (cihazda şifreli saklanır).
+
 Formlar: **Portföy Güncelle** (ABD, $, ABD saati) ve **Pozisyon Güncelle BIST** (₺, TR saati). Alanlar aynı.
 
 ## Tek işlem
@@ -38,5 +41,7 @@ trail_off T
 trail_on T
 ```
 
-Örnek: `buy AAPL 10 230.5; sell MSFT 5 410 1.5; deposit 1000`
+İsteğe bağlı tarih: satırın herhangi bir yerine `@YYYY-AA-GG` (yoksa bugün).
+
+Örnek: `buy AAPL 10 230.5; sell MSFT 5 410 1.5 @2026-11-27; deposit 1000`
 Ondalık ayırıcı nokta (`230.5`).

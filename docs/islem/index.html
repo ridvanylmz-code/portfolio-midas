@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark">
+<title>İşlem Gir</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="../tgfs.js?v=1" defer></script>
+<style>
+:root{--bg:#0a0d14;--card:#11151f;--line:#1d2330;--txt:#e8ecf4;--mut:#7d8798;--up:#3ddc84;--dn:#ff5c6c;--warn:#f5b942;--chip:#1a2030;--on:#27304a;--acc:#5aa9ff;
+--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:520px;margin:0 auto;padding:12px 14px calc(40px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 2px 10px}
+h1{font-size:20px;margin:0}
+a.back{color:var(--mut);text-decoration:none;font-size:13px}
+.seg{display:flex;gap:4px;background:var(--chip);border-radius:12px;padding:3px}
+.seg button{flex:1;border:0;background:transparent;color:var(--mut);font:inherit;font-weight:600;padding:8px 10px;border-radius:9px;cursor:pointer;white-space:nowrap}
+.seg button.on{background:var(--on);color:var(--txt)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.card h2{font-size:14px;margin:0 0 10px;color:var(--mut);font-weight:600;letter-spacing:.02em}
+label.f{display:block;font-size:12px;color:var(--mut);margin:10px 0 4px}
+input,select,textarea{width:100%;padding:11px 12px;border-radius:11px;border:1px solid #2c3850;background:#0b0f17;color:#fff;font:16px/1.3 inherit;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--acc)}
+textarea{font-family:var(--mono);font-size:14px;min-height:88px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.row2 label.f{margin-top:10px}
+.hint{font-size:12px;color:var(--mut);margin-top:4px;min-height:16px}
+.btn{width:100%;padding:12px;border:0;border-radius:12px;background:#3d6bff;color:#fff;font:600 15px inherit;cursor:pointer;margin-top:12px}
+.btn.sec{background:var(--chip);color:var(--txt);border:1px solid var(--line)}
+.btn.red{background:rgba(255,92,108,.15);color:var(--dn);border:1px solid rgba(255,92,108,.35)}
+.btn.arm{background:var(--warn);color:#0a0d14}
+.btn:disabled{opacity:.5}
+.list .it{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}
+.list .it:last-child{border-bottom:0}
+.list .it code{flex:1;font:14px var(--mono);word-break:break-word}
+.list .it .w{display:block;color:var(--warn);font:12px -apple-system,sans-serif;margin-top:2px}
+.list .x{border:0;background:transparent;color:var(--mut);font-size:18px;padding:2px 6px;cursor:pointer}
+.empty{color:var(--mut);font-size:13px;text-align:center;padding:8px}
+.chk{display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-size:13px;color:#c9d4e5}
+.chk input{width:auto;margin-top:2px}
+.st{border-radius:12px;padding:10px 12px;font-size:13.5px;margin-top:10px;display:none}
+.st.on{display:block}
+.st.run{background:rgba(90,169,255,.1);border:1px solid rgba(90,169,255,.3);color:#cfe3ff}
+.st.ok{background:rgba(61,220,132,.1);border:1px solid rgba(61,220,132,.3);color:var(--up)}
+.st.bad{background:rgba(255,92,108,.1);border:1px solid rgba(255,92,108,.3);color:var(--dn)}
+.st a{color:inherit}
+details summary{cursor:pointer;color:var(--acc);font-size:13.5px;margin-top:12px}
+.small{font-size:12px;color:var(--mut);line-height:1.5}
+.small ol{padding-left:18px;margin:6px 0}
+.ok{color:var(--up)}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><h1>✍️ İşlem Gir</h1><a class="back" id="back" href="../tg.html">← Cockpit</a></div>
+  <div class="seg" id="mkt"><button data-m="us" class="on">ABD ($)</button><button data-m="bist">BIST (₺)</button></div>
+
+  <!-- KURULUM -->
+  <div class="card hide" id="setup">
+    <h2>İLK KURULUM: GITHUB ANAHTARI</h2>
+    <div class="small">Form, işlemleri GitHub'daki "Pozisyon Güncelle" iş akışına gönderir. Bunun için yalnız bu repoda, yalnız iş akışı çalıştırma yetkisi olan bir anahtar gerekir:
+      <ol>
+        <li>GitHub → Settings → Developer settings → Personal access tokens → <b>Fine-grained tokens</b> → Generate new token</li>
+        <li>Repository access: <b>Only select repositories</b> → portfolio-midas</li>
+        <li>Permissions → Repository → <b>Actions: Read and write</b> (başka izin verme)</li>
+        <li>Süre: 1 yıl önerilir. Oluşan anahtarı (github_pat_…) aşağıya yapıştır.</li>
+      </ol>
+      Anahtar bu cihazda, aşağıda belirlediğin parolayla şifreli saklanır (portföy parolanı kullanabilirsin). Koda ve portföy dosyalarına erişemez; yalnız işlem kaydı gönderebilir.</div>
+    <label class="f">Anahtar</label><input id="tokIn" type="password" autocomplete="off" placeholder="github_pat_…">
+    <label class="f">Parola</label><input id="tokPw" type="password" autocomplete="current-password" placeholder="Anahtarı şifreleyecek parola">
+    <label class="chk"><input type="checkbox" id="tokRem" checked> Bu cihazda hatırla (parolayı her seferinde sorma)</label>
+    <button class="btn" id="tokSave" type="button">Kaydet ve dene</button>
+    <div class="st" id="tokSt"></div>
+  </div>
+
+  <!-- KİLİT -->
+  <div class="card hide" id="lock">
+    <h2>🔒 ANAHTAR KİLİTLİ</h2>
+    <input id="unPw" type="password" autocomplete="current-password" placeholder="Parola">
+    <label class="chk"><input type="checkbox" id="unRem" checked> Bu cihazda hatırla</label>
+    <button class="btn" id="unBtn" type="button">Aç</button>
+    <div class="st" id="unSt"></div>
+  </div>
+
+  <!-- FORM -->
+  <div id="main" class="hide">
+    <div class="card">
+      <div class="seg" id="act">
+        <button data-a="buy" class="on">Al</button><button data-a="sell">Sat</button>
+        <button data-a="deposit">Yatır</button><button data-a="withdraw">Çek</button><button data-a="more">Diğer</button>
+      </div>
+      <select id="other" class="hide" style="margin-top:8px">
+        <option value="watch_add">Takibe ekle (watch_add)</option>
+        <option value="watch_remove">Takipten çıkar (watch_remove)</option>
+        <option value="zone_below">Alarm: fiyat inince (zone_below)</option>
+        <option value="zone_above">Alarm: fiyat geçince (zone_above)</option>
+        <option value="zone_clear">Alarmları sil (zone_clear)</option>
+        <option value="trail_off">Takip eden stop kapat (trail_off)</option>
+        <option value="trail_on">Takip eden stop aç (trail_on)</option>
+      </select>
+      <div id="fT"><label class="f">Hisse</label><input id="tk" list="tks" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="ör. AAPL"><datalist id="tks"></datalist><div class="hint" id="tkHint"></div></div>
+      <div class="row2">
+        <div id="fQ"><label class="f" id="qL">Adet</label><input id="qty" inputmode="decimal" autocomplete="off"></div>
+        <div id="fP"><label class="f" id="pL">Fiyat</label><input id="px" inputmode="decimal" autocomplete="off"></div>
+      </div>
+      <div class="row2">
+        <div id="fC"><label class="f" id="cL">Komisyon (boşsa 0)</label><input id="com" inputmode="decimal" autocomplete="off"></div>
+        <div id="fD"><label class="f">Tarih (boşsa bugün)</label><input id="dt" type="date"></div>
+      </div>
+      <div class="hint" id="fErr" style="color:var(--dn)"></div>
+      <button class="btn sec" id="add" type="button">＋ Listeye ekle</button>
+      <details><summary>Toplu satır yapıştır</summary>
+        <textarea id="bulk" spellcheck="false" placeholder="buy AAPL 10 230.5&#10;sell MSFT 5 410 1.5 @2026-11-27&#10;deposit 1000"></textarea>
+        <div class="small">Her satır bir işlem (ya da ';' ile ayır). Tarih için satıra <code>@YYYY-AA-GG</code> ekle. Ondalık için virgül de olur.</div>
+        <button class="btn sec" id="bulkAdd" type="button">Satırları listeye ekle</button>
+      </details>
+    </div>
+
+    <div class="card">
+      <h2>GÖNDERİLECEKLER <span id="cnt"></span></h2>
+      <div class="list" id="list"><div class="empty">Liste boş</div></div>
+      <label class="chk hide" id="cfW"><input type="checkbox" id="cf"> Son fiyattan %15'ten fazla sapan fiyat(lar) doğru, yine de kaydet</label>
+      <button class="btn" id="send" type="button" disabled>Gönder</button>
+      <div class="st" id="sendSt"></div>
+    </div>
+
+    <div class="card">
+      <h2>DİĞER</h2>
+      <button class="btn red" id="undo" type="button">↩︎ Son işlemi geri al</button>
+      <div class="st" id="undoSt"></div>
+      <div class="small" style="margin-top:12px">Anahtar: <span id="tokInfo">–</span> · <a href="#" id="tokChange" style="color:var(--acc)">değiştir</a> · <a href="#" id="tokDel" style="color:var(--dn)">sil</a></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var OWNER="ridvanylmz-code",REPO="portfolio-midas",REF="main",API="https://api.github.com/repos/"+OWNER+"/"+REPO;
+var M={us:{wf:"update-position.yml",cur:"$",q:"../data/quotes.json",back:"../tg.html",ex:"AAPL"},
+       bist:{wf:"update-position-bist.yml",cur:"₺",q:"../bist/data/quotes.json",back:"../bist/tg.html",ex:"ASELS"}};
+/* scripts/update_position.py BATCH_SPEC ile aynı (tests/test_js_parity.py denetler) */
+var SPEC={buy:["ticker","shares","price","commission"],sell:["ticker","shares","price","commission"],
+  deposit:["amount"],withdraw:["amount"],watch_add:["ticker"],watch_remove:["ticker"],
+  zone_below:["ticker","price"],zone_above:["ticker","price"],zone_clear:["ticker"],trail_off:["ticker"],trail_on:["ticker"]};
+var LS_TOK="pm_islem_tok",LS_MKT="pm_islem_mkt",LS_LIST="pm_islem_list_";
+function $(i){return document.getElementById(i)}
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
+function st(id,cls,txt,href){var e=$(id);e.className="st on "+cls;e.textContent=txt;if(href){var a=document.createElement("a");a.href=href;a.target="_blank";a.rel="noopener";a.textContent=" Ayrıntı →";e.appendChild(a)}}
+function stOff(id){$(id).className="st"}
+if(window.Telegram&&Telegram.WebApp){try{Telegram.WebApp.ready();Telegram.WebApp.expand()}catch(e){}}
+
+/* ---------- anahtar: PBKDF2(parola) → AES-GCM; "hatırla" seçilirse dışa aktarılamaz CryptoKey IndexedDB'de ---------- */
+var tok=null;
+function b64e(u){var s="";u=new Uint8Array(u);for(var i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s)}
+function b64d(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+function derive(pw,salt){return crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]).then(function(b){
+  return crypto.subtle.deriveKey({name:"PBKDF2",hash:"SHA-256",salt:salt,iterations:310000},b,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])})}
+var dbp=null;
+function idb(mode,fn){if(!dbp)dbp=new Promise(function(r){try{var q=indexedDB.open("pm_islem",1);q.onupgradeneeded=function(){q.result.createObjectStore("k")};q.onsuccess=function(){r(q.result)};q.onerror=q.onblocked=function(){r(null)}}catch(e){r(null)}});
+  return dbp.then(function(d){if(!d)return null;return new Promise(function(r){try{var q=fn(d.transaction("k",mode).objectStore("k"));q.onsuccess=function(){r(q.result===undefined?null:q.result)};q.onerror=function(){r(null)}}catch(e){r(null)}})})}
+function stored(){try{return JSON.parse(ls(LS_TOK)||"null")}catch(e){return null}}
+function openTok(env,key){return crypto.subtle.decrypt({name:"AES-GCM",iv:b64d(env.iv)},key,b64d(env.data)).then(function(b){return new TextDecoder().decode(b)})}
+function saveTok(t,pw,rem){var salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+  return derive(pw,salt).then(function(k){return crypto.subtle.encrypt({name:"AES-GCM",iv:iv},k,new TextEncoder().encode(t)).then(function(c){
+    ls(LS_TOK,JSON.stringify({v:1,salt:b64e(salt),iv:b64e(iv),data:b64e(c),tail:t.slice(-4)}));
+    return idb("readwrite",function(s){return rem?s.put(k,"key"):s.delete("key")})})})}
+function unlockWith(pw,rem){var env=stored();return derive(pw,b64d(env.salt)).then(function(k){return openTok(env,k).then(function(t){
+  tok=t;return idb("readwrite",function(s){return rem?s.put(k,"key"):s.delete("key")})})})}
+function autoUnlock(){var env=stored();if(!env)return Promise.resolve(false);
+  return idb("readonly",function(s){return s.get("key")}).then(function(k){if(!k)return false;return openTok(env,k).then(function(t){tok=t;return true},function(){return false})})}
+
+/* ---------- GitHub API ---------- */
+function gh(path,opt){opt=opt||{};return fetch(API+path,{method:opt.method||"GET",cache:"no-store",
+  headers:{"Authorization":"Bearer "+tok,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28","Content-Type":"application/json"},
+  body:opt.body?JSON.stringify(opt.body):undefined})}
+function ghErr(r){return r.text().then(function(t){var m="";try{m=JSON.parse(t).message||""}catch(e){}
+  if(r.status===401)return "Anahtar geçersiz ya da süresi dolmuş (401). Yeni anahtar gir.";
+  if(r.status===403||r.status===404)return "Anahtarın bu repoda 'Actions: Read and write' izni yok ("+r.status+"). "+m;
+  return "GitHub hatası "+r.status+": "+m})}
+function testTok(){return gh("/actions/workflows/"+M.us.wf).then(function(r){if(r.ok)return true;return ghErr(r).then(function(m){throw new Error(m)})})}
+function dispatch(m,inputs){var t0=Date.now();
+  return gh("/actions/workflows/"+M[m].wf+"/dispatches",{method:"POST",body:{ref:REF,inputs:inputs}}).then(function(r){
+    if(r.status!==204&&!r.ok)return ghErr(r).then(function(x){throw new Error(x)});return t0})}
+function findRun(m,t0,tries){tries=tries||0;
+  return gh("/actions/workflows/"+M[m].wf+"/runs?event=workflow_dispatch&per_page=5").then(function(r){return r.ok?r.json():{workflow_runs:[]}}).then(function(j){
+    var run=(j.workflow_runs||[]).filter(function(x){return Date.parse(x.created_at)>=t0-15000}).sort(function(a,b){return Date.parse(a.created_at)-Date.parse(b.created_at)})[0];
+    if(run)return run;if(tries>=10)return null;return wait(2500).then(function(){return findRun(m,t0,tries+1)})})}
+function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
+function follow(m,t0,stId,onDone){
+  st(stId,"run","Gönderildi, GitHub'da sıraya alındı…");
+  return findRun(m,t0).then(function(run){
+    if(!run){st(stId,"run","Gönderildi. Durum okunamadı; sonucu Telegram mesajından izle.");return onDone&&onDone(null)}
+    var n=0;(function poll(){gh("/actions/runs/"+run.id).then(function(r){return r.json()}).then(function(x){
+      if(x.status!=="completed"){if(++n>60){st(stId,"run","Hâlâ çalışıyor; sonucu Telegram'dan izle.",x.html_url);return}
+        st(stId,"run",x.status==="in_progress"?"Kaydediliyor…":"Sırada…");setTimeout(poll,3000);return}
+      if(x.conclusion==="success"){st(stId,"ok","✓ Kaydedildi. Telegram'a özet gönderildi.");onDone&&onDone(true)}
+      else{st(stId,"bad","✗ Reddedildi ya da kaydedilemedi; portföy değişmedi. Nedeni Telegram mesajında.",x.html_url);onDone&&onDone(false)}
+    },function(){setTimeout(poll,4000)})})()})}
+
+/* ---------- piyasa, fiyatlar ---------- */
+var mkt=(location.search.match(/[?&]m=(bist|us)/)||[])[1]||ls(LS_MKT)||"us",Q={};
+function loadQuotes(){Q={};fetch(M[mkt].q+"?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){Q=j.quotes||{};
+  var dl=$("tks");dl.textContent="";Object.keys(Q).sort().forEach(function(t){var o=document.createElement("option");o.value=t;dl.appendChild(o)});tkHint();render()},function(){})}
+function last(t){var q=Q[t];return q&&q.c?+q.c:null}
+function fmt(x){return(+x).toLocaleString("tr-TR",{maximumFractionDigits:4})}
+function setMkt(m){mkt=m;ls(LS_MKT,m);[].forEach.call($("mkt").children,function(b){b.classList.toggle("on",b.getAttribute("data-m")===m)});
+  $("back").href=M[m].back;$("tk").placeholder="ör. "+M[m].ex;$("bulk").placeholder="buy "+M[m].ex+" 10 230.5\nsell "+M[m].ex+" 5 241 1.5 @2026-11-27\ndeposit 1000";
+  setAct(act);loadList();loadQuotes();render();stOff("sendSt");stOff("undoSt")}
+$("mkt").onclick=function(e){var m=e.target.getAttribute("data-m");if(m&&m!==mkt)setMkt(m)};
+
+/* ---------- form ---------- */
+var act="buy";
+function setAct(a){act=a;[].forEach.call($("act").children,function(b){var d=b.getAttribute("data-a");b.classList.toggle("on",d===a||(d==="more"&&!/^(buy|sell|deposit|withdraw)$/.test(a)))});
+  $("other").classList.toggle("hide",/^(buy|sell|deposit|withdraw)$/.test(a));
+  var sp=SPEC[a]||[],c=M[mkt].cur;
+  $("fT").classList.toggle("hide",sp.indexOf("ticker")<0);
+  $("fQ").classList.toggle("hide",sp.indexOf("shares")<0&&sp.indexOf("amount")<0);
+  $("qL").textContent=sp.indexOf("amount")>=0?"Tutar ("+c+")":"Adet";
+  $("fP").classList.toggle("hide",sp.indexOf("price")<0);$("pL").textContent=(/^zone_/.test(a)?"Alarm fiyatı":"Fiyat")+" ("+c+")";
+  $("fC").classList.toggle("hide",sp.indexOf("commission")<0);$("cL").textContent="Komisyon "+c+" (boşsa 0)";
+  $("fD").classList.toggle("hide",!/^(buy|sell|deposit|withdraw)$/.test(a));$("fErr").textContent=""}
+$("act").onclick=function(e){var a=e.target.getAttribute("data-a");if(!a)return;setAct(a==="more"?$("other").value:a)};
+$("other").onchange=function(){setAct(this.value)};
+function num(s){s=String(s||"").trim().replace(/\s/g,"");if(/^\d{1,3}(\.\d{3})+,\d+$/.test(s))s=s.replace(/\./g,"");s=s.replace(",",".");return s}
+function isNum(s){return /^\d+(\.\d+)?$/.test(s)&&+s>0}
+function tkHint(){var t=$("tk").value.trim().toUpperCase(),p=last(t);$("tkHint").textContent=p?"Son fiyat: "+fmt(p)+" "+M[mkt].cur:(t&&Object.keys(Q).length?"Listede fiyatı yok (yeni hisse olabilir)":"")}
+$("tk").oninput=function(){var p=this.selectionStart;this.value=this.value.toUpperCase();try{this.setSelectionRange(p,p)}catch(e){}tkHint()};
+
+/* satır doğrulama: {line, err, warn} */
+function check(line){
+  var tok2=line.trim().split(/\s+/),dates=tok2.filter(function(x){return x.charAt(0)==="@"});tok2=tok2.filter(function(x){return x.charAt(0)!=="@"});
+  var a=(tok2[0]||"").toLowerCase(),sp=SPEC[a],args=tok2.slice(1).map(function(x,i){return x});
+  if(!sp)return{err:"bilinmeyen işlem: "+(tok2[0]||"")+(a==="undo"?" (geri alma için alttaki düğmeyi kullan)":"")};
+  var need=sp.length-(sp[sp.length-1]==="commission"?1:0);
+  if(args.length<need||args.length>sp.length)return{err:a+" için: "+sp.slice(0,need).join(" ")+(need<sp.length?" [komisyon]":"")};
+  if(dates.length>1)return{err:"tek tarih yazılabilir"};
+  var out=[a],warn="",tk="";
+  for(var i=0;i<args.length;i++){var k=sp[i],v=args[i];
+    if(k==="ticker"){v=v.toUpperCase();if(!/^[A-Z0-9.\-]{1,12}$/.test(v))return{err:"hisse kodu geçersiz: "+v};tk=v}
+    else{v=num(v);if(k==="commission"?!/^\d+(\.\d+)?$/.test(v):!isNum(v))return{err:k+" sayı olmalı: "+args[i]}}
+    out.push(v)}
+  if(dates.length){var d=dates[0].slice(1);if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||isNaN(Date.parse(d)))return{err:"tarih YYYY-AA-GG olmalı: "+d};
+    out.push("@"+d)}  /* ileri tarih kontrolü sunucuda (piyasa saatine göre) */
+  if((a==="buy"||a==="sell")&&tk){var p=last(tk),px=+out[3];if(p&&Math.abs(px/p-1)>0.15)warn="Son fiyat "+fmt(p)+"; %"+Math.round(Math.abs(px/p-1)*100)+" sapma"}
+  return{line:out.join(" "),warn:warn}}
+
+var list=[];
+function saveList(){ls(LS_LIST+mkt,JSON.stringify(list))}
+function loadList(){try{list=JSON.parse(ls(LS_LIST+mkt)||"[]")}catch(e){list=[]}}
+function render(){var L=$("list");L.textContent="";var anyWarn=false;
+  if(!list.length){var e=document.createElement("div");e.className="empty";e.textContent="Liste boş";L.appendChild(e)}
+  list.forEach(function(x,i){var c=check(x),it=document.createElement("div");it.className="it";
+    var code=document.createElement("code");code.textContent=x;
+    if(c.warn){anyWarn=true;var w=document.createElement("span");w.className="w";w.textContent="⚠️ "+c.warn;code.appendChild(w)}
+    var b=document.createElement("button");b.className="x";b.type="button";b.textContent="✕";b.setAttribute("aria-label","Sil");
+    b.onclick=function(){list.splice(i,1);saveList();render()};it.appendChild(code);it.appendChild(b);L.appendChild(it)});
+  $("cfW").classList.toggle("hide",!anyWarn);if(!anyWarn)$("cf").checked=false;
+  $("cnt").textContent=list.length?"("+list.length+")":"";
+  $("send").disabled=!list.length||sending||(anyWarn&&!$("cf").checked);disarm($("send"),"Gönder"+(list.length?" ("+list.length+" işlem, "+(mkt==="us"?"ABD":"BIST")+")":""))}
+$("cf").onchange=render;
+
+$("add").onclick=function(){
+  var sp=SPEC[act],parts=[act];
+  for(var i=0;i<sp.length;i++){var k=sp[i],v=k==="ticker"?$("tk").value:k==="price"?$("px").value:k==="commission"?$("com").value:$("qty").value;
+    v=String(v||"").trim();if(!v){if(k==="commission")continue;$("fErr").textContent=({ticker:"Hisse",shares:"Adet",amount:"Tutar",price:"Fiyat"})[k]+" boş";return}
+    parts.push(v)}
+  if(!$("fD").classList.contains("hide")&&$("dt").value)parts.push("@"+$("dt").value);
+  var c=check(parts.join(" "));if(c.err){$("fErr").textContent=c.err;return}
+  $("fErr").textContent="";list.push(c.line);saveList();render();
+  $("qty").value=$("px").value=$("com").value="";stOff("sendSt")};
+$("bulkAdd").onclick=function(){var lines=$("bulk").value.split(/[\n;]/).map(function(x){return x.trim()}).filter(function(x){return x&&x.charAt(0)!=="#"}),bad=[];
+  var ok=lines.map(check);ok.forEach(function(c,i){if(c.err)bad.push((i+1)+". satır: "+c.err)});
+  if(bad.length){$("fErr").textContent=bad.join(" · ");return}
+  ok.forEach(function(c){list.push(c.line)});$("bulk").value="";$("fErr").textContent="";saveList();render();stOff("sendSt")};
+
+/* iki dokunuşla onay (window.confirm Telegram'da güvenilir değil) */
+var armT=null;
+function disarm(b,t){b.classList.remove("arm");b.textContent=t;b._arm=false}
+function armed(b,t,msg){if(b._arm){clearTimeout(armT);disarm(b,t);return true}
+  b._arm=true;b.classList.add("arm");b.textContent=msg;clearTimeout(armT);armT=setTimeout(function(){disarm(b,t)},4000);return false}
+var sending=false;
+$("send").onclick=function(){var b=this;if(!list.length)return;
+  if(!armed(b,b.textContent,"Emin misin? Göndermek için tekrar dokun"))return;
+  var lines=list.map(function(x){return check(x)});if(lines.some(function(c){return c.err})){st("sendSt","bad","Listede hatalı satır var.");return}
+  sending=true;render();var m=mkt,sent=list.slice();
+  dispatch(m,{batch:lines.map(function(c){return c.line}).join("\n"),confirm:$("cf").checked?"true":"false"}).then(function(t0){
+    list=[];saveList();render();
+    return follow(m,t0,"sendSt",function(ok){if(ok===false){list=sent.concat(list);saveList();render();st("sendSt","bad","✗ Reddedildi; portföy değişmedi. Satırlar listeye geri kondu, nedeni Telegram mesajında.")}})
+  }).catch(function(e){st("sendSt","bad","Gönderilemedi: "+e.message)}).then(function(){sending=false;render()})};
+$("undo").onclick=function(){var b=this,t="↩︎ Son işlemi geri al";
+  if(!armed(b,t,"Son "+(mkt==="us"?"ABD":"BIST")+" işlemi geri alınacak, tekrar dokun"))return;
+  var m=mkt;b.disabled=true;dispatch(m,{action:"undo"}).then(function(t0){return follow(m,t0,"undoSt")})
+    .catch(function(e){st("undoSt","bad","Gönderilemedi: "+e.message)}).then(function(){b.disabled=false})};
+
+/* ---------- ekranlar ---------- */
+function show(id){["setup","lock","main"].forEach(function(x){$(x).classList.toggle("hide",x!==id)})}
+function ready(){var env=stored();$("tokInfo").textContent=env?"…"+(env.tail||"")+" (şifreli)":"–";show("main");loadList();render()}
+$("tokSave").onclick=function(){var t=$("tokIn").value.trim(),pw=$("tokPw").value,b=this;
+  if(!/^(github_pat_|ghp_)/.test(t)){st("tokSt","bad","Anahtar github_pat_ ile başlamalı.");return}
+  if(pw.length<4){st("tokSt","bad","Parola en az 4 karakter olsun.");return}
+  b.disabled=true;tok=t;st("tokSt","run","Deneniyor…");
+  testTok().then(function(){return saveTok(t,pw,$("tokRem").checked)}).then(function(){$("tokIn").value=$("tokPw").value="";stOff("tokSt");ready()},
+    function(e){tok=null;st("tokSt","bad",e.message)}).then(function(){b.disabled=false})};
+$("unBtn").onclick=function(){var b=this;b.disabled=true;
+  unlockWith($("unPw").value,$("unRem").checked).then(function(){$("unPw").value="";stOff("unSt");ready()},function(){st("unSt","bad","Parola yanlış.")}).then(function(){b.disabled=false})};
+$("unPw").onkeydown=function(e){if(e.key==="Enter")$("unBtn").click()};
+$("tokChange").onclick=function(e){e.preventDefault();show("setup")};
+$("tokDel").onclick=function(e){e.preventDefault();if(!armed(this,"sil","silmek için tekrar dokun"))return;
+  ls(LS_TOK,null);tok=null;idb("readwrite",function(s){return s.delete("key")}).then(function(){show("setup")})};
+
+setMkt(mkt);
+if(!window.crypto||!crypto.subtle){show("setup");st("tokSt","bad","Bu tarayıcı şifrelemeyi desteklemiyor.");}
+else if(!stored())show("setup");
+else autoUnlock().then(function(ok){if(ok)ready();else show("lock")});
+})();
+</script>
+</body>
+</html>

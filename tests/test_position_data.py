@@ -26,6 +26,21 @@ def test_parse_batch_formats(load):
     assert ops[1][2] == {"action": "sell", "ticker": "CRWV", "shares": "5", "price": "56"}
 
 
+def test_batch_line_date(load):
+    up = load().update_position
+    ops = up.parse_batch("buy RKLB 10 52.3 @2026-10-20; @2026-10-21 deposit 1000; sell CRWV 5 56")
+    assert ops[0][2] == {"action": "buy", "ticker": "RKLB", "shares": "10", "price": "52.3", "date": "2026-10-20"}
+    assert ops[1][2] == {"action": "deposit", "amount": "1000", "date": "2026-10-21"}
+    assert "date" not in ops[2][2]
+    pf, hist = mk_state()
+    _, hist2, _ = up.apply_batch(pf, hist, "buy RKLB 10 50 @2026-10-20; sell CRWV 5 56", quotes={})
+    assert hist2["transactions"][0]["date"] == "2026-10-20"
+    with pytest.raises(ValueError):
+        up.apply_batch(pf, hist, "buy RKLB 10 50 @20-10-2026", quotes={})
+    with pytest.raises(ValueError):
+        up.parse_batch("buy RKLB 10 50 @2026-10-20 @2026-10-21")
+
+
 @pytest.mark.parametrize("bad", ["", "foo X 1", "buy RKLB 10", "deposit", "zone_clear", "buy A 1 2 3 4"])
 def test_parse_batch_rejects(load, bad):
     with pytest.raises(ValueError):

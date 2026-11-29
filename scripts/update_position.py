@@ -11,7 +11,7 @@ satışta net tutardan düşer (gerçekleşen K/Z ve nakit buna göre).
   python scripts/update_position.py --action deposit --amount 1000
   python scripts/update_position.py --action watch_add --ticker AMD
 Toplu giriş (hepsi ya da hiçbiri; satır sonu ya da ';' ile ayrılır; IN_BATCH ya da --batch):
-  python scripts/update_position.py --batch "buy RKLB 10 52.3; sell CRWV 5 56; deposit 1000"
+  python scripts/update_position.py --batch "buy RKLB 10 52.3; sell CRWV 5 56 @2026-10-22; deposit 1000"
 """
 import argparse
 import copy
@@ -315,6 +315,13 @@ def parse_batch(text):
         if raw.startswith("#"):
             continue
         tok = raw.split()
+        # İsteğe bağlı işlem tarihi: satırın herhangi bir yerinde "@YYYY-AA-GG" (yoksa bugün). Biçimi apply() doğrular.
+        dates = [x for x in tok if x.startswith("@")]
+        if len(dates) > 1:
+            raise ValueError(f"Satır {n} ({raw}): tek tarih (@YYYY-AA-GG) yazılabilir")
+        tok = [x for x in tok if not x.startswith("@")]
+        if not tok:
+            raise ValueError(f"Satır {n} ({raw}): işlem yok")
         action, args = tok[0].lower(), tok[1:]
         if action not in BATCH_SPEC:
             raise ValueError(f"Satır {n} ({raw}): bilinmeyen işlem {tok[0]!r} (izin verilen: {', '.join(BATCH_SPEC)})")
@@ -323,7 +330,10 @@ def parse_batch(text):
         if not need <= len(args) <= len(names):
             raise ValueError(f"Satır {n} ({raw}): {action} için {' '.join(names[:need])}"
                              f"{' [' + names[-1] + ']' if need < len(names) else ''} gerekir")
-        ops.append((n, raw, {"action": action, **dict(zip(names, args))}))
+        kw = {"action": action, **dict(zip(names, args))}
+        if dates:
+            kw["date"] = dates[0][1:]
+        ops.append((n, raw, kw))
     if not ops:
         raise ValueError("Toplu giriş boş")
     return ops

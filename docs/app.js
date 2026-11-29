@@ -216,6 +216,9 @@
     $("cash").textContent=mk(usd(cash))+(total?"  ·  %"+num(cash/total*100,1):"");
     renderStatus();
     if(CFG.perfFromRows)renderPerf(rows,total,cost);
+    if(CFG.islemHref&&!$("islemBtn")){var ib=el("a","","✍️ İşlem Gir (al / sat / nakit) →");ib.id="islemBtn";ib.href=CFG.islemHref;
+      ib.style.cssText="display:block;margin:10px 0 4px;padding:10px 12px;border:1px solid rgba(90,169,255,.4);border-radius:10px;color:#5aa9ff;text-decoration:none;font-weight:600;text-align:center";
+      $("foot").parentNode.insertBefore(ib,$("foot"))}
     if(!$("defterBtn")){var db=el("a","","📒 Portföy Defteri (4 hesap) →");db.id="defterBtn";db.href=CFG.defterHref;
       db.style.cssText="display:block;margin:10px 0 4px;padding:10px 12px;border:1px solid rgba(62,224,143,.35);border-radius:10px;color:#3ee08f;text-decoration:none;font-weight:600;text-align:center";
       $("foot").parentNode.insertBefore(db,$("foot"))}
