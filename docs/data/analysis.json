@@ -1,12 +1,12 @@
 {
- "updated": "2026-11-26",
- "note": "Fiyatlar 25 Kas (Çarşamba) kapanışı, TradingView; 26 Kas Şükran Günü tatili, 27 Kas yarım gün. Takip listesi 26 Kas: CROX, GKOS, GMAB, KNSA, PG (değişiklik yok; yedek ANF, SN). Adil değer = analist ortalama hedefi. Stop = kapanış − 2×ATR, takip eden ve yalnız yukarı. Rejim Risk-off 2/7, VIX 28,3: nakit %35-40; yeni alım yalnız yarım porsiyon ve yalnız savunma isimlerinden. Pozisyon seviyeleri 26 Kas teknik planından (salinim.json). Dilüsyon: docs/data/dilution.json (SEC EDGAR, 26 Kas).",
+ "updated": "2026-11-29",
+ "note": "Fiyatlar 27 Kas (Cuma, yarım gün) kapanışı, TradingView. Takip listesi 29 Kas: CROX, GKOS, GMAB, KNSA, PG (değişiklik yok; yedek ANF, SN). Adil değer = analist ortalama hedefi. Stop = kapanış − 2×ATR, takip eden ve yalnız yukarı. Rejim Risk-off 3/7, VIX 23,8: nakit %35-40; yeni alım yalnız yarım porsiyon. Pozisyon seviyeleri 26 Kas teknik planından (salinim.json). Dilüsyon: docs/data/dilution.json (SEC EDGAR).",
  "tickers": {
   "RKLB": {
    "name": "Rocket Lab",
    "momentum": {
-    "status": "Kırık",
-    "text": "25 Kas $47,02 (+%2,3; gün içi 42,12; hafta −%16). Trend 0/7; EMA20 53,76 altında. Teknik plan (26 Kas): 47,74'te fazla porsiyonu sat, 48,72'de 1 porsiyon sat; 45,25 altı kapanışta 1 porsiyon çekirdek sat; 42,12 altı kapanış B tetiği."
+    "status": "Kırık (tepki)",
+    "text": "27 Kas $50,88 (+%8,2; Neutron için $515 mn sipariş haberi). Trend 0/7; EMA20 53,48 altında. Teknik plan: 47,74 ve 48,72 satış seviyeleri geçildi (emirler girildiyse gerçekleşti); 56,08 üstü kapanışta sigorta: sattığının yarısını geri al. 45,25 altı kapanışta 1 porsiyon çekirdek sat."
    },
    "technical": [
     "20 Kas (Cuma) kapanış $45,42 (−%10,92; hafta −%28,70), TradingView normal seans",
@@ -58,7 +58,7 @@
    "name": "CoreWeave",
    "momentum": {
     "status": "Kırık",
-    "text": "25 Kas $42,57 (gün içi 37,40'a indi; seans sonrası 43,56). Trend 0/7; EMA20 50,55, SMA50 65,72. Teknik plan (26 Kas): 44,65'te çekirdek stop satışı (kovalanmaz, dirence taşındı), 48,80'de 1 porsiyon sat; son çekirdek stop 37,24 (kapanış); 58,23 üstü kapanışta sattığının yarısını geri al."
+    "text": "27 Kas $44,15 (+%3,7). Trend 0/7; EMA20 49,94 altında. Teknik plan (26 Kas): 44,65'te çekirdek sat (fiyat seviyenin hemen altında), 48,80'de 1 porsiyon sat; son çekirdek stop 37,24 (kapanış)."
    },
    "technical": [
     "20 Kas (Cuma) kapanış $39,51 (−%12,02; hafta −%29,52), TradingView normal seans",
@@ -111,7 +111,7 @@
    "name": "WhiteFiber",
    "momentum": {
     "status": "Kırık",
-    "text": "25 Kas $6,50 (−%3,5; hafta −%25). Trend 0/7, RSI 33. Teknik plan (26 Kas): 6,93'te 1 porsiyon çekirdek sat (kovalanmaz), 8,07'de 1 porsiyon sat; kalan stop 6,13 (kapanış); 5,80 altı B tetiği."
+    "text": "27 Kas $6,58 (+%1,2; gün içi tepe 6,92). Trend 0/7, RSI 33,9. Teknik plan: 6,93'te 1 porsiyon çekirdek sat, 8,07'de 1 porsiyon sat; kalan stop 6,13 (kapanış)."
    },
    "technical": [
     "20 Kas (Cuma) kapanış $6,35 (−%16,99; hafta −%38,23), TradingView normal seans",
@@ -163,8 +163,8 @@
   "SGML": {
    "name": "Sigma Lithium",
    "momentum": {
-    "status": "Kırık",
-    "text": "25 Kas $3,98 (yatay; hafta −%8,7). Trend 0/7, RSI 29,6. Teknik plan (26 Kas): 4,17'de ertelenen çekirdek sat, 4,28'de 1 porsiyon sat; son stop 3,76 (kapanış); 3,63 altı B tetiği."
+    "status": "Kırık (tepki)",
+    "text": "27 Kas $4,21 (+%5,8). Trend 0/7, RSI 33. Teknik plan: 4,17 satış seviyesi geçildi; 4,28'de 1 porsiyon sat; 4,46 üstü kapanışta sigorta; son stop 3,76 (kapanış)."
    },
    "technical": [
     "20 Kas (Cuma) kapanış $3,69 (−%9,34; hafta −%23,92), TradingView normal seans",
@@ -217,7 +217,7 @@
    "name": "United States Antimony",
    "momentum": {
     "status": "Kırık",
-    "text": "25 Kas $2,21 (+%1,4; hafta −%10,9). Trend 0/7. Teknik plan (26 Kas): 2,29'da 1 porsiyon sat, 2,35'te 1 porsiyon daha; 1,99 altı kapanış B tetiği; çekirdek stop kararı sende (kritik destek yok)."
+    "text": "27 Kas $2,26 (+%2,3). Trend 0/7. Teknik plan: 2,29'da 1 porsiyon sat, 2,35'te 1 porsiyon daha; 1,99 altı kapanış B tetiği."
    },
    "technical": [
     "20 Kas (Cuma) kapanış $2,23 (−%6,30; hafta −%23,10), TradingView normal seans",
@@ -280,8 +280,8 @@
   "TSLA": {
    "name": "Tesla",
    "momentum": {
-    "status": "Yatay",
-    "text": "25 Kas $380,14 (−%1,2; gün içi 357,64'ten döndü). Fiyat EMA20 (379,66), SMA50 (377,17) ve SMA200 (381,15) üzerinde sıkışık; trend 4/7, ADX 11 (trend yok). Haber: SpaceX birleşme görüşmeleri, AB sürüş destek sistemi oylaması 15 Ara. ATR stop $340,98. Kırık değil; 357,64 (25 Kas dip) altı kapanışta 1 porsiyon sat, 383,73 üstü kapanış teyit."
+    "status": "Toparlanıyor",
+    "text": "27 Kas $400,00 (+%5,2; hafta +%8,0). 383,73 üstü kapanış teyidi geldi; EMA20 381,59, SMA50 377,84, SMA200 üstünde; trend 5/7. Haberler: SpaceX birleşme konuşmaları, robot ve FSD özellikleri; AB oylaması 15 Ara. ATR stop $360,63. Tut; 381,59 (EMA20) altı kapanışta 1 porsiyon sat, 414,23 (3A tepe) üstü kapanış güçlenme teyidi. Teknik planda yok."
    },
    "technical": [
     "20 Kas (Cuma) kapanış $345,82 (−%7,64; hafta −%13,91), TradingView normal seans",
@@ -329,7 +329,7 @@
    "name": "Kiniksa Pharmaceuticals",
    "momentum": {
     "status": "Güçlü",
-    "text": "25 Kas $100,99 (−%1,7; hafta +%6,3). Trend 7/7, RS +43,4; EMA20 94,35 üstünde. Stop $92,52. Tetik: 103,37 (3A tepe) üstü kapanışta yarım porsiyon al."
+    "text": "27 Kas $103,23 (+%2,2; hafta +%10,4). 3A tepe 103,65'i test ediyor; trend 7/7, RS +37,8. Stop $94,88. Tetik: 103,65 üstü kapanışta yarım porsiyon al."
    },
    "technical": [
     "20 Kas (Cuma) kapanış $93,90 (+%0,38; hafta −%2,57), TradingView normal seans",
@@ -371,7 +371,7 @@
    "name": "Crocs",
    "momentum": {
     "status": "Güçlü",
-    "text": "25 Kas $159,93 (+%0,4). Trend 7/7, RS +33,5; EMA20 152,98 üstünde, RSI 62,7. Stop $148,55. Tetik: 164,24 (3A tepe) üstü kapanışta yarım porsiyon al."
+    "text": "27 Kas $162,02 (+%1,3). Trend 7/7, RS +34,4; 3A tepe 164,24'e yakın. Stop $150,86. Tetik: 164,24 üstü kapanışta yarım porsiyon al."
    },
    "technical": [
     "20 Kas (Cuma) kapanış $154,67 (−%1,68; hafta −%2,72), TradingView normal seans",
@@ -415,7 +415,7 @@
    "name": "Genmab",
    "momentum": {
     "status": "Güçlü",
-    "text": "25 Kas $56,80 (+%0,4; hafta +%10,1). Trend 7/7, RS +57,1; RSI 68,9. Stop $52,39. Tetik: 59,97 (3A tepe) üstü kapanışta yarım porsiyon al ya da EMA20'ye (~51,8) çekilmede."
+    "text": "27 Kas $57,75 (+%1,7; hafta +%12). Trend 7/7, RS +58,2; RSI 70,5. Stop $53,50. Tetik: 59,97 üstü kapanışta yarım porsiyon al."
    },
    "technical": [
     "20 Kas (Cuma) kapanış $50,60 (−%1,46; hafta −%1,21), TradingView normal seans",
@@ -453,7 +453,7 @@
    "name": "Glaukos",
    "momentum": {
     "status": "Güçlü",
-    "text": "25 Kas $259,90 (+%1,1; hafta +%5,8). Trend 7/7, RS +60,6 (listenin lideri); 3A tepe 263,02'ye yakın, RSI 70. Stop $236,35. Tetik: 263,02 üstü kapanışta yarım porsiyon al."
+    "text": "27 Kas $264,06 (+%1,6; hafta +%10,6). Trend 7/7, RS +59,7 (lider); 3A tepe 265,18'e dayandı, RSI 71,5. Stop $241,22. Tetik: 265,18 üstü kapanışta yarım porsiyon al; aşırı alımda kovalama, EMA20'ye (~237) çekilme daha iyi giriş."
    },
    "technical": [
     "20 Kas (Cuma) kapanış $237,31 (−%0,33; hafta −%3,61), TradingView normal seans",
@@ -514,7 +514,7 @@
    "momentum_date": "2026-11-20",
    "momentum": {
     "status": "Güçlü (savunma)",
-    "text": "25 Kas $173,23 (+%0,4; hafta +%1,8). Trend 7/7, RS +19,0 (listenin en zayıfı ama düşük oynaklıklı savunma ayağı). EMA20 167,60 üstünde. Stop $166,90. Tetik: 174,56 (3A tepe) üstü kapanışta yarım porsiyon al."
+    "text": "27 Kas $172,86 (−%0,2). Trend 7/7, RS +17,7 (listenin en zayıfı; risk-off'ta düşük oynaklık ayağı olarak tutuluyor). Stop $166,71. Tetik: 174,56 üstü kapanışta yarım porsiyon al."
    }
   }
  }
