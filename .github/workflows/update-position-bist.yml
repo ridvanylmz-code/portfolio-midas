@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       action:
-        description: 'İşlem türü (batch doluysa yok sayılır)'
+        description: 'İşlem türü · yardım: notes/FORM-YARDIM.md'
         required: false
         type: choice
         options:
@@ -21,32 +21,32 @@ on:
           - trail_off
           - trail_on
       symbol:
-        description: 'Hisse kodu (buy/sell/watch_*/zone_*/trail_* için; deposit/withdraw için boş bırak)'
+        description: 'Hisse kodu'
         required: false
         type: string
       quantity:
-        description: 'buy/sell: adet | deposit/withdraw: tutar (₺)'
+        description: 'Adet (tutar ₺)'
         required: false
         type: string
       price:
-        description: 'Fiyat ₺ (buy/sell) · zone_below: bu fiyata inince alarm · zone_above: bu fiyatı geçince alarm'
+        description: 'Fiyat ₺'
         required: false
         type: string
       batch:
-        description: "Toplu giriş (doluysa yukarıdaki tekil girdiler yok sayılır; hepsi ya da hiçbiri). Satır sonu ya da ';' ile ayrılır: buy T adet fiyat [komisyon] · sell T adet fiyat [komisyon] · deposit tutar · withdraw tutar · watch_add T · watch_remove T · zone_below T fiyat · zone_above T fiyat · zone_clear T · trail_off T · trail_on T. Ör. buy EMPAE 10 52.3; sell ASELS 5 56"
+        description: 'Toplu giriş (ör. buy ASELS 10 152.5; sell THYAO 5 310)'
         required: false
         type: string
       confirm:
-        description: 'Fiyat son fiyattan %15+ sapıyorsa yine de kaydet (yazım hatası koruması)'
+        description: '%15+ sapmada yine de kaydet'
         required: false
         type: boolean
         default: false
       commission:
-        description: 'Komisyon ₺ (isteğe bağlı; buy/sell için, boşsa 0)'
+        description: 'Komisyon ₺ (boşsa 0)'
         required: false
         type: string
       date:
-        description: 'İşlem tarihi YYYY-AA-GG (TR saati; boşsa bugün). Ör. 2026-10-22'
+        description: 'Tarih YYYY-AA-GG (boşsa bugün)'
         required: false
         type: string
 
