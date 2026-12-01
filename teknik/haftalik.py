@@ -297,6 +297,17 @@ def cmd_yayinla(a):
                        hedef1=f"B: {o['B']['h1']} / A: {o['A']['h1']}", hedef2=f"B: {o['B']['h2']} / A: {o['A']['h2']}",
                        zaman='—', momentum=f"{p['surum']} · {p['rejim']} · {o['baglam']}", sonuc='', isabet='—'))
     json.dump(TT, open(tf, 'w'), ensure_ascii=False, indent=1)
+    # 3b) yedek fiyat (pano: TradingView bağlantısı yanıt vermezse son analiz fiyatı)
+    yf = os.path.join(VERI, 'pano_fiyat_yedek.json')
+    YF = [r for r in (json.load(open(yf)) if os.path.exists(yf) else []) if r['hisse'] not in H]
+    for h in H:
+        o = p['hisseler'][h]; deg = None
+        try:
+            d = pd.read_csv(os.path.join(IS, 'data', f'{h}.csv'))
+            if len(d) > 1: deg = round((float(d.c.iloc[-1]) / float(d.c.iloc[-2]) - 1) * 100, 2)
+        except Exception: pass
+        YF.append(dict(sembol=sym(h), hisse=h, fiyat=o['kapanis'], degisim=deg, para=para, atr=o['atr'], tarih=T))
+    json.dump(YF, open(yf, 'w'), ensure_ascii=False, indent=1)
     # 4) salınım (adetli: artifact pano + Proje kopyası; adetsiz: repo)
     rows = []
     for h in H:
@@ -354,7 +365,7 @@ def cmd_yayinla(a):
     kisa_defter(p, rows, rep, meta, DZ); izleme(meta, ALL)
     cikti += ['is/tahmin_defteri.md  → Proje claude/tahmin_defteri.md', 'is/izleme_listesi.md  → Proje claude/izleme_listesi.md']
     print('Üretildi:\n  ' + '\n  '.join(cikti))
-    print('Repo değişiklikleri: teknik/veri/{bolgeler.csv,cizgiler.csv,pano_seviyeler.json,pano_tahminler.json}, docs/teknik/data/')
+    print('Repo değişiklikleri: teknik/veri/{bolgeler.csv,cizgiler.csv,pano_seviyeler.json,pano_tahminler.json,pano_fiyat_yedek.json}, docs/teknik/data/')
 
 
 HISSE_TABLO = [('BIENY', 'BIST', 'Yapı ürünleri (seramik)', 'BIST:XTAST'), ('RKLB', 'NASDAQ', 'Uzay / roket', 'NASDAQ:UFO'),
