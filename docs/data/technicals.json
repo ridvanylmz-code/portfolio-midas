@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30T22:36:28+00:00",
+  "updated": "2026-12-01T00:50:41+00:00",
   "source_note": "TV = tradingview-ta (gayriresmi), TD = Twelve Data günlük mumlardan hesaplandı",
   "log": [
     "Liste 42 sembol; ilk 40 alındı",
@@ -11,11 +11,11 @@
     "TD  KNSA: RSI 63.3 SMA50 86.33 (250 bar)",
     "TD  PG: RSI 65.9 SMA50 159.39 (250 bar)",
     "TD  RKLB: RSI 49.4 SMA50 59.85 (250 bar)",
-    "TD  SGML: RSI 36.4 SMA50 7.27 (250 bar)",
+    "TD  SGML: RSI 36.2 SMA50 7.27 (250 bar)",
     "TD  TSLA: RSI 60.0 SMA50 378.83 (250 bar)",
     "TD  UAMY: RSI 39.1 SMA50 3.26 (250 bar)",
     "TD  WYFI: RSI 41.1 SMA50 12.36 (250 bar)",
-    "TD  TEAM: RSI 35.4 SMA50 183.14 (250 bar)",
+    "TD  TEAM: HATA RuntimeError: You have run out of API credits for the current minute. 9 API credits were used, with the current limit being 8. Wait fo",
     "TD  MPC: RSI 41.7 SMA50 417.04 (250 bar)",
     "TD  ELF: RSI 55.9 SMA50 109.81 (250 bar)",
     "TD  ILMN: RSI 46.0 SMA50 245.96 (250 bar)",
@@ -44,7 +44,7 @@
     "TD  CLF: RSI 48.5 SMA50 12.48 (250 bar)",
     "TD  MRVL: RSI 41.4 SMA50 211.02 (250 bar)",
     "TD  AMD: RSI 41.3 SMA50 543.3 (250 bar)",
-    "Özet: 40 hisse, TV başarılı 40, TD başarılı 40"
+    "Özet: 40 hisse, TV başarılı 40, TD başarılı 39"
   ],
   "tickers": {
     "CROX": {
@@ -314,23 +314,23 @@
       },
       "td": {
         "date": "2026-11-30",
-        "close": 54.23,
+        "close": 54.27,
         "rsi14": 49.4,
-        "sma20": 54.04,
+        "sma20": 54.05,
         "sma50": 59.85,
         "sma200": 77.18,
         "above_sma20": true,
         "above_sma50": false,
         "above_sma200": false,
         "macd": {
-          "macd": -2.52,
-          "signal": -2.347,
-          "hist": -0.173
+          "macd": -2.516,
+          "signal": -2.346,
+          "hist": -0.17
         },
         "atr14": 5.01,
         "support20": 42.12,
         "resistance20": 68.26,
-        "vol_ratio": 0.7,
+        "vol_ratio": 0.89,
         "bars": 250
       }
     },
@@ -355,8 +355,8 @@
       },
       "td": {
         "date": "2026-11-30",
-        "close": 4.41,
-        "rsi14": 36.4,
+        "close": 4.4,
+        "rsi14": 36.2,
         "sma20": 4.79,
         "sma50": 7.27,
         "sma200": 12.08,
@@ -364,14 +364,14 @@
         "above_sma50": false,
         "above_sma200": false,
         "macd": {
-          "macd": -0.949,
+          "macd": -0.95,
           "signal": -1.043,
           "hist": 0.094
         },
         "atr14": 0.52,
         "support20": 3.63,
         "resistance20": 7.45,
-        "vol_ratio": 0.03,
+        "vol_ratio": 0.64,
         "bars": 250
       }
     },
@@ -478,7 +478,7 @@
       },
       "td": {
         "date": "2026-11-30",
-        "close": 7.67,
+        "close": 7.68,
         "rsi14": 41.1,
         "sma20": 8.45,
         "sma50": 12.36,
@@ -487,14 +487,14 @@
         "above_sma50": false,
         "above_sma200": false,
         "macd": {
-          "macd": -1.491,
-          "signal": -1.573,
+          "macd": -1.49,
+          "signal": -1.572,
           "hist": 0.082
         },
         "atr14": 1.19,
         "support20": 5.8,
         "resistance20": 10.89,
-        "vol_ratio": 0.92,
+        "vol_ratio": 1.18,
         "bars": 250
       }
     },
@@ -536,7 +536,8 @@
         "support20": 131.04,
         "resistance20": 195.58,
         "vol_ratio": 0.8,
-        "bars": 250
+        "bars": 250,
+        "stale": true
       }
     },
     "MPC": {
@@ -1065,7 +1066,7 @@
           "signal": -1.369,
           "hist": 2.257
         },
-        "atr14": 13.95,
+        "atr14": 13.93,
         "support20": 164.68,
         "resistance20": 224.15,
         "vol_ratio": 1.05,
@@ -1229,7 +1230,7 @@
           "signal": -7.039,
           "hist": 1.607
         },
-        "atr14": 9.43,
+        "atr14": 9.42,
         "support20": 142.28,
         "resistance20": 187.55,
         "vol_ratio": 1.16,
