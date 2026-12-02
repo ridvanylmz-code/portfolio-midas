@@ -41,7 +41,7 @@
 <body>
 
 <h1>Midas Dip-Tepe · Kullanım Rehberi</h1>
-<div class="sub">TradingView göstergesi “Midas Dip-Tepe” (sürüm 5) · ABD: RKLB, CRWV, SGML, WYFI, UAMY · BIST: BIENY, SASA, SMRTG, MIATK, THYAO, TCELL, ALTIN, GMSTR · 17.11.2026</div>
+<div class="sub">TradingView göstergesi “Midas Dip-Tepe” (sürüm 6) · ABD: RKLB, CRWV, SGML, WYFI, UAMY · BIST: BIENY, SASA, SMRTG, MIATK, THYAO, TCELL, ALTIN, GMSTR · 17.11.2026</div>
 
 <div class="key">
   <b>Tek cümleyle:</b> Sağ üstteki tablonun en alt satırındaki <b>Plan</b>’a bak ve elindeki porsiyonu ona eşitle. Plan yalnızca mum kapanışında değişir; değiştiğinde alarm gelir.
@@ -138,7 +138,7 @@
 <h2>3. Günlük kullanım</h2>
 <h3>Kurulum (bir kez)</h3>
 <ul>
-  <li>“Midas Dip-Tepe”yi 15 dakikalık ve/veya 4 saatlik grafiğe ekle. Puan ve Plan her iki grafikte de <b>aynı</b> 15 dakikalık hesaptan okunur (sürüm 5).</li>
+  <li>“Midas Dip-Tepe”yi 15 dakikalık ve/veya 4 saatlik grafiğe ekle. Puan ve Plan her iki grafikte de <b>aynı</b> 15 dakikalık hesaptan okunur (sürüm 6).</li>
   <li><b>4s satırı son kapanmış 4 saatlik mumu</b> gösterir. 4 saatlik grafikte oluşmakta olan mum farklı görünebilir (örneğin yeni tepe yapınca grafikteki kırmızı ok anlamını yitirir ama tablo, mum kapanana kadar “tepe adayı” yazar). İşlem kararında tabloyu esas al.</li>
   <li>Alarm: Koşul “Midas Dip-Tepe” → <b>“Herhangi bir alert() fonksiyon çağrısı”</b>, hisse başına bir alarm, <b>15 dakikalık grafikte</b> (📋 plan alarmı yalnız orada gelir). Gelen mesajlar: 🟢 dip adayı, 🔴 tepe adayı, ✅ / ⛔ yılan teyidi ve <b>📋 plan değişimi</b> (örn. “THYAO Plan: 2/4 porsiyon (önce 0/4) · puan 70”).</li>
   <li>Seans dışı mumları <b>kapalı</b> tut (test normal seans verisiyle yapıldı).</li>
@@ -210,6 +210,7 @@
   <tr><td>Küçük salınımlar da</td><td>“Salınım eşiği” 4 → 3</td><td>Ok 66 → 84, isabet %45 → %40</td></tr>
   <tr><td>Dar bantta gereksiz ok</td><td>“En küçük bacak” 3 → 5</td><td>Ok 66 → 57, yakalanan dönüş %82 → %73</td></tr>
   <tr><td>ATR uzunluğu</td><td>Değiştirme</td><td>10, 14, 21 aynı sonucu verdi</td></tr>
+  <tr><td>Ani hareketleri daha erken görmek</td><td>“4s durumu” Kapanmış mum → Canlı mum</td><td>4s satırı oluşan mumdan okunur (tabloda “4s (canlı)” yazar). 13 hissede: ortalama getiri aynı (+0,2’ye karşı +0,5), en büyük düşüş daha derin (−17’ye karşı −14), plan değişimi %37 fazla; hızlı yükselişlerde (CRWV, THYAO) daha iyi, oynak hisselerde (SGML, UAMY) daha kötü. Varsayılanı değiştirme önerilmez.</td></tr>
   <tr><td>Tablo yazıların üstüne biniyor</td><td>“Tablo üst boşluğu” / “Tablo konumu”</td><td>Yalnız görünüm; hesap değişmez</td></tr>
 </table>
 <p><b>Önemli:</b> “Salınım eşiği”, “Erken ok dönüşü” veya “En küçük bacak” değişirse puan ve plan da değişir; bu rehberdeki test sonuçları yalnız varsayılan ayar için geçerlidir. Ayarı değiştirdiysen plan kurallarını yeniden test ettir.</p>

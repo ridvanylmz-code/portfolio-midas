@@ -16,6 +16,7 @@ showBox   = input.bool(true, "Kutuları göster")
 showSnake = input.bool(true, "Yılanı göster")
 showScore = input.bool(true, "Puan tablosunu köşede göster (4s + 15dk)")
 tblPos    = input.string("Sağ üst", "Tablo konumu", options = ["Sağ üst", "Sağ orta", "Sağ alt", "Sol alt"])
+s4Mode    = input.string("Kapanmış mum", "4s durumu (puan ve plan için)", options = ["Kapanmış mum", "Canlı mum"], tooltip = "Kapanmış mum: test edilen ayar, 4s satırı mum kapanınca değişir. Canlı mum: oluşan 4s mumunu kullanır; ani harekette daha erken ama mum içinde geri dönebilir. Testte ortalama getiri aynı, düşüş daha derin, işlem %37 daha fazla.")
 tblGap    = input.int(1, "Tablo üst boşluğu (satır)", minval = 0, maxval = 4, tooltip = "Tablo hisse adının üstüne biniyorsa artır.")
 colUp = #22c55e
 colDn = #ef4444
@@ -114,10 +115,12 @@ if showBox
         box.new(hib - boxW, hi, hib + boxW, hi - a, border_color = color.new(colDn, 0), bgcolor = color.new(colDn, 80))
 
 // --- Puan (0-100): 4 saatlik durum 55, 15 dakikalık durum 45 puan ---
-// 4s satırı: son KAPANMIŞ 4s mumu (4s grafikte oluşan mum değil). Yeniden boyamaz.
+// 4s satırı: varsayılan son KAPANMIŞ 4s mumu (yeniden boyamaz); "Canlı mum" seçilirse oluşan 4s mumu.
 // Puan ve plan her grafikte 15 dakikalık hesaptan okunur (4s grafikte de 15dk grafikteki değerin aynısı).
 f_plan() =>
-    s4  = request.security(syminfo.tickerid, "240", f_st()[1], lookahead = barmerge.lookahead_on)
+    s4c = request.security(syminfo.tickerid, "240", f_st()[1], lookahead = barmerge.lookahead_on)
+    s4l = request.security(syminfo.tickerid, "240", f_st())
+    s4  = s4Mode == "Canlı mum" ? s4l : s4c
     s15 = f_st()
     q4  = s4 == 3 ? 55 : s4 == 1 ? 25 : s4 == 2 ? 15 : 0
     q15 = s15 == 3 ? 45 : s15 == 2 ? 25 : s15 == 1 ? 15 : 0
@@ -151,7 +154,7 @@ if showScore and barstate.islast
         if k < tblGap
             table.cell(t, 0, k, " ", text_size = size.normal)
     table.cell(t, 0, tblGap, "Puan " + str.tostring(score) + "/100", text_color = color.white, bgcolor = color.new(scCol, 10), text_size = size.normal)
-    table.cell(t, 0, tblGap + 1, "4s " + f_txt(st4) + " · " + str.tostring(p4) + "/55", text_color = color.white, bgcolor = color.new(f_col(st4), 30), text_size = size.small)
+    table.cell(t, 0, tblGap + 1, "4s" + (s4Mode == "Canlı mum" ? " (canlı) " : " ") + f_txt(st4) + " · " + str.tostring(p4) + "/55", text_color = color.white, bgcolor = color.new(f_col(st4), 30), text_size = size.small)
     table.cell(t, 0, tblGap + 2, "15dk " + f_txt(st15) + " · " + str.tostring(p15) + "/45", text_color = color.white, bgcolor = color.new(f_col(st15), 30), text_size = size.small)
     table.cell(t, 0, tblGap + 3, planTxt, text_color = color.white, bgcolor = color.new(planCol, 20), text_size = size.small)
 
