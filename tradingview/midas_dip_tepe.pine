@@ -114,31 +114,33 @@ if showBox
         box.new(hib - boxW, hi, hib + boxW, hi - a, border_color = color.new(colDn, 0), bgcolor = color.new(colDn, 80))
 
 // --- Puan (0-100): 4 saatlik durum 55, 15 dakikalık durum 45 puan ---
-// 4s: yalnız kapanmış 4s mumu (yeniden boyamaz). 15dk: 15dk'dan büyük grafiklerde son 15dk mumu.
-stOwn = dir > 0 ? (fired ? 2 : 3) : dir < 0 ? (fired ? 1 : 0) : -1
-st4r  = request.security(syminfo.tickerid, "240", f_st()[1], lookahead = barmerge.lookahead_on)
-st15r = request.security(syminfo.tickerid, "15", f_st())
-st4   = timeframe.period == "240" ? stOwn : st4r
-st15  = timeframe.period == "15" ? stOwn : st15r
-p4    = st4 == 3 ? 55 : st4 == 1 ? 25 : st4 == 2 ? 15 : 0
-p15   = st15 == 3 ? 45 : st15 == 2 ? 25 : st15 == 1 ? 15 : 0
-score = p4 + p15
+// 4s satırı: son KAPANMIŞ 4s mumu (4s grafikte oluşan mum değil). Yeniden boyamaz.
+// Puan ve plan her grafikte 15 dakikalık hesaptan okunur (4s grafikte de 15dk grafikteki değerin aynısı).
+f_plan() =>
+    s4  = request.security(syminfo.tickerid, "240", f_st()[1], lookahead = barmerge.lookahead_on)
+    s15 = f_st()
+    q4  = s4 == 3 ? 55 : s4 == 1 ? 25 : s4 == 2 ? 15 : 0
+    q15 = s15 == 3 ? 45 : s15 == 2 ? 25 : s15 == 1 ? 15 : 0
+    sc  = q4 + q15
+    var int pl = 0
+    if sc <= 30
+        pl := 0
+    else if sc == 100
+        pl := 4
+    else if sc >= 70
+        pl := math.max(pl, 2)
+    if s4 == 2
+        pl := math.min(pl, 2)
+    [s4, s15, q4, q15, sc, pl]
+
+[st4, st15, p4, p15, score, plan] = request.security(syminfo.tickerid, "15", f_plan())
 f_txt(st) => st == 3 ? "▲ yukarı" : st == 2 ? "▲ tepe adayı" : st == 1 ? "▼ dip adayı" : st == 0 ? "▼ aşağı" : "–"
 f_col(st) => st == 3 ? colUp : st == 2 ? #a3a23a : st == 1 ? #d97706 : st == 0 ? colDn : color.gray
 scCol = score >= 75 ? colUp : score >= 50 ? #a3a23a : score >= 25 ? #d97706 : colDn
 
 // --- Plan (porsiyon, 4 = tam pozisyon). Kural: puan <= 30 → 0; puan 100 → 4; puan >= 70 → en az 2;
-//     4s tepe adayında en çok 2; arada elindekini koru. Test: notes/DIP-TEPE-REHBER.pdf
-var int plan = 0
-prevPlan = plan
-if score <= 30
-    plan := 0
-else if score == 100
-    plan := 4
-else if score >= 70
-    plan := math.max(plan, 2)
-if st4 == 2
-    plan := math.min(plan, 2)
+//     4s tepe adayında en çok 2; arada elindekini koru. Hesap f_plan() içinde, 15dk mumlarında.
+prevPlan = nz(plan[1])
 planTxt = plan == 4 ? "Plan: 4/4 porsiyon" : plan == 2 ? "Plan: 2/4 porsiyon" : "Plan: nakit (0/4)"
 planCol = plan == 4 ? colUp : plan == 2 ? #a3a23a : color.gray
 
@@ -165,7 +167,7 @@ if flipUp
 if flipDn
     alert("⛔ " + syminfo.ticker + " " + tf + " tepe teyit (yılan kırmızı) · fiyat " + px, alert.freq_once_per_bar_close)
 
-if plan != prevPlan and barstate.isconfirmed
+if plan != prevPlan and barstate.isconfirmed and timeframe.period == "15"
     alert("📋 " + syminfo.ticker + " " + planTxt + " (önce " + str.tostring(prevPlan) + "/4) · puan " + str.tostring(score) + " · fiyat " + px, alert.freq_once_per_bar_close)
 
 alertcondition(buy,    "Dip adayı",   "{{ticker}} {{interval}} dip adayı, fiyat {{close}}")

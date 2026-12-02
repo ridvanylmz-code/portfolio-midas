@@ -41,10 +41,10 @@
 <body>
 
 <h1>Midas Dip-Tepe · Kullanım Rehberi</h1>
-<div class="sub">TradingView göstergesi “Midas Dip-Tepe” (sürüm 4) · ABD: RKLB, CRWV, SGML, WYFI, UAMY · BIST: BIENY, SASA, SMRTG, MIATK, THYAO, TCELL, ALTIN, GMSTR · 17.11.2026</div>
+<div class="sub">TradingView göstergesi “Midas Dip-Tepe” (sürüm 5) · ABD: RKLB, CRWV, SGML, WYFI, UAMY · BIST: BIENY, SASA, SMRTG, MIATK, THYAO, TCELL, ALTIN, GMSTR · 17.11.2026</div>
 
 <div class="key">
-  <b>Tek cümleyle:</b> Grafiği <b>15 dakikalığa</b> al, sağ üstteki tablonun en alt satırındaki <b>Plan</b>’a bak ve elindeki porsiyonu ona eşitle. Plan yalnızca mum kapanışında değişir; değiştiğinde alarm gelir.
+  <b>Tek cümleyle:</b> Sağ üstteki tablonun en alt satırındaki <b>Plan</b>’a bak ve elindeki porsiyonu ona eşitle. Plan yalnızca mum kapanışında değişir; değiştiğinde alarm gelir.
   <ol>
     <li><b>Puan 70 veya üstü</b> → en az <b>2 porsiyon</b> (ilk giriş).</li>
     <li><b>Puan 100</b> (4s ve 15dk ikisi de “▲ yukarı”) → <b>4 porsiyona</b> tamamla.</li>
@@ -138,8 +138,9 @@
 <h2>3. Günlük kullanım</h2>
 <h3>Kurulum (bir kez)</h3>
 <ul>
-  <li>Her hissede grafiği <b>15 dakikalığa</b> al, “Midas Dip-Tepe”yi ekle. Plan satırı 15 dakikalık grafikte hesaplanır; 4 saatlik grafikte 15dk durumu her 4 saatte bir okunduğu için plan farklı çıkabilir.</li>
-  <li>Alarm: Koşul “Midas Dip-Tepe” → <b>“Herhangi bir alert() fonksiyon çağrısı”</b>, hisse başına bir alarm (15 dakikalık grafikte). Gelen mesajlar: 🟢 dip adayı, 🔴 tepe adayı, ✅ / ⛔ yılan teyidi ve <b>📋 plan değişimi</b> (örn. “THYAO Plan: 2/4 porsiyon (önce 0/4) · puan 70”).</li>
+  <li>“Midas Dip-Tepe”yi 15 dakikalık ve/veya 4 saatlik grafiğe ekle. Puan ve Plan her iki grafikte de <b>aynı</b> 15 dakikalık hesaptan okunur (sürüm 5).</li>
+  <li><b>4s satırı son kapanmış 4 saatlik mumu</b> gösterir. 4 saatlik grafikte oluşmakta olan mum farklı görünebilir (örneğin yeni tepe yapınca grafikteki kırmızı ok anlamını yitirir ama tablo, mum kapanana kadar “tepe adayı” yazar). İşlem kararında tabloyu esas al.</li>
+  <li>Alarm: Koşul “Midas Dip-Tepe” → <b>“Herhangi bir alert() fonksiyon çağrısı”</b>, hisse başına bir alarm, <b>15 dakikalık grafikte</b> (📋 plan alarmı yalnız orada gelir). Gelen mesajlar: 🟢 dip adayı, 🔴 tepe adayı, ✅ / ⛔ yılan teyidi ve <b>📋 plan değişimi</b> (örn. “THYAO Plan: 2/4 porsiyon (önce 0/4) · puan 70”).</li>
   <li>Seans dışı mumları <b>kapalı</b> tut (test normal seans verisiyle yapıldı).</li>
   <li>Tablo hisse adının üstüne biniyorsa: Ayarlar → “Tablo üst boşluğu (satır)” 1 → 2, ya da “Tablo konumu” → Sağ orta.</li>
 </ul>
