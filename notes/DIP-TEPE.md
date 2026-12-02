@@ -126,3 +126,9 @@ Aşırılıktan dönüş yöntemleri (dip süpürme-geri alma, Williams %R, RSI,
 ## Alarm
 
 Grafikte göstergeyi aç → Alarm → Koşul: "Midas Dip-Tepe" → "Herhangi bir alert() fonksiyon çağrısı". Hisse ve periyot başına bir alarm; dip adayı, tepe adayı ve iki teyit mesajı aynı alarmdan gelir.
+
+## Rehbere (PDF) eklenecekler
+
+Kural: PDF her küçük değişiklikte güncellenmez; temel bir güncellemeden sonra kullanıcıya hatırlatılır ve birlikte işlenir.
+
+- Sürüm 7 (02.12.2026): "Gösterilecek son ok / kutu sayısı" ayarı (varsayılan 4, 0 = hepsi). Eski oklar ve teyitli kutular otomatik silinir; alarmlar ve veri penceresi etkilenmez.
