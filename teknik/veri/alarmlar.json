@@ -133,171 +133,122 @@
   "sembol": "BIST:THYAO"
  },
  {
-  "fiyat": 58.2,
+  "fiyat": 62.86,
   "yon": "cross_up",
-  "ad": "RKLB 58,20 — sat 34 (teyitli) (v2.4 01.12)",
-  "mesaj": "ÖNEMLİ 58,20–58,69 alt; 1s RSI 70 / CCI aşağı teyidi",
+  "ad": "RKLB 62,86 — 1 porsiyon sat (ticaret 31; 01.12 satışları yapılmadıysa 34 + 31) (v2.4 03.12)",
+  "mesaj": "KRİTİK 62,86–64,46 alt. 1s RSI 70 / CCI +100 aşağı teyidi. 59,65 üstü kapanış A tetiği (hedef 62,86–64,46)",
   "sembol": "NASDAQ:RKLB"
  },
  {
-  "fiyat": 65.2,
+  "fiyat": 65.18,
   "yon": "cross_up",
-  "ad": "RKLB 65,20 — Sigorta (v2.4 01.12)",
-  "mesaj": "Kapanış üstündeyse satılanların yarısını geri al",
+  "ad": "RKLB 65,18 — Sigorta (v2.4 03.12)",
+  "mesaj": "64,46 + 0,15 ATR. Kapanış üstündeyse satılan ticaret porsiyonlarının yarısını ertesi gün geri al",
   "sembol": "NASDAQ:RKLB"
  },
  {
-  "fiyat": 55.31,
+  "fiyat": 57.61,
   "yon": "cross_down",
-  "ad": "RKLB 55,31 — geri al bölgesi (yarım) (v2.4 01.12)",
-  "mesaj": "KRİTİK 53,68–55,31; 1s RSI 30 üstüne → yarım",
+  "ad": "RKLB 57,61 — Sattığını geri al (yarım, 16) (v2.4 03.12)",
+  "mesaj": "ÖNEMLİ 56,13–57,61. Limit yok; bölgede 1s RSI 30 üstüne → yarım; 4s ST yeşilse tamamla. Yalnız satılmış porsiyon",
   "sembol": "NASDAQ:RKLB"
  },
  {
-  "fiyat": 49.94,
+  "fiyat": 52.73,
   "yon": "cross_down",
-  "ad": "RKLB 49,94 — çekirdek stop (kapanış) (v2.4 01.12)",
-  "mesaj": "Kapanış altındaysa 31 sat",
+  "ad": "RKLB 52,73 — 1 porsiyon çekirdek sat 31 (kapanış) (v2.4 03.12)",
+  "mesaj": "53,45 − 0,15 ATR. Yükseltildi (49,94 → 52,73). RSI ≤ 25 / z ≤ −2,5 ise bir kez ertele",
   "sembol": "NASDAQ:RKLB"
  },
  {
-  "fiyat": 47.47,
-  "yon": "cross_down",
-  "ad": "RKLB 47,47 — B tetiği (v2.4 01.12)",
-  "mesaj": "Kapanış altı → B; hedef 40,96–42,12",
-  "sembol": "NASDAQ:RKLB"
- },
- {
-  "fiyat": 55.0,
+  "fiyat": 58.16,
   "yon": "cross_up",
-  "ad": "CRWV 55,00 — çekirdek+fazla sat 39 (v2.4 01.12)",
-  "mesaj": "KRİTİK 55,00–57,24 alt; ilk 30 dk geçince, teyit beklenmez",
+  "ad": "CRWV 58,16 — Sigorta (v2.4 03.12)",
+  "mesaj": "57,24 + 0,15 ATR. Kapanış üstündeyse satılan ticaret porsiyonunun yarısını ertesi gün geri al",
   "sembol": "NASDAQ:CRWV"
  },
  {
-  "fiyat": 58.17,
-  "yon": "cross_up",
-  "ad": "CRWV 58,17 — Sigorta (v2.4 01.12)",
-  "mesaj": "Kapanış üstündeyse yarısını geri al",
-  "sembol": "NASDAQ:CRWV"
- },
- {
-  "fiyat": 51.24,
+  "fiyat": 51.35,
   "yon": "cross_down",
-  "ad": "CRWV 51,24 — geri al bölgesi (yarım) (v2.4 01.12)",
-  "mesaj": "KRİTİK 48,80–51,24; 1s RSI 30 üstüne → yarım",
+  "ad": "CRWV 51,35 — Sattığını geri al (yarım, 11) (v2.4 03.12)",
+  "mesaj": "KRİTİK 48,97–51,35. Bölgede 1s RSI 30 üstüne → yarım; 4s ST yeşilse tamamla",
   "sembol": "NASDAQ:CRWV"
  },
  {
   "fiyat": 47.87,
   "yon": "cross_down",
-  "ad": "CRWV 47,87 — çekirdek stop (kapanış) (v2.4 01.12)",
-  "mesaj": "Kapanış altındaysa 22 sat",
+  "ad": "CRWV 47,87 — 1 porsiyon çekirdek sat 22 (kapanış) (v2.4 03.12)",
+  "mesaj": "01.12: 48,80 − 0,15 ATR. 01.12 stopu korundu (kural önerisi 42,18; gevşetilmedi). RSI ≤ 25 / z ≤ −2,5 ise bir kez ertele",
   "sembol": "NASDAQ:CRWV"
  },
  {
-  "fiyat": 40.88,
-  "yon": "cross_down",
-  "ad": "CRWV 40,88 — B tetiği (v2.4 01.12)",
-  "mesaj": "Kapanış altı → B; hedef 37,05–39,28",
-  "sembol": "NASDAQ:CRWV"
- },
- {
-  "fiyat": 4.99,
+  "fiyat": 4.83,
   "yon": "cross_up",
-  "ad": "SGML 4,99 — çekirdek+ticaret sat 435 (v2.4 01.12)",
-  "mesaj": "KRİTİK 4,99–5,17 alt; ilk 30 dk geçince, teyit beklenmez",
+  "ad": "SGML 4,83 — Taşınan 2 çekirdek 290 + ticaret 145 sat (435, S3) (v2.4 03.12)",
+  "mesaj": "KRİTİK 4,83–5,02 alt. Çekirdekler için teyit beklenmez",
   "sembol": "NASDAQ:SGML"
  },
  {
-  "fiyat": 5.25,
+  "fiyat": 5.1,
   "yon": "cross_up",
-  "ad": "SGML 5,25 — Sigorta (v2.4 01.12)",
-  "mesaj": "Kapanış üstündeyse yarısını geri al",
+  "ad": "SGML 5,10 — Sigorta (v2.4 03.12)",
+  "mesaj": "5,02 + 0,15 ATR. Kapanış üstündeyse satılan ticaret porsiyonunun yarısını ertesi gün geri al",
   "sembol": "NASDAQ:SGML"
  },
  {
-  "fiyat": 4.04,
+  "fiyat": 3.99,
   "yon": "cross_down",
-  "ad": "SGML 4,04 — B hedefi 1 (v2.4 01.12)",
-  "mesaj": "4,01 altı kapanış B tetiği",
+  "ad": "SGML 3,99 — Son porsiyon stopu (kapanış) (v2.4 03.12)",
+  "mesaj": "4,07 − 0,15 ATR. Yükseltildi (3,76 → 3,99). RSI ≤ 25 / z ≤ −2,5 ise bir kez ertele",
   "sembol": "NASDAQ:SGML"
  },
  {
-  "fiyat": 3.76,
+  "fiyat": 10.31,
   "yon": "cross_down",
-  "ad": "SGML 3,76 — son porsiyon stopu (kapanış) (v2.4 01.12)",
-  "mesaj": "Kapanış altındaysa 145 sat",
-  "sembol": "NASDAQ:SGML"
- },
- {
-  "fiyat": 8.95,
-  "yon": "cross_up",
-  "ad": "WYFI 8,95 — çekirdek sat 70 (v2.4 01.12)",
-  "mesaj": "ÖNEMLİ 8,95–9,39 alt; ilk 30 dk geçince, teyit beklenmez",
+  "ad": "WYFI 10,31 — ÖNEMLİ bölgeye dönüş (satış kontrolü) (v2.4 03.12)",
+  "mesaj": "01.12 satışları yapılmadıysa 10,31–10,64 tepkisinde 105 sat; 10,68 sigortası kapanışla",
   "sembol": "NASDAQ:WYFI"
  },
  {
-  "fiyat": 10.68,
-  "yon": "cross_up",
-  "ad": "WYFI 10,68 — Sigorta (v2.4 01.12)",
-  "mesaj": "Kapanış üstündeyse yarısını geri al",
+  "fiyat": 9.39,
+  "yon": "cross_down",
+  "ad": "WYFI 9,39 — Sattığını geri al (yarım, 17) (v2.4 03.12)",
+  "mesaj": "ÖNEMLİ 8,95–9,39. Bölgede 1s RSI 30 üstüne → yarım; 4s ST yeşilse tamamla. Yalnız satılmış porsiyon",
   "sembol": "NASDAQ:WYFI"
  },
  {
-  "fiyat": 8.21,
+  "fiyat": 8.17,
   "yon": "cross_down",
-  "ad": "WYFI 8,21 — geri al bölgesi altı (v2.4 01.12)",
-  "mesaj": "KRİTİK 8,21–8,66; satılmış porsiyon varsa yarım",
-  "sembol": "NASDAQ:WYFI"
- },
- {
-  "fiyat": 6.83,
-  "yon": "cross_down",
-  "ad": "WYFI 6,83 — kalan stop (kapanış) (v2.4 01.12)",
-  "mesaj": "Kapanış altındaysa 30 sat",
-  "sembol": "NASDAQ:WYFI"
- },
- {
-  "fiyat": 6.34,
-  "yon": "cross_down",
-  "ad": "WYFI 6,34 — B tetiği (v2.4 01.12)",
-  "mesaj": "Kapanış altı → B; hedef 6,10–6,48 / 5,80–5,92",
+  "ad": "WYFI 8,17 — Kalan stop (kapanış) (v2.4 03.12)",
+  "mesaj": "8,35 − 0,15 ATR. Yükseltildi (6,83 → 8,17). RSI ≤ 25 / z ≤ −2,5 ise bir kez ertele",
   "sembol": "NASDAQ:WYFI"
  },
  {
   "fiyat": 2.82,
   "yon": "cross_up",
-  "ad": "UAMY 2,82 — 1 porsiyon sat (v2.4 01.12)",
-  "mesaj": "ÖNEMLİ 2,82–2,92 alt; teyitli",
+  "ad": "UAMY 2,82 — 1 porsiyon sat (01.12 2,82 satışı yapılmadıysa) (v2.4 03.12)",
+  "mesaj": "KRİTİK 2,82–2,91 alt. 1s RSI 70 / CCI +100 aşağı teyidi",
   "sembol": "NYSE:UAMY"
  },
  {
-  "fiyat": 2.96,
+  "fiyat": 2.95,
   "yon": "cross_up",
-  "ad": "UAMY 2,96 — Sigorta (v2.4 01.12)",
-  "mesaj": "Kapanış üstündeyse yarısını geri al",
+  "ad": "UAMY 2,95 — Sigorta (v2.4 03.12)",
+  "mesaj": "2,91 + 0,15 ATR. Kapanış üstündeyse satılan ticaret porsiyonlarının yarısını ertesi gün geri al",
   "sembol": "NYSE:UAMY"
  },
  {
-  "fiyat": 2.41,
+  "fiyat": 2.58,
   "yon": "cross_down",
-  "ad": "UAMY 2,41 — geri al bölgesi (yarım) (v2.4 01.12)",
-  "mesaj": "KRİTİK 2,29–2,41",
+  "ad": "UAMY 2,58 — Sattığını geri al (yarım) (v2.4 03.12)",
+  "mesaj": "ÖNEMLİ 2,47–2,58. Bölgede 1s RSI 30 üstüne → yarım; 4s ST yeşilse tamamla",
   "sembol": "NYSE:UAMY"
  },
  {
-  "fiyat": 2.25,
+  "fiyat": 2.28,
   "yon": "cross_down",
-  "ad": "UAMY 2,25 — çekirdek stop (kapanış) (v2.4 01.12)",
-  "mesaj": "Kapanış altındaysa 1 porsiyon sat",
-  "sembol": "NYSE:UAMY"
- },
- {
-  "fiyat": 2.17,
-  "yon": "cross_down",
-  "ad": "UAMY 2,17 — B tetiği (v2.4 01.12)",
-  "mesaj": "Kapanış altı → B; hedef 2,07–2,19",
+  "ad": "UAMY 2,28 — 1 porsiyon çekirdek sat (kapanış) (v2.4 03.12)",
+  "mesaj": "2,32 − 0,15 ATR. Yükseltildi (2,25 → 2,28); geri alım bölgesinin altındaki KRİTİK 2,32–2,43. RSI ≤ 25 / z ≤ −2,5 ise bir kez ertele",
   "sembol": "NYSE:UAMY"
  }
 ]
