@@ -1,164 +1,179 @@
 {
- "updated": "2026-11-29",
- "sections_date": "2026-11-29",
+ "updated": "2026-12-03",
+ "sections_date": "2026-12-03",
  "sections": {
   "veri": [
-   "Fiyatlar 27 Kas (Cuma, yarım gün 13:00 ET) kapanışı, TradingView; market.json 28 Kas 03:21 UTC (piyasa kapalı)",
-   "Yarım gün, düşük hacim: tepki teyitli değil"
+   "Fiyatlar 3 Ara (Perşembe) gün içi 16:45 UTC, 15 dk gecikmeli, TradingView; kapanış teyidi yok, stoplar günlük kapanışla değerlendirilir"
   ],
   "piyasa": [
-   "Kısa haftada tepki: SPY $728,32 (Cuma +%1,6, hafta +%2,1)",
-   "QQQ $650,99 (+%2,7; hafta +%1,9) · IWM $273,79 (hafta +%4,0) · VIX 23,8 (−%15,8)"
+   "SPY $739,46 (+%0,1; hafta +%5,2) · QQQ $673,87 (+%1,1; hafta +%9,2)",
+   "IWM $276,52 (hafta +%5,1) · RSP $219,60 (hafta +%3,7); 1A hâlâ eksi"
   ],
   "teknik": [
-   "SPY hâlâ SMA200 ($733,3) ve SMA50 ($757,2) altında",
-   "QQQ ve IWM SMA50 altında",
-   "Yükselen hisse oranı %53"
+   "SPY SMA200 ($734,4) üstüne döndü ama SMA50 ($754,7) altında; RSI 49,8",
+   "QQQ SMA50 altında, IWM SMA50 üstünde",
+   "Yükselen hisse oranı %55 (1392 hisselik havuz)"
   ],
   "rejim": [
-   "Risk-off (savunma) 3/7: nakit %35–40 bandında olmalı",
-   "Yeni alım yalnız yarım porsiyon ve yalnız savunma/lider isimlerden",
-   "SPY 733 üstü kapanış (SMA200 geri alımı) gelmeden risk artırma"
+   "Nötr / seçici 5/7 (sınırda), önceki Risk-off 3/7'den yükseldi",
+   "Nakit %20-25 bandında olmalı; alımlar yalnız lider gruplardan ve kademeli olmalı",
+   "SPY 754,7 (SMA50) üstü kapanış gelirse risk artır; 734 altı kapanışta yeniden savunmaya geç"
+  ],
+  "makro": [
+   "3 Ara: ISM hizmet 55,8 (beklenti 54,5) güçlü",
+   "1 Ara: ISM imalat 55,4, JOLTS 7,74 mn (beklenti 7,45) güçlü",
+   "Ekim TÜFE yıllık %3,7 ve ÜFE %6,5: Fed 9 Ara'da faiz artırımı ihtimali masada"
   ],
   "sektor": [
-   "Lider: sağlık (7/7), temel tüketim (7/7), biyoteknoloji (6/7, hafta +%10,9), konut inşaat, döngüsel tüketim",
-   "Zayıf: BTC madencileri/HPC, nadir toprak, uranyum, bakır, nükleer, Bitcoin, yarı iletken (1A −%22)"
+   "Lider: siber güvenlik (7/7, bugün +%9,5, hafta +%22,5), biyoteknoloji, temel tüketim, sağlık, döngüsel tüketim",
+   "Zayıf: Bitcoin (bugün −%8,8), BTC madencileri, nadir toprak, uranyum, bakır, nükleer, lityum",
+   "Ayrışanlar: yarı iletken bugün +%3,6 ama trend 3/7, RS −8; yazılım 5/7'ye döndü"
   ],
   "takip": [
-   "Değişmedi: CROX, GKOS, GMAB, KNSA, PG",
-   "Yedek: ANF, SN"
+   "3 Ara: CROX, GKOS, GMAB, KNSA, TENB",
+   "Değişen: PG çıktı (en zayıf, RS +14), TENB girdi (RS +48, trend 7/7, dilüsyon düşük)",
+   "ZS aday ama CrowdStrike satın alması bekliyor (43,9 mlr $): momentum adayı değil"
+  ],
+  "pozisyon": [
+   "Semboller: CRWV, RKLB, SGML, TSLA, UAMY, WYFI (holdings.json 3 Ara)"
   ],
   "takvim": [
-   "1 Ara: ISM imalat (beklenti 55,2) ve JOLTS",
-   "3 Ara: ISM hizmet",
-   "4 Ara: tarım dışı istihdam (beklenti 90 bin, işsizlik %4,1)"
+   "4 Ara: tarım dışı istihdam (beklenti 90 bin), işsizlik (%4,1), Michigan güven",
+   "9 Ara: FOMC faiz kararı",
+   "10 Ara: Kasım TÜFE (yıllık beklenti %3,9)"
   ]
  },
  "groups": {
   "CIBR": {
-   "note": "20 Kas: #6, 3/7, Cuma −%5,1. İzle."
+   "note": "3 Ara: #1, 7/7, RS +20,8, Lider. lider, bugün +%9,5 (şifreleme geçişi teması, CRWD-ZS anlaşması). Ol; kovalama, geri çekilme bekle."
   },
   "IGV": {
-   "note": "20 Kas: #18, 2/7, 1A −%14,6. Uzak dur."
+   "note": "3 Ara: #8, 5/7, RS +3,5, Lider. trend 5/7'ye döndü, Lider bölgesinde. Ol."
   },
   "XLK": {
-   "note": "29 Kas: #24, 2/7, 1A −%16,1. Uzak dur."
+   "note": "3 Ara: #22, 3/7, RS −3,6, Geride. Geride, trend 3/7. Uzak dur."
   },
   "AIQ": {
-   "note": "20 Kas: #22, 2/7, 1A −%20,0. Uzak dur."
+   "note": "3 Ara: #21, 3/7, RS −2,6, Geride. Uzak dur."
   },
   "SMH": {
-   "note": "29 Kas: #31, 2/7, 1A −%22. Alım yok."
+   "note": "3 Ara: #28, 3/7, RS −8,0, Geride. bugün +%3,6 ama Geride. Uzak dur."
   },
   "XLE": {
-   "note": "26 Kas: #14, 3/7, 1A −%12,1. Azalt / kâr al."
+   "note": "3 Ara: #16, 5/7, RS +1,2, Zayıflayan. Zayıflayan. Azalt / kâr al."
   },
   "XLV": {
-   "note": "29 Kas: Lider #1, 7/7, RS +11,8, hafta +%2,9."
+   "note": "3 Ara: #4, 6/7, RS +5,8, Lider. lider, bugün −%1,2."
   },
   "IBIT": {
-   "note": "20 Kas: #29, 1/7, 1A −%30,3. Uzak dur."
+   "note": "3 Ara: #37, 1/7, RS −22,6, Geride. en zayıf, bugün −%8,8. Uzak dur."
   },
   "QTUM": {
-   "note": "20 Kas: #26, 2/7, Cuma −%6,9. Uzak dur."
+   "note": "3 Ara: #18, 2/7, RS −0,6, Toparlanan. İzle."
   },
   "DTCR": {
-   "note": "29 Kas: #26, 0/7. CRWV dahil uzak dur."
+   "note": "3 Ara: #27, 0/7, RS −6,8, Geride. 0/7. CRWV dahil uzak dur."
   },
   "URA": {
-   "note": "20 Kas: #35, 0/7. Uzak dur."
+   "note": "3 Ara: #34, 1/7, RS −13,8, Geride. Uzak dur."
   },
   "NLR": {
-   "note": "20 Kas: #30, 0/7. Uzak dur."
+   "note": "3 Ara: #32, 1/7, RS −12,6, Geride. Uzak dur."
   },
   "UFO": {
-   "note": "29 Kas: #23, 0/7. RKLB Neutron siparişleriyle Cuma +%8,2; grup trendi kırık."
+   "note": "3 Ara: #20, 2/7, RS −2,2, Toparlanan. Toparlanan, 2/7. RKLB SMA50 üstüne döndü; grup henüz dönmedi."
   },
   "ITA": {
-   "note": "Savunma: ADX 51 ile güçlü bir DÜŞÜŞ trendi, 0/7. KTOS dahil uzak dur."
+   "note": "3 Ara: #11, 3/7, RS +2,7, Lider. İzle (trend zayıfladı)."
   },
   "LIT": {
-   "note": "29 Kas: #29, 0/7. SGML Cuma +%5,8 tepki."
+   "note": "3 Ara: #30, 1/7, RS −10,5, Geride. 1/7. SGML dahil uzak dur."
   },
   "REMX": {
-   "note": "29 Kas: #36, 0/7. UAMY dahil uzak dur."
+   "note": "3 Ara: #35, 1/7, RS −16,1, Geride. 1/7. UAMY dahil uzak dur."
   },
   "WGMI": {
-   "note": "29 Kas: En zayıf (#37), 1A −%31,6. WYFI dahil uzak dur."
+   "note": "3 Ara: #36, 1/7, RS −16,3, Toparlanan. Toparlanan ama 1/7. WYFI dahil uzak dur."
   },
   "GDX": {
-   "note": "29 Kas: #20, 1/7 ama hafta +%12; trend henüz dönmedi, İzle."
+   "note": "3 Ara: #19, 1/7, RS −0,7, Toparlanan. İzle."
   },
   "SIL": {
-   "note": "20 Kas: #33, 0/7. Uzak dur."
+   "note": "3 Ara: #26, 1/7, RS −6,6, Toparlanan. İzle."
   },
   "COPX": {
-   "note": "20 Kas: #34, 0/7, 1A −%28. Uzak dur."
+   "note": "3 Ara: #33, 0/7, RS −13,4, Geride. Uzak dur."
   },
   "XHB": {
-   "note": "29 Kas: #4, 5/7, hafta +%6,6; trend yeniden güçleniyor."
+   "note": "3 Ara: #17, 4/7, RS +1,2, Lider. İzle (trend zayıfladı)."
   },
   "XLU": {
-   "note": "20 Kas: #3, 2/7, trend zayıfladı. İzle."
+   "note": "3 Ara: #6, 5/7, RS +4,3, Lider. Ol."
   },
   "XLRE": {
-   "note": "26 Kas: #8, 6/7, hafta +%1,4."
+   "note": "3 Ara: #15, 6/7, RS +1,3, Lider. Ol."
   },
   "XLF": {
-   "note": "20 Kas: #5, 4/7. Banka kuralı: yatırım yok."
+   "note": "3 Ara: #13, 6/7, RS +1,7, Lider. Banka kuralı: yatırım yok."
   },
   "KRE": {
-   "note": "20 Kas: #10, 2/7. Banka kuralı: yatırım yok."
+   "note": "3 Ara: #25, 1/7, RS −6,3, Geride. Banka kuralı: yatırım yok."
   },
   "TAN": {
-   "note": "20 Kas: #32, 0/7, Cuma −%7,3. Uzak dur."
+   "note": "3 Ara: #31, 1/7, RS −10,6, Geride. Uzak dur."
   },
   "ICLN": {
-   "note": "Temiz enerji: 0/7."
+   "note": "3 Ara: #24, 1/7, RS −6,3, Geride. Uzak dur."
   },
   "JETS": {
-   "note": "20 Kas: #4, 1/7, Cuma −%3,6. İzle."
+   "note": "3 Ara: #7, 5/7, RS +3,8, Lider. Ol."
   },
   "KWEB": {
-   "note": "Çin internet: bu hafta +3,7% tepki, ama haftalık trend aşağı (fiyat haftalık SMA50'nin çok altında)."
+   "note": "3 Ara: #29, 0/7, RS −10,5, Geride. Uzak dur."
   },
   "XLP": {
-   "note": "29 Kas: #2, 7/7, RS +11,5, 1A +%7,2."
+   "note": "3 Ara: #3, 7/7, RS +6,2, Lider. lider ama hafta −%1,0; savunmadan risk iştahına dönüş var."
   },
   "XBI": {
-   "note": "29 Kas: #3, 6/7, hafta +%10,9. Adayların çoğu nakit yakıyor (KOD, KYMR dilüsyon Yüksek); seçici ol."
+   "note": "3 Ara: #2, 7/7, RS +9,0, Lider. lider. Adayların çoğu nakit yakıyor; seçici ol."
   },
   "XLY": {
-   "note": "29 Kas: #5, 5/7, hafta +%3,8. ANF hafta +%31,8 (3A tepeye dayandı), SN 3A tepede; TSLA Cuma +%5,2."
+   "note": "3 Ara: #5, 6/7, RS +5,0, Lider. lider; TSLA trend 6/7."
   },
   "XLB": {
-   "note": "20 Kas: #12, 1/7. İzle."
+   "note": "3 Ara: #14, 6/7, RS +1,5, Zayıflayan. Tut, yeni alım yok."
   },
   "XLC": {
-   "note": "25 Eki: Zayıf (0/7, hafta −6,3%). Uzak dur."
+   "note": "3 Ara: #9, 3/7, RS +3,4, Lider. İzle (trend zayıfladı)."
   },
   "XLI": {
-   "note": "25 Eki: Zayıf (1/7, 1A −3%)."
+   "note": "3 Ara: #10, 3/7, RS +2,8, Lider. İzle (trend zayıfladı)."
+  },
+  "PAVE": {
+   "note": "3 Ara: #12, 3/7, RS +2,3, Lider. İzle (trend zayıfladı)."
+  },
+  "BOTZ": {
+   "note": "3 Ara: #23, 1/7, RS −5,4, Geride. Uzak dur."
   }
  },
  "stocks": {
   "CRWV": {
-   "note": "20 Kas: Elimde. Plan (19 Kas) çekirdek stopu 37,31 sağlam; B hedef 1 (40,60) yerinde, hafta −%29,5. Ekleme yok; 37,31 altı kapanışta 1 porsiyon çekirdek sat. 51,25'e tepkide 1 porsiyon sat. Satış kararı sende."
+   "note": "3 Ara: EMA20 üstü ama SMA50 (62,34) altında, trend 1/7. Stop $44,16. 51,25 tepki hedefi aşıldı: 1 porsiyon sat. Dilüsyon yüksek. Satış kararı sende."
   },
   "RKLB": {
-   "note": "20 Kas: Elimde. Hafta −%28,7. Plan çekirdek stopu 45,25'in yalnız 17 sent üstünde kapattı; B hedef 2 (45,97–47,01) bölgesinde. 45,25 altı kapanışta 1 porsiyon çekirdek sat; 54,14'e tepkide 1 porsiyon sat. Satış kararı sende."
+   "note": "3 Ara: EMA20 (55,03) ve SMA50 (59,16) üstüne döndü ama trend 2/7. Stop $51,34. Dilüsyon yüksek: ekleme yok; kapanış 59,16 altına dönerse 1 porsiyon sat. Satış kararı sende."
   },
   "SGML": {
-   "note": "20 Kas: Elimde. Plan çekirdek stopu 3,89 kırıldı ama RSI 22,9 (≤25): plan bir kez erteliyor. Pazartesi kapanış da 3,89 altındaysa salı 1 porsiyon çekirdek sat; 4,66'ya tepkide ertelenen 2 porsiyonu sat. Dilüsyon yüksek (16 Kas dönüştürülebilir tahvil). Satış kararı sende."
+   "note": "3 Ara: EMA20 (4,92) ve SMA50 (6,93) altında, trend 0/7, RSI 39,6. Stop $3,59. 1 porsiyon sat; 4,66 üstüne tepkide 1 porsiyon daha sat. Dilüsyon yüksek. Satış kararı sende."
   },
   "TSLA": {
-   "note": "20 Kas: Elimde. Cuma −%7,6, hafta −%13,9; EMA20, EMA50 ve SMA200 altına indi, trend 1/7. Stop 352,45 kırıldı: pazartesi 1 porsiyon sat. 378,40 (EMA20) üstü kapanışta sattığını geri al. Haber: Tesla-SpaceX birleşme komiteleri (TradingView, 21 Kas). Satış kararı sende."
+   "note": "3 Ara: Trend 6/7, EMA20 395 ve SMA50 382 üstünde; RSI 63. Stop $390,18. 378,40 geri alım koşulu çoktan sağlandı. Satış kararı sende."
   },
   "UAMY": {
-   "note": "20 Kas: Elimde. ATR stopu 2,50 ve yıllık dip 2,41 kırıldı; altta destek bölgesi yok. Pazartesi 1 porsiyon sat; 2,64'e tepkide 1 porsiyon daha sat. 3,14 üstü kapanışta sattığının yarısını geri al. Satış kararı sende."
+   "note": "3 Ara: SMA50 (3,13) altında, trend 1/7. Stop $2,10. 2,64 tepki hedefi geldi: 1 porsiyon daha sat; 3,14 üstü kapanışta sattığının yarısını geri al. Satış kararı sende."
   },
   "WYFI": {
-   "note": "20 Kas: Elimde. Cuma −%17, hafta −%38. Plan çekirdek stopu 7,64 kırıldı, RSI 29,7 (erteleme yok): pazartesi 1 porsiyon çekirdek sat; 9,10'a tepkide 1 porsiyon daha sat. Haber: Cantor hedef 36→24; 298,5 mn $ tahvil ihracı. Satış kararı sende."
+   "note": "3 Ara: SMA50 (11,77) altında, trend 1/7. Stop $8,59. 9,10 tepki hedefi aşıldı: 1 porsiyon daha sat. Dilüsyon yüksek. Satış kararı sende."
   }
  }
 }
