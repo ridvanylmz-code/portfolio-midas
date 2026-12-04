@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T16:49:36+00:00",
+ "updated": "2026-12-04T19:54:22+00:00",
  "source": "SEC EDGAR (data.sec.gov submissions + XBRL companyfacts)",
  "method": "takip-listesi-tarama dilüsyon tablosu; shelf 3 yıl, satışlar (424B) 12 ay geriye; FCF = faaliyet nakit akışı − yatırım harcaması (son 12 ay); nakit ömrü = (nakit + kısa vadeli yatırım) / çeyreklik yakım",
  "errors": [],
@@ -237,6 +237,31 @@
      "url": "https://www.sec.gov/Archives/edgar/data/2093536/000119312526146309/d81728ds1a.htm"
     }
    ],
+   "checked": "2026-12-04",
+   "role": "aday"
+  },
+  "AXTA": {
+   "cik": 1616862,
+   "name": "Axalta Coating Systems Ltd.",
+   "risk": "Düşük",
+   "text": "2026-12-04 (SEC EDGAR); nakit $650 mn (2026-09-30), serbest nakit akışı son 12 ay $497 mn; serbest nakit akışı pozitif.",
+   "reasons": [
+    "serbest nakit akışı pozitif"
+   ],
+   "fin": {
+    "unit": "USD",
+    "cash": 650000000,
+    "cash_date": "2026-09-30",
+    "ocf_ttm": 699000000,
+    "capex_ttm": 202000000,
+    "fcf_ttm": 497000000,
+    "fcf_basis": "son 12 ay",
+    "fcf_end": "2026-09-30",
+    "runway_q": null
+   },
+   "shelf": [],
+   "takedowns": [],
+   "registrations": [],
    "checked": "2026-12-04",
    "role": "aday"
   },
@@ -492,6 +517,38 @@
    "checked": "2026-12-04",
    "role": "aday"
   },
+  "CRL": {
+   "cik": 1100682,
+   "name": "CHARLES RIVER LABORATORIES INTERNATIONAL, INC.",
+   "risk": "Düşük",
+   "text": "2026-12-04 (SEC EDGAR); nakit $200 mn (2026-09-26), serbest nakit akışı son 12 ay $400 mn; serbest nakit akışı pozitif; etkin shelf: S-3ASR 2024-05-09 (genel kayıt; 12 ayda hisse satışı yok).",
+   "reasons": [
+    "serbest nakit akışı pozitif",
+    "etkin shelf: S-3ASR 2024-05-09 (genel kayıt; 12 ayda hisse satışı yok)"
+   ],
+   "fin": {
+    "unit": "USD",
+    "cash": 200381000,
+    "cash_date": "2026-09-26",
+    "ocf_ttm": 622407000,
+    "capex_ttm": 222773000,
+    "fcf_ttm": 399634000,
+    "fcf_basis": "son 12 ay",
+    "fcf_end": "2026-09-26",
+    "runway_q": null
+   },
+   "shelf": [
+    {
+     "form": "S-3ASR",
+     "date": "2024-05-09",
+     "url": "https://www.sec.gov/Archives/edgar/data/1100682/000095010324006504/dp209977_s3asr.htm"
+    }
+   ],
+   "takedowns": [],
+   "registrations": [],
+   "checked": "2026-12-04",
+   "role": "aday"
+  },
   "CROX": {
    "cik": 1334036,
    "name": "Crocs, Inc.",
@@ -706,31 +763,6 @@
      "url": "https://www.sec.gov/Archives/edgar/data/1600033/000119312525177089/d27590ds3asr.htm"
     }
    ],
-   "takedowns": [],
-   "registrations": [],
-   "checked": "2026-12-04",
-   "role": "aday"
-  },
-  "FCN": {
-   "cik": 887936,
-   "name": "FTI CONSULTING, INC",
-   "risk": "Düşük",
-   "text": "2026-12-04 (SEC EDGAR); nakit $88 mn (2026-09-30), serbest nakit akışı son 12 ay $354 mn; serbest nakit akışı pozitif.",
-   "reasons": [
-    "serbest nakit akışı pozitif"
-   ],
-   "fin": {
-    "unit": "USD",
-    "cash": 88097000,
-    "cash_date": "2026-09-30",
-    "ocf_ttm": 392435000,
-    "capex_ttm": 38729000,
-    "fcf_ttm": 353706000,
-    "fcf_basis": "son 12 ay",
-    "fcf_end": "2026-09-30",
-    "runway_q": null
-   },
-   "shelf": [],
    "takedowns": [],
    "registrations": [],
    "checked": "2026-12-04",
@@ -1856,6 +1888,31 @@
    "checked": "2026-12-04",
    "role": "aday"
   },
+  "S": {
+   "cik": 1583708,
+   "name": "SentinelOne, Inc.",
+   "risk": "Düşük",
+   "text": "2026-12-04 (SEC EDGAR); nakit $1,64 mlr (2026-10-31), serbest nakit akışı son 12 ay $69 mn; serbest nakit akışı pozitif.",
+   "reasons": [
+    "serbest nakit akışı pozitif"
+   ],
+   "fin": {
+    "unit": "USD",
+    "cash": 1637233000,
+    "cash_date": "2026-10-31",
+    "ocf_ttm": 69627000,
+    "capex_ttm": 1022000,
+    "fcf_ttm": 68605000,
+    "fcf_basis": "son 12 ay",
+    "fcf_end": "2026-10-31",
+    "runway_q": null
+   },
+   "shelf": [],
+   "takedowns": [],
+   "registrations": [],
+   "checked": "2026-12-04",
+   "role": "aday"
+  },
   "SEI": {
    "cik": 1697500,
    "name": "Solaris Energy Infrastructure, Inc.",
@@ -2286,31 +2343,6 @@
      "url": "https://www.sec.gov/Archives/edgar/data/1744676/000119312526378371/d87523df3asr.htm"
     }
    ],
-   "takedowns": [],
-   "registrations": [],
-   "checked": "2026-12-04",
-   "role": "aday"
-  },
-  "TREX": {
-   "cik": 1069878,
-   "name": "TREX CO INC",
-   "risk": "Düşük",
-   "text": "2026-12-04 (SEC EDGAR); nakit $3 mn (2026-09-30), serbest nakit akışı son 12 ay $201 mn; serbest nakit akışı pozitif.",
-   "reasons": [
-    "serbest nakit akışı pozitif"
-   ],
-   "fin": {
-    "unit": "USD",
-    "cash": 3271000,
-    "cash_date": "2026-09-30",
-    "ocf_ttm": 313849000,
-    "capex_ttm": 112751000,
-    "fcf_ttm": 201098000,
-    "fcf_basis": "son 12 ay",
-    "fcf_end": "2026-09-30",
-    "runway_q": null
-   },
-   "shelf": [],
    "takedowns": [],
    "registrations": [],
    "checked": "2026-12-04",
