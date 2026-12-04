@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T19:54:22+00:00",
+ "updated": "2026-12-04T22:19:48+00:00",
  "source": "SEC EDGAR (data.sec.gov submissions + XBRL companyfacts)",
  "method": "takip-listesi-tarama dilüsyon tablosu; shelf 3 yıl, satışlar (424B) 12 ay geriye; FCF = faaliyet nakit akışı − yatırım harcaması (son 12 ay); nakit ömrü = (nakit + kısa vadeli yatırım) / çeyreklik yakım",
  "errors": [],
@@ -159,84 +159,24 @@
    "cik": 1018840,
    "name": "ABERCROMBIE & FITCH CO /DE/",
    "risk": "Düşük",
-   "text": "2026-12-04 (SEC EDGAR); nakit $638 mn (2026-08-01), serbest nakit akışı son 12 ay $566 mn; serbest nakit akışı pozitif.",
+   "text": "2026-12-04 (SEC EDGAR); nakit $734 mn (2026-10-31), serbest nakit akışı son 12 ay $632 mn; serbest nakit akışı pozitif.",
    "reasons": [
     "serbest nakit akışı pozitif"
    ],
    "fin": {
     "unit": "USD",
-    "cash": 637999000,
-    "cash_date": "2026-08-01",
-    "ocf_ttm": 819650000,
-    "capex_ttm": 253188000,
-    "fcf_ttm": 566462000,
+    "cash": 733927000,
+    "cash_date": "2026-10-31",
+    "ocf_ttm": 885866000,
+    "capex_ttm": 253918000,
+    "fcf_ttm": 631948000,
     "fcf_basis": "son 12 ay",
-    "fcf_end": "2026-08-01",
+    "fcf_end": "2026-10-31",
     "runway_q": null
    },
    "shelf": [],
    "takedowns": [],
    "registrations": [],
-   "checked": "2026-12-04",
-   "role": "aday"
-  },
-  "ARXS": {
-   "cik": 2093536,
-   "name": "Arxis, Inc.",
-   "risk": "Doğrulanamadı",
-   "text": "2026-12-04 (SEC EDGAR); XBRL finansal verisi okunamadı (nakit / faaliyet nakit akışı yok); 12 ayda hisse satışı başvurusu var; hisse satışı: son 424B4 2026-04-16; ortak satışı (sulandırmaz): son 424B3 2026-10-29; halka arz kaydı (S-1 2026-10-13).",
-   "reasons": [
-    "XBRL finansal verisi okunamadı (nakit / faaliyet nakit akışı yok)",
-    "12 ayda hisse satışı başvurusu var",
-    "hisse satışı: son 424B4 2026-04-16",
-    "ortak satışı (sulandırmaz): son 424B3 2026-10-29",
-    "halka arz kaydı (S-1 2026-10-13)"
-   ],
-   "fin": null,
-   "shelf": [],
-   "takedowns": [
-    {
-     "form": "424B3",
-     "date": "2026-10-29",
-     "url": "https://www.sec.gov/Archives/edgar/data/2093536/000119312526437034/424b3_no.2_omnetics_8-ka.htm",
-     "kind": "ikincil"
-    },
-    {
-     "form": "424B3",
-     "date": "2026-10-29",
-     "url": "https://www.sec.gov/Archives/edgar/data/2093536/000119312526437033/424b3_no.1_3q26_form_10-.htm",
-     "kind": "ikincil"
-    },
-    {
-     "form": "424B3",
-     "date": "2026-10-22",
-     "url": "https://www.sec.gov/Archives/edgar/data/2093536/000119312526428993/omnetics_424b3.htm",
-     "kind": "ikincil"
-    },
-    {
-     "form": "424B4",
-     "date": "2026-04-16",
-     "url": "https://www.sec.gov/Archives/edgar/data/2093536/000119312526159369/d81728d424b4.htm",
-     "kind": "hisse"
-    }
-   ],
-   "registrations": [
-    {
-     "form": "S-1",
-     "date": "2026-10-13",
-     "url": "https://www.sec.gov/Archives/edgar/data/2093536/000119312526419718/arxs-20261013.htm"
-    },
-    {
-     "form": "S-1/A",
-     "date": "2026-04-10",
-     "url": "https://www.sec.gov/Archives/edgar/data/2093536/000119312526151122/d81728ds1a.htm"
-    },
-    {
-     "form": "S-1/A",
-     "date": "2026-04-08",
-     "url": "https://www.sec.gov/Archives/edgar/data/2093536/000119312526146309/d81728ds1a.htm"
-    }
-   ],
    "checked": "2026-12-04",
    "role": "aday"
   },
@@ -1226,6 +1166,38 @@
    "checked": "2026-12-04",
    "role": "aday"
   },
+  "LMT": {
+   "cik": 936468,
+   "name": "LOCKHEED MARTIN CORP",
+   "risk": "Düşük",
+   "text": "2026-12-04 (SEC EDGAR); nakit $5,96 mlr (2026-09-27), serbest nakit akışı son 12 ay $8,38 mlr; serbest nakit akışı pozitif; etkin shelf: S-3ASR 2026-04-23 (genel kayıt; 12 ayda hisse satışı yok).",
+   "reasons": [
+    "serbest nakit akışı pozitif",
+    "etkin shelf: S-3ASR 2026-04-23 (genel kayıt; 12 ayda hisse satışı yok)"
+   ],
+   "fin": {
+    "unit": "USD",
+    "cash": 5960000000,
+    "cash_date": "2026-09-27",
+    "ocf_ttm": 10112000000,
+    "capex_ttm": 1731000000,
+    "fcf_ttm": 8381000000,
+    "fcf_basis": "son 12 ay",
+    "fcf_end": "2026-09-27",
+    "runway_q": null
+   },
+   "shelf": [
+    {
+     "form": "S-3ASR",
+     "date": "2026-04-23",
+     "url": "https://www.sec.gov/Archives/edgar/data/936468/000093646826000009/s-3debtshelfapril2026.htm"
+    }
+   ],
+   "takedowns": [],
+   "registrations": [],
+   "checked": "2026-12-04",
+   "role": "aday"
+  },
   "LNG": {
    "cik": 3570,
    "name": "Cheniere Energy, Inc.",
@@ -2079,19 +2051,19 @@
    "cik": 1640147,
    "name": "Snowflake Inc.",
    "risk": "Düşük",
-   "text": "2026-12-04 (SEC EDGAR); nakit $2,34 mlr (2026-07-31), serbest nakit akışı son 12 ay $1,20 mlr; serbest nakit akışı pozitif.",
+   "text": "2026-12-04 (SEC EDGAR); nakit $5,39 mlr (2026-10-31), serbest nakit akışı son 12 ay $1,25 mlr; serbest nakit akışı pozitif.",
    "reasons": [
     "serbest nakit akışı pozitif"
    ],
    "fin": {
     "unit": "USD",
-    "cash": 2344695000,
-    "cash_date": "2026-07-31",
-    "ocf_ttm": 1253253000,
-    "capex_ttm": 57979000,
-    "fcf_ttm": 1195274000,
+    "cash": 5392512000,
+    "cash_date": "2026-10-31",
+    "ocf_ttm": 1285788000,
+    "capex_ttm": 38375000,
+    "fcf_ttm": 1247413000,
     "fcf_basis": "son 12 ay",
-    "fcf_end": "2026-07-31",
+    "fcf_end": "2026-10-31",
     "runway_q": null
    },
    "shelf": [],
@@ -2623,6 +2595,31 @@
    "registrations": [],
    "checked": "2026-12-04",
    "role": "liste/pozisyon"
+  },
+  "ZBRA": {
+   "cik": 877212,
+   "name": "ZEBRA TECHNOLOGIES CORP",
+   "risk": "Düşük",
+   "text": "2026-12-04 (SEC EDGAR); nakit $182 mn (2026-10-03), serbest nakit akışı son 12 ay $988 mn; serbest nakit akışı pozitif.",
+   "reasons": [
+    "serbest nakit akışı pozitif"
+   ],
+   "fin": {
+    "unit": "USD",
+    "cash": 182000000,
+    "cash_date": "2026-10-03",
+    "ocf_ttm": 1068000000,
+    "capex_ttm": 80000000,
+    "fcf_ttm": 988000000,
+    "fcf_basis": "son 12 ay",
+    "fcf_end": "2026-10-03",
+    "runway_q": null
+   },
+   "shelf": [],
+   "takedowns": [],
+   "registrations": [],
+   "checked": "2026-12-04",
+   "role": "aday"
   },
   "ZS": {
    "cik": 1713683,
