@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05T06:16:08+00:00",
+  "updated": "2026-12-05T13:43:34+00:00",
   "days": 1296,
   "first": "2020-10-01",
   "last": "2026-12-04",
@@ -12,5 +12,9 @@
     "midas_usd": "2026-12-04",
     "ibkr": "2026-12-04"
   },
-  "diag": []
+  "diag": [
+    "yahoo XU100.IS: HTTPError 429",
+    "yahoo SPY: HTTPError 429",
+    "yahoo USDTRY=X: HTTPError 429"
+  ]
 }
