@@ -49,6 +49,8 @@
 /* Alternatif başlık teması: mavi-mor aurora (html[data-hero="aurora"]).
    Mini uygulamadaki düğme Foto / Aurora / Otomatik arasında döner. */
 .stage .aur{display:none}
+/* Matrix teması: foto/aurora sahnesi kapalı, yağmur arka planda (rain.js) */
+html[data-hero="matrix"] .stage{display:none}
 html[data-hero="aurora"] .stage{position:fixed;height:420px;background:transparent;
   -webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent);mask-image:linear-gradient(to bottom,#000 55%,transparent)}
 html[data-hero="aurora"] .stage::before,html[data-hero="aurora"] .stage::after{display:none}

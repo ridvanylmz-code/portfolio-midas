@@ -24,8 +24,6 @@
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 var(--sans);-webkit-text-size-adjust:100%}
 body{min-height:100vh;padding-bottom:40px}
-#rain{position:fixed;inset:0;z-index:0;opacity:.55;transition:opacity 1.2s;pointer-events:none}
-body.open #rain{opacity:.07}
 .wrap{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:12px 16px}
 .mono,.num,table,.tick{font-family:var(--mono);font-variant-numeric:tabular-nums}
 header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 10px}
@@ -116,7 +114,6 @@ td .tot{display:block;font-size:10.5px;color:var(--mute);margin-top:1px}
 </head>
 <body>
 <script src="../nav.js?v=1"></script>
-<canvas id="rain" aria-hidden="true"></canvas>
 <div class="wrap">
   <header>
     <h1>PORTFÖY_DEFTERİ<span class="cur"></span></h1>
@@ -156,6 +153,7 @@ td .tot{display:block;font-size:10.5px;color:var(--mute);margin-top:1px}
 </div>
 <div class="pop" id="pop" role="dialog" aria-modal="true"><div class="box"><h3 id="popT"></h3><div id="popB"></div><button class="btn" type="button" id="popX" style="margin-top:10px">Kapat</button></div></div>
 
+<script src="../rain.js?v=1"></script>
 <script src="../vault.js?v=1"></script>
 <script>
 (function(){
@@ -171,31 +169,8 @@ var D=null, ROWS=null, state={tab:"g",mode:"p",limit:40,rng:"3a",wd:"all",acc:"a
 try{var s=JSON.parse(localStorage.getItem("defter_ui")||"{}");["tab","mode","rng","wd"].forEach(function(k){if(s[k])state[k]=s[k]})}catch(e){}
 function saveUi(){try{localStorage.setItem("defter_ui",JSON.stringify({tab:state.tab,mode:state.mode,rng:state.rng,wd:state.wd}))}catch(e){}}
 
-/* ---------- matrix yağmuru (yalnız kilitliyken belirgin) ---------- */
-(function rain(){
-  var c=$("rain"),x=c.getContext("2d"),cols,drops,fs=14,run=true;
-  var glyph="0123456789$₺%▲▼+-.XU100SPXMIDASIBKRINFOUSDTRY".split("");
-  function size(){c.width=innerWidth;c.height=innerHeight;cols=Math.ceil(c.width/fs);drops=[];for(var i=0;i<cols;i++)drops[i]=Math.random()*-50}
-  size();addEventListener("resize",size);
-  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-  var last=0;
-  function f(t){
-    if(!run)return; requestAnimationFrame(f);
-    if(t-last<70)return; last=t;
-    x.fillStyle="rgba(4,7,5,.18)";x.fillRect(0,0,c.width,c.height);
-    x.font=fs+"px ui-monospace,Menlo,monospace";
-    for(var i=0;i<cols;i++){
-      var ch=glyph[(Math.random()*glyph.length)|0];
-      x.fillStyle=Math.random()<.04?"#c8ffe0":"#1f9e5a";
-      x.fillText(ch,i*fs,drops[i]*fs);
-      if(drops[i]*fs>c.height&&Math.random()>.975)drops[i]=0;
-      drops[i]++;
-    }
-  }
-  requestAnimationFrame(f);
-  document.addEventListener("visibilitychange",function(){run=!document.hidden;if(run)requestAnimationFrame(f)});
-  window.__stopRainSoon=function(){setTimeout(function(){run=false},1500)};
-})();
+/* ---------- matrix yağmuru: açılışta güçlü, açılınca en az 1,6 sn sonra sönük arka plan ---------- */
+var rainDone=Rain.intro({minMs:1600,keep:true,opacity:.55,bgOpacity:.07});
 
 /* ---------- biçim ---------- */
 function nf(v,dec){return v==null||!isFinite(v)?"—":v.toLocaleString("tr-TR",{minimumFractionDigits:dec||0,maximumFractionDigits:dec||0})}
@@ -709,7 +684,7 @@ fetch("data/defter.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!
     D=d;ROWS=build();
     if(!ROWS.length)throw new Error("defter boş");
     $("status").classList.add("hide");$("app").classList.remove("hide");
-    document.body.classList.add("open");if(window.__stopRainSoon)window.__stopRainSoon();
+    document.body.classList.add("open");rainDone();
     if(d.updated){var u=new Date(d.updated);$("upd").textContent="güncelleme "+u.toLocaleString("tr-TR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}
     cards();charts();dvTools();tables();
   })

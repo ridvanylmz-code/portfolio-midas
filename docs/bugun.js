@@ -245,6 +245,7 @@
     $("app").appendChild(b);
   }
 
+  var rainDone=window.Rain?Rain.intro({minMs:1200,z:-1}):null;
   function render(){
     var app=$("app"); app.textContent="";
     var d=new Date(); $("today").textContent=d.toLocaleDateString("tr-TR",{timeZone:"Europe/Istanbul",weekday:"long",day:"numeric",month:"long"});
@@ -252,6 +253,7 @@
     var pend=DEFTER===undefined||PICKS===undefined||MK.some(function(m){var s=S[m.k];return s.P===undefined||s.Q===undefined||s.M===undefined});
     var msg=$("msg"); msg.textContent=pend?"Yükleniyor…":(app.children.length?"":"Hiçbir veri alınamadı.");
     msg.style.display=msg.textContent?"":"none";
+    if(rainDone){rainDone();rainDone=null}
   }
 
   MK.forEach(function(m){

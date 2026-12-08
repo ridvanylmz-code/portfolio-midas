@@ -468,6 +468,7 @@
     P=r[0];Q=r[1];
     if(Q&&Q.quotes)Object.keys(Q.quotes).forEach(function(t){Q.quotes[t]=eff(Q.quotes[t])});
     renderAll();
+    if(window.Rain&&window.__rainDone){window.__rainDone();window.__rainDone=null}
     showTab((location.hash||"").replace("#",""));
     setInterval(renderStatus,60000);
     bg(load("history.json",true),"h",function(j){H=j});

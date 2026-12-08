@@ -117,7 +117,7 @@ body{padding:0 14px calc(92px + env(safe-area-inset-bottom));max-width:560px;mar
 .hero{padding-top:12px} .hero .lbl,.hero .eye{color:rgba(232,236,244,.8)}
 .total{text-shadow:0 2px 18px rgba(0,0,0,.55)}
 </style>
-<link rel="stylesheet" href="theme.css?v=1">
+<link rel="stylesheet" href="theme.css?v=2">
 </head>
 <body>
 <script src="nav.js?v=1"></script>
@@ -188,16 +188,21 @@ body{padding:0 14px calc(92px + env(safe-area-inset-bottom));max-width:560px;mar
 </section>
 
 <div id="msg"></div>
+<script src="rain.js?v=1"></script>
 <script>
 (function(){
-  var MODES=["photo","aurora","auto"],LBL={photo:"Foto",aurora:"Aurora",auto:"Otomatik (günlük değişir)"};
+  var MODES=["photo","aurora","matrix","auto"],LBL={photo:"Foto",aurora:"Aurora",matrix:"Matrix",auto:"Otomatik (günlük değişir)"};
   function get(){try{var v=localStorage.getItem("hero");return MODES.indexOf(v)>=0?v:"photo"}catch(e){return "photo"}}
   function set(v){try{localStorage.setItem("hero",v)}catch(e){}}
   function apply(m){
     var d=new Date(),day=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5),eff=m==="auto"?(day%2?"aurora":"photo"):m;
     document.documentElement.setAttribute("data-hero",eff);
+    if(window.Rain)Rain.setKeep(eff==="matrix",.3);
   }
-  var mode=get();apply(mode);
+  var mode=get();
+  /* Açılış yağmuru: Portföy çizilince app.js __rainDone'u çağırır */
+  if(window.Rain)window.__rainDone=Rain.intro({minMs:1200,opacity:.55,bgOpacity:.3,z:-1});
+  apply(mode);
   var toast=document.createElement("div");toast.className="herotoast";document.body.appendChild(toast);var tm;
   document.getElementById("heroBtn").addEventListener("click",function(){
     mode=MODES[(MODES.indexOf(mode)+1)%MODES.length];set(mode);apply(mode);
@@ -243,6 +248,6 @@ window.APP_CFG={
        written:"Yazılı analiz", intraTitle:"Gün içi göstergeler (4s, 15dk, Elliott)", emptyPortfolio:null}
 };
 </script>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
