@@ -62,7 +62,7 @@ def kos(cmd, log):
 def cmd_veri(a):
     os.makedirs(DATA, exist_ok=True)
     import veri as V
-    kl = a.klasor or max(glob.glob('/root/.claude/projects/*/*/tool-results') + glob.glob('/tmp/claude-tool-results'),
+    kl = a.klasor or max(glob.glob(os.path.expanduser('~/.claude/projects/*/*/tool-results')) + glob.glob('/root/.claude/projects/*/*/tool-results') + glob.glob('/tmp/claude-tool-results'),
                          key=os.path.getmtime, default=None)
     if not kl: sys.exit('Araç sonucu klasörü bulunamadı: --klasor ver')
     dosyalar = sorted(glob.glob(os.path.join(kl, '*ohlcv*')), key=os.path.getmtime)
