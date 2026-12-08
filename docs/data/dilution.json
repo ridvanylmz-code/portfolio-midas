@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T19:53:11+00:00",
+ "updated": "2026-12-08T22:38:51+00:00",
  "source": "SEC EDGAR (data.sec.gov submissions + XBRL companyfacts)",
  "method": "takip-listesi-tarama dilüsyon tablosu; shelf 3 yıl, satışlar (424B) 12 ay geriye; FCF = faaliyet nakit akışı − yatırım harcaması (son 12 ay); nakit ömrü = (nakit + kısa vadeli yatırım) / çeyreklik yakım",
  "errors": [],
@@ -242,31 +242,6 @@
    "checked": "2026-12-08",
    "role": "aday"
   },
-  "AXTA": {
-   "cik": 1616862,
-   "name": "Axalta Coating Systems Ltd.",
-   "risk": "Düşük",
-   "text": "2026-12-08 (SEC EDGAR); nakit $650 mn (2026-09-30), serbest nakit akışı son 12 ay $497 mn; serbest nakit akışı pozitif.",
-   "reasons": [
-    "serbest nakit akışı pozitif"
-   ],
-   "fin": {
-    "unit": "USD",
-    "cash": 650000000,
-    "cash_date": "2026-09-30",
-    "ocf_ttm": 699000000,
-    "capex_ttm": 202000000,
-    "fcf_ttm": 497000000,
-    "fcf_basis": "son 12 ay",
-    "fcf_end": "2026-09-30",
-    "runway_q": null
-   },
-   "shelf": [],
-   "takedowns": [],
-   "registrations": [],
-   "checked": "2026-12-08",
-   "role": "aday"
-  },
   "BAH": {
    "cik": 1443646,
    "name": "Booz Allen Hamilton Holding Corp",
@@ -389,31 +364,63 @@
    "checked": "2026-12-08",
    "role": "aday"
   },
-  "BRZE": {
-   "cik": 1676238,
-   "name": "Braze, Inc.",
+  "CCK": {
+   "cik": 1219601,
+   "name": "CROWN HOLDINGS, INC.",
    "risk": "Düşük",
-   "text": "2026-12-08 (SEC EDGAR); nakit $167 mn (2026-07-31), serbest nakit akışı son 12 ay $85 mn; serbest nakit akışı pozitif; etkin shelf: S-3ASR 2025-06-06 (genel kayıt; 12 ayda hisse satışı yok).",
+   "text": "2026-12-08 (SEC EDGAR); nakit $629 mn (2026-09-30), serbest nakit akışı son 12 ay $1,01 mlr; serbest nakit akışı pozitif.",
    "reasons": [
-    "serbest nakit akışı pozitif",
-    "etkin shelf: S-3ASR 2025-06-06 (genel kayıt; 12 ayda hisse satışı yok)"
+    "serbest nakit akışı pozitif"
    ],
    "fin": {
     "unit": "USD",
-    "cash": 166770000,
-    "cash_date": "2026-07-31",
-    "ocf_ttm": 92680000,
-    "capex_ttm": 8040000,
-    "fcf_ttm": 84640000,
+    "cash": 629000000,
+    "cash_date": "2026-09-30",
+    "ocf_ttm": 1552000000,
+    "capex_ttm": 542000000,
+    "fcf_ttm": 1010000000,
     "fcf_basis": "son 12 ay",
-    "fcf_end": "2026-07-31",
+    "fcf_end": "2026-09-30",
+    "runway_q": null
+   },
+   "shelf": [],
+   "takedowns": [
+    {
+     "form": "424B3",
+     "date": "2026-01-30",
+     "url": "https://www.sec.gov/Archives/edgar/data/1219601/000119312526031312/d849918d424b3.htm",
+     "kind": "borç"
+    }
+   ],
+   "registrations": [],
+   "checked": "2026-12-08",
+   "role": "aday"
+  },
+  "CELH": {
+   "cik": 1341766,
+   "name": "Celsius Holdings, Inc.",
+   "risk": "Düşük",
+   "text": "2026-12-08 (SEC EDGAR); nakit $701 mn (2026-09-30), serbest nakit akışı son 12 ay $269 mn; serbest nakit akışı pozitif; etkin shelf: S-3ASR 2024-05-16 (genel kayıt; 12 ayda hisse satışı yok).",
+   "reasons": [
+    "serbest nakit akışı pozitif",
+    "etkin shelf: S-3ASR 2024-05-16 (genel kayıt; 12 ayda hisse satışı yok)"
+   ],
+   "fin": {
+    "unit": "USD",
+    "cash": 700617000,
+    "cash_date": "2026-09-30",
+    "ocf_ttm": 330746000,
+    "capex_ttm": 61736000,
+    "fcf_ttm": 269010000,
+    "fcf_basis": "son 12 ay",
+    "fcf_end": "2026-09-30",
     "runway_q": null
    },
    "shelf": [
     {
      "form": "S-3ASR",
-     "date": "2025-06-06",
-     "url": "https://www.sec.gov/Archives/edgar/data/1676238/000095010325007111/dp229887_s3asr.htm"
+     "date": "2024-05-16",
+     "url": "https://www.sec.gov/Archives/edgar/data/1341766/000119312524140684/d825589ds3asr.htm"
     }
    ],
    "takedowns": [],
@@ -474,46 +481,6 @@
     }
    ],
    "takedowns": [],
-   "registrations": [],
-   "checked": "2026-12-08",
-   "role": "aday"
-  },
-  "CLX": {
-   "cik": 21076,
-   "name": "CLOROX CO /DE/",
-   "risk": "Orta",
-   "text": "2026-12-08 (SEC EDGAR); nakit $184 mn (2026-09-30), serbest nakit akışı son 12 ay $809 mn; serbest nakit akışı pozitif; 1 adet 424B başvurusunun türü belirlenemedi; etkin shelf: S-3ASR 2026-05-01.",
-   "reasons": [
-    "serbest nakit akışı pozitif",
-    "1 adet 424B başvurusunun türü belirlenemedi",
-    "etkin shelf: S-3ASR 2026-05-01"
-   ],
-   "fin": {
-    "unit": "USD",
-    "cash": 184000000,
-    "cash_date": "2026-09-30",
-    "ocf_ttm": 1031000000,
-    "capex_ttm": 222000000,
-    "fcf_ttm": 809000000,
-    "fcf_basis": "son 12 ay",
-    "fcf_end": "2026-09-30",
-    "runway_q": null
-   },
-   "shelf": [
-    {
-     "form": "S-3ASR",
-     "date": "2026-05-01",
-     "url": "https://www.sec.gov/Archives/edgar/data/21076/000119312526198244/clx-20260430.htm"
-    }
-   ],
-   "takedowns": [
-    {
-     "form": "424B3",
-     "date": "2026-05-06",
-     "url": "https://www.sec.gov/Archives/edgar/data/21076/000119312526207694/clx_424b3_2026.htm",
-     "kind": "diğer"
-    }
-   ],
    "registrations": [],
    "checked": "2026-12-08",
    "role": "aday"
@@ -715,31 +682,6 @@
    "checked": "2026-12-08",
    "role": "aday"
   },
-  "FCN": {
-   "cik": 887936,
-   "name": "FTI CONSULTING, INC",
-   "risk": "Düşük",
-   "text": "2026-12-08 (SEC EDGAR); nakit $88 mn (2026-09-30), serbest nakit akışı son 12 ay $354 mn; serbest nakit akışı pozitif.",
-   "reasons": [
-    "serbest nakit akışı pozitif"
-   ],
-   "fin": {
-    "unit": "USD",
-    "cash": 88097000,
-    "cash_date": "2026-09-30",
-    "ocf_ttm": 392435000,
-    "capex_ttm": 38729000,
-    "fcf_ttm": 353706000,
-    "fcf_basis": "son 12 ay",
-    "fcf_end": "2026-09-30",
-    "runway_q": null
-   },
-   "shelf": [],
-   "takedowns": [],
-   "registrations": [],
-   "checked": "2026-12-08",
-   "role": "aday"
-  },
   "FNV": {
    "cik": 1456346,
    "name": "FRANCO NEVADA Corp",
@@ -786,6 +728,45 @@
    },
    "shelf": [],
    "takedowns": [],
+   "registrations": [],
+   "checked": "2026-12-08",
+   "role": "aday"
+  },
+  "G": {
+   "cik": 1398659,
+   "name": "Genpact LTD",
+   "risk": "Orta",
+   "text": "2026-12-08 (SEC EDGAR); nakit $499 mn (2026-09-30), serbest nakit akışı son 12 ay $357 mn; hisse satışı: son 424B3 2026-10-07; etkin shelf: S-3ASR 2025-11-13.",
+   "reasons": [
+    "hisse satışı: son 424B3 2026-10-07",
+    "etkin shelf: S-3ASR 2025-11-13"
+   ],
+   "fin": {
+    "unit": "USD",
+    "cash": 499053000,
+    "cash_date": "2026-09-30",
+    "ocf_ttm": 428716000,
+    "capex_ttm": 72209000,
+    "fcf_ttm": 356507000,
+    "fcf_basis": "son 12 ay",
+    "fcf_end": "2026-09-30",
+    "runway_q": null
+   },
+   "shelf": [
+    {
+     "form": "S-3ASR",
+     "date": "2025-11-13",
+     "url": "https://www.sec.gov/Archives/edgar/data/1398659/000114036125041815/ny20058398x1_s3asr.htm"
+    }
+   ],
+   "takedowns": [
+    {
+     "form": "424B3",
+     "date": "2026-10-07",
+     "url": "https://www.sec.gov/Archives/edgar/data/1398659/000114036126038914/ny20078357x5_424b3.htm",
+     "kind": "hisse"
+    }
+   ],
    "registrations": [],
    "checked": "2026-12-08",
    "role": "aday"
@@ -2096,6 +2077,31 @@
     "fcf_ttm": 446000000,
     "fcf_basis": "son 12 ay",
     "fcf_end": "2026-09-30",
+    "runway_q": null
+   },
+   "shelf": [],
+   "takedowns": [],
+   "registrations": [],
+   "checked": "2026-12-08",
+   "role": "aday"
+  },
+  "SPOT": {
+   "cik": 1639920,
+   "name": "Spotify Technology S.A.",
+   "risk": "Düşük",
+   "text": "2026-12-08 (SEC EDGAR); nakit EUR 9,47 mlr (2025-12-31), serbest nakit akışı yıllık EUR 2,87 mlr; serbest nakit akışı pozitif.",
+   "reasons": [
+    "serbest nakit akışı pozitif"
+   ],
+   "fin": {
+    "unit": "EUR",
+    "cash": 9467000000,
+    "cash_date": "2025-12-31",
+    "ocf_ttm": 2933000000,
+    "capex_ttm": 61000000,
+    "fcf_ttm": 2872000000,
+    "fcf_basis": "yıllık",
+    "fcf_end": "2025-12-31",
     "runway_q": null
    },
    "shelf": [],
