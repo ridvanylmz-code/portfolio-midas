@@ -1,16 +1,20 @@
 {
-  "updated": "2026-12-08T06:15:25+00:00",
-  "days": 1297,
+  "updated": "2026-12-08T15:53:28+00:00",
+  "days": 1298,
   "first": "2020-10-01",
-  "last": "2026-12-07",
-  "with_xu": 1251,
-  "with_sp": 1248,
-  "with_fx": 1295,
+  "last": "2026-12-08",
+  "with_xu": 1252,
+  "with_sp": 1249,
+  "with_fx": 1296,
   "last_by_account": {
-    "midas_tr": "2026-12-07",
-    "info_tr": "2026-12-07",
+    "midas_tr": "2026-12-08",
+    "info_tr": "2026-12-08",
     "midas_usd": "2026-12-07",
     "ibkr": "2026-12-07"
   },
-  "diag": []
+  "diag": [
+    "yahoo XU100.IS: HTTPError 429",
+    "yahoo SPY: HTTPError 429",
+    "yahoo USDTRY=X: HTTPError 429"
+  ]
 }
