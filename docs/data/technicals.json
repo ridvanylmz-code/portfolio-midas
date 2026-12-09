@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T01:27:35+00:00",
+  "updated": "2026-12-09T06:59:50+00:00",
   "source_note": "TV = tradingview-ta (gayriresmi), TD = Twelve Data günlük mumlardan hesaplandı",
   "log": [
     "Liste 41 sembol; ilk 40 alındı",
@@ -23,7 +23,7 @@
     "TD  GRAL: RSI 47.8 SMA50 125.66 (250 bar)",
     "TD  ZS: RSI 66.5 SMA50 225.72 (250 bar)",
     "TD  CVI: RSI 22.5 SMA50 46.87 (250 bar)",
-    "TD  DINO: HATA RuntimeError: You have run out of API credits for the current minute. 9 API credits were used, with the current limit being 8. Wait fo",
+    "TD  DINO: RSI 32.5 SMA50 106.5 (250 bar)",
     "TD  EL: RSI 59.5 SMA50 105.86 (250 bar)",
     "TD  SXT: RSI 57.5 SMA50 125.38 (250 bar)",
     "TD  MSTR: RSI 25.5 SMA50 122.57 (250 bar)",
@@ -44,7 +44,7 @@
     "TD  MRVL: RSI 43.0 SMA50 198.24 (250 bar)",
     "TD  AMD: RSI 41.7 SMA50 523.08 (250 bar)",
     "TD  NVDA: RSI 31.5 SMA50 190.85 (250 bar)",
-    "Özet: 40 hisse, TV başarılı 40, TD başarılı 39"
+    "Özet: 40 hisse, TV başarılı 40, TD başarılı 40"
   ],
   "tickers": {
     "CRWV": {
@@ -125,7 +125,7 @@
         "atr14": 10.34,
         "support20": 231.61,
         "resistance20": 276.33,
-        "vol_ratio": 0.81,
+        "vol_ratio": 0.86,
         "bars": 250
       }
     },
@@ -248,7 +248,7 @@
         "atr14": 4.56,
         "support20": 42.12,
         "resistance20": 68.26,
-        "vol_ratio": 0.74,
+        "vol_ratio": 0.75,
         "bars": 250
       }
     },
@@ -327,7 +327,7 @@
           "signal": 11.341,
           "hist": 2.201
         },
-        "atr14": 9.3,
+        "atr14": 9.36,
         "support20": 211.74,
         "resistance20": 269.33,
         "vol_ratio": 1.01,
@@ -412,7 +412,7 @@
         "atr14": 20.16,
         "support20": 344.33,
         "resistance20": 430.5,
-        "vol_ratio": 1.18,
+        "vol_ratio": 1.2,
         "bars": 250
       }
     },
@@ -453,7 +453,7 @@
         "atr14": 0.28,
         "support20": 1.99,
         "resistance20": 3.41,
-        "vol_ratio": 1.06,
+        "vol_ratio": 1.07,
         "bars": 250
       }
     },
@@ -573,7 +573,7 @@
           "signal": -13.742,
           "hist": 1.638
         },
-        "atr14": 15.25,
+        "atr14": 15.29,
         "support20": 337.98,
         "resistance20": 419.0,
         "vol_ratio": 1.28,
@@ -740,7 +740,7 @@
         "atr14": 8.05,
         "support20": 98.36,
         "resistance20": 133.0,
-        "vol_ratio": 0.83,
+        "vol_ratio": 0.85,
         "bars": 250
       }
     },
@@ -863,9 +863,8 @@
         "atr14": 3.91,
         "support20": 83.98,
         "resistance20": 104.67,
-        "vol_ratio": 0.56,
-        "bars": 250,
-        "stale": true
+        "vol_ratio": 0.7,
+        "bars": 250
       }
     },
     "EL": {
@@ -905,7 +904,7 @@
         "atr14": 3.78,
         "support20": 99.22,
         "resistance20": 118.58,
-        "vol_ratio": 0.8,
+        "vol_ratio": 0.88,
         "bars": 250
       }
     },
@@ -985,7 +984,7 @@
           "hist": -0.854
         },
         "atr14": 7.95,
-        "support20": 60.96,
+        "support20": 60.95,
         "resistance20": 126.4,
         "vol_ratio": 1.09,
         "bars": 250
@@ -1069,7 +1068,7 @@
         "atr14": 15.55,
         "support20": 164.68,
         "resistance20": 255.98,
-        "vol_ratio": 1.13,
+        "vol_ratio": 1.14,
         "bars": 250
       }
     },
@@ -1151,7 +1150,7 @@
         "atr14": 9.14,
         "support20": 230.92,
         "resistance20": 263.47,
-        "vol_ratio": 1.18,
+        "vol_ratio": 1.25,
         "bars": 250
       }
     },
@@ -1232,7 +1231,7 @@
         },
         "atr14": 8.79,
         "support20": 142.28,
-        "resistance20": 187.0,
+        "resistance20": 187.02,
         "vol_ratio": 0.84,
         "bars": 250
       }
@@ -1274,7 +1273,7 @@
         "atr14": 8.98,
         "support20": 167.88,
         "resistance20": 220.0,
-        "vol_ratio": 0.63,
+        "vol_ratio": 0.64,
         "bars": 250
       }
     },
@@ -1315,7 +1314,7 @@
         "atr14": 12.25,
         "support20": 297.69,
         "resistance20": 335.0,
-        "vol_ratio": 0.6,
+        "vol_ratio": 0.61,
         "bars": 250
       }
     },
@@ -1356,7 +1355,7 @@
         "atr14": 10.42,
         "support20": 154.32,
         "resistance20": 188.98,
-        "vol_ratio": 0.68,
+        "vol_ratio": 0.69,
         "bars": 250
       }
     },
@@ -1438,7 +1437,7 @@
         "atr14": 15.43,
         "support20": 310.52,
         "resistance20": 368.82,
-        "vol_ratio": 2.76,
+        "vol_ratio": 2.77,
         "bars": 250
       }
     },
