@@ -19,6 +19,8 @@ hedefK = input.float(1.0, "Hedef (ATR)", step = 0.25, group = grpP)
 zararK = input.float(1.0, "Zarar (ATR)", step = 0.25, group = grpP)
 ufuk   = input.int(20, "Süre (bar)", minval = 1, group = grpP)
 grpG = "Görünüm"
+haftaG  = input.int(2, "Son kaç hafta çizilsin (0 = tümü)", minval = 0, group = grpG, tooltip = "Yalnız görüntüyü sınırlar; karne tablosu her zaman tüm geçmişi sayar.")
+stopG   = input.bool(true, "Stop çizgisi", group = grpG)
 isaretT = input.bool(true, "Teyitli sinyal işaretleri", group = grpG)
 isaretD = input.bool(false, "Dokunuş işaretleri (karşılaştırma)", group = grpG)
 tabloG  = input.bool(true, "Karne tablosu", group = grpG)
@@ -146,20 +148,23 @@ kontrol(float l, int idx, bool alim) =>
 [d3, t3] = kontrol(sat1, 4, false)
 [d4, t4] = kontrol(sat2, 6, false)
 
-// ---- Çizim ----
+// ---- Çizim (yalnız son haftaG hafta) ----
+goster = haftaG == 0 or time >= timenow - haftaG * 7 * 86400000
+gz(float v) => goster and not yeni ? v : na
 yesil = #26a69a
 kirmizi = #ef5350
-plot(yeni ? na : al1,  "AL-1",  color.new(yesil, 0),   2, plot.style_linebr)
-plot(yeni ? na : al2,  "AL-2",  color.new(yesil, 45),  2, plot.style_linebr)
-plot(yeni ? na : sat1, "SAT-1", color.new(kirmizi, 0), 2, plot.style_linebr)
-plot(yeni ? na : sat2, "SAT-2", color.new(kirmizi, 45), 2, plot.style_linebr)
-plot(yeni ? na : stp,  "Stop",  color.new(color.orange, 0), 1, plot.style_linebr)
+plot(gz(al1),  "AL-1",  color.new(yesil, 0),   2, plot.style_linebr)
+plot(gz(al2),  "AL-2",  color.new(yesil, 45),  2, plot.style_linebr)
+plot(gz(sat1), "SAT-1", color.new(kirmizi, 0), 2, plot.style_linebr)
+plot(gz(sat2), "SAT-2", color.new(kirmizi, 45), 2, plot.style_linebr)
+plot(stopG ? gz(stp) : na,  "Stop",  color.new(color.orange, 0), 1, plot.style_linebr)
 
-plotshape(isaretT and (t1 or t2), "AL teyit", shape.triangleup, location.belowbar, color.new(yesil, 0), size = size.small, text = "AL")
-plotshape(isaretT and (t3 or t4), "SAT teyit", shape.triangledown, location.abovebar, color.new(kirmizi, 0), size = size.small, text = "SAT")
-plotshape(isaretD and (d1 or d2), "AL dokunuş", shape.circle, location.belowbar, color.new(yesil, 60), size = size.tiny)
-plotshape(isaretD and (d3 or d4), "SAT dokunuş", shape.circle, location.abovebar, color.new(kirmizi, 60), size = size.tiny)
-plotshape(barstate.isconfirmed and ta.crossunder(close, stp), "Stop kırıldı", shape.xcross, location.abovebar, color.orange, size = size.small)
+plotshape(goster and isaretT and (t1 or t2), "AL teyit", shape.triangleup, location.belowbar, color.new(yesil, 0), size = size.small, text = "AL")
+plotshape(goster and isaretT and (t3 or t4), "SAT teyit", shape.triangledown, location.abovebar, color.new(kirmizi, 0), size = size.small, text = "SAT")
+plotshape(goster and isaretD and (d1 or d2), "AL dokunuş", shape.circle, location.belowbar, color.new(yesil, 60), size = size.tiny)
+plotshape(goster and isaretD and (d3 or d4), "SAT dokunuş", shape.circle, location.abovebar, color.new(kirmizi, 60), size = size.tiny)
+stopKir = ta.crossunder(close, stp)
+plotshape(goster and stopG and barstate.isconfirmed and stopKir, "Stop kırıldı", shape.xcross, location.abovebar, color.orange, size = size.small)
 
 alertcondition(t1 or t2, "v2.5 AL teyit", "{{ticker}} v2.5 AL teyit, fiyat {{close}}")
 alertcondition(t3 or t4, "v2.5 SAT teyit", "{{ticker}} v2.5 SAT teyit, fiyat {{close}}")
@@ -178,7 +183,8 @@ if barstate.islast
     etiket(sat1, "SAT-1 · 1 porsiyon", kirmizi)
     etiket(al1, "AL-1 · teyitte yarım", yesil)
     etiket(al2, "AL-2 · teyitte yarım", yesil)
-    etiket(stp, "Stop", color.orange)
+    if stopG
+        etiket(stp, "Stop", color.orange)
 
 // ---- Karne tablosu ----
 var table tb = table.new(position.top_right, 4, 6, bgcolor = color.new(color.black, 80), border_width = 1)
