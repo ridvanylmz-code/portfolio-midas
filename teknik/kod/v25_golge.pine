@@ -1,0 +1,200 @@
+//@version=6
+indicator("Claude v2.5 Gölge", "v2.5 Gölge", overlay = true, max_labels_count = 50)
+
+// v2.5 gölge çalışması: kutu yerine emir çizgisi + "geri alınınca al / reddedilince sat".
+// Haftalık plan bağlayıcıdır; bu gösterge yalnız bilgi ve karşılaştırma içindir.
+// Seviyeler her haftanın ilk barında, KAPANMIŞ günlük veriden kurulur ve hafta boyunca
+// sabit kalır (yeniden çizim yok). Mod: Trend = EMA21 ve EMA34 geri çekilmesinde al, satış yok ·
+// Bant = EMA21 ± k·ATR'de al/sat · Savunma = alım yok, EMA21/34 tepkisinde sat.
+// Karne tablosu grafikteki tüm geçmişte iki kuralı aynı ölçütle puanlar:
+// hedef +hedefK·ATR önce gelirse ✓, −zararK·ATR önce gelirse ✗, süre dolarsa kapanıştaki R.
+
+grpS = "Seviyeler"
+atrLen = input.int(14, "Günlük ATR", minval = 2, group = grpS)
+k1     = input.float(1.0, "Bant 1. kademe (ATR)", step = 0.25, group = grpS)
+k2     = input.float(2.0, "Bant 2. kademe (ATR)", step = 0.25, group = grpS)
+kStop  = input.float(3.0, "Bant stop (ATR)", step = 0.25, group = grpS)
+grpP = "Puanlama"
+hedefK = input.float(1.0, "Hedef (ATR)", step = 0.25, group = grpP)
+zararK = input.float(1.0, "Zarar (ATR)", step = 0.25, group = grpP)
+ufuk   = input.int(20, "Süre (bar)", minval = 1, group = grpP)
+grpG = "Görünüm"
+isaretT = input.bool(true, "Teyitli sinyal işaretleri", group = grpG)
+isaretD = input.bool(false, "Dokunuş işaretleri (karşılaştırma)", group = grpG)
+tabloG  = input.bool(true, "Karne tablosu", group = grpG)
+
+// ---- Kapanmış günlük veri (dün) ----
+gunluk() =>
+    [dp, dm, ax] = ta.dmi(14, 14)
+    a21 = ta.ema(close, 21)
+    a34 = ta.ema(close, 34)
+    a89 = ta.ema(close, 89)
+    oA  = ta.atr(atrLen)
+    [close[1], a21[1], a34[1], a89[1], ax[1], dp[1], dm[1], oA[1]]
+
+[dC, e21, e34, e89, dAdx, dDip, dDim, dAtr] = request.security(syminfo.tickerid, "D", gunluk(), lookahead = barmerge.lookahead_on)
+
+// ---- Haftalık seviyeler ----
+var int   mod  = 0
+var float al1  = na
+var float al2  = na
+var float sat1 = na
+var float sat2 = na
+var float stp  = na
+var float hAtr = na
+var array<bool> kul = array.new<bool>(8, false)
+
+yeni = timeframe.change("W")
+if yeni and not na(dAtr)
+    trend = dC > e21 and e21 > e34 and e34 > e89 and dAdx > 25 and dDip > dDim
+    sav   = dC < e21 and e21 < e34 and e34 < e89 and dAdx > 25 and dDim > dDip
+    mod  := trend ? 1 : sav ? -1 : 0
+    hAtr := dAtr
+    if mod == 1
+        al1  := e21
+        al2  := e34
+        sat1 := na
+        sat2 := na
+        stp  := e34 - dAtr
+    else if mod == -1
+        al1  := na
+        al2  := na
+        sat1 := e21
+        sat2 := e34
+        stp  := na
+    else
+        al1  := e21 - k1 * dAtr
+        al2  := e21 - k2 * dAtr
+        sat1 := e21 + k1 * dAtr
+        sat2 := e21 + k2 * dAtr
+        stp  := e21 - kStop * dAtr
+    array.fill(kul, false)
+
+// ---- Gölge işlemler ve karne ----
+// tip: 0 al dokunuş · 1 al teyitli · 2 sat dokunuş · 3 sat teyitli
+var array<float> pG = array.new<float>()
+var array<int>   pY = array.new<int>()
+var array<int>   pB = array.new<int>()
+var array<int>   pT = array.new<int>()
+var array<float> pA = array.new<float>()
+var array<int>   sN = array.new<int>(4, 0)
+var array<int>   sW = array.new<int>(4, 0)
+var array<int>   sL = array.new<int>(4, 0)
+var array<float> sR = array.new<float>(4, 0.0)
+
+// önce açık gölge işlemleri sonuçlandır (giriş barı hariç)
+if barstate.isconfirmed and array.size(pG) > 0
+    for i = array.size(pG) - 1 to 0
+        g = array.get(pG, i)
+        y = array.get(pY, i)
+        a = array.get(pA, i)
+        t = array.get(pT, i)
+        risk  = zararK * a
+        hedef = g + y * hedefK * a
+        zarar = g - y * risk
+        zOldu = y == 1 ? low <= zarar : high >= zarar
+        hOldu = y == 1 ? high >= hedef : low <= hedef
+        bitti = bar_index - array.get(pB, i) >= ufuk
+        if zOldu or hOldu or bitti
+            r = zOldu ? -1.0 : hOldu ? hedefK / zararK : (close - g) * y / risk
+            array.set(sN, t, array.get(sN, t) + 1)
+            if zOldu
+                array.set(sL, t, array.get(sL, t) + 1)
+            else if hOldu
+                array.set(sW, t, array.get(sW, t) + 1)
+            array.set(sR, t, array.get(sR, t) + r)
+            array.remove(pG, i)
+            array.remove(pY, i)
+            array.remove(pB, i)
+            array.remove(pT, i)
+            array.remove(pA, i)
+
+ekle(float g, int y, int t) =>
+    array.push(pG, g)
+    array.push(pY, y)
+    array.push(pB, bar_index)
+    array.push(pT, t)
+    array.push(pA, hAtr)
+
+// her seviye için haftada en fazla bir dokunuş + bir teyit sinyali
+kontrol(float l, int idx, bool alim) =>
+    bool d = false
+    bool t = false
+    if barstate.isconfirmed and not na(l) and not na(hAtr)
+        if alim
+            if not array.get(kul, idx) and low <= l
+                array.set(kul, idx, true)
+                ekle(math.min(open, l), 1, 0)
+                d := true
+            if not array.get(kul, idx + 1) and (low < l or close[1] < l) and close > l
+                array.set(kul, idx + 1, true)
+                ekle(close, 1, 1)
+                t := true
+        else
+            if not array.get(kul, idx) and high >= l
+                array.set(kul, idx, true)
+                ekle(math.max(open, l), -1, 2)
+                d := true
+            if not array.get(kul, idx + 1) and (high > l or close[1] > l) and close < l
+                array.set(kul, idx + 1, true)
+                ekle(close, -1, 3)
+                t := true
+    [d, t]
+
+[d1, t1] = kontrol(al1, 0, true)
+[d2, t2] = kontrol(al2, 2, true)
+[d3, t3] = kontrol(sat1, 4, false)
+[d4, t4] = kontrol(sat2, 6, false)
+
+// ---- Çizim ----
+yesil = #26a69a
+kirmizi = #ef5350
+plot(yeni ? na : al1,  "AL-1",  color.new(yesil, 0),   2, plot.style_linebr)
+plot(yeni ? na : al2,  "AL-2",  color.new(yesil, 45),  2, plot.style_linebr)
+plot(yeni ? na : sat1, "SAT-1", color.new(kirmizi, 0), 2, plot.style_linebr)
+plot(yeni ? na : sat2, "SAT-2", color.new(kirmizi, 45), 2, plot.style_linebr)
+plot(yeni ? na : stp,  "Stop",  color.new(color.orange, 0), 1, plot.style_linebr)
+
+plotshape(isaretT and (t1 or t2), "AL teyit", shape.triangleup, location.belowbar, color.new(yesil, 0), size = size.small, text = "AL")
+plotshape(isaretT and (t3 or t4), "SAT teyit", shape.triangledown, location.abovebar, color.new(kirmizi, 0), size = size.small, text = "SAT")
+plotshape(isaretD and (d1 or d2), "AL dokunuş", shape.circle, location.belowbar, color.new(yesil, 60), size = size.tiny)
+plotshape(isaretD and (d3 or d4), "SAT dokunuş", shape.circle, location.abovebar, color.new(kirmizi, 60), size = size.tiny)
+plotshape(barstate.isconfirmed and ta.crossunder(close, stp), "Stop kırıldı", shape.xcross, location.abovebar, color.orange, size = size.small)
+
+alertcondition(t1 or t2, "v2.5 AL teyit", "{{ticker}} v2.5 AL teyit, fiyat {{close}}")
+alertcondition(t3 or t4, "v2.5 SAT teyit", "{{ticker}} v2.5 SAT teyit, fiyat {{close}}")
+
+// ---- Son bar: seviye etiketleri ----
+var array<label> etk = array.new<label>()
+etiket(float l, string ad, color c) =>
+    if not na(l)
+        array.push(etk, label.new(bar_index + 2, l, ad + " " + str.tostring(l, format.mintick), style = label.style_label_left, color = color.new(c, 80), textcolor = c, size = size.small))
+
+if barstate.islast
+    for lb in etk
+        label.delete(lb)
+    array.clear(etk)
+    etiket(sat2, "SAT-2 · 1 porsiyon daha", kirmizi)
+    etiket(sat1, "SAT-1 · 1 porsiyon", kirmizi)
+    etiket(al1, "AL-1 · teyitte yarım", yesil)
+    etiket(al2, "AL-2 · teyitte yarım", yesil)
+    etiket(stp, "Stop", color.orange)
+
+// ---- Karne tablosu ----
+var table tb = table.new(position.top_right, 4, 6, bgcolor = color.new(color.black, 80), border_width = 1)
+if tabloG and barstate.islast
+    modAd = mod == 1 ? "Trend" : mod == -1 ? "Savunma" : "Bant"
+    table.cell(tb, 0, 0, "v2.5 gölge · " + modAd, text_color = color.white, text_size = size.small)
+    table.merge_cells(tb, 0, 0, 3, 0)
+    basliklar = array.from("Kural", "n", "İsabet", "Ort. R")
+    for c = 0 to 3
+        table.cell(tb, c, 1, array.get(basliklar, c), text_color = color.silver, text_size = size.small)
+    adlar = array.from("Al · dokunuş", "Al · teyitli", "Sat · dokunuş", "Sat · teyitli")
+    for t = 0 to 3
+        n  = array.get(sN, t)
+        w  = array.get(sW, t)
+        ort = n > 0 ? array.get(sR, t) / n : na
+        table.cell(tb, 0, t + 2, array.get(adlar, t), text_color = color.white, text_size = size.small)
+        table.cell(tb, 1, t + 2, str.tostring(n), text_color = color.white, text_size = size.small)
+        table.cell(tb, 2, t + 2, n > 0 ? str.tostring(100.0 * w / n, "#") + "%" : "—", text_color = color.white, text_size = size.small)
+        table.cell(tb, 3, t + 2, n > 0 ? str.tostring(ort, "#.##") : "—", text_color = na(ort) ? color.white : ort > 0 ? yesil : kirmizi, text_size = size.small)
