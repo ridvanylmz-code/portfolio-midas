@@ -15,10 +15,22 @@ def oku(f):
     d=pd.DataFrame(bars).rename(columns={'open':'o','high':'h','low':'l','close':'c','volume':'v','time':'t'})
     d['v']=pd.to_numeric(d.get('v',0),errors='coerce').fillna(0)
     return d.sort_values('t').drop_duplicates('t')
-def main(f,sym,tf,piy='abd'):
+KAPANIS={'abd':(16,15),'bist':(18,25)}   # seans kapanışı + 15 dk pay (yerel saat)
+def yarim_kirp(d,piy,tz,simdi=None):
+    """Seans açıkken (hafta içi, kapanıştan önce) bugünün barlarını çıkarır: analiz son tam kapanışla yapılır."""
+    simdi=simdi or pd.Timestamp.now(tz)
+    hh,mm=KAPANIS[piy]
+    if simdi.weekday()<5 and (simdi.hour,simdi.minute)<(hh,mm):
+        k=d.dt.dt.date<simdi.date()
+        if (~k).any(): return d[k],int((~k).sum())
+    return d,0
+def main(f,sym,tf,piy='abd',kes=True):
     P=os.environ.get('TA_DATA','data/'); os.makedirs(P,exist_ok=True)
     tz='America/New_York' if piy=='abd' else 'Europe/Istanbul'
     d=oku(f); d['dt']=pd.to_datetime(d.t,unit='s',utc=True).dt.tz_convert(tz)
+    n=0
+    if kes and kes!='0': d,n=yarim_kirp(d,piy,tz)
+    if n: print(sym,tf,f'yarım bar kırpıldı ({n} bar, bugün seans açık)')
     if piy=='abd' and tf in('1h','4h'):
         m=d.dt.dt.hour*60+d.dt.dt.minute; d=d[(m>=570)&(m<960)]
     d=d[['o','h','l','c','v','dt']].reset_index(drop=True)

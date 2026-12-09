@@ -23,12 +23,12 @@ Akış ve kural özeti (yöntem v2.4, kural dondurma 08.01.2027'ye kadar) aşağ
 
 | İş | Nasıl |
 |---|---|
-| Veri | TradingView MCP `get-ohlcv` (büyük sonuç dosyaya düşer) → `python3 teknik/haftalik.py veri` (klasörü bulamazsa `--klasor <tool-results klasörü>`). Seans açıkken bugünün yarım barını `teknik/is/data` içinden kırp |
-| Pozisyon | `python3 teknik/haftalik.py pozisyon --pazar <abd\|bist> --since <son analiz>` — gerçek işlemleri ve adetleri buradan al; "yapıldıysa / yapılmadıysa" yazma ihtiyacı kalmaz |
+| Veri | TradingView MCP `get-ohlcv` (büyük sonuç dosyaya düşer) → `python3 teknik/haftalik.py veri` (klasörü bulamazsa `--klasor <tool-results klasörü>`). Seans açıkken yarım barı betik kendisi kırpar |
+| Pozisyon | Analizden **önce** `python3 teknik/haftalik.py pozisyon --pazar <abd\|bist> --since <son analiz>` — tüm günlüklerden gerçek adetler (kesirli dahil); `analiz` emir adetlerini bundan ve panodaki porsiyon boylarından doldurur |
 | Repo | `git add teknik docs/teknik && git commit && git pull --rebase origin main && git push origin HEAD:main` (oturum dalı varsa ona da push; GitHub web yükleme gerekmez) |
 | Pine | MCP `update-pine-script` (`USER;1a93bd48668a4240a5176742bd31f615`, yalnız `VERI`/`ANALIZ` satırları değişir). Kota dolarsa Chrome eklentisi + pine-facade `save/next`. Grafik eski sürümde kalırsa: Claude göstergesini kaldır → layout kaydet → sayfayı yenile → Göstergeler › My scripts › "Claude Kesişim Bölgeleri" (iki grafiğe) → kaydet |
 | Alarmlar | Eski Claude alarmları: adı `(v2.x GG.AA)` ile biten ve ilgili hisselerle başlayanlar silinir; `teknik/is/alarmlar_<pazar>.json` ile kurulur (`resolution 120`, `auto_deactivate`, 30 gün; BIST `currency-id TRY`). Fiyatın zaten ötesindeki alarmı kurma. Hisse başına ≤5 alarm |
-| Proje + pano | claude.ai Projesine Claude Code'dan yazılamaz; **defterin yeri artık artifact panodur** (slug `5a31454e-0a09-4261-a2f4-20a40799b522`, yalnız sahibine açık, adetli tam defter burada durur). Kullanıcıdan elle yükleme beklenmez. Adımlar oturum kartında (`teknik/OTURUM.md` › Pano defteri) |
+| Proje + pano | claude.ai Projesine Claude Code'dan yazılamaz; **defterin yeri artık artifact panodur** (slug `5a31454e-0a09-4261-a2f4-20a40799b522`, yalnız sahibine açık, adetli tam defter burada durur). Kullanıcıdan elle yükleme beklenmez. `haftalik.py pano` ile 1 upload + 1 db_write (oturum kartı › Artifact pano) |
 
 ### Değişmez kurallar
 

@@ -9,10 +9,8 @@ Kopyalanma tarihi: 13.11.2026. Asıl kaynak Claude hesabındaki skill'lerdir.
 | `portfoy-guncelle/` | Günlük ABD güncellemesi: rejim/nakit bandı, sektör notları, pozisyon momentum kontrolü |
 | `bist-guncelle/` | BIST tam güncellemesi (Bist_Takip): rejim/nakit, başlıklı sektör notları, analiz, teknik plan ATR, pozisyon kontrolü |
 | `takip-listesi-tarama/` | market.json picks → 5 hisselik takip listesi, dilüsyon kontrolü, değiştirme kuralı |
-| `haftalik-teknik-analiz/` | Haftalık teknik analiz giriş noktası (yöntem v2.3) |
 
 ## Denetçiye notlar
 
-- `haftalik-teknik-analiz/references/` altındaki 3 dosya **v1 dönemine aittir, geçersizdir**; yalnız tarihçe için duruyor.
-- Haftalık analizin tam metni (bölüm 0–11) ve betikleri (`puan.py`, `eng.py`, `pine.py`, `v1t.py`) bu repoda **yok**; Claude Projesi dosyalarında (`claude/haftalik-teknik-analiz-yontemi.md`, `claude/kod/`). Denetim kapsamına girecekse ayrıca eklenmeli.
+- Haftalık teknik analiz skill'i (yöntem v2.3) 09.12.2026'da kaldırıldı. Güncel akış ve kural özeti (v2.4): `teknik/OTURUM.md`; betikler `teknik/haftalik.py` ve `teknik/kod/`. Hesaptaki `haftalik-teknik-analiz` skill'i de silinmeli (Claude → Ayarlar → Skills).
 - Kural dondurma: 13.11.2026 – 08.01.2027 arası haftalık yöntem kuralları değiştirilmez.

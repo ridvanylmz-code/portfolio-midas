@@ -16,7 +16,8 @@ Akış (ayrıntı: teknik/OTURUM.md):
   4) python3 teknik/haftalik.py yayinla --plan teknik/is/plan_<pazar>_<tarih>.json
        bolgeler.csv / cizgiler.csv / Pine kodu / pano JSON'ları / repo panosu (docs/teknik/data) / haftalık defter
        bölümü / alarm listesi üretir. Claude: git commit+push, update-pine-script, alarmlar, project_write (local_path).
-  Yardımcı: python3 teknik/haftalik.py pozisyon --pazar abd --since YYYY-MM-DD   (gh ile iş akışı günlükleri → adetler)
+  5) python3 teknik/haftalik.py pano --plan <plan>   → upload_asset listesi; sonra --yukleme/--surumler ile tek db_write ops
+  Yardımcı: python3 teknik/haftalik.py pozisyon --pazar abd --since YYYY-MM-DD   (tüm günlükler, kesirli adet → is/pozisyon_<pazar>.json; analizden önce)
             python3 teknik/haftalik.py alarm-sil --liste <list-alerts çıktısı> --pazar abd   (eski Claude alarm ID'leri)
 """
 import argparse, glob, json, os, pickle, re, shutil, subprocess, sys, datetime as dt
@@ -75,9 +76,13 @@ def cmd_veri(a):
             print('atlandı', os.path.basename(f), e); continue
         gor[(sym, iv)] = (f, 'bist' if ex.startswith('BIST') else 'abd')   # aynı sembolde en yeni dosya kalır
     import io, contextlib
+    kirpilan = []
     for (sym, iv), (f, pz) in sorted(gor.items()):
-        with contextlib.redirect_stdout(io.StringIO()):
-            V.main(f, sym, iv, pz)
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            V.main(f, sym, iv, pz, kes=not a.yarim_tut)
+        if 'yarım bar kırpıldı' in buf.getvalue(): kirpilan.append(f'{sym} {iv}')
+    if kirpilan: print('Seans açık → bugünün yarım barı çıkarıldı:', ', '.join(kirpilan), '(tutmak için --yarim-tut)\n')
     from lib import load
     syms = sorted({s for s, _ in gor})
     for s in syms:
@@ -211,6 +216,57 @@ def oneri(s, R, I, d):
                 gercek='', bilanco='', notlar='')
 
 
+def db_satirlar(f):
+    """db_get / db_list as_file çıktısı → [{id, data, version}] (satır başındaki uyarı atlanır)."""
+    out = []
+    for l in open(f):
+        i = l.find('{')
+        if i < 0: continue
+        try: j = json.loads(l[i:])
+        except Exception: continue
+        out.append(j if 'data' in j else dict(id=None, data=j, version=None))
+    return out
+
+
+def porsiyon_yukle(pazar, dosya):
+    """Porsiyon boyları: pano veritabanı data/porsiyon/<pazar> (db_get as_file) ya da düz JSON {hisse: adet}."""
+    if not dosya or not os.path.exists(dosya): return {}
+    try: j = json.load(open(dosya))
+    except Exception:
+        r = db_satirlar(dosya); j = r[0]['data'] if r else {}
+        if r and r[0].get('version'): open(os.path.join(IS, f'porsiyon_surum_{pazar}.txt'), 'w').write(str(r[0]['version']))
+    j = j.get('data', j)
+    return {k: float(v) for k, v in j.items() if k in PAZAR[pazar]['hisseler'] and v}
+
+
+def porsiyon_doldur(o, adet, p):
+    """Salınım emirlerine adet yazar. Tam yemek = 4 porsiyon (2 çekirdek + 2 ticaret); 4p üstü 'fazla' ilk dirençte satılır."""
+    if adet is None: return
+    if not p: p = max(1, int(adet // 4))
+    fazla = max(0.0, adet - 4 * p) if p else 0
+    artik = fazla if fazla < p / 2 else 0      # yarım porsiyondan küçük artık (kesirli adet dahil) ilk ticaret satışına eklenir
+    fazla -= artik
+    ticaret = min(2 * p, max(0.0, adet - fazla - artik - 2 * p)) + artik
+    cekirdek = adet - fazla - ticaret
+    satilmis = max(0.0, 2 * p - ticaret)
+    o['pozisyon'] = dict(adet=num(adet), porsiyon=num(p), fazla=num(fazla), ticaret=num(ticaret), cekirdek=num(cekirdek))
+    if not o.get('gercek'):
+        o['gercek'] = f"{num(adet)} adet · 1 porsiyon {num(p)}" + (f" · fazla {num(fazla)}" if fazla else '') + \
+                      (f" · ticaretten satılmış {num(satilmis)}" if satilmis else '')
+    sat = [e for e in o['emirler'] if e['tip'] == 'sat']
+    kalan = ticaret
+    if sat and fazla:
+        sat[0]['adet'] = num(fazla); sat[0]['emir'] = 'Fazla porsiyonu sat'; sat = sat[1:]
+    for i, e in enumerate(sat):
+        x = min(p + (artik if i == 0 else 0), kalan); kalan -= x
+        e['adet'] = num(x) if x > 0 else None
+        if x <= 0: e['emir'] += ' (ticaret porsiyonu kalmadı)'
+    for e in o['emirler']:
+        if e['tip'] == 'al' and satilmis > 0: e['adet'] = num(int(satilmis / 2) or satilmis)      # yarım; teyitle kalan yarım
+        elif e['tip'] == 'stop' and cekirdek > 0: e['adet'] = num(min(p, cekirdek))
+        elif e['tip'] == 'sigorta': e['adet'] = None                                              # satılanların yarısı: o gün belli olur
+
+
 def cmd_analiz(a):
     P = PAZAR[a.pazar]; os.makedirs(IS, exist_ok=True)
     shutil.copy(a.cfg, os.path.join(IS, P['cfg']))
@@ -231,16 +287,23 @@ def cmd_analiz(a):
                             hisseler={}, onceki_sonuclar={}, notlar='')
     print(rej)
     st = json.load(open(os.path.join(IS, 'struct.json'))) if P['struct'] else {}
+    pf = os.path.join(IS, f'pozisyon_{a.pazar}.json')
+    POZ = json.load(open(pf))['son'] if os.path.exists(pf) else {}
+    PORS = porsiyon_yukle(a.pazar, a.porsiyon or os.path.join(IS, f'porsiyon_{a.pazar}.json'))
+    if not POZ: print('UYARI: teknik/is/pozisyon_%s.json yok → adetler boş kalır (önce `pozisyon`)' % a.pazar)
+    if POZ and not PORS: print('UYARI: porsiyon boyu yok → adet/4 varsayıldı (pano data/porsiyon/%s okunmadı)' % a.pazar)
     for s in P['hisseler']:
         d = load(s); ref = str(d.index[-1].date()); I = IND[s]
         I['E'] = {str(k): v for k, v in I['E'].items()}
         o = oneri(s, RES[s], I, d); plan['hisseler'][s] = o
+        if s in POZ: porsiyon_doldur(o, float(POZ[s]), PORS.get(s))
         print(f"\n## {s} {tr(o['kapanis'])} · ATR {tr(o['atr'])} · {o['mod']} · RS {I['rs']} · son 3 gün {tr(o['A']['tetik'])} / {tr(o['B']['tetik'])}")
         for b in o['bolgeler']:
             print(f"  {b['guc']:7} {tr(b['alt'])}–{tr(b['ust'])} {b['rol']:7} {tr(b['puan'],1)}{' (düşürüldü)' if b['dusuruldu'] else ''} | {b['not_'][:110]}")
         if o['uzak']: print('  uzak:', ' · '.join(o['uzak']))
         print(f"  B: <{tr(o['B']['tetik'])} → {o['B']['h1']} / {o['B']['h2']}   A: >{tr(o['A']['tetik'])} → {o['A']['h1']} / {o['A']['h2']}")
-        print('  emir:', ' | '.join(f"{x['tip']} {x['metin']}" for x in o['emirler'] if x['fiyat']))
+        print('  emir:', ' | '.join(f"{x['tip']} {x['metin']}" + (f" ×{x['adet']}" if x.get('adet') else '') for x in o['emirler'] if x['fiyat']))
+        if o.get('pozisyon'): print('  pozisyon:', o['gercek'])
         if s in st:
             g = st[s]; print('  boşluk:', [(x[0][:1], x[2], x[3]) for x in g['gaps']][-3:], '· hacim:', g['vp'][:3])
     plan['ref'] = ref
@@ -338,8 +401,23 @@ def cmd_yayinla(a):
                                    bilanco=p['hisseler'][h].get('bilanco', ''))
     meta['hisseler'] = dict(sorted(meta['hisseler'].items()))
     json.dump(meta, open(mf, 'w'), ensure_ascii=False, indent=1); cikti.append('docs/teknik/data/salinim.json + meta.json')
+    # 4b) adetli salınım (yalnız artifact pano; repoya girmez): bu pazar adetli + diğer pazar önceki pano dosyasından ya da repodan
+    ps = os.path.join(IS, 'pano_salinim.json')
+    eski = [r for r in (json.load(open(ps)) if os.path.exists(ps) else rep) if r['hisse'] not in H]
+    if not any(r['hisse'] not in H for r in eski): eski = [r for r in rep if r['hisse'] not in H]
+    PS = eski + rows; PS.sort(key=lambda r: (r['hisse'] in BIST, r['hisse'], r['sira']))
+    json.dump(PS, open(ps, 'w'), ensure_ascii=False, indent=1); cikti.append('is/pano_salinim.json (adetli, pano)')
+    pors = {h: p['hisseler'][h]['pozisyon']['porsiyon'] for h in H if p['hisseler'][h].get('pozisyon')}
+    if pors: json.dump(pors, open(os.path.join(IS, f'porsiyon_{pz}.json'), 'w'), indent=1)
     # 5) alarm listesi
-    AL = [dict(x, sembol=sym(h), ad=x['ad'] + f" ({p['surum']} {T[8:10]}.{T[5:7]})") for h in H for x in p['hisseler'][h]['alarmlar']]
+    AL, gecti = [], []
+    for h in H:
+        o = p['hisseler'][h]; f0 = o.get('canli') or o['kapanis']      # plan'a 'canli' yazılırsa canlı fiyata göre elenir
+        for x in o['alarmlar']:
+            if (x['yon'] == 'cross_up' and x['fiyat'] <= f0) or (x['yon'] == 'cross_down' and x['fiyat'] >= f0):
+                gecti.append(f"{h} {tr(x['fiyat'])}"); continue         # fiyat zaten ötesinde: kurulmaz
+            AL.append(dict(x, sembol=sym(h), ad=x['ad'] + f" ({p['surum']} {T[8:10]}.{T[5:7]})"))
+    if gecti: print('Fiyatın zaten ötesinde, alarm kurulmaz:', ', '.join(gecti))
     json.dump(AL, open(os.path.join(IS, f'alarmlar_{pz}.json'), 'w'), ensure_ascii=False, indent=1); cikti.append(f'is/alarmlar_{pz}.json ({len(AL)} alarm)')
     af = os.path.join(VERI, 'alarmlar.json'); ALL = [x for x in (json.load(open(af)) if os.path.exists(af) else []) if x['sembol'].split(':')[1] not in H] + AL
     json.dump(ALL, open(af, 'w'), ensure_ascii=False, indent=1)
@@ -414,26 +492,126 @@ def izleme(meta, ALL):
     open(os.path.join(IS, 'izleme_listesi.md'), 'w').write('\n'.join(md) + '\n')
 
 
-def cmd_pozisyon(a):
-    """Repo iş akışı günlüklerinden (update-position*.yml) son işlemler ve güncel adetler. gh erişimi gerekir."""
-    wf = 'update-position.yml' if a.pazar == 'abd' else 'update-position-bist.yml'
-    r = subprocess.run(['gh', 'run', 'list', '-R', 'ridvanylmz-code/portfolio-midas', '--workflow', wf, '-L', str(a.limit),
-                        '--json', 'databaseId,createdAt,conclusion'], capture_output=True, text=True)
+SAYI = r'([\d.,]+)'
+
+
+def sayi(x):
+    """'1,234.5' / '104.11' / '31' → float (update_position.py İngilizce biçim basar: binlik ',' ondalık '.')."""
+    return float(x.replace(',', ''))
+
+
+def num(x):
+    x = round(float(x), 6); return int(x) if x.is_integer() else x
+
+
+def pozisyon_oku(pazar, limit=300):
+    """update-position*.yml günlüklerinin tamamından (önbellekli) işlemler + her hissenin son adedi + son nakit."""
+    wf = 'update-position.yml' if pazar == 'abd' else 'update-position-bist.yml'
+    R = 'ridvanylmz-code/portfolio-midas'
+    r = subprocess.run(['gh', 'run', 'list', '-R', R, '--workflow', wf, '-L', str(limit), '--json', 'databaseId,createdAt,conclusion'],
+                       capture_output=True, text=True)
     if r.returncode: sys.exit('gh erişimi yok: ' + r.stderr.strip()[:200])
-    son, islem = {}, []
+    onb = os.path.join(IS, 'loglar'); os.makedirs(onb, exist_ok=True)
+    son, islem, nakit = {}, [], None
     for run in sorted(json.loads(r.stdout), key=lambda x: x['createdAt']):
-        if run['createdAt'][:10] < a.since or run['conclusion'] != 'success': continue
-        log = subprocess.run(['gh', 'run', 'view', str(run['databaseId']), '-R', 'ridvanylmz-code/portfolio-midas', '--log'], capture_output=True, text=True).stdout
+        if run['conclusion'] != 'success': continue
+        f = os.path.join(onb, f"{run['databaseId']}.txt")
+        if os.path.exists(f): log = open(f).read()
+        else:
+            log = subprocess.run(['gh', 'run', 'view', str(run['databaseId']), '-R', R, '--log'], capture_output=True, text=True).stdout
+            if log: open(f, 'w').write(log)
+        gor, hisse = set(), None
         for l in log.splitlines():
-            m = re.search(r'(ALIŞ|SATIŞ) (\w+): (\d+) adet @ [\$₺]?([\d.,]+)', l)
-            if m: islem.append((run['createdAt'][:16], m.group(1), m.group(2), int(m.group(3)), m.group(4)))
-            m = re.search(r'Yeni pozisyon: (\d+) adet, ort\. maliyet [\$₺]?([\d.,]+)|Kalan: (\d+) adet \(maliyet [\$₺]?([\d.,]+)', l)
-            if m and islem: son[islem[-1][2]] = (int(m.group(1) or m.group(3)), m.group(2) or m.group(4))
-            m = re.search(r'Nakit: [\$₺]?([\d.,]+)', l)
-            if m: son['_nakit'] = m.group(1)
-    for x in islem: print(*x)
-    print('\nSon durum:', json.dumps(son, ensure_ascii=False))
-    json.dump(dict(islemler=islem, son=son), open(os.path.join(IS, f'pozisyon_{a.pazar}.json'), 'w'), ensure_ascii=False, indent=1)
+            l = re.sub(r'^.*?\d{4}-\d\d-\d\dT[\d:.]+Z\s?', '', l)   # iş/adım/zaman öneki
+            if l in gor: continue          # aynı mesaj birden çok adımda basılır
+            gor.add(l)
+            m = re.search(r'(ALIŞ|SATIŞ) ([A-Z0-9.]+): ' + SAYI + r' adet @ [\$₺]?' + SAYI, l)
+            if m:
+                hisse = m.group(2)
+                islem.append(dict(zaman=run['createdAt'][:16], islem=m.group(1), hisse=hisse, adet=num(sayi(m.group(3))), fiyat=sayi(m.group(4))))
+            if hisse:
+                m = re.search(r'Yeni pozisyon: ' + SAYI + r' adet|Kalan: ' + SAYI + ' adet', l)
+                if m: son[hisse] = num(sayi(m.group(1) or m.group(2)))
+                if 'Pozisyon kapandı' in l: son[hisse] = 0
+            m = re.search(r'Nakit: [\$₺]?' + SAYI, l)
+            if m: nakit = sayi(m.group(1))
+    return islem, son, nakit
+
+
+def cmd_pozisyon(a):
+    """Tüm iş akışı günlüklerinden güncel adetler (kesirli dahil); --since sonrası işlemler listelenir. gh erişimi gerekir."""
+    islem, son, nakit = pozisyon_oku(a.pazar, a.limit)
+    H = PAZAR[a.pazar]['hisseler']
+    print(f'İşlemler ({a.since} sonrası):')
+    for x in islem:
+        if x['zaman'][:10] >= a.since: print(f"  {x['zaman']} {x['islem']:5} {x['hisse']:6} {x['adet']} @ {x['fiyat']}")
+    print('\nSon adetler:', ', '.join(f'{h} {son.get(h, "?")}' for h in H))
+    diger = {h: v for h, v in son.items() if h not in H and v}
+    if diger: print('Listede olmayan pozisyonlar:', diger)
+    eksik = [h for h in H if h not in son]
+    if eksik: print('Günlüklerde bulunamadı (elle doğrula):', eksik)
+    print('Nakit:', nakit)
+    json.dump(dict(islemler=islem, son=son, nakit=nakit, tarih=str(dt.date.today())),
+              open(os.path.join(IS, f'pozisyon_{a.pazar}.json'), 'w'), ensure_ascii=False, indent=1)
+    print(f'→ teknik/is/pozisyon_{a.pazar}.json (analiz bu dosyadan adetleri doldurur)')
+
+
+PANO = '5a31454e-0a09-4261-a2f4-20a40799b522'
+
+
+def pano_dosyalar(T, pz):
+    """(yol, asset adı, dataset) — pano panosuna giden dosyalar."""
+    return [(os.path.join(IS, 'pano_salinim.json'), 'pano_salinim.json', 'salinim'),
+            (os.path.join(VERI, 'pano_seviyeler.json'), 'seviyeler.json', 'seviyeler'),
+            (os.path.join(VERI, 'pano_tahminler.json'), 'tahminler.json', 'tahminler'),
+            (os.path.join(VERI, 'pano_fiyat_yedek.json'), 'pano_fiyat_yedek.json', 'fiyat_yedek'),
+            (os.path.join(IS, 'izleme_listesi.md'), 'izleme_listesi.txt', 'izleme_listesi'),
+            (os.path.join(IS, f"defter_{pz}_{T.replace('-', '')}.md"), f'defter_{T}_{pz}.txt', f'defter-{T}-{pz}')]
+
+
+def cmd_pano(a):
+    """1. adım (yalnız --plan): upload_asset için dosya listesi. 2. adım (--yukleme + --surumler): tek db_write için ops."""
+    p = json.load(open(a.plan)); T, pz = p['tarih'], p['pazar']; F = pano_dosyalar(T, pz)
+    eksik = [y for y, *_ in F if not os.path.exists(y)]
+    if eksik: sys.exit('Eksik dosya (önce yayinla): ' + ', '.join(eksik))
+    if not a.yukleme:
+        up = [dict(path=y, name=n) for y, n, _ in F]
+        json.dump(up, open(os.path.join(IS, 'pano_yukle.json'), 'w'), ensure_ascii=False, indent=1)
+        print(f'1) upload_asset slug {PANO} files =\n' + json.dumps(up, ensure_ascii=False))
+        print(f'2) db_list slug {PANO} collection datasets as_file=true   (+ varsa db_get data/porsiyon/{pz} as_file)')
+        print(f'3) python3 teknik/haftalik.py pano --plan {a.plan} --yukleme <upload_asset sonucu (dosya ya da JSON)> --surumler <db_list dosyası> [--porsiyon-surum N]')
+        return
+    yk = open(a.yukleme).read() if os.path.exists(a.yukleme) else a.yukleme
+    yk = json.loads(yk[yk.find('{') if yk.lstrip()[:1] != '[' else yk.find('['):])
+    yk = yk.get('assets') or yk.get('files') or yk.get('results') or yk if isinstance(yk, dict) else yk
+    url = {x['name']: x['url'] for x in yk if x.get('url')}
+    ds = {r['id']: r for r in db_satirlar(a.surumler)} if a.surumler else {}
+    simdi = dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'); upd = dict(at=simdi, by='Claude')
+    ops = []
+    for y, n, d in F:
+        if n not in url: sys.exit(f'Yükleme sonucunda {n} yok')
+        if d.startswith('defter-'):
+            ops.append(dict(op='set', path=f'datasets/{d}', data=dict(
+                title=f"Defter {pz.upper()} {T[8:10]}.{T[5:7]}.{T[:4]}", fixed=True, updated=upd,
+                description='Haftalık/ara analiz defteri: karne, senaryo sonuçları, seviye tablosu ve adetli salınım emirleri.',
+                source=dict(kind='file', url=url[n], name=n, format='text')), **({'ifVersion': ds[d]['version']} if d in ds else {})))
+        else:
+            if d not in ds: sys.exit(f'datasets/{d} sürümü yok: --surumler db_list dosyası ver')
+            src = dict(ds[d]['data'].get('source') or {}); src.update(kind='file', url=url[n], name=n)
+            ops.append(dict(op='update', path=f'datasets/{d}', ifVersion=ds[d]['version'],
+                            data=dict(source=src, updated=upd if d in ('izleme_listesi',) else f"{T} ({pz.upper()} {'haftalık' if pz == 'abd' else 'ara güncelleme'})")))
+    ops.append(dict(op='set', path=f'data/defter_dizin/{T}_{pz}', data=dict(
+        tarih=T, pazar=pz.upper(), baslik='ABD haftalık' if pz == 'abd' else 'BIST ara güncelleme', dataset=f'defter-{T}-{pz}')))
+    pf = os.path.join(IS, f'porsiyon_{pz}.json')
+    if os.path.exists(pf):
+        o = dict(op='merge', path=f'data/porsiyon/{pz}', data=json.load(open(pf)))
+        sf = os.path.join(IS, f'porsiyon_surum_{pz}.txt')
+        v = a.porsiyon_surum or (int(open(sf).read()) if os.path.exists(sf) else None)
+        if v: o['ifVersion'] = v
+        ops.append(o)
+    out = os.path.join(IS, 'pano_ops.json'); json.dump(ops, open(out, 'w'), ensure_ascii=False, indent=1)
+    print(f'db_write slug {PANO} ops = (teknik/is/pano_ops.json, {len(ops)} işlem)\n' + json.dumps(ops, ensure_ascii=False))
+    print('Not: data/defter_dizin/<aynı tarih> zaten varsa ve ret gelirse o op\'a ifVersion ekle.')
 
 
 def cmd_alarm_sil(a):
@@ -446,11 +624,12 @@ def cmd_alarm_sil(a):
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sp = ap.add_subparsers(dest='k', required=True)
-    x = sp.add_parser('veri'); x.add_argument('--klasor')
+    x = sp.add_parser('veri'); x.add_argument('--klasor'); x.add_argument('--yarim-tut', action='store_true', help='seans açıkken bugünün yarım barını kırpma')
     x = sp.add_parser('puan'); x.add_argument('--pazar', required=True, choices=PAZAR); x.add_argument('--analiz'); x.add_argument('--n', type=int, default=500); x.add_argument('--yalniz-son', action='store_true')
-    x = sp.add_parser('analiz'); x.add_argument('--pazar', required=True, choices=PAZAR); x.add_argument('--cfg', required=True); x.add_argument('--tarih', required=True)
+    x = sp.add_parser('analiz'); x.add_argument('--pazar', required=True, choices=PAZAR); x.add_argument('--cfg', required=True); x.add_argument('--tarih', required=True); x.add_argument('--porsiyon', help='db_get data/porsiyon/<pazar> as_file çıktısı ya da {hisse: adet} JSON')
     x = sp.add_parser('yayinla'); x.add_argument('--plan', required=True)
-    x = sp.add_parser('pozisyon'); x.add_argument('--pazar', required=True, choices=PAZAR); x.add_argument('--since', required=True); x.add_argument('--limit', type=int, default=40)
+    x = sp.add_parser('pozisyon'); x.add_argument('--pazar', required=True, choices=PAZAR); x.add_argument('--since', default='0000'); x.add_argument('--limit', type=int, default=300)
+    x = sp.add_parser('pano'); x.add_argument('--plan', required=True); x.add_argument('--yukleme'); x.add_argument('--surumler'); x.add_argument('--porsiyon-surum', type=int)
     x = sp.add_parser('alarm-sil'); x.add_argument('--liste', required=True); x.add_argument('--pazar', required=True, choices=PAZAR)
     a = ap.parse_args()
-    {'veri': cmd_veri, 'puan': cmd_puan, 'analiz': cmd_analiz, 'yayinla': cmd_yayinla, 'pozisyon': cmd_pozisyon, 'alarm-sil': cmd_alarm_sil}[a.k](a)
+    {'veri': cmd_veri, 'puan': cmd_puan, 'analiz': cmd_analiz, 'yayinla': cmd_yayinla, 'pozisyon': cmd_pozisyon, 'pano': cmd_pano, 'alarm-sil': cmd_alarm_sil}[a.k](a)
