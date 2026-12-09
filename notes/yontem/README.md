@@ -12,5 +12,5 @@ Kopyalanma tarihi: 13.11.2026. Asıl kaynak Claude hesabındaki skill'lerdir.
 
 ## Denetçiye notlar
 
-- Haftalık teknik analiz skill'i (yöntem v2.3) 09.12.2026'da kaldırıldı. Güncel akış ve kural özeti (v2.4): `teknik/OTURUM.md`; betikler `teknik/haftalik.py` ve `teknik/kod/`. Hesaptaki `haftalik-teknik-analiz` skill'i de silinmeli (Claude → Ayarlar → Skills).
+- Haftalık teknik analiz skill'i (yöntem v2.3) 09.12.2026'da kaldırıldı. Güncel akış ve kural özeti (v2.4): `teknik/OTURUM.md`; betikler `teknik/haftalik.py` ve `teknik/kod/`. Hesaptaki skill de 09.12.2026'da silindi.
 - Kural dondurma: 13.11.2026 – 08.01.2027 arası haftalık yöntem kuralları değiştirilmez.
