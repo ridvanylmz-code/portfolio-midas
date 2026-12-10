@@ -64,16 +64,27 @@ Ayarlardaki **Maliyet + kayma** değerini, gerçek işlemlerdeki ortalama kayman
 - İsabet ~%35: çok sayıda küçük zarar, az sayıda büyük kazanç. Kaybeden seriler normaldir; sinyal atlanırsa büyük kazanç kaçabilir.
 - Test: işlem başına net +%0,75 (tek yön %0,10 maliyetle), 10 hissenin 9–10'unda şansın üstünde.
 
-## Gece taşıma (gün içi, yılda ~250 işlem)
+## Gece taşıma (gün içi, yılda ~110 işlem)
 
 | İşaret | Ne yapılır |
 |---|---|
-| **G-AL** (mavi, seansın son barı) | Kapanışa yakın al (kapanış seansı / son dakikalar) |
-| **G-SAT** (turuncu, seansın ilk barı) | Açılışta sat (açılış seansı) |
+| **G-AL** (mavi, seansın son barı) | Gün yükselişteyse (fiyat ≥ seansın açılışı) kapanışa yakın al: son saat ya da kapanış seansı |
+| **gri ×** (seansın son barı) | Gün düşüşte: **taşıma yok**, nakitte kal |
+| **G-SAT** (turuncu, seansın ilk barı) | Ertesi sabah açılışta **koşulsuz sat** (kârda da zararda da) |
 
-- Bu 10 hissede fiyat gece yükseliyor, gün içinde düşüyor (10/10 hisse).
-- **Kazanç tamamen maliyete bağlı:** başabaş tek yön ~%0,1–0,2. Karne ayarındaki maliyeti kendi gerçek komisyon + spread'ine göre gir. Karne eksiye dönüyorsa sistem senin maliyetinde çalışmıyor demektir.
-- Maliyetsiz kısa yol: alımları kapanışa yakın, satışları açılışa yakın yap.
+**Kurallar (10 hisse testi, maliyet tek yön %0,10):**
+- **Satış açılışta, koşulsuz.** Stop yok; stop açılışın kendisi. 1 saat geç satmak kazancı neredeyse sıfırlıyor (test +%0,12 → −%0,03/işlem).
+- **Alış yalnız yükselen günde.** Düşen günde taşınan geceler başabaş civarında. Filtreyle: yıllık medyan eğitim +%23 / test +%8, Sharpe 1,13 / 0,54. Filtresiz: +%15 / −%4. Ayarlardaki "Gece: yalnız yükselen günde al" seçeneğinden kapatılabilir.
+- **Denenip reddedilenler:**
+  - "Açılış farkı 0,25/0,5/1 ATR değilse satma": test −%45…−%51/yıl.
+  - "Açılış zarardaysa tut, stop alış − 0,5…2 ATR": hepsi standarttan kötü.
+  - İz süren stopla tutmak: kötü.
+  - Sebep: bu hisselerde kazanç gece, kayıp gün içinde (10 hisseden 9'unda). Açılıştan sonra tutmak kaybettiren saatleri satın almak demek.
+- **Cuma taşımaları** (hafta sonu) en verimli geceler.
+- **Gece boşluğu riski:**
+  - Yalnız ticaret porsiyonuyla yapılır, çekirdekle asla.
+  - Bilançodan önceki gece taşınmaz.
+  - Kazanç maliyete çok duyarlı: başabaş tek yön ~%0,1–0,2. Karnedeki maliyeti kendi komisyon + spread'ine göre gir. Karne eksiye dönüyorsa sistem senin maliyetinde çalışmıyor demektir.
 
 ## Karne (sağ üst)
 
@@ -81,4 +92,4 @@ Durum (pozisyonda / nakit), işlem/yıl, isabet, işlem başına ortalama net ge
 
 ## Alarmlar
 
-Göstergenin alarm koşulları: "Donchian AL", "Donchian SAT", "Gece AL hatırlatma", "Gece SAT hatırlatma". Hisse başına en fazla 5 alarm kuralına dikkat.
+Göstergenin alarm koşulları: "Donchian AL", "Donchian SAT", "Gece AL hatırlatma" (yalnız gün yükselişteyse çalar), "Gece SAT hatırlatma". Hisse başına en fazla 5 alarm kuralına dikkat.

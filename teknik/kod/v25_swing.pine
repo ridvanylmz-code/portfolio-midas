@@ -6,11 +6,14 @@ indicator("Claude v2.5 Swing", "v2.5 Swing", overlay = true, max_labels_count = 
 //    1s kapanış son 10 barın dibinin altına inerse → sonraki bar açılışında SAT. (yılda ~27 işlem/hisse, isabet ~%35)
 // 2) GECE TAŞIMA: seansın son barında (kapanışa yakın) AL → ertesi seansın ilk barında (açılış) SAT.
 //    Gün içi nakitte kalınır. Kazanç tamamen maliyete bağlı: başabaş tek yön ~%0,1–0,2.
+//    Filtre (varsayılan açık): yalnız gün YÜKSELİŞTEYSE al (son bar kapanışı ≥ seansın açılışı); düşen günde taşınmaz.
+//    Satış KOŞULSUZ açılışta (kârda da zararda da) — stopun kendisi açılıştır; 1 saat beklemek kenarı yok ediyor.
 // Karne grafikteki tüm geçmişte, ayarlardaki maliyetle hesaplanır. Yalnız bilgi; haftalık plan bağlayıcıdır.
 
 grpS = "Sistemler"
 donG    = input.bool(true, "Donchian 20/10", group = grpS)
 geceG   = input.bool(true, "Gece taşıma", group = grpS)
+geceF   = input.bool(true, "Gece: yalnız yükselen günde al", group = grpS, tooltip = "Son bar kapanışı ≥ seansın açılışı ise taşı. Test: işlem yarıya iner, net/işlem ~2 kat.")
 nGir    = input.int(20, "Donchian giriş (bar)", minval = 2, group = grpS)
 nCik    = input.int(10, "Donchian çıkış (bar)", minval = 2, group = grpS)
 maliyet = input.float(0.10, "Maliyet + kayma, tek yön (%)", step = 0.05, group = grpS)
@@ -61,8 +64,14 @@ var int   gN  = 0
 var int   gW  = 0
 var float gTop = 0.0
 var float gEq  = 1.0
-bool gAl  = false
-bool gSat = false
+var float seansAc = na
+var int   gAtla = 0
+bool gAl   = false
+bool gSat  = false
+bool gYok  = false
+if session.isfirstbar_regular
+    seansAc := open
+gUygun = not geceF or (not na(seansAc) and close >= seansAc)
 if barstate.isconfirmed
     if session.isfirstbar_regular and not na(gGf)
         r = open / gGf - 1 - 2 * M
@@ -73,8 +82,12 @@ if barstate.isconfirmed
         gGf := na
         gSat := true
     if session.islastbar_regular
-        gGf := close
-        gAl := true
+        if gUygun
+            gGf := close
+            gAl := true
+        else
+            gAtla += 1
+            gYok := true
 
 // ---- al-tut ve süre ----
 var float c0 = na
@@ -93,16 +106,17 @@ plot(donG and goster ? alt : na, "Donchian alt (kapanış altı → SAT)", color
 plotshape(donG and goster and dAl, "Donchian AL", shape.triangleup, location.belowbar, color.new(yesil, 0), size = size.small, text = "D-AL")
 plotshape(donG and goster and dSat, "Donchian SAT", shape.triangledown, location.abovebar, color.new(kirmizi, 0), size = size.small, text = "D-SAT")
 plotshape(geceG and goster and gAl, "Gece AL (kapanış)", shape.circle, location.belowbar, color.new(color.blue, 0), size = size.tiny, text = "G-AL")
+plotshape(geceG and goster and gYok, "Gece taşıma yok (düşen gün)", shape.xcross, location.belowbar, color.new(color.gray, 0), size = size.tiny)
 plotshape(geceG and goster and gSat, "Gece SAT (açılış)", shape.circle, location.abovebar, color.new(color.orange, 0), size = size.tiny, text = "G-SAT")
 bgcolor(donG and goster and dIc ? color.new(yesil, 92) : na, title = "Donchian pozisyonda")
 
 alertcondition(dAl, "Donchian AL", "{{ticker}} Donchian: 1s kapanış 20 bar tepesini aştı → sonraki açılışta AL ({{close}})")
 alertcondition(dSat, "Donchian SAT", "{{ticker}} Donchian: 1s kapanış 10 bar dibinin altında → sonraki açılışta SAT ({{close}})")
-alertcondition(session.islastbar_regular and barstate.isrealtime, "Gece AL hatırlatma", "{{ticker}} seansın son saati: kapanışa yakın AL (gece taşıma)")
-alertcondition(session.isfirstbar_regular and barstate.isrealtime, "Gece SAT hatırlatma", "{{ticker}} seans açıldı: açılışta SAT (gece taşıma)")
+alertcondition(session.islastbar_regular and barstate.isrealtime and gUygun, "Gece AL hatırlatma", "{{ticker}} son saat, gün yükselişte: kapanışa yakın AL (gece taşıma; kapanışta hâlâ açılış üstündeyse)")
+alertcondition(session.isfirstbar_regular and barstate.isrealtime, "Gece SAT hatırlatma", "{{ticker}} seans açıldı: açılışta koşulsuz SAT (gece taşıma)")
 
 // ---- karne ----
-var table tb = table.new(position.top_right, 3, 7, bgcolor = color.new(color.black, 80), border_width = 1)
+var table tb = table.new(position.top_right, 3, 8, bgcolor = color.new(color.black, 80), border_width = 1)
 hucre(int c, int r, string s, color col) => table.cell(tb, c, r, s, text_color = col, text_size = size.small)
 if tabloG and barstate.islast
     hucre(0, 0, "v2.5 swing (gölge)", color.white)
@@ -126,6 +140,9 @@ if tabloG and barstate.islast
     hucre(0, 6, "Al-tut (aynı dönem)", color.silver)
     hucre(1, 6, str.tostring(100 * (close / c0 - 1), "#") + "%", color.white)
     table.merge_cells(tb, 1, 6, 2, 6)
+    hucre(0, 7, "Gece filtresi", color.silver)
+    hucre(1, 7, geceF ? "açık · atlanan gün " + str.tostring(gAtla) : "kapalı (her gün)", color.white)
+    table.merge_cells(tb, 1, 7, 2, 7)
 
 // ---- veri penceresi (MCP ile okunur) ----
 plot(dN, "d_n", display = display.data_window)
