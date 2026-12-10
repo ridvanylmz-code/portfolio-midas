@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10T04:58:13+00:00",
+  "updated": "2026-12-10T10:39:51+00:00",
   "source_note": "TV = tradingview-ta (gayriresmi), TD = Twelve Data günlük mumlardan hesaplandı",
   "log": [
     "Liste 41 sembol; ilk 40 alındı",
@@ -11,15 +11,15 @@
     "TD  RKLB: RSI 53.2 SMA50 57.87 (250 bar)",
     "TD  SGML: RSI 38.6 SMA50 6.48 (250 bar)",
     "TD  SN: RSI 61.3 SMA50 213.25 (250 bar)",
-    "TD  TENB: HATA RuntimeError: You have run out of API credits for the current minute. 9 API credits were used, with the current limit being 8. Wait fo",
+    "TD  TENB: RSI 64.5 SMA50 44.32 (250 bar)",
     "TD  TSLA: RSI 38.3 SMA50 382.27 (250 bar)",
     "TD  UAMY: RSI 42.2 SMA50 2.96 (250 bar)",
     "TD  WYFI: RSI 46.6 SMA50 10.99 (250 bar)",
     "TD  TEAM: RSI 32.8 SMA50 176.38 (250 bar)",
     "TD  MPC: RSI 40.7 SMA50 414.29 (250 bar)",
     "TD  ELF: RSI 59.8 SMA50 112.81 (250 bar)",
-    "TD  ILMN: HATA RuntimeError: You have run out of API credits for the current minute. 9 API credits were used, with the current limit being 8. Wait fo",
-    "TD  AVTR: HATA RuntimeError: You have run out of API credits for the current minute. 10 API credits were used, with the current limit being 8. Wait f",
+    "TD  ILMN: RSI 46.3 SMA50 239.21 (250 bar)",
+    "TD  AVTR: RSI 33.2 SMA50 15.6 (250 bar)",
     "TD  GRAL: RSI 46.9 SMA50 125.14 (250 bar)",
     "TD  ZS: RSI 61.2 SMA50 227.25 (250 bar)",
     "TD  CVI: RSI 21.9 SMA50 46.43 (250 bar)",
@@ -44,7 +44,7 @@
     "TD  MRVL: RSI 46.6 SMA50 196.05 (250 bar)",
     "TD  AMD: RSI 44.8 SMA50 519.68 (250 bar)",
     "TD  NVDA: RSI 33.7 SMA50 188.96 (250 bar)",
-    "Özet: 40 hisse, TV başarılı 40, TD başarılı 37"
+    "Özet: 40 hisse, TV başarılı 40, TD başarılı 40"
   ],
   "tickers": {
     "CRWV": {
@@ -372,8 +372,7 @@
         "support20": 37.94,
         "resistance20": 58.43,
         "vol_ratio": 0.91,
-        "bars": 250,
-        "stale": true
+        "bars": 250
       }
     },
     "TSLA": {
@@ -660,8 +659,7 @@
         "support20": 191.25,
         "resistance20": 227.71,
         "vol_ratio": 0.54,
-        "bars": 250,
-        "stale": true
+        "bars": 250
       }
     },
     "AVTR": {
@@ -701,9 +699,8 @@
         "atr14": 0.58,
         "support20": 13.67,
         "resistance20": 15.99,
-        "vol_ratio": 1.58,
-        "bars": 250,
-        "stale": true
+        "vol_ratio": 1.67,
+        "bars": 250
       }
     },
     "GRAL": {
