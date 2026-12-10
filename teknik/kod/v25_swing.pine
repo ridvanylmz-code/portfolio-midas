@@ -1,0 +1,138 @@
+//@version=6
+indicator("Claude v2.5 Swing", "v2.5 Swing", overlay = true, max_labels_count = 100)
+
+// v2.5 gölge — iki kısa vadeli sistem (1 SAATLİK grafikte kullan). Test: teknik/kod/v25_swing*.py
+// 1) DONCHIAN 20/10: 1s kapanış son 20 barın tepesini aşarsa → sonraki bar açılışında AL;
+//    1s kapanış son 10 barın dibinin altına inerse → sonraki bar açılışında SAT. (yılda ~27 işlem/hisse, isabet ~%35)
+// 2) GECE TAŞIMA: seansın son barında (kapanışa yakın) AL → ertesi seansın ilk barında (açılış) SAT.
+//    Gün içi nakitte kalınır. Kazanç tamamen maliyete bağlı: başabaş tek yön ~%0,1–0,2.
+// Karne grafikteki tüm geçmişte, ayarlardaki maliyetle hesaplanır. Yalnız bilgi; haftalık plan bağlayıcıdır.
+
+grpS = "Sistemler"
+donG    = input.bool(true, "Donchian 20/10", group = grpS)
+geceG   = input.bool(true, "Gece taşıma", group = grpS)
+nGir    = input.int(20, "Donchian giriş (bar)", minval = 2, group = grpS)
+nCik    = input.int(10, "Donchian çıkış (bar)", minval = 2, group = grpS)
+maliyet = input.float(0.10, "Maliyet + kayma, tek yön (%)", step = 0.05, group = grpS)
+grpG = "Görünüm"
+gunG    = input.int(10, "Son kaç gün çizilsin (0 = tümü)", minval = 0, group = grpG, tooltip = "Yalnız görüntü; karne tüm geçmişi sayar.")
+tabloG  = input.bool(true, "Karne tablosu", group = grpG)
+
+M = maliyet / 100
+ust = ta.highest(high, nGir)[1]
+alt = ta.lowest(low, nCik)[1]
+
+// ---- Donchian simülasyonu ----
+var bool  dIc   = false
+var bool  dGirB = false
+var bool  dCikB = false
+var float dGf   = na
+var int   dN    = 0
+var int   dW    = 0
+var float dTop  = 0.0
+var float dEq   = 1.0
+bool dAl  = false
+bool dSat = false
+if barstate.isconfirmed
+    // bekleyen emirler bu barın açılışında
+    if dGirB
+        dIc := true
+        dGf := open
+        dGirB := false
+    else if dCikB
+        r = open / dGf - 1 - 2 * M
+        dN += 1
+        dW += r > 0 ? 1 : 0
+        dTop += r
+        dEq *= 1 + r
+        dIc := false
+        dCikB := false
+    // kapanışta sinyal
+    if not dIc and not na(ust) and close > ust
+        dGirB := true
+        dAl := true
+    else if dIc and not na(alt) and close < alt
+        dCikB := true
+        dSat := true
+
+// ---- Gece taşıma simülasyonu ----
+var float gGf = na
+var int   gN  = 0
+var int   gW  = 0
+var float gTop = 0.0
+var float gEq  = 1.0
+bool gAl  = false
+bool gSat = false
+if barstate.isconfirmed
+    if session.isfirstbar_regular and not na(gGf)
+        r = open / gGf - 1 - 2 * M
+        gN += 1
+        gW += r > 0 ? 1 : 0
+        gTop += r
+        gEq *= 1 + r
+        gGf := na
+        gSat := true
+    if session.islastbar_regular
+        gGf := close
+        gAl := true
+
+// ---- al-tut ve süre ----
+var float c0 = na
+var int   t0 = na
+if na(c0)
+    c0 := close
+    t0 := time
+yil = (time - t0) / 86400000.0 / 365
+
+// ---- çizim ----
+goster = gunG == 0 or time >= timenow - gunG * 86400000
+yesil = #26a69a
+kirmizi = #ef5350
+plot(donG and goster ? ust : na, "Donchian üst (kapanış üstü → AL)", color.new(yesil, 30), 1, plot.style_stepline)
+plot(donG and goster ? alt : na, "Donchian alt (kapanış altı → SAT)", color.new(kirmizi, 30), 1, plot.style_stepline)
+plotshape(donG and goster and dAl, "Donchian AL", shape.triangleup, location.belowbar, color.new(yesil, 0), size = size.small, text = "D-AL")
+plotshape(donG and goster and dSat, "Donchian SAT", shape.triangledown, location.abovebar, color.new(kirmizi, 0), size = size.small, text = "D-SAT")
+plotshape(geceG and goster and gAl, "Gece AL (kapanış)", shape.circle, location.belowbar, color.new(color.blue, 0), size = size.tiny, text = "G-AL")
+plotshape(geceG and goster and gSat, "Gece SAT (açılış)", shape.circle, location.abovebar, color.new(color.orange, 0), size = size.tiny, text = "G-SAT")
+bgcolor(donG and goster and dIc ? color.new(yesil, 92) : na, title = "Donchian pozisyonda")
+
+alertcondition(dAl, "Donchian AL", "{{ticker}} Donchian: 1s kapanış 20 bar tepesini aştı → sonraki açılışta AL ({{close}})")
+alertcondition(dSat, "Donchian SAT", "{{ticker}} Donchian: 1s kapanış 10 bar dibinin altında → sonraki açılışta SAT ({{close}})")
+alertcondition(session.islastbar_regular and barstate.isrealtime, "Gece AL hatırlatma", "{{ticker}} seansın son saati: kapanışa yakın AL (gece taşıma)")
+alertcondition(session.isfirstbar_regular and barstate.isrealtime, "Gece SAT hatırlatma", "{{ticker}} seans açıldı: açılışta SAT (gece taşıma)")
+
+// ---- karne ----
+var table tb = table.new(position.top_right, 3, 7, bgcolor = color.new(color.black, 80), border_width = 1)
+hucre(int c, int r, string s, color col) => table.cell(tb, c, r, s, text_color = col, text_size = size.small)
+if tabloG and barstate.islast
+    hucre(0, 0, "v2.5 swing (gölge)", color.white)
+    hucre(1, 0, "Donchian", color.silver)
+    hucre(2, 0, "Gece", color.silver)
+    hucre(0, 1, "Durum", color.silver)
+    hucre(1, 1, dIc ? "POZİSYONDA" : "nakit", dIc ? yesil : color.white)
+    hucre(2, 1, na(gGf) ? "nakit" : "POZİSYONDA", na(gGf) ? color.white : yesil)
+    hucre(0, 2, "İşlem / yıl", color.silver)
+    hucre(1, 2, str.tostring(yil > 0 ? dN / yil : na, "#"), color.white)
+    hucre(2, 2, str.tostring(yil > 0 ? gN / yil : na, "#"), color.white)
+    hucre(0, 3, "İsabet", color.silver)
+    hucre(1, 3, dN > 0 ? str.tostring(100.0 * dW / dN, "#") + "%" : "—", color.white)
+    hucre(2, 3, gN > 0 ? str.tostring(100.0 * gW / gN, "#") + "%" : "—", color.white)
+    hucre(0, 4, "Ort. işlem (net)", color.silver)
+    hucre(1, 4, dN > 0 ? str.tostring(100 * dTop / dN, "#.##") + "%" : "—", dTop > 0 ? yesil : kirmizi)
+    hucre(2, 4, gN > 0 ? str.tostring(100 * gTop / gN, "#.###") + "%" : "—", gTop > 0 ? yesil : kirmizi)
+    hucre(0, 5, "Toplam (bileşik)", color.silver)
+    hucre(1, 5, str.tostring(100 * (dEq - 1), "#") + "%", dEq > 1 ? yesil : kirmizi)
+    hucre(2, 5, str.tostring(100 * (gEq - 1), "#") + "%", gEq > 1 ? yesil : kirmizi)
+    hucre(0, 6, "Al-tut (aynı dönem)", color.silver)
+    hucre(1, 6, str.tostring(100 * (close / c0 - 1), "#") + "%", color.white)
+    table.merge_cells(tb, 1, 6, 2, 6)
+
+// ---- veri penceresi (MCP ile okunur) ----
+plot(dN, "d_n", display = display.data_window)
+plot(dN > 0 ? 100 * dTop / dN : na, "d_ort", display = display.data_window)
+plot(100 * (dEq - 1), "d_top", display = display.data_window)
+plot(gN, "g_n", display = display.data_window)
+plot(gN > 0 ? 100 * gTop / gN : na, "g_ort", display = display.data_window)
+plot(100 * (gEq - 1), "g_top", display = display.data_window)
+plot(100 * (close / c0 - 1), "altut", display = display.data_window)
+plot(yil, "yil", display = display.data_window)

@@ -46,3 +46,39 @@ Ayarlardaki **Maliyet + kayma** değerini, gerçek işlemlerdeki ortalama kayman
 - Sağ alttaki tablo, başlangıç tarihinden bu yana dengelemeyi al-tut ile karşılaştırır (getiri, en büyük düşüş).
 - **Geçmişi görmek için:** Ayarlar › Başlangıç'ı eski bir tarihe çek. Örnek: RKLB'de 2023'ten bu yana denge +%341, al-tut +%959. Çok güçlü yükselişte geride kalır; bedeli budur.
 - Haftalık plan defterindeki "Denge (gölge)" tablosu aynı kuralı kullanır, çapayı `teknik/veri/denge_capa_<pazar>.json`'da tutar ve adetleri yazar.
+
+---
+
+# v2.5 Swing — kısa vadeli iki sistem (gösterge "Claude v2.5 Swing", `USER;d0be4ca1fa6644a1a0bdf047798b96e6`)
+
+**1 saatlik grafikte** kullanılır. İki sistem birbirinden bağımsızdır; ayarlardan biri kapatılabilir. Test: `teknik/kod/v25_swing.py`, `v25_swing_saglam.py`, `v25_swing_portfoy.py`.
+
+## Donchian 20/10 (swing, hisse başına yılda ~27 işlem)
+
+| İşaret | Kural | Ne yapılır |
+|---|---|---|
+| Yeşil basamak çizgi | Son 20 saatin tepesi | **1s kapanış** bunun üstündeyse → **D-AL**: sonraki bar açılışında al |
+| Kırmızı basamak çizgi | Son 10 saatin dibi | Pozisyondayken **1s kapanış** bunun altındaysa → **D-SAT**: sonraki açılışta sat |
+| Açık yeşil arka plan | Sistem pozisyonda | — |
+
+- İsabet ~%35: çok sayıda küçük zarar, az sayıda büyük kazanç. Kaybeden seriler normaldir; sinyal atlanırsa büyük kazanç kaçabilir.
+- Test: işlem başına net +%0,75 (tek yön %0,10 maliyetle), 10 hissenin 9–10'unda şansın üstünde.
+
+## Gece taşıma (gün içi, yılda ~250 işlem)
+
+| İşaret | Ne yapılır |
+|---|---|
+| **G-AL** (mavi, seansın son barı) | Kapanışa yakın al (kapanış seansı / son dakikalar) |
+| **G-SAT** (turuncu, seansın ilk barı) | Açılışta sat (açılış seansı) |
+
+- Bu 10 hissede fiyat gece yükseliyor, gün içinde düşüyor (10/10 hisse).
+- **Kazanç tamamen maliyete bağlı:** başabaş tek yön ~%0,1–0,2. Karne ayarındaki maliyeti kendi gerçek komisyon + spread'ine göre gir. Karne eksiye dönüyorsa sistem senin maliyetinde çalışmıyor demektir.
+- Maliyetsiz kısa yol: alımları kapanışa yakın, satışları açılışa yakın yap.
+
+## Karne (sağ üst)
+
+Durum (pozisyonda / nakit), işlem/yıl, isabet, işlem başına ortalama net getiri, bileşik toplam ve aynı dönemde al-tut. Grafikteki tüm geçmiş sayılır.
+
+## Alarmlar
+
+Göstergenin alarm koşulları: "Donchian AL", "Donchian SAT", "Gece AL hatırlatma", "Gece SAT hatırlatma". Hisse başına en fazla 5 alarm kuralına dikkat.
