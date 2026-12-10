@@ -204,3 +204,18 @@ if tabloG and barstate.islast
         table.cell(tb, 1, t + 2, str.tostring(n), text_color = color.white, text_size = size.small)
         table.cell(tb, 2, t + 2, n > 0 ? str.tostring(100.0 * w / n, "#") + "%" : "—", text_color = color.white, text_size = size.small)
         table.cell(tb, 3, t + 2, n > 0 ? str.tostring(ort, "#.##") : "—", text_color = na(ort) ? color.white : ort > 0 ? yesil : kirmizi, text_size = size.small)
+
+// ---- Karne değerleri (yalnız veri penceresi; MCP ile okunabilsin diye) ----
+plot(array.get(sN, 0), "n_alD",  display = display.data_window)
+plot(array.get(sN, 1), "n_alT",  display = display.data_window)
+plot(array.get(sN, 2), "n_satD", display = display.data_window)
+plot(array.get(sN, 3), "n_satT", display = display.data_window)
+plot(array.get(sW, 0), "w_alD",  display = display.data_window)
+plot(array.get(sW, 1), "w_alT",  display = display.data_window)
+plot(array.get(sW, 2), "w_satD", display = display.data_window)
+plot(array.get(sW, 3), "w_satT", display = display.data_window)
+plot(array.get(sR, 0), "R_alD",  display = display.data_window)
+plot(array.get(sR, 1), "R_alT",  display = display.data_window)
+plot(array.get(sR, 2), "R_satD", display = display.data_window)
+plot(array.get(sR, 3), "R_satT", display = display.data_window)
+plot(mod, "mod", display = display.data_window)
