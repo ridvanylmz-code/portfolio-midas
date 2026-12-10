@@ -1,0 +1,97 @@
+//@version=6
+indicator("Claude v2.5 Denge", "v2.5 Denge", overlay = true)
+
+// v2.5 taslak (gölge): ticaret bölümü %50 hisse / %50 nakit, ±bant dengeleme. Test: teknik/kod/v25_denge.py
+// (10 hisse, 2021/23–2026: al-tut'a göre Sharpe eğitim +0,15, test +0,21, 10/10 hisse; en büyük düşüş ~25 puan az).
+// Kural: günlük KAPANIŞ ≥ çapa × k → hisse payı %60 oldu, SAT (ticaret hisselerinin ~1/6'sı) ·
+//        günlük KAPANIŞ ≤ çapa ÷ k → hisse payı %40 oldu, AL (ticaret hisselerinin ~1/4'ü) · işlemden sonra çapa = o kapanış.
+// k = (0,5 + bant) / (0,5 − bant); bant %10 → k = 1,5. Adet/nakit girilmez; çapa başlangıç tarihindeki kapanıştır.
+// Plan tarafı aynı çapayı teknik/veri/denge_capa_<pazar>.json'da tutar (haftalik.py analiz).
+
+bant     = input.float(10, "Bant (± hisse payı puanı)", minval = 1, maxval = 40, step = 1)
+basla    = input.time(timestamp("2026-12-09"), "Başlangıç (çapa = o günün kapanışı)", tooltip = "Geçmişte nasıl çalışacağını görmek için daha eski bir tarih seç.")
+maliyet  = input.float(0.3, "Maliyet + kayma, işlem başına (%)", step = 0.05)
+tabloG   = input.bool(true, "Karne tablosu")
+
+k = (0.5 + bant / 100) / (0.5 - bant / 100)
+
+// dünkü kapanmış günlük kapanış (yeniden çizim yok)
+[dC, dT] = request.security(syminfo.tickerid, "D", [close[1], time[1]], lookahead = barmerge.lookahead_on)
+yeniGun = timeframe.change("D")
+
+var float capa  = na
+var float hisse = na      // ticaret bölümü: hisse miktarı (başlangıç değeri 1 olan sanal bölüm)
+var float nakit = na
+var float c0    = na
+var int   say   = 0
+var float tepeE = na
+var float tepeB = na
+var float mddE  = 0.0
+var float mddB  = 0.0
+bool satS = false
+bool alS  = false
+
+if yeniGun and not na(dC) and dT >= basla
+    if na(capa)
+        capa  := dC
+        c0    := dC
+        hisse := 0.5 / dC
+        nakit := 0.5
+    else if dC >= capa * k or dC <= capa / k
+        eq = hisse * dC + nakit
+        yeniH = 0.5 * eq / dC
+        tutar = math.abs(yeniH - hisse) * dC
+        satS := yeniH < hisse
+        alS  := yeniH > hisse
+        hisse := yeniH
+        nakit := eq - hisse * dC - tutar * maliyet / 100
+        capa  := dC
+        say   += 1
+
+eqNow = na(capa) ? na : hisse * close + nakit
+bhNow = na(capa) ? na : close / c0
+if not na(eqNow)
+    tepeE := math.max(nz(tepeE, eqNow), eqNow)
+    tepeB := math.max(nz(tepeB, bhNow), bhNow)
+    mddE  := math.min(mddE, eqNow / tepeE - 1)
+    mddB  := math.min(mddB, bhNow / tepeB - 1)
+
+satEsik = na(capa) ? na : capa * k
+alEsik  = na(capa) ? na : capa / k
+yesil = #26a69a
+kirmizi = #ef5350
+plot(satEsik, "SAT eşiği (kapanış)", color.new(kirmizi, 0), 2, plot.style_stepline)
+plot(alEsik,  "AL eşiği (kapanış)",  color.new(yesil, 0), 2, plot.style_stepline)
+plot(capa,    "Çapa",                color.new(color.gray, 40), 1, plot.style_stepline)
+plotshape(satS, "Denge SAT", shape.triangledown, location.abovebar, color.new(kirmizi, 0), size = size.small, text = "DENGE\nSAT")
+plotshape(alS,  "Denge AL",  shape.triangleup,   location.belowbar, color.new(yesil, 0),   size = size.small, text = "DENGE\nAL")
+alertcondition(satS, "v2.5 Denge SAT", "{{ticker}} denge: kapanış SAT eşiğini geçti ({{close}})")
+alertcondition(alS,  "v2.5 Denge AL",  "{{ticker}} denge: kapanış AL eşiğinin altında ({{close}})")
+
+var label lS = na
+var label lA = na
+if barstate.islast and not na(capa)
+    label.delete(lS)
+    label.delete(lA)
+    lS := label.new(bar_index + 2, satEsik, "Denge SAT ≥ " + str.tostring(satEsik, format.mintick) + " (kapanış)", style = label.style_label_left, color = color.new(kirmizi, 80), textcolor = kirmizi, size = size.small)
+    lA := label.new(bar_index + 2, alEsik, "Denge AL ≤ " + str.tostring(alEsik, format.mintick) + " (kapanış)", style = label.style_label_left, color = color.new(yesil, 80), textcolor = yesil, size = size.small)
+
+var table tb = table.new(position.bottom_right, 3, 5, bgcolor = color.new(color.black, 80), border_width = 1)
+if tabloG and barstate.islast
+    table.cell(tb, 0, 0, "v2.5 denge (gölge)", text_color = color.white, text_size = size.small)
+    table.cell(tb, 1, 0, "Denge", text_color = color.silver, text_size = size.small)
+    table.cell(tb, 2, 0, "Al-tut", text_color = color.silver, text_size = size.small)
+    table.cell(tb, 0, 1, "Getiri", text_color = color.silver, text_size = size.small)
+    table.cell(tb, 1, 1, na(eqNow) ? "—" : str.tostring(100 * (eqNow - 1), "#.#") + "%", text_color = color.white, text_size = size.small)
+    table.cell(tb, 2, 1, na(bhNow) ? "—" : str.tostring(100 * (bhNow - 1), "#.#") + "%", text_color = color.white, text_size = size.small)
+    table.cell(tb, 0, 2, "En büyük düşüş", text_color = color.silver, text_size = size.small)
+    table.cell(tb, 1, 2, str.tostring(100 * mddE, "#.#") + "%", text_color = color.white, text_size = size.small)
+    table.cell(tb, 2, 2, str.tostring(100 * mddB, "#.#") + "%", text_color = color.white, text_size = size.small)
+    table.cell(tb, 0, 3, "Dengeleme sayısı", text_color = color.silver, text_size = size.small)
+    table.cell(tb, 1, 3, str.tostring(say), text_color = color.white, text_size = size.small)
+    table.cell(tb, 0, 4, "Çapa", text_color = color.silver, text_size = size.small)
+    table.cell(tb, 1, 4, na(capa) ? "—" : str.tostring(capa, format.mintick), text_color = color.white, text_size = size.small)
+
+plot(eqNow, "denge_eq", display = display.data_window)
+plot(bhNow, "altut", display = display.data_window)
+plot(say, "say", display = display.data_window)

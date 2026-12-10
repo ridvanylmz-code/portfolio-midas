@@ -267,6 +267,28 @@ def porsiyon_doldur(o, adet, p):
         elif e['tip'] == 'sigorta': e['adet'] = None                                              # satılanların yarısı: o gün belli olur
 
 
+def denge_golge(pazar, s, d, o, bant=0.10):
+    """v2.5 taslak (gölge): ticaret bölümü %50 hisse / %50 nakit, ±bant dengeleme (test: teknik/kod/v25_denge.py).
+    Durum yalnız çapa fiyatı: teknik/veri/denge_capa_<pazar>.json (adetsiz, repoda). Günlük kapanış çapa×k'yı aşarsa SAT, çapa÷k altına inerse AL; çapa yenilenir.
+    k = (0,5+bant)/(0,5−bant) → bant %10 için 1,5. Adet: ticaret adedi (eşit değerde nakit varsayımı) × 1/6 sat, × 1/4 al."""
+    f = os.path.join(VERI, f'denge_capa_{pazar}.json')   # yalnız fiyat (adetsiz) → repoda kalıcı
+    D = json.load(open(f)) if os.path.exists(f) else {}
+    k = (0.5 + bant) / (0.5 - bant)
+    st = D.get(s) or dict(capa=float(d.c.iloc[-1]), tarih=str(d.index[-1].date()), olaylar=[])
+    yeni = []
+    for t, c in d.c[d.index > st['tarih']].items():
+        if c >= st['capa'] * k: yeni.append(dict(tarih=str(t.date()), tip='SAT', fiyat=round(float(c), 4)))
+        elif c <= st['capa'] / k: yeni.append(dict(tarih=str(t.date()), tip='AL', fiyat=round(float(c), 4)))
+        else: continue
+        st['capa'] = float(c)
+    st['tarih'] = str(d.index[-1].date()); st['olaylar'] = (st.get('olaylar', []) + yeni)[-20:]
+    D[s] = st; json.dump(D, open(f, 'w'), indent=1)
+    tic = (o.get('pozisyon') or {}).get('ticaret')
+    o['denge'] = dict(capa=round(st['capa'], 4), sat=round(st['capa'] * k, 2), al=round(st['capa'] / k, 2), yeni_olay=yeni,
+                      sat_adet=num(tic / 6) if tic else None, al_adet=num(tic / 4) if tic else None)
+    return o['denge']
+
+
 def cmd_analiz(a):
     P = PAZAR[a.pazar]; os.makedirs(IS, exist_ok=True)
     shutil.copy(a.cfg, os.path.join(IS, P['cfg']))
@@ -304,6 +326,9 @@ def cmd_analiz(a):
         print(f"  B: <{tr(o['B']['tetik'])} → {o['B']['h1']} / {o['B']['h2']}   A: >{tr(o['A']['tetik'])} → {o['A']['h1']} / {o['A']['h2']}")
         print('  emir:', ' | '.join(f"{x['tip']} {x['metin']}" + (f" ×{x['adet']}" if x.get('adet') else '') for x in o['emirler'] if x['fiyat']))
         if o.get('pozisyon'): print('  pozisyon:', o['gercek'])
+        dg = denge_golge(a.pazar, s, d, o)
+        print(f"  denge (gölge): SAT ≥ {tr(dg['sat'])}" + (f" ×{dg['sat_adet']}" if dg['sat_adet'] else '') + f" · AL ≤ {tr(dg['al'])}" +
+              (f" ×{dg['al_adet']}" if dg['al_adet'] else '') + f" · çapa {tr(dg['capa'])}" + (' · bu hafta: ' + ', '.join(f"{x['tip']} {tr(x['fiyat'])}" for x in dg['yeni_olay']) if dg['yeni_olay'] else ''))
         if s in st:
             g = st[s]; print('  boşluk:', [(x[0][:1], x[2], x[3]) for x in g['gaps']][-3:], '· hacim:', g['vp'][:3])
     plan['ref'] = ref
@@ -439,6 +464,11 @@ def cmd_yayinla(a):
     md.append('\n**v1 bölgeleri (kontrol):** ' + ' — '.join(f"{h} {p['hisseler'][h]['v1']}" for h in H) + '\n')
     md.append('## Salınım emirleri\n\n| Hisse | Mod | Emir | Tip | Fiyat | Koşul | Kaynak |\n|---|---|---|---|---|---|---|')
     md += [f"| {r['hisse']} | {r['mod']} | {r['emir']} | {r['tip']} | {r['fiyat_metin']} | {r['kosul']} | {r['kaynak']} |" for r in rows]
+    if any(p['hisseler'][h].get('denge') for h in H):
+        md.append('\n## Denge (gölge · v2.5 taslak, bilgi amaçlı)\n\nTicaret bölümü %50 hisse / %50 nakit; günlük kapanış eşiği geçerse dengelenir, çapa yenilenir.\n\n| Hisse | Çapa | SAT eşiği (kapanış) | AL eşiği (kapanış) | Bu hafta |\n|---|---|---|---|---|')
+        for h in H:
+            g_ = p['hisseler'][h].get('denge')
+            if g_: md.append(f"| {h} | {tr(g_['capa'])} | ≥ {tr(g_['sat'])}" + (f" ×{g_['sat_adet']}" if g_['sat_adet'] else '') + f" | ≤ {tr(g_['al'])}" + (f" ×{g_['al_adet']}" if g_['al_adet'] else '') + " | " + (', '.join(f"{x['tip']} {tr(x['fiyat'])} ({x['tarih'][8:]}.{x['tarih'][5:7]})" for x in g_['yeni_olay']) or '—') + ' |')
     yol = os.path.join(IS, f"defter_{pz}_{T.replace('-','')}.md"); open(yol, 'w').write('\n'.join(md) + '\n'); cikti.append(yol.replace(KOK + '/', '') + f'  → Proje claude/defter/{T}_{pz}.md')
     kisa_defter(p, rows, rep, meta, DZ); izleme(meta, ALL)
     cikti += ['is/tahmin_defteri.md  → Proje claude/tahmin_defteri.md', 'is/izleme_listesi.md  → Proje claude/izleme_listesi.md']
@@ -468,6 +498,9 @@ def kisa_defter(p, rows, rep, meta, DZ):
         md.append(f"| {h} | {tr(o['kapanis'])} | {o['mod']} | {tr(o['B']['tetik'])} altı → {o['B']['h1']} / {o['B']['h2']} | {tr(o['A']['tetik'])} üstü → {o['A']['h1']} / {o['A']['h2']} | {tr(o['sigorta'])} | {tr(o['stop'])} | {o.get('gercek','')} |")
     md += ['', '| Hisse | Emir | Tip | Fiyat | Koşul |', '|---|---|---|---|---|']
     md += [f"| {r['hisse']} | {r['emir']} | {r['tip']} | {r['fiyat_metin']} | {r['kosul']} |" for r in rows if r['sira'] > 0 and r['fiyat'] is not None]
+    dg = {h: o['denge'] for h, o in p['hisseler'].items() if o.get('denge')}
+    if dg:
+        md += ['', '**Denge (gölge, v2.5 taslak):** ' + ' · '.join(f"{h} SAT ≥ {tr(x['sat'])} / AL ≤ {tr(x['al'])}" for h, x in dg.items())]
     diger = [r for r in rep if r['hisse'] not in p['hisseler']]
     if diger:
         md += ['', f"## Güncel plan — diğer pazar (repodan, adetsiz; plan tarihi {max(r['hafta'] for r in diger)})\n", '| Hisse | Emir | Tip | Fiyat | Koşul |', '|---|---|---|---|---|']
