@@ -10,6 +10,8 @@ Her yöntem ticaret porsiyonu ağırlığı w ∈ {0, 0.5, 1} üretir (başta 1)
 Ölçüt: zamanlama alfası (%) = Σ getiri − ort(w)·Σ al-tut getirisi (log, maliyet %0,15 düşülmüş).
 Seçim deneyleri: ortak · hisse başına · moda göre (Trend/Bant/Savunma). Eğitim ilk %60 gün, test son %40.
 Elliott otomatik test edilmez (sayım yoruma dayalı).
+UYARI: seviye_sim/kirilim_sim günlük barda iki seviyeye birden değilen günü atlar = gün içi ileriye bakma.
+Seviye yöntemleri için doğru sonuç v25_pivot.py (1s, olay sırası korunur). Kapanış yöntemleri etkilenmez.
 """
 import argparse, glob, os
 import numpy as np
