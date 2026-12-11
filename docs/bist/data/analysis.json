@@ -1,6 +1,6 @@
 {
  "updated": "2026-12-11",
- "note": "Fiyatlar 11 Ara 2026 (TradingView connector (BIST, 11 Ara Cuma kapanışı; 11 Ara akşamı çekildi). Fiyat/teknik güncel; temel veriler bu araçtan gelmiyor, önceki (Kasım ortası) değerler korundu.); trend verisi (4S Trend / 15dk Trend / 15dk Tamam yada Devam / Elliott) Yahoo Finance 15dk mumlarından (gecikmeli). Günlük göstergeler TradingView 1D. Adil değer = analist ortalama hedefi, kendi tahminim değil. Kısa sözlük: 4S Trend = 4 saatlik mumlarda kısa/uzun hareketli ortalama ilişkisi (yukarı = kısa üstte); 15dk Trend = 15 dakikalık mumlarda aynı mantık, daha kısa vade; 15dk Tamam yada Devam = 15 dakikalık ATR tabanlı trend çizgisi (yukarı = Devam, aşağı = Tamam); RSI = ivme (30 altı aşırı satım, 70 üstü aşırı alım); MACD = ivme/trend dönüşü; ADX = trend gücü; Elliott = fiyatın 5 itki + 3 düzeltme dalgası yaptığı varsayımı, kural tabanlı ve kesin değildir. Sermaye artırımı notları otomatik haber/KAP taramasıdır: yatırım kararından önce KAP'tan doğrulayın (bedelli sermaye artırımı kontrolü zorunlu). BIST: yalnızca spot (T+2), günlük ±%10 fiyat sınırı. Yazılı notlar sabittir; trend satırları canlı güncellenir. Yatırım tavsiyesi değildir.",
+ "note": "Fiyatlar 11 Ara 2026 (TradingView connector (BIST, 11 Ara Cuma kapanışı; 11 Ara akşamı çekildi). Fiyat/teknik güncel); trend verisi (4S Trend / 15dk Trend / 15dk Tamam yada Devam / Elliott) Yahoo Finance 15dk mumlarından (gecikmeli). Günlük göstergeler TradingView 1D. Adil değer = analist ortalama hedefi, kendi tahminim değil. Kısa sözlük: 4S Trend = 4 saatlik mumlarda kısa/uzun hareketli ortalama ilişkisi (yukarı = kısa üstte); 15dk Trend = 15 dakikalık mumlarda aynı mantık, daha kısa vade; 15dk Tamam yada Devam = 15 dakikalık ATR tabanlı trend çizgisi (yukarı = Devam, aşağı = Tamam); RSI = ivme (30 altı aşırı satım, 70 üstü aşırı alım); MACD = ivme/trend dönüşü; ADX = trend gücü; Elliott = fiyatın 5 itki + 3 düzeltme dalgası yaptığı varsayımı, kural tabanlı ve kesin değildir. Sermaye artırımı notları otomatik haber/KAP taramasıdır: yatırım kararından önce KAP'tan doğrulayın (bedelli sermaye artırımı kontrolü zorunlu). BIST: yalnızca spot (T+2), günlük ±%10 fiyat sınırı. Yazılı notlar sabittir; trend satırları canlı güncellenir. Yatırım tavsiyesi değildir. Temel veriler: İş Yatırım (borsapy): şirket kartı + mali tablolar, 11 Ara 2026 çekildi.",
  "tickers": {
   "AHGAZ": {
    "name": "Ahlatci Dogal Gaz Dagitim Enerji ve Yatirim AS",
@@ -23,7 +23,7 @@
     "metrics": [
      [
       "Piyasa değeri",
-      "₺120,2 mlr"
+      "₺122,2 mlr"
      ],
      [
       "Gelir (TTM)",
@@ -43,11 +43,11 @@
      ],
      [
       "F/K (TTM)",
-      "21,9"
+      "21,1"
      ],
      [
       "PD/DD",
-      "2,45"
+      "1,90"
      ],
      [
       "Borç/Özsermaye",
@@ -87,7 +87,7 @@
     "metrics": [
      [
       "Piyasa değeri",
-      "₺22,3 mlr"
+      "₺18,9 mlr"
      ],
      [
       "Gelir (TTM)",
@@ -107,11 +107,11 @@
      ],
      [
       "F/K (TTM)",
-      "6,4"
+      "4,4"
      ],
      [
       "PD/DD",
-      "0,50"
+      "0,30"
      ],
      [
       "Borç/Özsermaye",
@@ -119,14 +119,14 @@
      ],
      [
       "Temettü verimi",
-      "%4,9"
+      "%5,8"
      ],
      [
       "Sonraki bilanço",
       "Takvimde tarih yok"
      ]
     ],
-    "fair_value": "Analist hedef fiyatı verisi yok (TradingView'de bu hisse için kapsam görünmüyor); adil değer hesaplanmadı."
+    "fair_value": "Analist ortalama hedefi ₺14,03 (kapanışa göre +%79; İş Yatırım verisi). Adil değer = analist hedefi, kendi tahminim değil."
    },
    "dilution": {
     "risk": "Düşük",
@@ -237,7 +237,7 @@
     "metrics": [
      [
       "Piyasa değeri",
-      "₺11,4 mlr"
+      "₺10,2 mlr"
      ],
      [
       "Gelir (TTM)",
@@ -261,7 +261,7 @@
      ],
      [
       "PD/DD",
-      "2,48"
+      "1,70"
      ],
      [
       "Borç/Özsermaye",
@@ -332,7 +332,7 @@
     "metrics": [
      [
       "Piyasa değeri",
-      "₺25,3 mlr"
+      "₺20,0 mlr"
      ],
      [
       "Gelir (TTM)",
@@ -352,11 +352,11 @@
      ],
      [
       "F/K (TTM)",
-      "8,1"
+      "5,9"
      ],
      [
       "PD/DD",
-      "0,88"
+      "0,50"
      ],
      [
       "Borç/Özsermaye",
@@ -364,7 +364,7 @@
      ],
      [
       "Temettü verimi",
-      "%5,5"
+      "%7,0"
      ],
      [
       "Sonraki bilanço",
@@ -396,7 +396,7 @@
     "metrics": [
      [
       "Piyasa değeri",
-      "₺4,87 mlr"
+      "₺4,72 mlr"
      ],
      [
       "Gelir (TTM)",
@@ -416,7 +416,7 @@
      ],
      [
       "PD/DD",
-      "0,38"
+      "0,30"
      ],
      [
       "Borç/Özsermaye",
@@ -475,7 +475,7 @@
     "metrics": [
      [
       "Piyasa değeri",
-      "₺1,04 mlr"
+      "₺947,8 mn"
      ],
      [
       "Gelir (TTM)",
@@ -495,7 +495,7 @@
      ],
      [
       "PD/DD",
-      "0,70"
+      "0,50"
      ],
      [
       "Borç/Özsermaye",
@@ -503,7 +503,7 @@
      ],
      [
       "Temettü verimi",
-      "%1,0"
+      "%1,1"
      ],
      [
       "Sonraki bilanço",
@@ -546,7 +546,7 @@
     "metrics": [
      [
       "Piyasa değeri",
-      "₺40,2 mlr"
+      "₺38,3 mlr"
      ],
      [
       "Gelir (TTM)",
@@ -566,11 +566,11 @@
      ],
      [
       "F/K (TTM)",
-      "5,2"
+      "4,5"
      ],
      [
       "PD/DD",
-      "0,48"
+      "0,40"
      ],
      [
       "Borç/Özsermaye",
@@ -581,7 +581,7 @@
       "Takvimde tarih yok"
      ]
     ],
-    "fair_value": "Analist ortalama hedefi ₺34,42 (kapanışa göre +%135; TradingView verisi). Adil değer = analist hedefi, kendi tahminim değil."
+    "fair_value": "Analist ortalama hedefi ₺33,27 (kapanışa göre +%127; İş Yatırım verisi). Adil değer = analist hedefi, kendi tahminim değil."
    },
    "dilution": {
     "risk": "Düşük",
@@ -641,7 +641,7 @@
     "metrics": [
      [
       "Piyasa değeri",
-      "₺858,0 mn"
+      "₺715,5 mn"
      ],
      [
       "Gelir (TTM)",
@@ -661,7 +661,7 @@
      ],
      [
       "PD/DD",
-      "0,88"
+      "0,70"
      ],
      [
       "Borç/Özsermaye",
@@ -720,11 +720,11 @@
     "metrics": [
      [
       "Piyasa değeri",
-      "₺6,78 mlr"
+      "₺5,37 mlr"
      ],
      [
       "PD/DD",
-      "6,36"
+      "2,60"
      ],
      [
       "Borç/Özsermaye",
@@ -787,7 +787,7 @@
     "metrics": [
      [
       "Piyasa değeri",
-      "₺128,3 mlr"
+      "₺141,8 mlr"
      ],
      [
       "Gelir (TTM)",
@@ -807,11 +807,11 @@
      ],
      [
       "F/K (TTM)",
-      "23,3"
+      "22,7"
      ],
      [
       "PD/DD",
-      "2,43"
+      "2,00"
      ],
      [
       "Borç/Özsermaye",
@@ -864,7 +864,7 @@
     "metrics": [
      [
       "Piyasa değeri",
-      "₺258,8 mlr"
+      "₺212,8 mlr"
      ],
      [
       "Gelir (TTM)",
@@ -884,11 +884,11 @@
      ],
      [
       "F/K (TTM)",
-      "8,6"
+      "6,6"
      ],
      [
       "PD/DD",
-      "1,66"
+      "1,10"
      ],
      [
       "Borç/Özsermaye",
@@ -896,14 +896,14 @@
      ],
      [
       "Temettü verimi",
-      "%9,1"
+      "%11,1"
      ],
      [
       "Sonraki bilanço",
       "11 Şub 2027 (TradingView takvimi)"
      ]
     ],
-    "fair_value": "Analist ortalama hedefi ₺149,55 (kapanışa göre +%147; TradingView verisi). Adil değer = analist hedefi, kendi tahminim değil."
+    "fair_value": "Analist ortalama hedefi ₺149,43 (kapanışa göre +%146; İş Yatırım verisi). Adil değer = analist hedefi, kendi tahminim değil."
    },
    "news": [
     {
@@ -1016,7 +1016,7 @@
     "metrics": [
      [
       "Piyasa değeri",
-      "₺14,6 mlr"
+      "₺14,3 mlr"
      ],
      [
       "Gelir (TTM)",
@@ -1036,7 +1036,7 @@
      ],
      [
       "PD/DD",
-      "3,80"
+      "3,00"
      ],
      [
       "Borç/Özsermaye",
@@ -1072,7 +1072,7 @@
     "metrics": [
      [
       "Piyasa değeri",
-      "₺10,8 mlr"
+      "₺12,4 mlr"
      ],
      [
       "Gelir (TTM)",
@@ -1092,7 +1092,7 @@
      ],
      [
       "PD/DD",
-      "1,62"
+      "1,40"
      ],
      [
       "Borç/Özsermaye",
@@ -1163,7 +1163,7 @@
     "metrics": [
      [
       "Piyasa değeri",
-      "₺7,01 mlr"
+      "₺5,82 mlr"
      ],
      [
       "Gelir (TTM)",
@@ -1183,7 +1183,7 @@
      ],
      [
       "PD/DD",
-      "0,16"
+      "0,10"
      ],
      [
       "Borç/Özsermaye",
@@ -1219,7 +1219,7 @@
     "metrics": [
      [
       "Piyasa değeri",
-      "₺6,33 mlr"
+      "₺5,76 mlr"
      ],
      [
       "Gelir (TTM)",
@@ -1239,11 +1239,11 @@
      ],
      [
       "F/K (TTM)",
-      "12,7"
+      "11,5"
      ],
      [
       "PD/DD",
-      "1,42"
+      "0,90"
      ],
      [
       "Borç/Özsermaye",
@@ -1283,7 +1283,7 @@
     "metrics": [
      [
       "Piyasa değeri",
-      "₺8,13 mlr"
+      "₺7,43 mlr"
      ],
      [
       "Gelir (TTM)",
@@ -1303,7 +1303,7 @@
      ],
      [
       "PD/DD",
-      "1,36"
+      "1,20"
      ],
      [
       "Borç/Özsermaye",
@@ -1374,7 +1374,7 @@
     "metrics": [
      [
       "Piyasa değeri",
-      "₺11,8 mlr"
+      "₺22,2 mlr"
      ],
      [
       "Gelir (TTM)",
@@ -1394,7 +1394,7 @@
      ],
      [
       "PD/DD",
-      "2,15"
+      "2,30"
      ],
      [
       "Borç/Özsermaye",
@@ -1459,7 +1459,7 @@
     "metrics": [
      [
       "Piyasa değeri",
-      "₺94,1 mlr"
+      "₺78,2 mlr"
      ],
      [
       "Gelir (TTM)",
@@ -1479,11 +1479,11 @@
      ],
      [
       "F/K (TTM)",
-      "4,9"
+      "3,4"
      ],
      [
       "PD/DD",
-      "1,09"
+      "0,70"
      ],
      [
       "Borç/Özsermaye",
@@ -1519,7 +1519,7 @@
     "metrics": [
      [
       "Piyasa değeri",
-      "₺50,9 mlr"
+      "₺45,4 mlr"
      ],
      [
       "Gelir (TTM)",
@@ -1539,11 +1539,11 @@
      ],
      [
       "F/K (TTM)",
-      "16,7"
+      "12,0"
      ],
      [
       "PD/DD",
-      "2,10"
+      "1,50"
      ],
      [
       "Borç/Özsermaye",
@@ -1614,7 +1614,7 @@
     "metrics": [
      [
       "Piyasa değeri",
-      "₺83,5 mlr"
+      "₺67,7 mlr"
      ],
      [
       "Gelir (TTM)",
@@ -1634,7 +1634,7 @@
      ],
      [
       "PD/DD",
-      "0,45"
+      "0,30"
      ],
      [
       "Borç/Özsermaye",
@@ -1705,7 +1705,7 @@
     "metrics": [
      [
       "Piyasa değeri",
-      "₺7,37 mlr"
+      "₺5,70 mlr"
      ],
      [
       "Gelir (TTM)",
@@ -1729,7 +1729,7 @@
      ],
      [
       "PD/DD",
-      "3,03"
+      "2,10"
      ],
      [
       "Borç/Özsermaye",
@@ -1737,7 +1737,7 @@
      ],
      [
       "Temettü verimi",
-      "%0,1"
+      "%0,3"
      ],
      [
       "Sonraki bilanço",
@@ -1798,7 +1798,7 @@
     "metrics": [
      [
       "Piyasa değeri",
-      "₺7,83 mlr"
+      "₺6,09 mlr"
      ],
      [
       "Gelir (TTM)",
@@ -1818,11 +1818,11 @@
      ],
      [
       "F/K (TTM)",
-      "43,3"
+      "10,9"
      ],
      [
       "PD/DD",
-      "1,69"
+      "0,80"
      ],
      [
       "Borç/Özsermaye",
@@ -1893,7 +1893,7 @@
     "metrics": [
      [
       "Piyasa değeri",
-      "₺26,7 mlr"
+      "₺20,8 mlr"
      ],
      [
       "Gelir (TTM)",
@@ -1913,7 +1913,7 @@
      ],
      [
       "PD/DD",
-      "0,75"
+      "0,50"
      ],
      [
       "Borç/Özsermaye",
@@ -1924,7 +1924,7 @@
       "16 Mar 2027 (TradingView takvimi)"
      ]
     ],
-    "fair_value": "Analist ortalama hedefi ₺86,29 (kapanışa göre +%147; TradingView verisi). Adil değer = analist hedefi, kendi tahminim değil."
+    "fair_value": "Analist hedefi ₺98,19 (+%181) ama fiyatla tutarsız görünüyor (veri/birim hatası olabilir), güvenilir sayılmadı."
    },
    "news": [
     {
@@ -1980,7 +1980,7 @@
     "metrics": [
      [
       "Piyasa değeri",
-      "₺211,8 mlr"
+      "₺171,3 mlr"
      ],
      [
       "Gelir (TTM)",
@@ -2000,11 +2000,11 @@
      ],
      [
       "F/K (TTM)",
-      "10,2"
+      "7,8"
      ],
      [
       "PD/DD",
-      "0,81"
+      "0,50"
      ],
      [
       "Borç/Özsermaye",
@@ -2012,14 +2012,14 @@
      ],
      [
       "Temettü verimi",
-      "%4,1"
+      "%7,5"
      ],
      [
       "Sonraki bilanço",
       "12 Şub 2027 (TradingView takvimi)"
      ]
     ],
-    "fair_value": "Analist ortalama hedefi ₺152,83 (kapanışa göre +%96; TradingView verisi). Adil değer = analist hedefi, kendi tahminim değil."
+    "fair_value": "Analist ortalama hedefi ₺163,64 (kapanışa göre +%110; İş Yatırım verisi). Adil değer = analist hedefi, kendi tahminim değil."
    },
    "dilution": {
     "risk": "Düşük",
@@ -2079,7 +2079,7 @@
     "metrics": [
      [
       "Piyasa değeri",
-      "₺441,9 mlr"
+      "₺460,9 mlr"
      ],
      [
       "Gelir (TTM)",
@@ -2099,11 +2099,11 @@
      ],
      [
       "F/K (TTM)",
-      "3,9"
+      "3,2"
      ],
      [
       "PD/DD",
-      "0,48"
+      "0,40"
      ],
      [
       "Borç/Özsermaye",
@@ -2114,7 +2114,7 @@
       "3 Mar 2027 (TradingView takvimi)"
      ]
     ],
-    "fair_value": "Analist ortalama hedefi ₺435,56 (kapanışa göre +%30; TradingView verisi). Adil değer = analist hedefi, kendi tahminim değil."
+    "fair_value": "Analist ortalama hedefi ₺490,00 (kapanışa göre +%47; İş Yatırım verisi). Adil değer = analist hedefi, kendi tahminim değil."
    },
    "dilution": {
     "risk": "Düşük",
@@ -2174,7 +2174,7 @@
     "metrics": [
      [
       "Piyasa değeri",
-      "₺67,7 mlr"
+      "₺69,0 mlr"
      ],
      [
       "Gelir (TTM)",
@@ -2194,11 +2194,15 @@
      ],
      [
       "PD/DD",
-      "2,09"
+      "1,80"
      ],
      [
       "Borç/Özsermaye",
       "0,38"
+     ],
+     [
+      "Temettü verimi",
+      "%0,2"
      ],
      [
       "Sonraki bilanço",
@@ -2255,7 +2259,7 @@
     "metrics": [
      [
       "Piyasa değeri",
-      "₺121,5 mlr"
+      "₺136,1 mlr"
      ],
      [
       "Gelir (TTM)",
@@ -2275,11 +2279,11 @@
      ],
      [
       "F/K (TTM)",
-      "9,6"
+      "7,8"
      ],
      [
       "PD/DD",
-      "2,02"
+      "1,90"
      ],
      [
       "Borç/Özsermaye",
@@ -2287,14 +2291,14 @@
      ],
      [
       "Temettü verimi",
-      "%8,2"
+      "%7,3"
      ],
      [
       "Sonraki bilanço",
       "16 Şub 2027 (TradingView takvimi)"
      ]
     ],
-    "fair_value": "Analist ortalama hedefi ₺449,95 (kapanışa göre +%65; TradingView verisi). Adil değer = analist hedefi, kendi tahminim değil."
+    "fair_value": "Analist ortalama hedefi ₺442,45 (kapanışa göre +%63; İş Yatırım verisi). Adil değer = analist hedefi, kendi tahminim değil."
    },
    "news": [
     {
@@ -2350,7 +2354,7 @@
     "metrics": [
      [
       "Piyasa değeri",
-      "₺20,3 mlr"
+      "₺18,5 mlr"
      ],
      [
       "Gelir (TTM)",
@@ -2370,11 +2374,11 @@
      ],
      [
       "F/K (TTM)",
-      "11,7"
+      "11,0"
      ],
      [
       "PD/DD",
-      "1,64"
+      "1,10"
      ],
      [
       "Borç/Özsermaye",
@@ -2445,7 +2449,7 @@
     "metrics": [
      [
       "Piyasa değeri",
-      "₺86,1 mlr"
+      "₺78,7 mlr"
      ],
      [
       "Gelir (TTM)",
@@ -2465,11 +2469,11 @@
      ],
      [
       "F/K (TTM)",
-      "8,4"
+      "11,1"
      ],
      [
       "PD/DD",
-      "0,66"
+      "0,50"
      ],
      [
       "Borç/Özsermaye",
@@ -2477,14 +2481,14 @@
      ],
      [
       "Temettü verimi",
-      "%5,8"
+      "%6,4"
      ],
      [
       "Sonraki bilanço",
       "5 Mar 2027 (TradingView takvimi)"
      ]
     ],
-    "fair_value": "Analist ortalama hedefi ₺154,00 (kapanışa göre +%96; TradingView verisi). Adil değer = analist hedefi, kendi tahminim değil."
+    "fair_value": "Analist ortalama hedefi ₺151,97 (kapanışa göre +%93; İş Yatırım verisi). Adil değer = analist hedefi, kendi tahminim değil."
    },
    "news": [
     {
@@ -2522,7 +2526,7 @@
     "metrics": [
      [
       "Piyasa değeri",
-      "₺691,7 mlr"
+      "₺611,8 mlr"
      ],
      [
       "Gelir (TTM)",
@@ -2542,11 +2546,11 @@
      ],
      [
       "F/K (TTM)",
-      "5,5"
+      "4,7"
      ],
      [
       "PD/DD",
-      "1,90"
+      "1,20"
      ],
      [
       "Borç/Özsermaye",
@@ -2554,14 +2558,14 @@
      ],
      [
       "Temettü verimi",
-      "%4,8"
+      "%5,4"
      ],
      [
       "Sonraki bilanço",
       "11 Şub 2027 (TradingView takvimi)"
      ]
     ],
-    "fair_value": "Analist ortalama hedefi ₺400,76 (kapanışa göre +%26; TradingView verisi). Adil değer = analist hedefi, kendi tahminim değil."
+    "fair_value": "Analist ortalama hedefi ₺477,00 (kapanışa göre +%50; İş Yatırım verisi). Adil değer = analist hedefi, kendi tahminim değil."
    },
    "news": [
     {

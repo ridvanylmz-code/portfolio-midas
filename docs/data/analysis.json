@@ -1,6 +1,6 @@
 {
  "updated": "2026-12-05",
- "note": "Fiyatlar 4 Ara (Cuma) normal seans kapanışı, TradingView (UAMY: Finnhub). Takip listesi 5 Ara: SN, GKOS, GMAB, KNSA, TENB (CROX çıktı). Adil değer = analist ortalama hedefi. Stop = kapanış − 2×ATR, takip eden, yalnız yukarı.",
+ "note": "Fiyatlar 4 Ara (Cuma) normal seans kapanışı, TradingView (UAMY: Finnhub). Takip listesi 5 Ara: SN, GKOS, GMAB, KNSA, TENB (CROX çıktı). Adil değer = analist ortalama hedefi. Stop = kapanış − 2×ATR, takip eden, yalnız yukarı. Temel veriler: SEC EDGAR companyfacts + Finnhub takvimi, 11 Ara 2026 çekildi.",
  "tickers": {
   "RKLB": {
    "name": "Rocket Lab",
@@ -17,31 +17,45 @@
     "metrics": [
      [
       "Piyasa değeri",
-      "$40,8 mlr"
+      "$35,4 mlr"
      ],
      [
       "Gelir (TTM)",
-      "$769,1 mn"
+      "$881,9 mn (+%66 y/y)"
      ],
      [
       "Net sonuç (TTM)",
-      "−$165,5 mn"
+      "−$226,9 mn"
      ],
      [
       "Serbest nakit akışı",
-      "−$371,1 mn"
+      "−$325,6 mn"
+     ],
+     [
+      "Net marj",
+      "%−25,7"
+     ],
+     [
+      "PD/DD",
+      "6,11"
      ],
      [
       "Borç/Özsermaye",
-      "0,04"
+      "0,00"
+     ],
+     [
+      "Dönem",
+      "30 Eyl 2026 itibarıyla son 12 ay (SEC EDGAR + FMP)"
      ],
      [
       "Sonraki bilanço",
-      "16 Kas 2026 (TradingView takvimi)"
+      "24 Şub 2027 (Finnhub)"
      ]
     ],
     "fair_value": "Analist ortalama hedefi $103,10 (13 Kas). Adil değer = analist hedefi.",
-    "target_price": 103.1
+    "target_price": 103.1,
+    "earn_date": "2027-02-24",
+    "date": "2026-12-11"
    },
    "news": [
     "17 Kas: Q3 sonrası Neutron gecikmesi, Iridium anlaşması, 100. Electron (TradingView)"
@@ -67,32 +81,34 @@
    "fundamental": {
     "metrics": [
      [
-      "Piyasa değeri",
-      "$45,3 mlr"
-     ],
-     [
       "Gelir (TTM)",
-      "$7,6 mlr"
+      "$9,89 mlr (+%134 y/y)"
      ],
      [
       "Net sonuç (TTM)",
-      "−$1,9 mlr"
+      "−$2,53 mlr"
      ],
      [
       "Serbest nakit akışı",
-      "−$13,7 mlr"
+      "−$20,4 mlr"
      ],
      [
-      "Borç/Özsermaye",
-      "10,27"
+      "Net marj",
+      "%−25,6"
+     ],
+     [
+      "Dönem",
+      "30 Eyl 2026 itibarıyla son 12 ay (SEC EDGAR + FMP)"
      ],
      [
       "Sonraki bilanço",
-      "16 Kas 2026 (TradingView takvimi)"
+      "26 Şub 2027 (Finnhub)"
      ]
     ],
     "fair_value": "Analist ortalama hedefi $129,51 (13 Kas). Hedefler fiyatın çok gerisinde kaldı; temkinli oku.",
-    "target_price": 129.51
+    "target_price": 129.51,
+    "earn_date": "2027-02-26",
+    "date": "2026-12-11"
    },
    "news": [
     "4 Ara: OpenAI raporu 132,5 mlr $ siparişi sorguladı, hisse −%12; 4,4 mlr $ çip teminatlı kredi aldı (GuruFocus)",
@@ -121,31 +137,45 @@
     "metrics": [
      [
       "Piyasa değeri",
-      "$609,5 mn"
+      "$373,2 mn"
      ],
      [
       "Gelir (TTM)",
-      "$92,9 mn (+%52) [StockAnalysis; TradingView değeri tutarsız]"
+      "$98,3 mn (+%34 y/y)"
      ],
      [
-      "Net sonuç",
-      "−$44,3 mn"
+      "Net sonuç (TTM)",
+      "−$130,0 mn"
      ],
      [
       "Serbest nakit akışı",
-      "−$2,8 mn"
+      "−$391,0 mn"
      ],
      [
-      "Borç/Özsermaye",
+      "Net marj",
+      "%−132,2"
+     ],
+     [
+      "PD/DD",
       "0,95"
      ],
      [
+      "Borç/Özsermaye",
+      "0,11"
+     ],
+     [
+      "Dönem",
+      "30 Eyl 2026 itibarıyla son 12 ay (SEC EDGAR + FMP)"
+     ],
+     [
       "Sonraki bilanço",
-      "12 Kas 2026 (TradingView takvimi)"
+      "24 Mar 2027 (Finnhub)"
      ]
     ],
     "fair_value": "Analist ortalama hedefi $40,75 (eski). Cantor 16 Kas'ta 36→24'e indirdi; ortalama düşecek, temkinli oku.",
-    "target_price": 40.75
+    "target_price": 40.75,
+    "earn_date": "2027-03-24",
+    "date": "2026-12-11"
    },
    "news": [
     "16 Kas: Cantor Overweight, hedef 36→24",
@@ -172,24 +202,24 @@
    "fundamental": {
     "metrics": [
      [
-      "Piyasa değeri",
-      "$1,1 mlr"
-     ],
-     [
       "Gelir (TTM)",
-      "$138,5 mn"
+      "$110,0 mn (−%27 y/y)"
      ],
      [
       "Net sonuç (TTM)",
-      "−$27,1 mn"
+      "−$50,2 mn"
      ],
      [
       "Serbest nakit akışı",
-      "$28,5 mn"
+      "−$7,45 mn"
      ],
      [
-      "Borç/Özsermaye",
-      "3,26"
+      "Net marj",
+      "%−45,6"
+     ],
+     [
+      "Dönem",
+      "31 Ara 2025 itibarıyla son 12 ay (SEC EDGAR)"
      ],
      [
       "Sonraki bilanço",
@@ -197,7 +227,8 @@
      ]
     ],
     "fair_value": "Analist ortalama hedefi $11,97 (13 Kas, az analist). JPMorgan 16 Kas'ta hedefi 11'den 7'ye indirdi; ortalama eskidi, temkinli oku.",
-    "target_price": 11.97
+    "target_price": 11.97,
+    "date": "2026-12-11"
    },
    "news": [
     "16 Kas: 125 mn $ 5 yıllık dönüştürülebilir tahvil kapandı (Reuters)",
@@ -225,32 +256,45 @@
     "metrics": [
      [
       "Piyasa değeri",
-      "$550,8 mn"
+      "$303,1 mn"
      ],
      [
       "Gelir (TTM)",
-      "$36,4 mn"
+      "$37,9 mn (−%5 y/y)"
      ],
      [
       "Net sonuç (TTM)",
-      "−$16,3 mn"
+      "−$21,0 mn"
      ],
      [
       "Serbest nakit akışı",
-      "−$71,3 mn"
+      "−$68,3 mn"
+     ],
+     [
+      "Net marj",
+      "%−55,4"
+     ],
+     [
+      "PD/DD",
+      "1,76"
      ],
      [
       "Borç/Özsermaye",
       "0,00"
      ],
      [
+      "Dönem",
+      "30 Eyl 2026 itibarıyla son 12 ay (SEC EDGAR + FMP)"
+     ],
+     [
       "Sonraki bilanço",
-      "18 Kas 2026 (TradingView takvimi)"
+      "17 Mar 2027 (Finnhub)"
      ]
     ],
     "fair_value": "Analist ortalama hedefi $10,56 (5 analist). Az analistli; temkinli oku.",
     "target_price": 10.56,
-    "earn_date": "2027-03-25"
+    "earn_date": "2027-03-17",
+    "date": "2026-12-11"
    },
    "news": [
     {
@@ -288,27 +332,45 @@
     "metrics": [
      [
       "Piyasa değeri",
-      "$1,51 trilyon"
+      "$1,39 tr"
      ],
      [
       "Gelir (TTM)",
-      "$103,6 mlr"
+      "$103,6 mlr (+%12 y/y)"
      ],
      [
       "Net sonuç (TTM)",
-      "$3,8 mlr"
+      "$3,22 mlr"
      ],
      [
       "Serbest nakit akışı",
-      "$5,8 mlr"
+      "$3,30 mlr"
+     ],
+     [
+      "Net marj",
+      "%3,1"
+     ],
+     [
+      "F/K (TTM)",
+      "431,9"
+     ],
+     [
+      "PD/DD",
+      "15,57"
+     ],
+     [
+      "Dönem",
+      "30 Eyl 2026 itibarıyla son 12 ay (SEC EDGAR + FMP)"
      ],
      [
       "Sonraki bilanço",
-      "21 Eki 2026 (TradingView takvimi)"
+      "26 Oca 2027 (Finnhub)"
      ]
     ],
     "fair_value": "Analist ortalama hedefi $381,42 (Eki verisi, 49 analist). Fiyat hedefe yakın: fiyatlanmış. Bu turda yenilenmedi.",
-    "target_price": 381.42
+    "target_price": 381.42,
+    "earn_date": "2027-01-26",
+    "date": "2026-12-11"
    },
    "news": [
     "21 Kas: Tesla ve SpaceX yönetim kurulu komiteleri birleşmeyi inceliyor (TradingView)",
@@ -335,20 +397,34 @@
    "fundamental": {
     "metrics": [
      [
-      "Piyasa değeri",
-      "$7,7 mlr"
+      "Gelir (TTM)",
+      "$946,0 mn (+%56 y/y)"
      ],
      [
-      "Serbest nakit akışı (TTM)",
-      "$197 mn"
+      "Net sonuç (TTM)",
+      "$109,6 mn"
      ],
      [
-      "Nakit / borç",
-      "$569 mn / $8 mn"
+      "Serbest nakit akışı",
+      "$197,2 mn"
+     ],
+     [
+      "Net marj",
+      "%11,6"
+     ],
+     [
+      "Dönem",
+      "30 Eyl 2026 itibarıyla son 12 ay (SEC EDGAR + FMP)"
+     ],
+     [
+      "Sonraki bilanço",
+      "22 Şub 2027 (Finnhub)"
      ]
     ],
     "fair_value": "Analist ortalama hedefi $109,4 (13 Kas).",
-    "target_price": 109.4
+    "target_price": 109.4,
+    "earn_date": "2027-02-22",
+    "date": "2026-12-11"
    },
    "news": [
     "29 Eki: Wells Fargo hedefi $87→$110",
@@ -377,20 +453,34 @@
    "fundamental": {
     "metrics": [
      [
-      "Serbest nakit akışı (TTM)",
-      "$870 mn"
+      "Gelir (TTM)",
+      "$3,72 mlr (+%19 y/y)"
      ],
      [
-      "Nakit",
-      "$1,50 mlr"
+      "Net sonuç (TTM)",
+      "$963,0 mn"
      ],
      [
-      "Borç",
-      "$5,27 mlr (satın alma kaynaklı)"
+      "Serbest nakit akışı",
+      "$1,15 mlr"
+     ],
+     [
+      "Net marj",
+      "%25,9"
+     ],
+     [
+      "Dönem",
+      "31 Ara 2025 itibarıyla son 12 ay (SEC EDGAR + FMP)"
+     ],
+     [
+      "Sonraki bilanço",
+      "15 Şub 2027 (Finnhub)"
      ]
     ],
     "fair_value": "Analist ortalama hedefi $62,4 (13 Kas).",
-    "target_price": 62.4
+    "target_price": 62.4,
+    "earn_date": "2027-02-15",
+    "date": "2026-12-11"
    },
    "news": [
     "4 Ara: AbbVie ile epcoritamab + R-CHOP için ABD FDA başvurusu ertelendi (Reuters, Seeking Alpha)"
@@ -417,20 +507,37 @@
    "fundamental": {
     "metrics": [
      [
-      "Serbest nakit akışı (TTM)",
-      "$19 mn"
+      "Piyasa değeri",
+      "$15,1 mlr"
      ],
      [
-      "Nakit",
-      "$337 mn"
+      "Gelir (TTM)",
+      "$690,3 mn (+%50 y/y)"
      ],
      [
-      "Borç",
-      "$102 mn"
+      "Net sonuç (TTM)",
+      "−$169,8 mn"
+     ],
+     [
+      "Serbest nakit akışı",
+      "$36,0 mn"
+     ],
+     [
+      "Net marj",
+      "%−24,6"
+     ],
+     [
+      "PD/DD",
+      "21,04"
+     ],
+     [
+      "Dönem",
+      "30 Eyl 2026 itibarıyla son 12 ay (SEC EDGAR)"
      ]
     ],
     "fair_value": "Analist ortalama hedefi $242,5 (13 Kas); BTIG 16 Kas'ta hedefi 234'ten 252'ye çıkardı, ortalama yukarı dönebilir.",
-    "target_price": 242.5
+    "target_price": 242.5,
+    "date": "2026-12-11"
    },
    "news": [
     "18 Kas: 2027 için 1 mlr $ gelir görünümü (Quartr özeti)",
@@ -450,15 +557,41 @@
     "metrics": [
      [
       "Piyasa değeri",
-      "$5,8 mlr"
+      "$5,63 mlr"
      ],
      [
-      "Serbest nakit akışı (TTM)",
-      "$280 mn"
+      "Gelir (TTM)",
+      "$1,07 mlr (+%9 y/y)"
+     ],
+     [
+      "Net sonuç (TTM)",
+      "$15,8 mn"
+     ],
+     [
+      "Serbest nakit akışı",
+      "$280,4 mn"
+     ],
+     [
+      "Net marj",
+      "%1,5"
+     ],
+     [
+      "F/K (TTM)",
+      "356,9"
+     ],
+     [
+      "Dönem",
+      "30 Eyl 2026 itibarıyla son 12 ay (SEC EDGAR + FMP)"
+     ],
+     [
+      "Sonraki bilanço",
+      "2 Şub 2027 (Finnhub)"
      ]
     ],
     "fair_value": "Analist ortalama hedefi $37,2 (S&P Global/StockAnalysis, 28 Eki 2026; 23 analist, 'Tut'). Aralık başındaki sıçramadan önce; hedefler fiyatın çok altında, momentum hissesi olarak izlenir.",
-    "target_price": 37.2
+    "target_price": 37.2,
+    "earn_date": "2027-02-02",
+    "date": "2026-12-11"
    },
    "macro": "Kurumsal BT/güvenlik bütçesi; risk iştahına orta duyarlı, faize düşük duyarlı. Sağlık ağırlıklı listeyi çeşitlendirir.",
    "news": [
@@ -487,15 +620,49 @@
     "metrics": [
      [
       "Piyasa değeri",
-      "$37,0 mlr"
+      "$33,9 mlr"
      ],
      [
-      "Serbest nakit akışı (TTM)",
-      "$509 mn"
+      "Gelir (TTM)",
+      "$7,26 mlr (+%20 y/y)"
+     ],
+     [
+      "Net sonuç (TTM)",
+      "$844,9 mn"
+     ],
+     [
+      "Serbest nakit akışı",
+      "$508,7 mn"
+     ],
+     [
+      "Net marj",
+      "%11,6"
+     ],
+     [
+      "F/K (TTM)",
+      "40,1"
+     ],
+     [
+      "PD/DD",
+      "10,72"
+     ],
+     [
+      "Borç/Özsermaye",
+      "0,22"
+     ],
+     [
+      "Dönem",
+      "30 Eyl 2026 itibarıyla son 12 ay (SEC EDGAR + FMP)"
+     ],
+     [
+      "Sonraki bilanço",
+      "9 Şub 2027 (Finnhub)"
      ]
     ],
     "fair_value": "Analist ortalama hedefi $247,39 (Fintel/Nasdaq, 9 Kas 2026; aralık $198–315). Fiyat bu seviyenin üstünde: değerleme gergin, getiri momentuma bağlı.",
-    "target_price": 247.39
+    "target_price": 247.39,
+    "earn_date": "2027-02-09",
+    "date": "2026-12-11"
    },
    "macro": "Tüketici harcamasına ve gümrük vergisine duyarlı; faize orta duyarlı. Sağlık ağırlıklı listeyi çeşitlendirir.",
    "news": [],
