@@ -1,0 +1,89 @@
+name: Temel Veri - İş Yatırım + SEC EDGAR
+
+# TradingView bağlayıcısı temel sütun vermiyor; temel veri buradan gelir (fiyat/teknik TradingView'da kalır).
+#   BIST: scripts/fundamentals.py fetch --market bist → İş Yatırım (borsapy): piyasa değeri, F/K, PD/DD, gelir, net kâr,
+#         SNA, borç/özsermaye, temettü, analist hedefi → bist/fundamentals.json
+#   ABD : SEC EDGAR companyfacts (+ FMP_API_KEY varsa hedef/piyasa değeri/bilanço tarihi, + Finnhub takvimi)
+#         → docs/data/fundamentals.json
+# Sonra iki analysis.json'daki yalnız 'fundamental' blokları yenilenir (teknik/momentum metinlerine dokunulmaz).
+# Zamanlama: hafta içi 19:07 İstanbul (16:07 UTC); bilanço dönemlerinde de yeterli. Elle de çalışır.
+on:
+  schedule:
+    - cron: "7 16 * * 1-5"
+  push:                               # betik main'e gelince bir kez çalışır (ilk doğrulama)
+    branches: [main]
+    paths:
+      - scripts/fundamentals.py
+      - .github/workflows/fundamentals.yml
+  workflow_dispatch:
+    inputs:
+      market:
+        description: "Hangi piyasa"
+        type: choice
+        options:
+          - both
+          - bist
+          - us
+        default: both
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fundamentals
+  cancel-in-progress: false
+
+jobs:
+  fundamentals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      MARKET: ${{ inputs.market || 'both' }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Bağımlılıklar
+        run: pip install requests pandas borsapy
+
+      - name: BIST (İş Yatırım / borsapy)
+        id: bist
+        if: env.MARKET != 'us'
+        continue-on-error: true
+        run: |
+          python scripts/fundamentals.py fetch --market bist
+          python scripts/fundamentals.py apply --market bist
+
+      - name: ABD (SEC EDGAR + FMP)
+        id: us
+        if: env.MARKET != 'bist'
+        continue-on-error: true
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
+          FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
+        run: |
+          python scripts/fundamentals.py fetch --market us
+          python scripts/fundamentals.py apply --market us
+
+      - name: Commit (yalnız temel veri dosyaları)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bist/fundamentals.json docs/data/fundamentals.json docs/bist/data/analysis.json docs/data/analysis.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "Değişiklik yok"; exit 0; fi
+          git commit -m "data: temel veri"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push && exit 0
+            sleep 5
+          done
+          echo "push başarısız"; exit 1
+
+      - name: Adım hatası varsa iş başarısız görünsün
+        if: steps.bist.outcome == 'failure' || steps.us.outcome == 'failure'
+        run: |
+          echo "BIST: ${{ steps.bist.outcome }} · ABD: ${{ steps.us.outcome }} (ayrıntı yukarıdaki adım günlüğünde)"
+          exit 1

@@ -29,6 +29,7 @@ Kullanıcıyla ortak gibi doğrudan konuş; kaçamak ifade ve "yatırım tavsiye
 1. `git fetch origin market-data` ve `git show FETCH_HEAD:market.json`. Rejim, sektör puanları ve picks buradan gelir.
 2. market.json'un `updated` alanını oku. 24 saatten eskiyse raporun ilk satırında açıkça yaz; eski veriyle "al" önerme.
 3. Haber ve momentum yorumu için TradingView connector'ı tek toplu çağrıyla kullan. Her fiyatın tarihini ve seansını yaz.
+4. **Temel veri TradingView'dan alınmaz:** `docs/data/fundamentals.json` (SEC EDGAR + FMP; `fundamentals.yml` hafta içi 19:07 İstanbul) `analysis.json`'daki `fundamental.metrics`, `target_price`, `earn_date` alanlarını kendisi yazar. Bu alanları elle yeniden yazma; yalnız `fair_value` metnine haber notu eklenebilir. `updated` 3 günden eskiyse `gh api -X POST repos/ridvanylmz-code/portfolio-midas/actions/workflows/fundamentals.yml/dispatches -f ref=main -f 'inputs[market]=us'` ile tetikle, bitince `git pull`.
 
 ## Adımlar
 1. Rejim ve nakit: rejim etiketini ve puanı yaz. Direktifi "nakit %X-Y bandında olmalı" biçiminde ver. Düşüş rejiminde üst banda, yükselişte alt banda yaklaş.

@@ -4,6 +4,7 @@
 Girdiler:
   bist/tv_snapshot.json  TradingView günlük teknik/temel/haber anlık görüntüsü (Claude 'güncelle bizi' ile yeniler)
   bist/research.json     Doğrulanmış sermaye artırımı notları
+  bist/fundamentals.json Temel veri (İş Yatırım / borsapy; scripts/fundamentals.py) — TradingView temel sütun vermez
   --trend <dosya>        trend-bist.json (4S Trend / 15dk Trend / 15dk Tamam yada Devam / Elliott)
 Çıktı: docs/bist/data/analysis.json (+ quotes.json'u TradingView kapanışından tohumlar, yoksa)
 """
@@ -144,6 +145,23 @@ def technical(t, tv, tr):
     return out
 
 
+FUND_KEYS = ("market_cap_basic", "price_earnings_ttm", "price_book_ratio", "dividends_yield", "debt_to_equity",
+             "net_margin", "return_on_equity", "total_revenue_ttm", "total_revenue_yoy_growth_ttm", "net_income_ttm",
+             "free_cash_flow_ttm", "price_target_1y")
+
+
+def merge_fund(tv, f):
+    """TradingView anlık görüntüsü + fundamentals.json: temel alanlar İş Yatırım verisiyle ezilir."""
+    if not f:
+        return tv
+    out = dict(tv)
+    for k in FUND_KEYS:
+        if f.get(k) is not None:
+            out[k] = f[k]
+    out["_fund"] = f
+    return out
+
+
 def fundamental(t, tv, no_div=()):
     typ = tv.get("type")
     if typ != "stock" or t in no_div:
@@ -167,11 +185,15 @@ def fundamental(t, tv, no_div=()):
         add("Borç/Özsermaye", n(tv["debt_to_equity"], 2))
     if tv.get("dividends_yield"):
         add("Temettü verimi", "%" + n(tv["dividends_yield"], 1))
+    fd = tv.get("_fund") or {}
+    if fd.get("period"):
+        add("Dönem", f"{fd['period']} bilançosu, son 12 ay (İş Yatırım{', eski veri' if fd.get('stale') else ''})")
     ne = tv.get("earnings_release_next_date")
     add("Sonraki bilanço", f"{tr_date(ne)} (TradingView takvimi)" if ne else "Takvimde tarih yok")
     tg, close = tv.get("price_target_1y"), tv["close"]
+    src = "İş Yatırım" if fd.get("price_target_1y") else "TradingView"
     if tg and abs(tg / close - 1) < 1.5:
-        fv = f"Analist ortalama hedefi {tl(tg)} (kapanışa göre {pn((tg / close - 1) * 100, 0)}; TradingView verisi). Adil değer = analist hedefi, kendi tahminim değil."
+        fv = f"Analist ortalama hedefi {tl(tg)} (kapanışa göre {pn((tg / close - 1) * 100, 0)}; {src} verisi). Adil değer = analist hedefi, kendi tahminim değil."
     elif tg:
         fv = f"Analist hedefi {tl(tg)} ({pn((tg / close - 1) * 100, 0)}) ama fiyatla tutarsız görünüyor (veri/birim hatası olabilir), güvenilir sayılmadı."
     else:
@@ -195,6 +217,7 @@ def main(argv=None):
     ap.add_argument("--trend", default=os.path.join(ROOT, "bist", "trend_seed.json"))
     ap.add_argument("--snapshot", default=os.path.join(ROOT, "bist", "tv_snapshot.json"))
     ap.add_argument("--research", default=os.path.join(ROOT, "bist", "research.json"))
+    ap.add_argument("--fundamentals", default=os.path.join(ROOT, "bist", "fundamentals.json"))
     ap.add_argument("--out", default=os.path.join(ROOT, "docs", "bist", "data", "analysis.json"))
     a = ap.parse_args(argv)
     snap = json.load(open(a.snapshot, encoding="utf-8"))
@@ -205,19 +228,26 @@ def main(argv=None):
     global LBL
     LBL = snap.get("asof_label") or f"{ASOF} kapanışı"
     trd = (json.load(open(a.trend, encoding="utf-8")) or {}).get("tickers", {})
+    fund = {}
+    if os.path.exists(a.fundamentals):
+        fund = json.load(open(a.fundamentals, encoding="utf-8"))
     out = {}
     for t, tv in snap["symbols"].items():
         item = {"name": tv.get("description") or t,
                 "momentum": momentum(t, tv, trd.get(t)),
                 "technical": technical(t, tv, trd.get(t)),
-                "fundamental": fundamental(t, tv, rs.get("no_dilution", []))}
+                "fundamental": fundamental(t, merge_fund(tv, fund.get("symbols", {}).get(t)), rs.get("no_dilution", []))}
         dl = rs["dilution"].get(t)
         if dl:
             item["dilution"] = dl
         item["news"] = [{"date": tr_date(x["ts"]), "title": x["title"], "src": x["src"], "url": x["url"]}
                         for x in snap["news"].get(t, [])]
         out[t] = item
-    data = {"updated": snap["asof"], "note": NOTE.replace("{SRC}", f"{ASOF} {y} ({snap.get('source', 'TradingView')})"), "tickers": out}
+    note = NOTE.replace("{SRC}", f"{ASOF} {y} ({snap.get('source', 'TradingView')})")
+    if fund.get("updated"):
+        fy, fm, fdd = (int(x) for x in fund["updated"][:10].split("-"))
+        note += f" Temel veriler: {fund.get('source', 'İş Yatırım')}, {fdd} {AY[fm - 1]} {fy} çekildi."
+    data = {"updated": snap["asof"], "note": note, "tickers": out}
     os.makedirs(os.path.dirname(a.out), exist_ok=True)
     with open(a.out, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
