@@ -170,8 +170,10 @@ def bist_compute(metrics, rec, inc, bal, cf, divs, ref=None):
     """Saf hesap (testli). Girdiler borsapy çıktıları; ref = bugün (temettü penceresi)."""
     ref = ref or today()
     rev, ni = series(inc, "revenue"), series(inc, "net_income")
-    cum = is_cumulative(rev) if rev else True
+    cum = True  # İş Yatırım/KAP çeyrekleri her zaman yılbaşından kümülatif (algılama EMKEL'de yanıldı)
     out = {"cumulative": cum}
+    if rev and not is_cumulative(rev):
+        out["cum_uyari"] = True
     lq = latest_q(rev) or latest_q(ni)
     if lq:
         y, q = lq
