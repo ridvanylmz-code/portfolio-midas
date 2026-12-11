@@ -606,7 +606,7 @@ def us_block(f, old):
     if f.get("free_cash_flow_ttm") is not None:
         add("Serbest nakit akışı", big(f["free_cash_flow_ttm"], cur))
     if f.get("net_margin") is not None:
-        add("Net marj", "%" + n_tr(f["net_margin"], 1))
+        add("Net marj", ("−" if f["net_margin"] < 0 else "") + "%" + n_tr(abs(f["net_margin"]), 1))
     if f.get("price_earnings_ttm"):
         add("F/K (TTM)", n_tr(f["price_earnings_ttm"], 1))
     if f.get("price_book_ratio"):

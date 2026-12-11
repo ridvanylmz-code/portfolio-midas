@@ -176,7 +176,7 @@ def fundamental(t, tv, no_div=()):
     add("Net sonuç (TTM)", big(tv.get("net_income_ttm")) if tv.get("net_income_ttm") is not None else None)
     add("Serbest nakit akışı", big(tv.get("free_cash_flow_ttm")) if tv.get("free_cash_flow_ttm") is not None else None)
     if tv.get("net_margin") is not None:
-        add("Net marj", "%" + n(tv["net_margin"], 1))
+        add("Net marj", ("−" if tv["net_margin"] < 0 else "") + "%" + n(abs(tv["net_margin"]), 1))
     if tv.get("price_earnings_ttm"):
         add("F/K (TTM)", n(tv["price_earnings_ttm"], 1))
     if tv.get("price_book_ratio"):
