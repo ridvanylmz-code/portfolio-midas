@@ -1,6 +1,6 @@
 {
  "updated": "2026-12-05",
- "note": "Fiyatlar 4 Ara (Cuma) normal seans kapanışı, TradingView (UAMY: Finnhub). Takip listesi 5 Ara: SN, GKOS, GMAB, KNSA, TENB (CROX çıktı). Adil değer = analist ortalama hedefi. Stop = kapanış − 2×ATR, takip eden, yalnız yukarı. Temel veriler: SEC EDGAR companyfacts + Finnhub takvimi, 11 Ara 2026 çekildi.",
+ "note": "Fiyatlar 4 Ara (Cuma) normal seans kapanışı, TradingView (UAMY: Finnhub). Takip listesi 5 Ara: SN, GKOS, GMAB, KNSA, TENB (CROX çıktı). Adil değer = analist ortalama hedefi. Stop = kapanış − 2×ATR, takip eden, yalnız yukarı. Temel veriler: SEC EDGAR companyfacts + FMP + Finnhub takvimi, 11 Ara 2026 çekildi.",
  "tickers": {
   "RKLB": {
    "name": "Rocket Lab",
@@ -17,7 +17,7 @@
     "metrics": [
      [
       "Piyasa değeri",
-      "$35,1 mlr"
+      "$34,9 mlr"
      ],
      [
       "Gelir (TTM)",
@@ -37,7 +37,7 @@
      ],
      [
       "PD/DD",
-      "6,05"
+      "6,01"
      ],
      [
       "Borç/Özsermaye",
@@ -81,6 +81,10 @@
    "fundamental": {
     "metrics": [
      [
+      "Piyasa değeri",
+      "$23,0 mlr"
+     ],
+     [
       "Gelir (TTM)",
       "$9,89 mlr (+%134 y/y)"
      ],
@@ -95,6 +99,10 @@
      [
       "Net marj",
       "%−25,6"
+     ],
+     [
+      "PD/DD",
+      "5,73"
      ],
      [
       "Dönem",
@@ -137,7 +145,7 @@
     "metrics": [
      [
       "Piyasa değeri",
-      "$370,0 mn"
+      "$375,0 mn"
      ],
      [
       "Gelir (TTM)",
@@ -157,7 +165,7 @@
      ],
      [
       "PD/DD",
-      "0,94"
+      "0,95"
      ],
      [
       "Borç/Özsermaye",
@@ -202,6 +210,10 @@
    "fundamental": {
     "metrics": [
      [
+      "Piyasa değeri",
+      "$417,0 mn"
+     ],
+     [
       "Gelir (TTM)",
       "$110,0 mn (−%27 y/y)"
      ],
@@ -218,8 +230,12 @@
       "%−45,6"
      ],
      [
+      "PD/DD",
+      "7,36"
+     ],
+     [
       "Dönem",
-      "31 Ara 2025 itibarıyla son 12 ay (SEC EDGAR)"
+      "31 Ara 2025 itibarıyla son 12 ay (SEC EDGAR + FMP)"
      ],
      [
       "Sonraki bilanço",
@@ -256,7 +272,7 @@
     "metrics": [
      [
       "Piyasa değeri",
-      "$300,2 mn"
+      "$295,7 mn"
      ],
      [
       "Gelir (TTM)",
@@ -276,7 +292,7 @@
      ],
      [
       "PD/DD",
-      "1,75"
+      "1,72"
      ],
      [
       "Borç/Özsermaye",
@@ -332,7 +348,7 @@
     "metrics": [
      [
       "Piyasa değeri",
-      "$1,39 tr"
+      "$1,38 tr"
      ],
      [
       "Gelir (TTM)",
@@ -352,11 +368,11 @@
      ],
      [
       "F/K (TTM)",
-      "430,8"
+      "429,6"
      ],
      [
       "PD/DD",
-      "15,53"
+      "15,48"
      ],
      [
       "Dönem",
@@ -364,12 +380,12 @@
      ],
      [
       "Sonraki bilanço",
-      "26 Oca 2027 (Finnhub)"
+      "27 Oca 2027 (FMP)"
      ]
     ],
-    "fair_value": "Analist ortalama hedefi $381,42 (Eki verisi, 49 analist). Fiyat hedefe yakın: fiyatlanmış. Bu turda yenilenmedi.",
-    "target_price": 381.42,
-    "earn_date": "2027-01-26",
+    "fair_value": "Analist ortalama hedefi $444,57 (FMP, 11 Ara 2026). Adil değer = analist hedefi, kendi tahminim değil.",
+    "target_price": 444.57,
+    "earn_date": "2027-01-27",
     "date": "2026-12-11"
    },
    "news": [
@@ -397,6 +413,10 @@
    "fundamental": {
     "metrics": [
      [
+      "Piyasa değeri",
+      "$8,09 mlr"
+     ],
+     [
       "Gelir (TTM)",
       "$946,0 mn (+%56 y/y)"
      ],
@@ -411,6 +431,14 @@
      [
       "Net marj",
       "%11,6"
+     ],
+     [
+      "F/K (TTM)",
+      "73,8"
+     ],
+     [
+      "PD/DD",
+      "11,38"
      ],
      [
       "Dönem",
@@ -453,6 +481,10 @@
    "fundamental": {
     "metrics": [
      [
+      "Piyasa değeri",
+      "$34,6 mlr"
+     ],
+     [
       "Gelir (TTM)",
       "$3,72 mlr (+%19 y/y)"
      ],
@@ -467,6 +499,14 @@
      [
       "Net marj",
       "%25,9"
+     ],
+     [
+      "F/K (TTM)",
+      "36,0"
+     ],
+     [
+      "PD/DD",
+      "5,92"
      ],
      [
       "Dönem",
@@ -508,7 +548,7 @@
     "metrics": [
      [
       "Piyasa değeri",
-      "$14,9 mlr"
+      "$14,8 mlr"
      ],
      [
       "Gelir (TTM)",
@@ -528,11 +568,11 @@
      ],
      [
       "PD/DD",
-      "20,78"
+      "20,58"
      ],
      [
       "Dönem",
-      "30 Eyl 2026 itibarıyla son 12 ay (SEC EDGAR)"
+      "30 Eyl 2026 itibarıyla son 12 ay (SEC EDGAR + FMP)"
      ]
     ],
     "fair_value": "Analist ortalama hedefi $242,5 (13 Kas); BTIG 16 Kas'ta hedefi 234'ten 252'ye çıkardı, ortalama yukarı dönebilir.",
@@ -577,7 +617,7 @@
      ],
      [
       "F/K (TTM)",
-      "355,9"
+      "356,2"
      ],
      [
       "Dönem",
@@ -620,7 +660,7 @@
     "metrics": [
      [
       "Piyasa değeri",
-      "$33,8 mlr"
+      "$33,5 mlr"
      ],
      [
       "Gelir (TTM)",
@@ -640,11 +680,11 @@
      ],
      [
       "F/K (TTM)",
-      "40,0"
+      "39,7"
      ],
      [
       "PD/DD",
-      "10,69"
+      "10,61"
      ],
      [
       "Borç/Özsermaye",
