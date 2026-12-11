@@ -178,3 +178,29 @@ def test_apply_us_rewrites_note(tmp_path, monkeypatch):
     assert F.apply("us") == 0  # ikinci çalıştırma notu çoğaltmaz
     out2 = json.loads(ap.read_text(encoding="utf-8"))
     assert out2["note"].count("Temel veriler:") == 1
+
+
+def test_quarter_periods_december():
+    p = F.quarter_periods(date(2026, 12, 11), 6)
+    assert p[0] == (2026, 9) and p[3] == (2025, 12) and p[5] == (2025, 6)
+
+
+def test_mali_frames_split_and_duplicate_names():
+    items = [{"itemCode": "3C", "itemDescTr": "Satış Gelirleri", "_v": "100"},
+             {"itemCode": "2BA", "itemDescTr": "Finansal Borçlar", "_v": "5"},
+             {"itemCode": "2BB", "itemDescTr": "Finansal Borçlar", "_v": "7"},
+             {"itemCode": "2N", "itemDescTr": "Ana Ortaklığa Ait Özkaynaklar", "_v": "50"},
+             {"itemCode": "4C", "itemDescTr": "Serbest Nakit Akım", "_v": None}]
+    inc, bal, cf = F.mali_frames({"2026Q3": items, "2026Q2": items})
+    assert list(inc.columns) == ["2026Q3", "2026Q2"]
+    assert F.series(inc, "revenue")["2026Q3"] == 100
+    assert F.series(bal, "fin_debt")["2026Q3"] == 12
+    assert F.series(cf, "fcf") == {}
+
+
+def test_shares_out_multiclass():
+    fx = {"facts": {"dei": {"EntityCommonStockSharesOutstanding": {"units": {"shares": [
+        {"val": 100, "end": "2026-10-30", "accn": "A1", "filed": "2026-11-05"},
+        {"val": 40, "end": "2026-10-30", "accn": "A1", "filed": "2026-11-05"},
+        {"val": 90, "end": "2026-07-30", "accn": "A0", "filed": "2026-08-05"}]}}}}}
+    assert F.shares_out(fx) == 140

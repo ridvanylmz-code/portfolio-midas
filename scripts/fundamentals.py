@@ -232,40 +232,128 @@ def _bp():
     return get_isyatirim_provider()
 
 
-def bist_one(p, sym):
-    def safe(fn, *a, **k):
+MALI_URL = "https://www.isyatirim.com.tr/_layouts/15/IsYatirim.Website/Common/Data.aspx/MaliTablo"
+UA_WEB = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
+          "(KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36")
+
+
+def quarter_periods(ref, n=12):
+    """Yayımlanmış olması beklenen son çeyrekten geriye n dönem: [(yıl, ay 3/6/9/12)]."""
+    m, y = ref.month, ref.year
+    y0, p0 = (y - 1, 9) if m <= 2 else (y - 1, 12) if m <= 5 else (y, 3) if m <= 8 else (y, 6) if m <= 11 else (y, 9)
+    out = []
+    for _ in range(n):
+        out.append((y0, p0))
+        y0, p0 = (y0, p0 - 3) if p0 > 3 else (y0 - 1, 12)
+    return out
+
+
+def mali_frames(items_by_col):
+    """{kolon: [MaliTablo satırları]} → (gelir, bilanço, nakit) DataFrame'leri (itemCode 3/1-2/4 ile ayrılır)."""
+    import pandas as pd
+    rows = {}
+    order = []
+    for col, items in items_by_col.items():
+        for it in items:
+            code = str(it.get("itemCode", ""))
+            key = (code, it.get("itemDescTr") or it.get("itemDescEng") or code)
+            if key not in rows:
+                rows[key] = {}
+                order.append(key)
+            v = it.get("_v")
+            if v is not None:
+                try:
+                    rows[key][col] = float(v)
+                except (TypeError, ValueError):
+                    pass
+    cols = sorted(items_by_col, key=lambda c: _yq(c) or (0, 0), reverse=True)
+
+    def frame(pref):
+        ks = [k for k in order if k[0].startswith(pref)]
+        return pd.DataFrame([[rows[k].get(c) for c in cols] for k in ks], index=[k[1] for k in ks], columns=cols)
+    return frame(("3",)), frame(("1", "2")), frame(("4",))
+
+
+def mali_direct(sym, ref=None, diag=None):
+    """İş Yatırım MaliTablo uç noktası (borsapy'nin kullandığı aynı kaynak); 4 dönem/çağrı, tüm tablolar birlikte."""
+    import requests
+    per = quarter_periods(ref or today())
+    by_col, s = {}, requests.Session()
+    s.headers.update({"User-Agent": UA_WEB, "Accept": "application/json, text/javascript, */*; q=0.01",
+                      "X-Requested-With": "XMLHttpRequest",
+                      "Referer": f"https://www.isyatirim.com.tr/tr-tr/analiz/hisse/Sayfalar/sirket-karti.aspx?hisse={sym}"})
+    for i in range(0, len(per), 4):
+        batch = per[i:i + 4]
+        params = {"companyCode": sym, "exchange": "TRY", "financialGroup": "XI_29"}
+        for j, (y, p) in enumerate(batch, 1):
+            params[f"year{j}"], params[f"period{j}"] = y, p
+        try:
+            r = s.get(MALI_URL, params=params, timeout=20)
+            if r.status_code != 200:
+                (diag or {}).setdefault("mali", []).append(f"HTTP {r.status_code} {r.text[:80]}")
+                continue
+            vals = (r.json() or {}).get("value") or []
+        except Exception as e:  # noqa: BLE001
+            (diag or {}).setdefault("mali", []).append(f"{type(e).__name__}: {str(e)[:100]}")
+            continue
+        for j, (y, p) in enumerate(batch, 1):
+            col = f"{y}Q{p // 3}"
+            items = [{**it, "_v": it.get(f"value{j}")} for it in vals]
+            if any(it["_v"] not in (None, "") for it in items):
+                by_col[col] = items
+        time.sleep(0.3)
+    if not by_col:
+        return None, None, None
+    return mali_frames(by_col)
+
+
+def bist_one(p, sym, diag=None):
+    diag = diag if diag is not None else {}
+
+    def safe(name, fn, *a, **k):
         try:
             return fn(*a, **k)
         except Exception as e:  # noqa: BLE001 — kaynak hatası tek hisseyi düşürmesin
-            log(f"  {sym}: {fn.__name__} hata: {str(e)[:160]}")
+            diag[name] = f"{type(e).__name__}: {str(e)[:140]}"
             return None
-    metrics = safe(p.get_company_metrics, sym)
-    rec = safe(p.get_recommendations, sym)
-    inc = safe(p.get_financial_statements, sym, "income_stmt", quarterly=True, last_n=12)
-    bal = safe(p.get_financial_statements, sym, "balance_sheet", quarterly=True, last_n=2)
-    cf = safe(p.get_financial_statements, sym, "cashflow", quarterly=True, last_n=12)
-    divs = safe(p.get_dividends, sym)
+    metrics = safe("kart", p.get_company_metrics, sym)
+    rec = safe("hedef", p.get_recommendations, sym)
+    divs = safe("temettu", p.get_dividends, sym)
+    inc, bal, cf = mali_direct(sym, diag=diag)
+    if inc is None or inc.empty:  # yedek: borsapy'nin kendi çağrısı
+        inc = safe("gelir_bp", p.get_financial_statements, sym, "income_stmt", quarterly=True, last_n=12)
+        bal = safe("bilanco_bp", p.get_financial_statements, sym, "balance_sheet", quarterly=True, last_n=2)
+        cf = safe("nakit_bp", p.get_financial_statements, sym, "cashflow", quarterly=True, last_n=12)
+    if inc is not None and not inc.empty:
+        diag["kolon"] = list(map(str, inc.columns))[:3]
     if not metrics and (inc is None or inc.empty):
         return None
-    for key, df in (("revenue", inc), ("net_income", inc), ("equity", bal), ("fin_debt", bal)):
+    for key, df in (("revenue", inc), ("net_income", inc), ("equity", bal), ("fin_debt", bal), ("fcf", cf)):
         if df is not None and not df.empty and not pick_rows(df, key):
-            log(f"  {sym}: '{key}' satırı bulunamadı (ilk satırlar: {[str(x) for x in list(df.index)[:8]]})")
+            diag.setdefault("eksik_satir", {})[key] = [str(x) for x in list(df.index)[:40]]
     return bist_compute(metrics, rec, inc, bal, cf, divs)
+
+
+NOT_COMPANY = {"ALTIN"}  # altın sertifikası
 
 
 def bist_symbols():
     syms = (load(SYMBOLS["bist"], {}) or {}).get("tickers", [])
     snap = (load(SNAPSHOT, {}) or {}).get("symbols", {})
     # fon/sertifika (ALTIN, GMSTR…) şirket değil: bilanço yok
-    return [s for s in syms if (snap.get(s) or {}).get("type", "stock") == "stock"]
+    return [s for s in syms if s not in NOT_COMPANY and (snap.get(s) or {}).get("type", "stock") == "stock"]
 
 
 def fetch_bist():
     p = _bp()
     prev = (load(OUT["bist"], {}) or {}).get("symbols", {})
-    out, ok, fail = {}, 0, []
+    out, ok, fail, diags = {}, 0, [], {}
     for s in bist_symbols():
-        r = bist_one(p, s)
+        dg = {}
+        r = bist_one(p, s, dg)
+        if dg:
+            diags[s] = dg
+            log(f"  {s}: tanı {json.dumps(dg, ensure_ascii=False)[:400]}")
         time.sleep(0.4)
         if r:
             r["asof"] = today().isoformat()
@@ -276,7 +364,8 @@ def fetch_bist():
             if s in prev:
                 out[s] = {**prev[s], "stale": True}
     save(OUT["bist"], {"updated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                       "source": "İş Yatırım (borsapy): şirket kartı + mali tablolar", "symbols": out})
+                       "source": "İş Yatırım (borsapy): şirket kartı + mali tablolar", "symbols": out,
+                       "diag": diags})
     log(f"BIST temel veri: {ok} hisse yenilendi, {len(fail)} okunamadı {fail}")
     return 0 if ok else 1
 
@@ -307,6 +396,19 @@ DEBT_PARTS = [
     [("us-gaap", "ShortTermBorrowings")],
 ]
 SHARES = [("dei", "EntityCommonStockSharesOutstanding")]
+
+
+def shares_out(facts):
+    """dei:EntityCommonStockSharesOutstanding — çok sınıflı şirketlerde (A/B) aynı başvurudaki sınıflar toplanır."""
+    rows = ((facts or {}).get("facts", {}).get("dei", {}).get("EntityCommonStockSharesOutstanding", {})
+            .get("units", {}).get("shares", []))
+    rows = [e for e in rows if e.get("end") and e.get("val")]
+    if not rows:
+        return None
+    last = max(rows, key=lambda e: (e["end"], e.get("filed", "")))
+    same = [e for e in rows if e["end"] == last["end"] and e.get("accn") == last.get("accn")]
+    vals = {e["val"] for e in same} if len(same) > 1 else {last["val"]}
+    return float(sum(vals))
 
 
 def growth_yoy(facts, keys):
@@ -361,9 +463,9 @@ def us_compute(facts, price=None, fmp=None):
     fmp = fmp or {}
     mcap = fmp.get("market_cap")
     if not mcap and price and out["currency"] == "USD" and "ifrs-full" not in (facts or {}).get("facts", {}):
-        sh = latest_instant(facts, SHARES)
+        sh = shares_out(facts)
         if sh:
-            mcap = price * sh["value"]   # yalnız ABD'li (10-K/10-Q) şirketlerde; ADR'de oran farkı olur
+            mcap = price * sh   # yalnız ABD'li (10-K/10-Q) şirketlerde; ADR'de oran farkı olur
     if mcap:
         out["market_cap_basic"] = mcap
         if out["currency"] == "USD":
@@ -490,6 +592,10 @@ def us_block(f, old):
     m, add = [], (lambda k, v: m.append([k, v]))
     if f.get("market_cap_basic"):
         add("Piyasa değeri", big(f["market_cap_basic"], cur))
+    else:  # EDGAR'dan hesaplanamadıysa (yabancı/ADR) eski değer kalır
+        om = [k for k in (old or {}).get("metrics", []) if k[0] == "Piyasa değeri"]
+        if om:
+            m.append(om[0])
     if f.get("total_revenue_ttm"):
         g = f.get("total_revenue_yoy_growth_ttm")
         add("Gelir (TTM)", big(f["total_revenue_ttm"], cur) + (f" ({'+' if g >= 0 else '−'}%{n_tr(abs(g), 0)} y/y)" if g is not None else ""))
