@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10T22:36:01+00:00",
+  "updated": "2026-12-11T02:59:06+00:00",
   "source_note": "TV = tradingview-ta (gayriresmi), TD = Twelve Data günlük mumlardan hesaplandı",
   "log": [
     "Liste 41 sembol; ilk 40 alındı",
@@ -8,11 +8,11 @@
     "TD  GKOS: RSI 56.8 SMA50 216.9 (250 bar)",
     "TD  GMAB: RSI 57.6 SMA50 48.78 (250 bar)",
     "TD  KNSA: RSI 52.3 SMA50 91.13 (250 bar)",
-    "TD  RKLB: RSI 51.0 SMA50 57.61 (250 bar)",
+    "TD  RKLB: RSI 51.1 SMA50 57.61 (250 bar)",
     "TD  SGML: RSI 34.4 SMA50 6.37 (250 bar)",
     "TD  SN: RSI 59.6 SMA50 214.59 (250 bar)",
-    "TD  TENB: RSI 59.8 SMA50 44.66 (250 bar)",
-    "TD  TSLA: RSI 38.1 SMA50 382.13 (250 bar)",
+    "TD  TENB: HATA RuntimeError: You have run out of API credits for the current minute. 9 API credits were used, with the current limit being 8. Wait fo",
+    "TD  TSLA: HATA RuntimeError: You have run out of API credits for the current minute. 10 API credits were used, with the current limit being 8. Wait f",
     "TD  UAMY: RSI 39.3 SMA50 2.92 (250 bar)",
     "TD  WYFI: RSI 44.5 SMA50 10.79 (250 bar)",
     "TD  TEAM: RSI 30.0 SMA50 175.36 (250 bar)",
@@ -26,8 +26,8 @@
     "TD  DINO: RSI 31.3 SMA50 105.72 (250 bar)",
     "TD  EL: RSI 45.4 SMA50 106.52 (250 bar)",
     "TD  SXT: RSI 53.9 SMA50 125.25 (250 bar)",
-    "TD  MSTR: RSI 29.1 SMA50 119.1 (250 bar)",
-    "TD  OKTA: RSI 47.0 SMA50 203.97 (250 bar)",
+    "TD  MSTR: HATA RuntimeError: You have run out of API credits for the current minute. 9 API credits were used, with the current limit being 8. Wait fo",
+    "TD  OKTA: HATA RuntimeError: You have run out of API credits for the current minute. 10 API credits were used, with the current limit being 8. Wait f",
     "TD  QLYS: RSI 56.2 SMA50 203.65 (250 bar)",
     "TD  RNG: RSI 45.5 SMA50 76.2 (250 bar)",
     "TD  PAYC: RSI 52.9 SMA50 248.19 (250 bar)",
@@ -44,7 +44,7 @@
     "TD  MRVL: RSI 43.0 SMA50 193.67 (250 bar)",
     "TD  AMD: RSI 41.1 SMA50 515.6 (250 bar)",
     "TD  NVDA: RSI 31.0 SMA50 186.9 (250 bar)",
-    "Özet: 40 hisse, TV başarılı 40, TD başarılı 40"
+    "Özet: 40 hisse, TV başarılı 40, TD başarılı 36"
   ],
   "tickers": {
     "CRWV": {
@@ -232,8 +232,8 @@
       },
       "td": {
         "date": "2026-12-10",
-        "close": 56.6,
-        "rsi14": 51.0,
+        "close": 56.67,
+        "rsi14": 51.1,
         "sma20": 54.72,
         "sma50": 57.61,
         "sma200": 76.62,
@@ -241,14 +241,14 @@
         "above_sma50": false,
         "above_sma200": false,
         "macd": {
-          "macd": 0.008,
-          "signal": -0.729,
-          "hist": 0.737
+          "macd": 0.013,
+          "signal": -0.728,
+          "hist": 0.741
         },
         "atr14": 4.39,
         "support20": 42.12,
         "resistance20": 66.7,
-        "vol_ratio": 0.75,
+        "vol_ratio": 0.85,
         "bars": 250
       }
     },
@@ -273,7 +273,7 @@
       },
       "td": {
         "date": "2026-12-10",
-        "close": 3.79,
+        "close": 3.78,
         "rsi14": 34.4,
         "sma20": 4.3,
         "sma50": 6.37,
@@ -282,14 +282,14 @@
         "above_sma50": false,
         "above_sma200": false,
         "macd": {
-          "macd": -0.628,
-          "signal": -0.738,
+          "macd": -0.629,
+          "signal": -0.739,
           "hist": 0.11
         },
         "atr14": 0.46,
         "support20": 3.63,
         "resistance20": 5.59,
-        "vol_ratio": 0.04,
+        "vol_ratio": 0.55,
         "bars": 250
       }
     },
@@ -327,7 +327,7 @@
           "signal": 11.669,
           "hist": 0.172
         },
-        "atr14": 9.29,
+        "atr14": 9.27,
         "support20": 211.74,
         "resistance20": 269.33,
         "vol_ratio": 0.65,
@@ -372,7 +372,8 @@
         "support20": 37.94,
         "resistance20": 58.43,
         "vol_ratio": 0.65,
-        "bars": 250
+        "bars": 250,
+        "stale": true
       }
     },
     "TSLA": {
@@ -413,7 +414,8 @@
         "support20": 344.33,
         "resistance20": 430.5,
         "vol_ratio": 0.91,
-        "bars": 250
+        "bars": 250,
+        "stale": true
       }
     },
     "UAMY": {
@@ -494,7 +496,7 @@
         "atr14": 1.24,
         "support20": 5.8,
         "resistance20": 11.52,
-        "vol_ratio": 0.72,
+        "vol_ratio": 0.79,
         "bars": 250
       }
     },
@@ -987,7 +989,8 @@
         "support20": 60.95,
         "resistance20": 119.65,
         "vol_ratio": 1.01,
-        "bars": 250
+        "bars": 250,
+        "stale": true
       }
     },
     "OKTA": {
@@ -1028,7 +1031,8 @@
         "support20": 166.8,
         "resistance20": 244.99,
         "vol_ratio": 1.04,
-        "bars": 250
+        "bars": 250,
+        "stale": true
       }
     },
     "QLYS": {
