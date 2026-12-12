@@ -106,3 +106,37 @@ Durum (pozisyonda / nakit), işlem/yıl, isabet, işlem başına ortalama net ge
 ## Alarmlar
 
 Göstergenin alarm koşulları: "Donchian AL", "Donchian SAT", "Heikin-Ashi AL", "Heikin-Ashi SAT", "Gece AL hatırlatma" (yalnız gün yükselişteyse çalar), "Gece SAT hatırlatma". Hisse başına en fazla 5 alarm kuralına dikkat.
+
+---
+
+# v2.6 Trend (gölge) — "Claude v2.6 Trend"
+
+Ayrı gösterge: eski v2.5 göstergeleri aynen duruyor. **1 saatlik grafikte** kullanılır. Trendin başını ve sonunu iki çizgiyle gösterir.
+
+| Çizgi / işaret | Anlamı | Ne yapılır |
+|---|---|---|
+| **Yeşil çizgi** (giriş = EMA20 + 2,5 ATR) | Trend başı eşiği | 1s kapanış bunun üstünde **ve** ADX > 20, +DI baskın → **T-AL**: sonraki bar açılışında al |
+| **Kırmızı çizgi** (çıkış = EMA20) | Trend sonu eşiği (iz süren stop) | 1s kapanış bunun altında → **T-SAT**: sonraki bar açılışında sat |
+| Yeşil arka plan | Trenddesin | Tut; çıkış çizgisi yükseldikçe stop da yükselir |
+| Gri arka plan | Kırılım var ama ADX onayı yok | Girme |
+
+**Test (10 hisse, 1s, maliyet tek yön %0,10):**
+- Yılda ~19 işlem/hisse, ortalama ~20 bar (~3 gün) tutma, isabet ~%40.
+- Net/işlem: eğitim +%0,6, test +%2,3. Şanstan iyi hisse: eğitim 8/10, test 9/10.
+- Test döneminde en büyük düşüş −%28; al-tut −%73.
+- Parametre komşuluğunda (k 2–2,5; ADX 20/25; EMA20 ya da Chandelier çıkışı) sonuçlar benzer, ayar şansına bağlı değil.
+
+**Dikkat:**
+- Kazanç az sayıda büyük trendden gelir; 10 işlemin ~6'sı küçük zararla kapanır. Sinyal seçmeden hepsine girmek gerekir.
+- Sürekli yükselen dönemde al-tut'un gerisinde kalır (RKLB 6 yıl: sistem +%142, al-tut +%473). Buna karşılık düşüşü yarıya indirir (−%54'e karşı −%83).
+- BIENY ve SMRTG'de trend sistemleri çalışmadı; bu iki hissede kullanma.
+- Yalnız ticaret porsiyonuyla kullanılır; çekirdek stopu ve haftalık plan bağlayıcıdır.
+
+**Karne (sağ üst):**
+- Durum, giriş/çıkış çizgisinin değerleri.
+- İşlem/yıl, isabet, ortalama net, bileşik toplam, al-tut.
+- En büyük düşüş (sistem / al-tut), piyasada kalma oranı.
+
+**Alarmlar:** "Trend AL", "Trend SAT".
+
+**Ayarlar:** ADX filtresi aç/kapa · çıkış EMA20 ya da Chandelier (22 bar tepesi − 3,5 ATR).
