@@ -109,7 +109,7 @@ Göstergenin alarm koşulları: "Donchian AL", "Donchian SAT", "Heikin-Ashi AL",
 
 ---
 
-# v2.6 Trend (gölge) — "Claude v2.6 Trend"
+# Trend v2.6 (gölge) — TradingView adı "Trend v2.6"
 
 Ayrı gösterge: eski v2.5 göstergeleri aynen duruyor. **1 saatlik grafikte** kullanılır. Trendin başını ve sonunu iki çizgiyle gösterir.
 

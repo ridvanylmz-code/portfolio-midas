@@ -1,5 +1,5 @@
 //@version=6
-indicator("Claude v2.6 Trend", "v2.6 Trend", overlay = true, max_labels_count = 100)
+indicator("Trend v2.6", "Trend v2.6", overlay = true, max_labels_count = 100)
 
 // v2.6 gölge — trend takip (1 SAATLİK grafikte kullan). Test: teknik/kod/v26_trend_test.py, v25_trend*.py
 // TREND BAŞI (giriş): 1s kapanış > EMA20 + 2,5 ATR (Keltner üst bandı) ve ADX(14) > 20 ve +DI > −DI → sonraki bar açılışında AL.
@@ -93,14 +93,14 @@ plotshape(goster and sat, "Trend SAT", shape.labeldown, location.abovebar, color
 bgcolor(goster and ic ? color.new(yesil, 90) : na, title = "Trendde (pozisyonda)")
 bgcolor(goster and not ic and close > girC and not filtre ? color.new(color.gray, 90) : na, title = "Kırılım var, ADX onayı yok")
 
-alertcondition(al, "Trend AL", "{{ticker}} v2.6 Trend: 1s kapanış giriş çizgisinin üstünde (ADX onaylı) → sonraki açılışta AL ({{close}})")
-alertcondition(sat, "Trend SAT", "{{ticker}} v2.6 Trend: 1s kapanış çıkış çizgisinin altında → sonraki açılışta SAT ({{close}})")
+alertcondition(al, "Trend AL", "{{ticker}} Trend v2.6: 1s kapanış giriş çizgisinin üstünde (ADX onaylı) → sonraki açılışta AL ({{close}})")
+alertcondition(sat, "Trend SAT", "{{ticker}} Trend v2.6: 1s kapanış çıkış çizgisinin altında → sonraki açılışta SAT ({{close}})")
 
 // ---- karne ----
 var table tb = table.new(position.top_right, 2, 10, bgcolor = color.new(color.black, 80), border_width = 1)
 hucre(int c, int r, string s, color col) => table.cell(tb, c, r, s, text_color = col, text_size = size.small)
 if tabloG and barstate.islast
-    hucre(0, 0, "v2.6 trend (gölge)", color.white)
+    hucre(0, 0, "Trend v2.6 (gölge)", color.white)
     hucre(1, 0, cikT == "EMA20" ? "çıkış EMA" + str.tostring(emaN) : "çıkış Chandelier", color.silver)
     hucre(0, 1, "Durum", color.silver)
     hucre(1, 1, ic ? "TRENDDE · giriş " + str.tostring(gf, format.mintick) : "nakit", ic ? yesil : color.white)
