@@ -1,19 +1,19 @@
 {
-  "updated": "2026-12-12T00:59:56+00:00",
+  "updated": "2026-12-12T11:59:48+00:00",
   "source_note": "TV = tradingview-ta (gayriresmi), TD = Twelve Data günlük mumlardan hesaplandı",
   "log": [
-    "Liste 41 sembol; ilk 40 alındı",
+    "Liste 42 sembol; ilk 40 alındı",
     "TV scanner: 40/40 sembol tek istekte",
     "TD  CRWV: RSI 39.2 SMA50 57.21 (250 bar)",
     "TD  GKOS: RSI 57.4 SMA50 218.76 (250 bar)",
     "TD  GMAB: RSI 55.5 SMA50 49.2 (250 bar)",
     "TD  KNSA: RSI 54.6 SMA50 91.69 (250 bar)",
     "TD  RKLB: RSI 49.9 SMA50 57.32 (250 bar)",
+    "TD  S: RSI 65.5 SMA50 24.95 (250 bar)",
     "TD  SGML: RSI 34.1 SMA50 6.28 (250 bar)",
-    "TD  SN: RSI 55.0 SMA50 215.82 (250 bar)",
     "TD  TENB: RSI 58.6 SMA50 45.0 (250 bar)",
     "TD  TSLA: RSI 38.6 SMA50 382.03 (250 bar)",
-    "TD  UAMY: HATA RuntimeError: You have run out of API credits for the current minute. 9 API credits were used, with the current limit being 8. Wait fo",
+    "TD  UAMY: RSI 36.9 SMA50 2.88 (250 bar)",
     "TD  WYFI: RSI 45.5 SMA50 10.61 (250 bar)",
     "TD  TEAM: RSI 26.9 SMA50 174.01 (250 bar)",
     "TD  MPC: RSI 34.0 SMA50 412.09 (250 bar)",
@@ -40,11 +40,11 @@
     "TD  CRL: RSI 44.2 SMA50 332.39 (250 bar)",
     "TD  SHOP: RSI 61.0 SMA50 154.23 (250 bar)",
     "TD  ANF: RSI 58.1 SMA50 159.47 (250 bar)",
+    "TD  SN: RSI 55.0 SMA50 215.82 (250 bar)",
     "TD  CLF: RSI 37.9 SMA50 12.41 (250 bar)",
     "TD  MRVL: RSI 45.0 SMA50 191.29 (250 bar)",
     "TD  AMD: RSI 43.2 SMA50 511.69 (250 bar)",
-    "TD  NVDA: RSI 32.6 SMA50 184.84 (250 bar)",
-    "Özet: 40 hisse, TV başarılı 40, TD başarılı 39"
+    "Özet: 40 hisse, TV başarılı 40, TD başarılı 40"
   ],
   "tickers": {
     "CRWV": {
@@ -248,7 +248,48 @@
         "atr14": 4.31,
         "support20": 42.12,
         "resistance20": 64.46,
-        "vol_ratio": 0.79,
+        "vol_ratio": 0.8,
+        "bars": 250
+      }
+    },
+    "S": {
+      "tv": {
+        "exchange": "NYSE",
+        "recommendation": "BUY",
+        "oscillators": "NEUTRAL",
+        "moving_averages": "STRONG_BUY",
+        "indicators": {
+          "RSI": 65.511,
+          "MACD.macd": 2.296,
+          "MACD.signal": 1.609,
+          "SMA20": 26.52,
+          "SMA50": 24.953,
+          "SMA200": 19.327,
+          "EMA20": 27.857,
+          "ADX": 23.955,
+          "close": 31.07
+        },
+        "via": "scanner"
+      },
+      "td": {
+        "date": "2026-12-11",
+        "close": 31.07,
+        "rsi14": 65.5,
+        "sma20": 26.52,
+        "sma50": 24.95,
+        "sma200": 19.33,
+        "above_sma20": true,
+        "above_sma50": true,
+        "above_sma200": true,
+        "macd": {
+          "macd": 2.296,
+          "signal": 1.609,
+          "hist": 0.687
+        },
+        "atr14": 1.71,
+        "support20": 20.54,
+        "resistance20": 34.19,
+        "vol_ratio": 0.82,
         "bars": 250
       }
     },
@@ -290,47 +331,6 @@
         "support20": 3.63,
         "resistance20": 5.59,
         "vol_ratio": 0.53,
-        "bars": 250
-      }
-    },
-    "SN": {
-      "tv": {
-        "exchange": "NYSE",
-        "recommendation": "BUY",
-        "oscillators": "SELL",
-        "moving_averages": "STRONG_BUY",
-        "indicators": {
-          "RSI": 54.974,
-          "MACD.macd": 10.535,
-          "MACD.signal": 11.442,
-          "SMA20": 238.107,
-          "SMA50": 215.818,
-          "SMA200": 158.412,
-          "EMA20": 239.714,
-          "ADX": 39.52,
-          "close": 241.23
-        },
-        "via": "scanner"
-      },
-      "td": {
-        "date": "2026-12-11",
-        "close": 241.23,
-        "rsi14": 55.0,
-        "sma20": 238.11,
-        "sma50": 215.82,
-        "sma200": 158.41,
-        "above_sma20": true,
-        "above_sma50": true,
-        "above_sma200": true,
-        "macd": {
-          "macd": 10.535,
-          "signal": 11.442,
-          "hist": -0.906
-        },
-        "atr14": 9.42,
-        "support20": 211.74,
-        "resistance20": 269.33,
-        "vol_ratio": 1.03,
         "bars": 250
       }
     },
@@ -412,7 +412,7 @@
         "atr14": 18.94,
         "support20": 343.6,
         "resistance20": 430.5,
-        "vol_ratio": 0.88,
+        "vol_ratio": 0.89,
         "bars": 250
       }
     },
@@ -451,11 +451,10 @@
           "hist": 0.002
         },
         "atr14": 0.26,
-        "support20": 1.98,
+        "support20": 1.97,
         "resistance20": 3.19,
-        "vol_ratio": 0.05,
-        "bars": 250,
-        "stale": true
+        "vol_ratio": 1.12,
+        "bars": 250
       }
     },
     "WYFI": {
@@ -577,7 +576,7 @@
         "atr14": 14.85,
         "support20": 337.98,
         "resistance20": 419.0,
-        "vol_ratio": 4.1,
+        "vol_ratio": 4.12,
         "bars": 250
       }
     },
@@ -700,7 +699,7 @@
         "atr14": 0.56,
         "support20": 13.26,
         "resistance20": 15.96,
-        "vol_ratio": 1.22,
+        "vol_ratio": 1.23,
         "bars": 250
       }
     },
@@ -943,9 +942,9 @@
           "signal": 0.112,
           "hist": 1.21
         },
-        "atr14": 4.06,
+        "atr14": 4.12,
         "support20": 111.7,
-        "resistance20": 130.7,
+        "resistance20": 130.83,
         "vol_ratio": 2.44,
         "bars": 250
       }
@@ -987,7 +986,7 @@
         "atr14": 7.52,
         "support20": 60.13,
         "resistance20": 113.08,
-        "vol_ratio": 0.84,
+        "vol_ratio": 0.85,
         "bars": 250
       }
     },
@@ -1151,7 +1150,7 @@
         "atr14": 9.61,
         "support20": 234.24,
         "resistance20": 265.46,
-        "vol_ratio": 0.78,
+        "vol_ratio": 0.84,
         "bars": 250
       }
     },
@@ -1192,7 +1191,7 @@
         "atr14": 4.76,
         "support20": 75.48,
         "resistance20": 102.86,
-        "vol_ratio": 2.16,
+        "vol_ratio": 2.17,
         "bars": 250
       }
     },
@@ -1274,7 +1273,7 @@
         "atr14": 8.74,
         "support20": 163.75,
         "resistance20": 220.0,
-        "vol_ratio": 1.12,
+        "vol_ratio": 1.13,
         "bars": 250
       }
     },
@@ -1394,7 +1393,7 @@
           "signal": -3.91,
           "hist": 0.591
         },
-        "atr14": 7.68,
+        "atr14": 7.69,
         "support20": 172.02,
         "resistance20": 196.09,
         "vol_ratio": 0.99,
@@ -1476,10 +1475,10 @@
           "signal": -2.187,
           "hist": 2.828
         },
-        "atr14": 8.93,
+        "atr14": 8.97,
         "support20": 122.83,
-        "resistance20": 162.47,
-        "vol_ratio": 7.41,
+        "resistance20": 163.0,
+        "vol_ratio": 7.43,
         "bars": 250
       }
     },
@@ -1520,7 +1519,48 @@
         "atr14": 8.88,
         "support20": 136.3,
         "resistance20": 193.48,
-        "vol_ratio": 0.73,
+        "vol_ratio": 0.74,
+        "bars": 250
+      }
+    },
+    "SN": {
+      "tv": {
+        "exchange": "NYSE",
+        "recommendation": "BUY",
+        "oscillators": "SELL",
+        "moving_averages": "STRONG_BUY",
+        "indicators": {
+          "RSI": 54.974,
+          "MACD.macd": 10.535,
+          "MACD.signal": 11.442,
+          "SMA20": 238.107,
+          "SMA50": 215.818,
+          "SMA200": 158.412,
+          "EMA20": 239.714,
+          "ADX": 39.52,
+          "close": 241.23
+        },
+        "via": "scanner"
+      },
+      "td": {
+        "date": "2026-12-11",
+        "close": 241.23,
+        "rsi14": 55.0,
+        "sma20": 238.11,
+        "sma50": 215.82,
+        "sma200": 158.41,
+        "above_sma20": true,
+        "above_sma50": true,
+        "above_sma200": true,
+        "macd": {
+          "macd": 10.535,
+          "signal": 11.442,
+          "hist": -0.906
+        },
+        "atr14": 9.42,
+        "support20": 211.74,
+        "resistance20": 269.33,
+        "vol_ratio": 1.03,
         "bars": 250
       }
     },
@@ -1640,51 +1680,10 @@
           "signal": -22.951,
           "hist": -0.846
         },
-        "atr14": 37.03,
+        "atr14": 37.04,
         "support20": 370.4,
         "resistance20": 571.14,
-        "vol_ratio": 0.65,
-        "bars": 250
-      }
-    },
-    "NVDA": {
-      "tv": {
-        "exchange": "NASDAQ",
-        "recommendation": "SELL",
-        "oscillators": "NEUTRAL",
-        "moving_averages": "STRONG_SELL",
-        "indicators": {
-          "RSI": 32.597,
-          "MACD.macd": -15.169,
-          "MACD.signal": -14.852,
-          "SMA20": 145.706,
-          "SMA50": 184.837,
-          "SMA200": 200.235,
-          "EMA20": 148.174,
-          "ADX": 44.382,
-          "close": 127.53
-        },
-        "via": "scanner"
-      },
-      "td": {
-        "date": "2026-12-11",
-        "close": 127.53,
-        "rsi14": 32.6,
-        "sma20": 145.71,
-        "sma50": 184.84,
-        "sma200": 200.23,
-        "above_sma20": false,
-        "above_sma50": false,
-        "above_sma200": false,
-        "macd": {
-          "macd": -15.169,
-          "signal": -14.852,
-          "hist": -0.316
-        },
-        "atr14": 10.09,
-        "support20": 123.88,
-        "resistance20": 171.5,
-        "vol_ratio": 0.79,
+        "vol_ratio": 0.66,
         "bars": 250
       }
     }
