@@ -86,10 +86,23 @@ Ayarlardaki **Maliyet + kayma** değerini, gerçek işlemlerdeki ortalama kayman
   - Bilançodan önceki gece taşınmaz.
   - Kazanç maliyete çok duyarlı: başabaş tek yön ~%0,1–0,2. Karnedeki maliyeti kendi komisyon + spread'ine göre gir. Karne eksiye dönüyorsa sistem senin maliyetinde çalışmıyor demektir.
 
+## Heikin-Ashi 4s (yılda ~74 işlem, ortalama ~2 gün tutma)
+
+| İşaret | Ne yapılır |
+|---|---|
+| **H-AL** (camgöbeği etiket) | Kapanmış 4 saatlik HA mumu kırmızıdan yeşile döndü: yeni 4s barın açılışında al |
+| **H-SAT** (bordo etiket) | 4s HA mumu yeşilden kırmızıya döndü: açılışta sat |
+
+- 1 saatlik grafikte çalışır; sinyal 4s bar kapanınca gelir, geriye dönüp değişmez.
+- Test (10 hisse, maliyet tek yön %0,10): net/işlem +%0,4–0,5, isabet ~%35. Az sayıda büyük kazanç, çok sayıda küçük zarar (trend takibi).
+- Şanstan iyi hisse: eğitim 7/10, test 10/10.
+- Maliyete duyarlı: tek yön %0,2'de net +%0,14, %0,3'te kâr biter.
+- BIENY ve SMRTG'de eksi (Donchian'da da öyle).
+
 ## Karne (sağ üst)
 
 Durum (pozisyonda / nakit), işlem/yıl, isabet, işlem başına ortalama net getiri, bileşik toplam ve aynı dönemde al-tut. Grafikteki tüm geçmiş sayılır.
 
 ## Alarmlar
 
-Göstergenin alarm koşulları: "Donchian AL", "Donchian SAT", "Gece AL hatırlatma" (yalnız gün yükselişteyse çalar), "Gece SAT hatırlatma". Hisse başına en fazla 5 alarm kuralına dikkat.
+Göstergenin alarm koşulları: "Donchian AL", "Donchian SAT", "Heikin-Ashi AL", "Heikin-Ashi SAT", "Gece AL hatırlatma" (yalnız gün yükselişteyse çalar), "Gece SAT hatırlatma". Hisse başına en fazla 5 alarm kuralına dikkat.
