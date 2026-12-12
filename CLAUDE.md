@@ -36,3 +36,7 @@ Akış ve kural özeti (yöntem v2.4, kural dondurma 08.01.2027'ye kadar) aşağ
 - Stoplar gevşetilmez (kural daha aşağı derse eski stop korunur ve not düşülür).
 - Önce geçen analizin tahminleri puanlanır (`puan` + `onceki_sonuclar`), sonra yeni plan.
 - Kullanıcıya çıktı: karne 3–5 satır · seviye/emir tablosu (porsiyon dili, adetli) · yapılanlar · riskler metin içinde.
+
+## Portföy kuralları (kullanıcının)
+
+- **Nakit tavanı: portföyün en fazla %40'ı nakit.** Gözden geçiriliyor (12.12.2026): yöntemin satış ve stop kurallarıyla çelişebilir (2 ticaret porsiyonu + kenardaki porsiyon zaten %60 nakit eder; çekirdek stoplar daha fazlasını gerektirebilir). Çelişki çıkarsa analizde tek satırla yazılır, karar kullanıcıdadır. Oran kişisel tutarla değil yüzdeyle yazılır.
