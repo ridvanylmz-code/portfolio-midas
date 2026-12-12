@@ -95,6 +95,7 @@ details summary{cursor:pointer;color:var(--acc);font-size:13.5px;margin-top:12px
         <button data-a="deposit">Yatır</button><button data-a="withdraw">Çek</button><button data-a="more">Diğer</button>
       </div>
       <select id="other" class="hide" style="margin-top:8px">
+        <option value="dividend">Temettü (dividend)</option>
         <option value="watch_add">Takibe ekle (watch_add)</option>
         <option value="watch_remove">Takipten çıkar (watch_remove)</option>
         <option value="zone_below">Alarm: fiyat inince (zone_below)</option>
@@ -146,7 +147,7 @@ var M={us:{wf:"update-position.yml",cur:"$",q:"../data/quotes.json",back:"../tg.
        bist:{wf:"update-position-bist.yml",cur:"₺",q:"../bist/data/quotes.json",back:"../bist/tg.html",ex:"ASELS"}};
 /* scripts/update_position.py BATCH_SPEC ile aynı (tests/test_js_parity.py denetler) */
 var SPEC={buy:["ticker","shares","price","commission"],sell:["ticker","shares","price","commission"],
-  deposit:["amount"],withdraw:["amount"],watch_add:["ticker"],watch_remove:["ticker"],
+  deposit:["amount"],withdraw:["amount"],dividend:["ticker","amount"],watch_add:["ticker"],watch_remove:["ticker"],
   zone_below:["ticker","price"],zone_above:["ticker","price"],zone_clear:["ticker"],trail_off:["ticker"],trail_on:["ticker"]};
 var LS_TOK="pm_islem_tok",LS_MKT="pm_islem_mkt",LS_LIST="pm_islem_list_";
 function $(i){return document.getElementById(i)}
@@ -224,7 +225,7 @@ function setAct(a){act=a;[].forEach.call($("act").children,function(b){var d=b.g
   $("qL").textContent=sp.indexOf("amount")>=0?"Tutar ("+c+")":"Adet";
   $("fP").classList.toggle("hide",sp.indexOf("price")<0);$("pL").textContent=(/^zone_/.test(a)?"Alarm fiyatı":"Fiyat")+" ("+c+")";
   $("fC").classList.toggle("hide",sp.indexOf("commission")<0);$("cL").textContent="Komisyon "+c+" (boşsa 0)";
-  $("fD").classList.toggle("hide",!/^(buy|sell|deposit|withdraw)$/.test(a));$("fErr").textContent=""}
+  $("fD").classList.toggle("hide",!/^(buy|sell|deposit|withdraw|dividend)$/.test(a));$("fErr").textContent=""}
 $("act").onclick=function(e){var a=e.target.getAttribute("data-a");if(!a)return;setAct(a==="more"?$("other").value:a)};
 $("other").onchange=function(){setAct(this.value)};
 function num(s){s=String(s||"").trim().replace(/\s/g,"");if(/^\d{1,3}(\.\d{3})+,\d+$/.test(s))s=s.replace(/\./g,"");s=s.replace(",",".");return s}

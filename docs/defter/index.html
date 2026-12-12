@@ -585,7 +585,7 @@ function tableWd(){
   return h+"</tbody></table>";
 }
 /* ---------- İşlemler ---------- */
-var ACT={open:"Açılış",buy:"Alış",sell:"Satış",deposit:"Para yatırma",withdraw:"Para çekme"};
+var ACT={open:"Açılış",buy:"Alış",sell:"Satış",deposit:"Para yatırma",withdraw:"Para çekme",dividend:"Temettü"};
 function accName(k){var a=ACC.filter(function(A){return A[0]===k})[0];return a?a[1]:k}
 function accCur(k){var a=ACC.filter(function(A){return A[0]===k})[0];return a?a[2]:"USD"}
 /* İşlem listesi ayrı şifreli dosyada (data/islem.json); İşlemler sekmesi açılınca yüklenir. Dosya yoksa (eski veri)

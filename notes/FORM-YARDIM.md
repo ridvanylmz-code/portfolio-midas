@@ -11,6 +11,7 @@ Formlar: **Portföy Güncelle** (ABD, $, ABD saati) ve **Pozisyon Güncelle BIST
 |---|---|---|---|
 | buy / sell | hisse kodu | adet | işlem fiyatı |
 | deposit / withdraw | boş | tutar | boş |
+| dividend (temettü, net tutar; getiriye sayılır) | hisse kodu | tutar | boş |
 | watch_add / watch_remove | hisse kodu | boş | boş |
 | watch_set (yalnız ABD) | virgüllü liste, ör. `CRWD,NOW` | boş | boş |
 | zone_below | hisse kodu | boş | bu fiyata **inince** alarm |
@@ -32,6 +33,7 @@ buy T adet fiyat [komisyon]
 sell T adet fiyat [komisyon]
 deposit tutar
 withdraw tutar
+dividend T tutar
 watch_add T
 watch_remove T
 zone_below T fiyat

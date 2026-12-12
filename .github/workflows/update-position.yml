@@ -12,6 +12,7 @@ on:
           - sell
           - deposit
           - withdraw
+          - dividend
           - watch_add
           - watch_remove
           - watch_set
@@ -86,7 +87,7 @@ jobs:
         run: |
           # deposit/withdraw tutarı --amount'tan, buy/sell adedi --shares'ten okunur
           case "$IN_ACTION" in
-            deposit|withdraw) export IN_AMOUNT="$QUANTITY" ;;
+            deposit|withdraw|dividend) export IN_AMOUNT="$QUANTITY" ;;
             *) export IN_SHARES="$QUANTITY" ;;
           esac
           git config user.name "portfolio-bot"

@@ -157,3 +157,22 @@ def test_sync_public_writes_symbols_and_holdings_only(load, tmp_path, key):
     assert read_json(tmp_path, "docs/data/symbols.json") == {"tickers": ["AAA", "BBB", "ZZZ"]}
     assert "shares" not in (tmp_path / "docs/data/holdings.json").read_text()
     assert c.is_vault(json.loads(before)) == bool(key)
+
+
+def test_dividend_adds_cash_not_flow(load):
+    """Temettü nakde girer, işlem geçmişine 'dividend' yazılır; getiri hesabında deposit gibi dış akış sayılmaz; undo geri alır."""
+    mods = load()
+    up = mods.update_position
+    pf, hist = mk_state()
+    pf2, hist2, msg = up.apply_batch(pf, hist, "dividend TCELL 1445 @2026-12-09", quotes={})
+    assert pf2["cash"] == 11_445.0
+    tx = hist2["transactions"][-1]
+    assert (tx["action"], tx["ticker"], tx["amount"], tx["date"]) == ("dividend", "TCELL", 1445, "2026-12-09")
+    assert "temettü" in msg
+    flows = [t for t in hist2["transactions"] if t["action"] in ("deposit", "withdraw")]
+    assert flows == []
+    from datetime import datetime, timezone
+    assert up.undo_last(pf2, hist2, datetime(2026, 12, 12, tzinfo=timezone.utc))
+    assert pf2["cash"] == 10_000.0
+    with pytest.raises(ValueError):
+        up.apply_batch(pf, hist, "dividend 1445", quotes={})

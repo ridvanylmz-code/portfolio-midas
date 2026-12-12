@@ -9,6 +9,8 @@ Girdiler ortam değişkenlerinden (workflow inputs) ya da CLI argümanlarından 
 Komisyon ($) isteğe bağlıdır; boşsa 0 sayılır. Alışta toplam maliyete eklenir (ortalama maliyet buna göre),
 satışta net tutardan düşer (gerçekleşen K/Z ve nakit buna göre).
   python scripts/update_position.py --action deposit --amount 1000
+  python scripts/update_position.py --action dividend --ticker TCELL --amount 1445 --date 2026-12-09
+Temettü (dividend) nakde girer ama deposit gibi dış para akışı sayılmaz: getiriye yansır.
   python scripts/update_position.py --action watch_add --ticker AMD
 Toplu giriş (hepsi ya da hiçbiri; satır sonu ya da ';' ile ayrılır; IN_BATCH ya da --batch):
   python scripts/update_position.py --batch "buy RKLB 10 52.3; sell CRWV 5 56 @2026-10-22; deposit 1000"
@@ -25,7 +27,7 @@ import common  # noqa: E402
 
 ET = ZoneInfo("Europe/Istanbul" if common.MARKET == "bist" else "America/New_York")
 C = common.CUR
-ACTIONS = ("buy", "sell", "deposit", "withdraw", "watch_add", "watch_remove", "watch_set", "undo",
+ACTIONS = ("buy", "sell", "deposit", "withdraw", "dividend", "watch_add", "watch_remove", "watch_set", "undo",
            "zone_below", "zone_above", "zone_clear", "trail_off", "trail_on")
 PRICE_TOL = 0.15  # girilen fiyat son kapanıştan bu orandan fazla saparsa onaysız kabul edilmez
 EPS = 1e-9
@@ -230,6 +232,17 @@ def apply(portfolio, history, action, ticker=None, shares=None, price=None, amou
         verb = "yatırıldı" if action == "deposit" else "çekildi"
         return f"💵 {C}{amt:,.2f} {verb}. Nakit: {C}{portfolio['cash']:,.2f}"
 
+    if action == "dividend":
+        # Net temettü nakde girer; dış para akışı (deposit) sayılmaz → getiri hesabına dahil olur. Hisse artık elde olmayabilir.
+        ticker = (ticker or "").strip().upper()
+        if not common.TICKER_RE.match(ticker):
+            raise ValueError(f"Geçersiz ticker: {ticker!r}")
+        amt = common.finite_positive(amount, "amount")
+        portfolio["cash"] = round(portfolio["cash"] + amt, 2)
+        tx.update(ticker=ticker, amount=round(amt, 2), cash_after=portfolio["cash"])
+        history["transactions"].append(tx)
+        return f"💰 {ticker} temettüsü {C}{amt:,.2f} nakde eklendi (getiriye sayılır). Nakit: {C}{portfolio['cash']:,.2f}"
+
     # buy / sell
     qty = common.finite_positive(shares, "shares")
     px = common.finite_positive(price, "price")
@@ -300,7 +313,7 @@ def apply(portfolio, history, action, ticker=None, shares=None, price=None, amou
 # Toplu giriş: işlem -> (parametre adları). buy/sell son parametre (komisyon) isteğe bağlıdır.
 BATCH_SPEC = {
     "buy": ("ticker", "shares", "price", "commission"), "sell": ("ticker", "shares", "price", "commission"),
-    "deposit": ("amount",), "withdraw": ("amount",),
+    "deposit": ("amount",), "withdraw": ("amount",), "dividend": ("ticker", "amount"),
     "watch_add": ("ticker",), "watch_remove": ("ticker",),
     "zone_below": ("ticker", "price"), "zone_above": ("ticker", "price"), "zone_clear": ("ticker",),
     "trail_off": ("ticker",), "trail_on": ("ticker",),

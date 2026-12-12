@@ -1083,7 +1083,7 @@ def periods(d, kind):
 
 # ------------------------------------------------------------------ Excel
 # ------------------------------------------------------------------ işlem kaydı (4 hesap) + kontrol
-ACT_TR = {"open": "Açılış", "buy": "Alış", "sell": "Satış", "deposit": "Para yatırma", "withdraw": "Para çekme"}
+ACT_TR = {"open": "Açılış", "buy": "Alış", "sell": "Satış", "deposit": "Para yatırma", "withdraw": "Para çekme", "dividend": "Temettü"}
 TX_SRC = {  # hesap -> (işlem dosyası, portföy dosyası, pozisyon anahtarı)
     "midas_usd": ("docs/data/history.json", "docs/data/portfolio.json", "portfolio"),
     "midas_tr": ("docs/bist/data/history.json", "docs/bist/data/portfolio.json", "portfolio"),
