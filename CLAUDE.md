@@ -39,4 +39,16 @@ Akış ve kural özeti (yöntem v2.4, kural dondurma 08.01.2027'ye kadar) aşağ
 
 ## Portföy kuralları (kullanıcının)
 
-- **Nakit tavanı: portföyün en fazla %40'ı nakit.** Gözden geçiriliyor (12.12.2026): yöntemin satış ve stop kurallarıyla çelişebilir (2 ticaret porsiyonu + kenardaki porsiyon zaten %60 nakit eder; çekirdek stoplar daha fazlasını gerektirebilir). Çelişki çıkarsa analizde tek satırla yazılır, karar kullanıcıdadır. Oran kişisel tutarla değil yüzdeyle yazılır.
+- **Nakit oranı rejime bağlı (12.12.2026'dan itibaren; eski "en fazla %40 nakit" kuralının yerine):**
+
+| Rejim | Hedef nakit | Bant |
+|---|---|---|
+| risk-on | %10 | %0–20 |
+| nötr | %30 | %20–40 |
+| risk-off | %50 | %40–70 |
+
+  - Her güncellemede kullanıcıya **tek satır**: hedef oran · mevcut oran · ilk kademe satışlar sonrası · tüm satışlar sonrası (`haftalik.py` `nakit_metin` üretir; plana `rejim_kod` yazılır).
+  - Bandın altında: yeni alım yok, satışlar sırayla (önce fazla porsiyon ve kaçırılmış stop, sonra ilk kademe). Üst sınırı aşacak ikinci kademe ticaret satışları rejim kötüleşmedikçe yapılmaz.
+  - Bandın üstünde: ticaret satışı yok; geri alım/kenardaki porsiyon yalnız kendi destek kurallarıyla (risk-off'ta yok).
+  - Çekirdek stoplar ve plan dışı fazla porsiyon satışı banttan bağımsız, her zaman uygulanır.
+  - Oranlar yalnız sohbette ve özel panoda/defterde; tutar ve mevcut oran herkese açık dosyaya girmez.

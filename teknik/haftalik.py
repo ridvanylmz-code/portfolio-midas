@@ -289,6 +289,47 @@ def denge_golge(pazar, s, d, o, bant=0.10):
     return o['denge']
 
 
+# Kullanıcının nakit kuralı (12.12.2026): nakit oranı rejime bağlı. Kişisel oran yalnız teknik/is/ ve özel panoya yazılır.
+NAKIT_BANT = {'risk-on': (10, 0, 20), 'nötr': (30, 20, 40), 'risk-off': (50, 40, 70)}   # hedef, alt, üst (%)
+
+
+def rejim_oneri(c, e89, e233):
+    """EMA kuralından otomatik öneri; ABD'de VIX, BIST'te ADX/−DI ile Claude `rejim_kod`u düzeltir."""
+    if c < e89 < e233: return 'risk-off'
+    if c > e89 > e233: return 'risk-on'
+    return 'nötr'
+
+
+def nakit_durum(p):
+    """Plan + teknik/is/pozisyon_<pazar>.json → hedef nakit; mevcut, ilk kademe satışlar sonrası ve tüm satışlar sonrası oran (%)."""
+    kod = p.get('rejim_kod', 'nötr'); hd, al, us = NAKIT_BANT.get(kod, NAKIT_BANT['nötr'])
+    r = dict(rejim_kod=kod, hedef=hd, alt=al, ust=us, mevcut=None, ilk=None, tumu=None)
+    pf = os.path.join(IS, f"pozisyon_{p['pazar']}.json")
+    if not os.path.exists(pf): return r
+    PZ = json.load(open(pf)); nk = float(PZ.get('nakit') or 0)
+    hs = sum(float(PZ['son'].get(h, 0)) * o['kapanis'] for h, o in p['hisseler'].items())
+    ilk = tum = 0.0
+    for o in p['hisseler'].values():
+        ss = [float(e['adet']) * e['fiyat'] for e in o['emirler'] if e['tip'] == 'sat' and e.get('adet') and e.get('fiyat')]
+        if ss: ilk += ss[0]; tum += sum(ss)
+    top = nk + hs
+    if top > 0:
+        r.update(mevcut=round(100 * nk / top, 1), ilk=round(100 * (nk + ilk) / top, 1), tumu=round(100 * (nk + tum) / top, 1))
+    return r
+
+
+def nakit_metin(n):
+    y = lambda x: f"%{x:.1f}".replace('.', ',')
+    t = f"**Nakit hedefi ({n['rejim_kod']}): %{n['hedef']}** (bant %{n['alt']}–{n['ust']})"
+    if n['mevcut'] is None: return t + ' · mevcut oran bilinmiyor (önce `pozisyon`)'
+    t += f" · mevcut {y(n['mevcut'])} · ilk kademe satışlar sonrası {y(n['ilk'])} · tüm satışlar sonrası {y(n['tumu'])}"
+    if n['mevcut'] < n['alt']: t += ' → bandın altında: yeni alım yok, satışlar sırayla (önce fazla/kaçırılmış stop, sonra ilk kademe)'
+    elif n['mevcut'] > n['ust']: t += ' → bandın üstünde: ticaret satışı yok; geri alım kendi destek kurallarıyla (risk-off\'ta yok)'
+    else: t += ' → bant içinde'
+    if n['tumu'] > n['ust'] >= n['mevcut']: t += f" · üst sınır %{n['ust']}: aşacak ticaret satışları (ikinci kademe) rejim kötüleşmedikçe yapılmaz; stoplar ve fazla porsiyon her zaman"
+    return t
+
+
 def cmd_analiz(a):
     P = PAZAR[a.pazar]; os.makedirs(IS, exist_ok=True)
     shutil.copy(a.cfg, os.path.join(IS, P['cfg']))
@@ -306,6 +347,7 @@ def cmd_analiz(a):
     if a.pazar == 'bist':
         ax, pdi, mdi = adx(e); rej += f" · ADX {tr(ax.iloc[-1],1)} (+DI {tr(pdi.iloc[-1],1)} / −DI {tr(mdi.iloc[-1],1)})"
     ref = None; plan = dict(pazar=a.pazar, tarih=a.tarih, surum='v2.4', rejim=rej + ' → (Claude: risk-on / nötr / risk-off)',
+                            rejim_kod=rejim_oneri(ec.iloc[-1], e89, e233),
                             hisseler={}, onceki_sonuclar={}, notlar='')
     print(rej)
     st = json.load(open(os.path.join(IS, 'struct.json'))) if P['struct'] else {}
@@ -332,6 +374,7 @@ def cmd_analiz(a):
         if s in st:
             g = st[s]; print('  boşluk:', [(x[0][:1], x[2], x[3]) for x in g['gaps']][-3:], '· hacim:', g['vp'][:3])
     plan['ref'] = ref
+    print('\n' + nakit_metin(nakit_durum(plan)).replace('**', '') + ('  (VIX ile düzelt: >25 risk-off, risk-on için <20)' if a.pazar == 'abd' else '  (ADX>40 ve −DI baskınsa risk-off)'))
     yol = os.path.join(IS, f"plan_{a.pazar}_{a.tarih.replace('-', '')}.json")
     json.dump(plan, open(yol, 'w'), ensure_ascii=False, indent=1, default=float)
     print(f'\nPlan taslağı: {yol}  (gercek / adet / bilanco / notlar / onceki_sonuclar alanlarını doldur)')
@@ -451,7 +494,7 @@ def cmd_yayinla(a):
     json.dump(DZ, open(dz, 'w'), ensure_ascii=False, indent=1)
     # 6) haftalık defter bölümü
     po = os.path.join(IS, f'puan_ozet_{pz}.txt')
-    md = [f"# Hafta {T} — {pz.upper()} (yöntem {p['surum']}; {p['ref']} kapanışı)\n", f"**Rejim:** {p['rejim']}\n"]
+    md = [f"# Hafta {T} — {pz.upper()} (yöntem {p['surum']}; {p['ref']} kapanışı)\n", f"**Rejim:** {p['rejim']}\n", nakit_metin(nakit_durum(p)) + '\n']
     if p.get('notlar'): md.append(p['notlar'] + '\n')
     if os.path.exists(po): md.append('**Karne (`puan.py`):**\n```\n' + open(po).read().strip() + '\n```\n')
     if p.get('onceki_sonuclar'):
@@ -472,6 +515,7 @@ def cmd_yayinla(a):
     yol = os.path.join(IS, f"defter_{pz}_{T.replace('-','')}.md"); open(yol, 'w').write('\n'.join(md) + '\n'); cikti.append(yol.replace(KOK + '/', '') + f'  → Proje claude/defter/{T}_{pz}.md')
     kisa_defter(p, rows, rep, meta, DZ); izleme(meta, ALL)
     cikti += ['is/tahmin_defteri.md  → Proje claude/tahmin_defteri.md', 'is/izleme_listesi.md  → Proje claude/izleme_listesi.md']
+    print(nakit_metin(nakit_durum(p)).replace('**', ''))
     print('Üretildi:\n  ' + '\n  '.join(cikti))
     print('Repo değişiklikleri: teknik/veri/{bolgeler.csv,cizgiler.csv,pano_seviyeler.json,pano_tahminler.json,pano_fiyat_yedek.json}, docs/teknik/data/')
 
@@ -492,7 +536,7 @@ def kisa_defter(p, rows, rep, meta, DZ):
           "tablo verisi repoda (`teknik/veri/pano_tahminler.json`, `pano_seviyeler.json`, `docs/teknik/data/salinim.json`). 14.11.2026 öncesi: `claude/tahmin_defteri_arsiv.md`, `_arsiv_2.md`.\n",
           "## Dizin\n", "| Tarih | Pazar | Yöntem | Dosya |", "|---|---|---|---|"]
     md += [f"| {x['tarih']} | {x['pazar'].upper()} | {x['surum']} | `{x['dosya']}` |" for x in DZ[:12]]
-    md += ['', f"## Güncel plan — {pz.upper()} ({T}, adetli)\n", f"**Rejim:** {p['rejim']}\n",
+    md += ['', f"## Güncel plan — {pz.upper()} ({T}, adetli)\n", f"**Rejim:** {p['rejim']}\n", nakit_metin(nakit_durum(p)) + '\n',
            '| Hisse | Kapanış | Mod | B (önce) | A | Sigorta | Çekirdek stop | Gerçek durum |', '|---|---|---|---|---|---|---|---|']
     for h, o in p['hisseler'].items():
         md.append(f"| {h} | {tr(o['kapanis'])} | {o['mod']} | {tr(o['B']['tetik'])} altı → {o['B']['h1']} / {o['B']['h2']} | {tr(o['A']['tetik'])} üstü → {o['A']['h1']} / {o['A']['h2']} | {tr(o['sigorta'])} | {tr(o['stop'])} | {o.get('gercek','')} |")
