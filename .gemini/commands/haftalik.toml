@@ -1,0 +1,18 @@
+description = "Haftalık / ara teknik analiz (yöntem v2.4). Kullanım: /haftalik bist  |  /haftalik abd  |  /haftalik bist ara"
+prompt = """
+Haftalık teknik analiz yap. Parametre: {{args}} (pazar: bist ya da abd; "ara" varsa ara güncelleme).
+
+Yalnız şu belgeye göre çalış, kodu baştan okuma/yeniden yazma: @{teknik/OTURUM.md}
+Gemini farkları GEMINI.md'de (veri: teknik/veri_cek.py; pano adımı yok).
+
+Sıra:
+0. git pull --rebase origin main · python3 teknik/haftalik.py pozisyon --pazar <pazar> --since <son analiz tarihi: teknik/cfg/<pazar>_*.py en yenisi>
+1. python3 teknik/veri_cek.py --pazar <pazar> → python3 teknik/haftalik.py veri --klasor teknik/is/ham
+2. python3 teknik/haftalik.py puan --pazar <pazar>
+3. Önceki cfg'yi teknik/cfg/<pazar>_<bugün YYYYMMDD>.py olarak kopyala; yalnız son analizden beri oluşan pivotları (A/B tetik = son 3 günün tepe/dip, darvas, piv_time, gerekirse retr/ext) küçük düzenlemeyle güncelle → analiz
+4. Planı küçük Python düzenlemesiyle düzelt: rejim + rejim_kod, notlar, bilanco, onceki_sonuclar; stoplar gevşetilmez (eski stop teknik/veri ya da docs/teknik/data/salinim.json'dan; yeni daha aşağıdaysa eskisini koru); risk-off/Savunma'da kenardaki porsiyon "Kullanma"; B hedef 1'e her zaman alarm
+5. yayinla → git add teknik docs/teknik && git commit -m "teknik: <PAZAR> haftalık <tarih>" && git pull --rebase origin main && git push origin HEAD:main
+6. Pine: teknik/is/bolgeler.pine içeriğiyle MCP update-pine-script (USER;1a93bd48668a4240a5176742bd31f615)
+   Alarmlar: list-alerts → adı "(v2.x GG.AA)" ile biten ve bu pazarın hisseleriyle başlayan eski Claude alarmlarını sil (kullanıcının isimsiz/başka alarmlarına dokunma) → teknik/is/alarmlar_<pazar>.json ile create-alert (resolution "120", auto_deactivate true)
+7. Kullanıcıya CLAUDE.md'deki çıktı biçimiyle: karne 3–5 satır · nakit satırı · seviye/emir tablosu (B önce, porsiyon dili, adetli) · yapılanlar · riskler.
+"""
