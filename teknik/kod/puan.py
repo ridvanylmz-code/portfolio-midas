@@ -165,11 +165,11 @@ def main():
     pd.set_option("display.width", 200); pd.set_option("display.max_rows", 200)
     print(bt.to_string(index=False)); print()
     print(pt.to_string(index=False)); print()
-    def q(x): return f"%{100 * x:.0f}"
+    def q(x): return "—" if x is None or (isinstance(x, float) and np.isnan(x)) else f"%{100 * x:.0f}"
     print("ÖZET")
     print(f"Bölge dokunma oranı: gerçek {q(np.mean(dok_g))} · şans ort. {q(np.mean(sans_dok))}")
-    print(f"Bölge isabeti (dokunulanlarda): gerçek {q(g_isabet)} (n={g_n}) · şans ort. {q(sans_isabet.mean())} "
-          f"· gerçekten iyi şans oranı {q((sans_isabet >= g_isabet).mean())} (tek yönlü p)")
+    print(f"Bölge isabeti (dokunulanlarda): gerçek {q(g_isabet)} (n={g_n}) · şans ort. {q(sans_isabet.mean()) if len(sans_isabet) else '—'} "
+          f"· gerçekten iyi şans oranı {q((sans_isabet >= g_isabet).mean()) if len(sans_isabet) and g_isabet is not None else '—'} (tek yönlü p)")
     for guc in ["KRİTİK", "ÖNEMLİ", "İzleme"]:
         o, n = oran(bt[bt.guc == guc].sonuc.tolist()); print(f"  {guc}: {q(o) if o is not None else '—'} (n={n})")
     for rol in ["direnc", "destek", "pivot"]:
