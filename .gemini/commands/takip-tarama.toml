@@ -1,0 +1,5 @@
+description = "ABD takip listesi taraması (market.json picks → 5 hisse)"
+prompt = """
+Talimat metni (aynen uygula): @{notes/yontem/takip-listesi-tarama/SKILL.md}
+Ek not: {{args}}. Repo bu klasör; push öncesi git pull --rebase origin main; commit'e Claude satırı ekleme.
+"""

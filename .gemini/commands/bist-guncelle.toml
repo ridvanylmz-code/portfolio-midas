@@ -1,0 +1,11 @@
+description = "BIST tam güncelleme (güncelle bizi): piyasa, sektör, mini uygulama, trend, teknik plan karşılaştırması"
+prompt = """
+BIST tam güncellemesi yap. Ek not: {{args}}
+
+Talimat metni (tek kaynak, aynen uygula): @{notes/yontem/bist-guncelle/SKILL.md}
+Rapor biçimi: @{notes/yontem/RAPOR-SABLONU.md}
+
+Gemini farkları: repo zaten bu klasör (add_repo/clone adımını atla, yalnız `git fetch --depth=50 origin main && git rebase origin/main`);
+WebSearch yerine google_web_search; TradingView araçları `tradingview` MCP sunucusunda (mcp-tv-get-symbol-data-batch, mcp-tv-get-news);
+commit'e Claude satırı ekleme. Teknik plan emirlerini değiştirme. Testler: python -m pytest -q.
+"""

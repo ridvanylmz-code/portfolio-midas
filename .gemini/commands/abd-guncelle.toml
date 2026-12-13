@@ -1,0 +1,12 @@
+description = "ABD güncellemesi (Portföy_Midas 'güncelle'): rejim, sektör notları, analysis.json, takip listesi, pozisyon kontrolü"
+prompt = """
+ABD güncellemesi yap. Ek not: {{args}}
+
+Talimat metni (tek kaynak, aynen uygula): @{notes/yontem/portfoy-guncelle/SKILL.md}
+Takip listesi adımı için: @{notes/yontem/takip-listesi-tarama/SKILL.md}
+Rapor biçimi: @{notes/yontem/RAPOR-SABLONU.md}
+
+Gemini farkları: repo zaten bu klasör (add_repo/clone adımını atla, push öncesi `git pull --rebase origin main`);
+"Skill aracıyla yükle" diyen yerde yukarıdaki takip-listesi-tarama metnini uygula; WebSearch yerine google_web_search;
+TradingView araçları `tradingview` MCP sunucusunda; commit'e Claude satırı ekleme. Testler: python -m pytest tests/test_sector_notes.py -q.
+"""
