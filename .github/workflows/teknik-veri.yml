@@ -1,0 +1,67 @@
+name: Teknik veri - haftalık analiz mumları
+
+# Haftalık teknik analizin mum verisini TradingView MCP kotası harcamadan çeker (teknik/veri_cek.py, websocket).
+# Sonuç `teknik-data` dalına ohlcv_*.json olarak yazılır; oturum:
+#   git fetch --depth=1 origin teknik-data && mkdir -p teknik/is/ham && git archive FETCH_HEAD | tar -x -C teknik/is/ham
+#   python3 teknik/haftalik.py veri --klasor teknik/is/ham
+# Otomatik: Pzt-Cum İstanbul 01:17 (ABD kapanışından sonra; BIST o saatte zaten kapalı). Elle: Actions -> Run workflow.
+# Repo herkese açık: Actions ücretsiz, Claude kotası harcanmaz.
+on:
+  schedule:
+    - cron: "17 22 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      pazar:
+        description: "abd, bist ya da ikisi"
+        type: choice
+        options: [ikisi, abd, bist]
+        default: ikisi
+
+permissions:
+  contents: write
+
+concurrency:
+  group: teknik-veri
+  cancel-in-progress: false
+
+jobs:
+  veri:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - run: pip install websocket-client
+
+      - name: Mumları çek
+        env:
+          PAZAR: ${{ github.event.inputs.pazar }}
+        run: |
+          mkdir -p out
+          # Önceki dosyalar korunur: bir sembol alınamazsa eskisi kalır (rapor satırında görünür)
+          git fetch -q --depth=1 origin teknik-data 2>/dev/null && git archive FETCH_HEAD | tar -x -C out || echo "önceki veri yok"
+          [ -z "$PAZAR" ] && PAZAR=ikisi
+          hata=0
+          for p in abd bist; do
+            if [ "$PAZAR" = "ikisi" ] || [ "$PAZAR" = "$p" ]; then
+              python teknik/veri_cek.py --pazar "$p" --klasor out || hata=1
+            fi
+          done
+          date -u +%Y-%m-%dT%H:%MZ > out/guncelleme.txt
+          [ "$hata" = 0 ] || echo "eksik" >> out/guncelleme.txt
+
+      - name: teknik-data dalına yaz (tek commit)
+        run: |
+          cd out
+          ls ohlcv_*.json >/dev/null 2>&1 || { echo "veri yok"; exit 1; }
+          git init -q -b teknik-data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "teknik-data: $(cat guncelleme.txt | head -1)"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" teknik-data:refs/heads/teknik-data
+          echo "Dosyalar: $(ls ohlcv_*.json | wc -l) · $(cat guncelleme.txt | tr '\n' ' ')" >> "$GITHUB_STEP_SUMMARY"

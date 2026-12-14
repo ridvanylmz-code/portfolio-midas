@@ -698,6 +698,56 @@ def cmd_alarm_sil(a):
     print(json.dumps(ids))
 
 
+def _alarm_anahtar(sembol, yon, fiyat, ad):
+    """Aynı alarm mı? Sembol + yön + fiyat (2 hane) + emir metni (sondaki '(v2.x GG.AA)' etiketi hariç)."""
+    ad = re.sub(r'\s*\(v\d+\.\d+[^)]*\)\s*$', '', ad or '').strip()
+    return (sembol.split(':')[-1], yon, round(float(fiyat), 2), ad)
+
+
+def cmd_pine_kontrol(a):
+    """Pine kaynağı repoda üretilir (yayinla → is/bolgeler.pine); TradingView'den okunmaz (madde 5).
+    Son yüklenenin özeti veri/pine_son.sha'da: aynıysa update-pine-script çağrısı atlanır."""
+    import hashlib
+    pf = os.path.join(IS, 'bolgeler.pine'); sf = os.path.join(VERI, 'pine_son.sha')
+    if not os.path.exists(pf): sys.exit('is/bolgeler.pine yok: önce yayinla')
+    oz = hashlib.sha256(re.sub(r'(?m)^ANALIZ = ".*"$', '', open(pf).read()).encode()).hexdigest()
+    if a.kaydet:
+        open(sf, 'w').write(oz + '\n'); print('Kaydedildi: veri/pine_son.sha (commit et)'); return
+    eski = open(sf).read().strip() if os.path.exists(sf) else ''
+    print('DEĞİŞMEDİ → update-pine-script ATLA (0 çağrı)' if oz == eski else
+          'DEĞİŞTİ → update-pine-script (1 çağrı; get-pine-script-source ÇAĞIRMA), sonra pine-kontrol --kaydet')
+
+
+def cmd_alarm_fark(a):
+    """Yalnız değişen alarmları sil/kur (madde 2). Aynı kalan aktif alarma dokunulmaz → MCP çağrısı harcanmaz."""
+    t = json.loads(open(a.liste).read()); t = json.loads(t[0]['text']) if isinstance(t, list) else t
+    pz = a.pazar; H = PAZAR[pz]['hisseler']
+    yeni = json.load(open(a.yeni or os.path.join(IS, f'alarmlar_{pz}.json')))
+    simdi = dt.datetime.now(dt.timezone.utc)
+    mevcut, sil = {}, []
+    for x in t.get('alerts', []):
+        if not re.search(r'\(v\d+\.\d', x.get('name') or ''): continue           # yalnız Claude alarmları
+        if not any((x.get('symbol') or '').endswith(':' + h) for h in H): continue
+        k = _alarm_anahtar(x['symbol'], x.get('condition_type'), x.get('threshold') or 0, x.get('name'))
+        bitis = x.get('expiration') or x.get('expires_at')
+        az_kaldi = False
+        if bitis:
+            try: az_kaldi = (dt.datetime.fromisoformat(str(bitis).replace('Z', '+00:00')) - simdi).days < a.min_gun
+            except ValueError: pass
+        if x.get('active') is False or az_kaldi or k in mevcut: sil.append(x['alert_id'])   # çalmış / süresi bitiyor / kopya
+        else: mevcut[k] = x['alert_id']
+    hedef = {_alarm_anahtar(y['sembol'], y['yon'], y['fiyat'], y['ad']): y for y in yeni}
+    sil += [i for k, i in mevcut.items() if k not in hedef]
+    kur = [y for k, y in hedef.items() if k not in mevcut]
+    kalan = len(hedef) - len(kur)
+    json.dump(sil, open(os.path.join(IS, f'alarm_sil_{pz}.json'), 'w'))
+    json.dump(kur, open(os.path.join(IS, f'alarm_kur_{pz}.json'), 'w'), ensure_ascii=False, indent=1)
+    cagri = (1 if sil else 0) + len(kur)
+    print(f'Aynı kalan (dokunma): {kalan} · Sil: {len(sil)} (tek delete-alert) · Kur: {len(kur)} (create-alert, her biri 1)')
+    print(f'MCP çağrısı (list hariç): {cagri} · eski yöntemle: {1 + len(hedef)} · kazanç: {1 + len(hedef) - cagri}')
+    print(f'sil → is/alarm_sil_{pz}.json {json.dumps(sil)}\nkur → is/alarm_kur_{pz}.json')
+
+
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sp = ap.add_subparsers(dest='k', required=True)
@@ -708,5 +758,9 @@ if __name__ == '__main__':
     x = sp.add_parser('pozisyon'); x.add_argument('--pazar', required=True, choices=PAZAR); x.add_argument('--since', default='0000'); x.add_argument('--limit', type=int, default=300)
     x = sp.add_parser('pano'); x.add_argument('--plan', required=True); x.add_argument('--yukleme'); x.add_argument('--surumler'); x.add_argument('--porsiyon-surum', type=int)
     x = sp.add_parser('alarm-sil'); x.add_argument('--liste', required=True); x.add_argument('--pazar', required=True, choices=PAZAR)
+    x = sp.add_parser('alarm-fark', help='yalnız değişen alarmları sil/kur'); x.add_argument('--liste', required=True); x.add_argument('--pazar', required=True, choices=PAZAR)
+    x.add_argument('--yeni', help='varsayılan is/alarmlar_<pazar>.json'); x.add_argument('--min-gun', type=int, default=8, help='süresi bu kadar günden az kalan alarm yenilenir')
+    x = sp.add_parser('pine-kontrol', help='Pine değişti mi? değişmediyse update-pine-script atlanır'); x.add_argument('--kaydet', action='store_true', help='update başarılı olduktan sonra')
     a = ap.parse_args()
-    {'veri': cmd_veri, 'puan': cmd_puan, 'analiz': cmd_analiz, 'yayinla': cmd_yayinla, 'pozisyon': cmd_pozisyon, 'pano': cmd_pano, 'alarm-sil': cmd_alarm_sil}[a.k](a)
+    {'veri': cmd_veri, 'puan': cmd_puan, 'analiz': cmd_analiz, 'yayinla': cmd_yayinla, 'pozisyon': cmd_pozisyon, 'pano': cmd_pano, 'alarm-sil': cmd_alarm_sil,
+     'alarm-fark': cmd_alarm_fark, 'pine-kontrol': cmd_pine_kontrol}[a.k](a)
