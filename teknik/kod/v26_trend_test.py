@@ -1,4 +1,6 @@
 """v2.6 Trend adayı: Keltner girişi + Chandelier çıkışı (± ADX filtresi), 1s, 10 hisse. python3 teknik/kod/v26_trend_test.py"""
+if __name__ != '__main__':  # pytest bunu test sanıp topluyor; geriye dönük test betiği, elle çalıştırılır
+    import pytest; pytest.skip('v26 geriye dönük test betiği: python3 teknik/kod/v26_trend_test.py', allow_module_level=True)
 import glob, os, sys; sys.path.insert(0, os.path.dirname(__file__))
 import numpy as np, pandas as pd
 from v25_tdseq import yukle
