@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T20:26:48+00:00",
+ "updated": "2026-12-16T20:29:35+00:00",
  "source": "SEC EDGAR (data.sec.gov submissions + XBRL companyfacts)",
  "method": "takip-listesi-tarama dilüsyon tablosu; shelf 3 yıl, satışlar (424B) 12 ay geriye; FCF = faaliyet nakit akışı − yatırım harcaması (son 12 ay); nakit ömrü = (nakit + kısa vadeli yatırım) / çeyreklik yakım",
  "errors": [],
@@ -494,46 +494,6 @@
    "checked": "2026-12-16",
    "role": "aday"
   },
-  "CLX": {
-   "cik": 21076,
-   "name": "CLOROX CO /DE/",
-   "risk": "Orta",
-   "text": "2026-12-16 (SEC EDGAR); nakit $184 mn (2026-09-30), serbest nakit akışı son 12 ay $809 mn; serbest nakit akışı pozitif; 1 adet 424B başvurusunun türü belirlenemedi; etkin shelf: S-3ASR 2026-05-01.",
-   "reasons": [
-    "serbest nakit akışı pozitif",
-    "1 adet 424B başvurusunun türü belirlenemedi",
-    "etkin shelf: S-3ASR 2026-05-01"
-   ],
-   "fin": {
-    "unit": "USD",
-    "cash": 184000000,
-    "cash_date": "2026-09-30",
-    "ocf_ttm": 1031000000,
-    "capex_ttm": 222000000,
-    "fcf_ttm": 809000000,
-    "fcf_basis": "son 12 ay",
-    "fcf_end": "2026-09-30",
-    "runway_q": null
-   },
-   "shelf": [
-    {
-     "form": "S-3ASR",
-     "date": "2026-05-01",
-     "url": "https://www.sec.gov/Archives/edgar/data/21076/000119312526198244/clx-exfiling_fees.htm"
-    }
-   ],
-   "takedowns": [
-    {
-     "form": "424B3",
-     "date": "2026-05-06",
-     "url": "https://www.sec.gov/Archives/edgar/data/21076/000119312526207694/clx_424b3_2026.htm",
-     "kind": "diğer"
-    }
-   ],
-   "registrations": [],
-   "checked": "2026-12-16",
-   "role": "aday"
-  },
   "CPA": {
    "cik": 1345105,
    "name": "Copa Holdings, S.A.",
@@ -972,6 +932,38 @@
      "date": "2026-03-23",
      "url": "https://www.sec.gov/Archives/edgar/data/2100805/000110465926032901/tm2533329-13_424b4.htm",
      "kind": "diğer"
+    }
+   ],
+   "registrations": [],
+   "checked": "2026-12-16",
+   "role": "aday"
+  },
+  "JBS": {
+   "cik": 1791942,
+   "name": "JBS N.V.",
+   "risk": "Düşük",
+   "text": "2026-12-16 (SEC EDGAR); nakit $5,02 mlr (2025-12-31), serbest nakit akışı yıllık $833 mn; serbest nakit akışı pozitif.",
+   "reasons": [
+    "serbest nakit akışı pozitif"
+   ],
+   "fin": {
+    "unit": "USD",
+    "cash": 5019917000,
+    "cash_date": "2025-12-31",
+    "ocf_ttm": 2931953000,
+    "capex_ttm": 2099269000,
+    "fcf_ttm": 832684000,
+    "fcf_basis": "yıllık",
+    "fcf_end": "2025-12-31",
+    "runway_q": null
+   },
+   "shelf": [],
+   "takedowns": [
+    {
+     "form": "424B3",
+     "date": "2026-10-22",
+     "url": "https://www.sec.gov/Archives/edgar/data/1791942/000121390026111720/ea0308626-02.htm",
+     "kind": "borç"
     }
    ],
    "registrations": [],
@@ -1470,6 +1462,31 @@
     "fcf_ttm": 340443000,
     "fcf_basis": "son 12 ay",
     "fcf_end": "2026-11-01",
+    "runway_q": null
+   },
+   "shelf": [],
+   "takedowns": [],
+   "registrations": [],
+   "checked": "2026-12-16",
+   "role": "aday"
+  },
+  "PBA": {
+   "cik": 1546066,
+   "name": "PEMBINA PIPELINE CORP",
+   "risk": "Düşük",
+   "text": "2026-12-16 (SEC EDGAR); nakit CAD 106 mn (2025-12-31), serbest nakit akışı yıllık CAD 3,30 mlr; serbest nakit akışı pozitif.",
+   "reasons": [
+    "serbest nakit akışı pozitif"
+   ],
+   "fin": {
+    "unit": "CAD",
+    "cash": 106000000,
+    "cash_date": "2025-12-31",
+    "ocf_ttm": 3301000000,
+    "capex_ttm": 0,
+    "fcf_ttm": 3301000000,
+    "fcf_basis": "yıllık",
+    "fcf_end": "2025-12-31",
     "runway_q": null
    },
    "shelf": [],
