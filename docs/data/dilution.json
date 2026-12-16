@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T05:13:59+00:00",
+ "updated": "2026-12-16T11:31:13+00:00",
  "source": "SEC EDGAR (data.sec.gov submissions + XBRL companyfacts)",
  "method": "takip-listesi-tarama dilüsyon tablosu; shelf 3 yıl, satışlar (424B) 12 ay geriye; FCF = faaliyet nakit akışı − yatırım harcaması (son 12 ay); nakit ömrü = (nakit + kısa vadeli yatırım) / çeyreklik yakım",
  "errors": [],
@@ -1082,10 +1082,10 @@
    "cik": 1468748,
    "name": "Kodiak Sciences Inc.",
    "risk": "Yüksek",
-   "text": "2026-12-16 (SEC EDGAR); nakit $89 mn (2026-09-30), serbest nakit akışı son 12 ay −$173 mn; serbest nakit akışı negatif, nakit ömrü 2,1 çeyrek (< 4); hisse satışı: son 424B5 2025-12-17; etkin shelf: S-3ASR 2026-10-20.",
+   "text": "2026-12-16 (SEC EDGAR); nakit $89 mn (2026-09-30), serbest nakit akışı son 12 ay −$173 mn; serbest nakit akışı negatif, nakit ömrü 2,1 çeyrek (< 4); ATM programı: son 424B5 2026-12-16; etkin shelf: S-3ASR 2026-10-20.",
    "reasons": [
     "serbest nakit akışı negatif, nakit ömrü 2,1 çeyrek (< 4)",
-    "hisse satışı: son 424B5 2025-12-17",
+    "ATM programı: son 424B5 2026-12-16",
     "etkin shelf: S-3ASR 2026-10-20"
    ],
    "fin": {
@@ -1107,6 +1107,12 @@
     }
    ],
    "takedowns": [
+    {
+     "form": "424B5",
+     "date": "2026-12-16",
+     "url": "https://www.sec.gov/Archives/edgar/data/1468748/000119312526498119/d184221d424b5.htm",
+     "kind": "ATM"
+    },
     {
      "form": "424B5",
      "date": "2025-12-17",
@@ -1590,7 +1596,7 @@
     {
      "form": "S-3ASR",
      "date": "2025-11-05",
-     "url": "https://www.sec.gov/Archives/edgar/data/85535/000008553525000162/forms-3asrxassumedsandstor.htm"
+     "url": "https://www.sec.gov/Archives/edgar/data/85535/000008553525000162/exfilingfees.htm"
     }
    ],
    "takedowns": [],
@@ -1601,11 +1607,10 @@
   "RKLB": {
    "cik": 1819994,
    "name": "Rocket Lab Corp",
-   "risk": "Yüksek",
-   "text": "2026-12-16 (SEC EDGAR); nakit $4,61 mlr (2026-09-30), serbest nakit akışı son 12 ay −$326 mn; serbest nakit akışı negatif ve 12 ayda hisse/ATM satışı var; ATM programı: son 424B5 2026-08-13; ortak satışı (sulandırmaz): son 424B7 2026-05-08; etkin shelf: S-3ASR 2025-03-11.",
+   "risk": "Orta",
+   "text": "2026-12-16 (SEC EDGAR); nakit $4,61 mlr (2026-09-30), serbest nakit akışı son 12 ay −$326 mn; serbest nakit akışı negatif, nakit ömrü 56,6 çeyrek; ortak satışı (sulandırmaz): son 424B7 2026-05-08; etkin shelf: S-3ASR 2025-03-11.",
    "reasons": [
-    "serbest nakit akışı negatif ve 12 ayda hisse/ATM satışı var",
-    "ATM programı: son 424B5 2026-08-13",
+    "serbest nakit akışı negatif, nakit ömrü 56,6 çeyrek",
     "ortak satışı (sulandırmaz): son 424B7 2026-05-08",
     "etkin shelf: S-3ASR 2025-03-11"
    ],
@@ -1624,7 +1629,7 @@
     {
      "form": "S-3ASR",
      "date": "2025-03-11",
-     "url": "https://www.sec.gov/Archives/edgar/data/1819994/000119312525051927/d936311ds3asr.htm"
+     "url": "https://www.sec.gov/Archives/edgar/data/1819994/000119312525051927/d936311dexfilingfees.htm"
     }
    ],
    "takedowns": [
@@ -1637,26 +1642,26 @@
     {
      "form": "424B5",
      "date": "2026-08-13",
-     "url": "https://www.sec.gov/Archives/edgar/data/1819994/000175392626001459/g085845_424b5.htm",
-     "kind": "ATM"
+     "url": "https://www.sec.gov/Archives/edgar/data/1819994/000175392626001459/g085845_ex107.htm",
+     "kind": "diğer"
     },
     {
      "form": "424B5",
      "date": "2026-05-20",
-     "url": "https://www.sec.gov/Archives/edgar/data/1819994/000181999426000044/rocketlabcorporation-424b5.htm",
-     "kind": "ATM"
+     "url": "https://www.sec.gov/Archives/edgar/data/1819994/000181999426000044/EXFILINGFEES.htm",
+     "kind": "diğer"
     },
     {
      "form": "424B7",
      "date": "2026-05-08",
-     "url": "https://www.sec.gov/Archives/edgar/data/1819994/000175392626000796/g085714_424b7.htm",
+     "url": "https://www.sec.gov/Archives/edgar/data/1819994/000175392626000796/g085714_ex107.htm",
      "kind": "ikincil"
     },
     {
      "form": "424B5",
      "date": "2026-03-17",
-     "url": "https://www.sec.gov/Archives/edgar/data/1819994/000162828026018770/rocketlabcorporation-424b5.htm",
-     "kind": "ATM"
+     "url": "https://www.sec.gov/Archives/edgar/data/1819994/000162828026018770/rklbexfilingfees.htm",
+     "kind": "diğer"
     }
    ],
    "registrations": [],
@@ -2065,7 +2070,7 @@
     {
      "form": "F-3ASR",
      "date": "2026-09-01",
-     "url": "https://www.sec.gov/Archives/edgar/data/1744676/000119312526378371/d87523df3asr.htm"
+     "url": "https://www.sec.gov/Archives/edgar/data/1744676/000119312526378371/d87523dexfilingfees.htm"
     }
    ],
    "takedowns": [],
