@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T15:37:53+00:00",
+  "updated": "2026-12-16T23:32:18+00:00",
   "days": 1304,
   "first": "2020-10-01",
   "last": "2026-12-16",
@@ -9,12 +9,13 @@
   "last_by_account": {
     "midas_tr": "2026-12-16",
     "info_tr": "2026-12-16",
-    "midas_usd": "2026-12-15",
+    "midas_usd": "2026-12-16",
     "ibkr": "2026-12-15"
   },
   "diag": [
     "yahoo XU100.IS: HTTPError 429",
     "yahoo SPY: HTTPError 429",
-    "yahoo USDTRY=X: HTTPError 429"
+    "yahoo USDTRY=X: HTTPError 429",
+    "stooq ^xu100: ConnectTimeout "
   ]
 }
