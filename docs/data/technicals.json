@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T04:03:19+00:00",
+  "updated": "2026-12-16T10:00:15+00:00",
   "source_note": "TV = tradingview-ta (gayriresmi), TD = Twelve Data günlük mumlardan hesaplandı",
   "log": [
     "Liste 42 sembol; ilk 40 alındı",
@@ -10,7 +10,7 @@
     "TD  KNSA: RSI 55.7 SMA50 92.81 (250 bar)",
     "TD  RKLB: RSI 51.7 SMA50 56.66 (250 bar)",
     "TD  S: RSI 66.0 SMA50 25.19 (250 bar)",
-    "TD  SGML: HATA RuntimeError: You have run out of API credits for the current minute. 9 API credits were used, with the current limit being 8. Wait fo",
+    "TD  SGML: RSI 31.7 SMA50 6.05 (250 bar)",
     "TD  TENB: RSI 57.5 SMA50 45.58 (250 bar)",
     "TD  TSLA: RSI 45.4 SMA50 381.62 (250 bar)",
     "TD  UAMY: RSI 34.6 SMA50 2.79 (250 bar)",
@@ -44,7 +44,7 @@
     "TD  CLF: RSI 36.5 SMA50 12.35 (250 bar)",
     "TD  MRVL: RSI 45.3 SMA50 186.35 (250 bar)",
     "TD  AMD: RSI 43.0 SMA50 502.86 (250 bar)",
-    "Özet: 40 hisse, TV başarılı 40, TD başarılı 39"
+    "Özet: 40 hisse, TV başarılı 40, TD başarılı 40"
   ],
   "tickers": {
     "CRWV": {
@@ -314,8 +314,8 @@
       },
       "td": {
         "date": "2026-12-15",
-        "close": 3.51,
-        "rsi14": 31.8,
+        "close": 3.5,
+        "rsi14": 31.7,
         "sma20": 4.12,
         "sma50": 6.05,
         "sma200": 11.55,
@@ -325,14 +325,13 @@
         "macd": {
           "macd": -0.61,
           "signal": -0.677,
-          "hist": 0.067
+          "hist": 0.066
         },
         "atr14": 0.42,
         "support20": 3.46,
         "resistance20": 4.94,
-        "vol_ratio": 0.06,
-        "bars": 250,
-        "stale": true
+        "vol_ratio": 0.78,
+        "bars": 250
       }
     },
     "TENB": {
