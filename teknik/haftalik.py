@@ -235,7 +235,7 @@ def merdiven_uygula(s, o, pazar):
     o['merdiven'] = MD.durum(s, pazar == 'bist', DATA)
     o['merdiven_ust'], ME = MD.emirler(s, o['merdiven'])
     E = o['emirler']
-    if o['merdiven'].get('1H', {}).get('alti'):
+    if o['merdiven'].get('1H', {}).get('gecerli'):            # yürürlük (17.12.2026) öncesi eski kırılım emir düşürmez
         E = [e for e in E if e['tip'] == 'uyari']
         o['alarmlar'] = [x for x in o['alarmlar'] if x['yon'] == 'cross_down' and 'B hedefi' in x['ad']]
     elif o['merdiven'].get('4s', {}).get('alti'):
@@ -391,7 +391,7 @@ def cmd_analiz(a):
         print(f"  B: <{tr(o['B']['tetik'])} → {o['B']['h1']} / {o['B']['h2']}   A: >{tr(o['A']['tetik'])} → {o['A']['h1']} / {o['A']['h2']}")
         print('  emir:', ' | '.join(f"{x['tip']} {x['metin']}" + (f" ×{x['adet']}" if x.get('adet') else '') for x in o['emirler'] if x['fiyat']))
         if o.get('pozisyon'): print('  pozisyon:', o['gercek'])
-        print('  merdiven:', ' · '.join(f"{k} {x['yontem']} {tr(x['seviye'])}{' ALTINDA' if x['alti'] else ''}" for k, x in o['merdiven'].items()) or 'veri yok (1h/4h/1D pkl)')
+        print('  merdiven:', ' · '.join(f"{k} {x['yontem']} {tr(x['seviye'])}{(' ALTINDA' if x['gecerli'] else ' altında (eski kırılım)') if x['alti'] else ''}" for k, x in o['merdiven'].items()) or 'veri yok (1h/4h/1D pkl)')
         dg = denge_golge(a.pazar, s, d, o)
         print(f"  denge (gölge): SAT ≥ {tr(dg['sat'])}" + (f" ×{dg['sat_adet']}" if dg['sat_adet'] else '') + f" · AL ≤ {tr(dg['al'])}" +
               (f" ×{dg['al_adet']}" if dg['al_adet'] else '') + f" · çapa {tr(dg['capa'])}" + (' · bu hafta: ' + ', '.join(f"{x['tip']} {tr(x['fiyat'])}" for x in dg['yeni_olay']) if dg['yeni_olay'] else ''))
@@ -564,7 +564,7 @@ def merdiven_tablo(p):
           '| Hisse | 1 saat | 4 saat | Haftalık |', '|---|---|---|---|']
     for h in H:
         M = p['hisseler'][h]['merdiven']
-        f = lambda k: (f"{M[k]['yontem']} {tr(M[k]['seviye'])}" + (' **ALTINDA**' if M[k]['alti'] else '')) if k in M else '—'
+        f = lambda k: (f"{M[k]['yontem']} {tr(M[k]['seviye'])}" + ((' **ALTINDA**' if M[k].get('gecerli', M[k]['alti']) else f" altında (eski kırılım {M[k].get('kirilim_kapanis')}, emir düşmez)") if M[k]['alti'] else '')) if k in M else '—'
         md.append(f"| {h} | {f('1s')} | {f('4s')} | {f('1H')} |")
     return md
 

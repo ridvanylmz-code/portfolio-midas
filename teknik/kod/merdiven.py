@@ -26,7 +26,9 @@ SECIM = {   # v27_stop_test: şans testi (p ≤ 0,10) + iki dönem geçenler; di
     'MIATK': {'4s': 'EMA50', '1H': 'EMA10'},
     'THYAO': {'4s': 'EMA89'},
 }
-KALAN = {'1s': 2, '4s': 1, '1H': 0}          # tetikte elde kalacak en fazla porsiyon
+KALAN = {'1s': 2, '4s': 1, '1H': 0}
+YURURLUK = '2026-12-17'   # haftalık: bu tarihten önce kapanışla kırılmış (ve o günden beri altında kalan) stop emir düşürmez (kullanıcı kararı 17.12.2026);
+                          # çizgi üstüne kapanıp yeniden altına kapanırsa (yeni kırılım) geçerli olur          # tetikte elde kalacak en fazla porsiyon
 TF_AD = {'15dk': '15 dk', '1s': '1 saat', '4s': '4 saat', '1H': 'haftalık'}
 
 
@@ -57,7 +59,7 @@ def _pkl(P, sym, tf):
 
 
 def _agg(d, key):
-    return d.groupby(key, sort=True).agg(t=('t', 'first'), o=('o', 'first'), h=('h', 'max'), l=('l', 'min'), c=('c', 'last')).reset_index(drop=True)
+    return d.groupby(key, sort=True).agg(t=('t', 'first'), o=('o', 'first'), h=('h', 'max'), l=('l', 'min'), c=('c', 'last'), t_son=('t', 'last')).reset_index(drop=True)
 
 
 def seriler(sym, bist, P=None):
@@ -85,7 +87,10 @@ def durum(sym, bist, P=None):
         ad = secim(sym, tf); L = cizgi(d, ad); alt = (d.c < L) & L.notna()
         kac = int(alt[::-1].cumprod().sum())
         kir = np.where(alt & ~alt.shift(1, fill_value=False))[0]
-        out[tf] = dict(yontem=ad, seviye=round(float(L.iat[-1]), 4), kapanis=float(d.c.iat[-1]), alti=bool(alt.iat[-1]), kac_bar=kac,
+        ts = d['t_son'] if 't_son' in d else d.t
+        kir_tarih = str(ts.iat[kir[-1]])[:10] if len(kir) and alt.iat[-1] else None
+        gecerli = bool(alt.iat[-1]) and (tf != '1H' or (kir_tarih or '') >= YURURLUK)
+        out[tf] = dict(gecerli=gecerli, kirilim_kapanis=kir_tarih, yontem=ad, seviye=round(float(L.iat[-1]), 4), kapanis=float(d.c.iat[-1]), alti=bool(alt.iat[-1]), kac_bar=kac,
                        yeni=kac == 1, bar=str(d.t.iat[-1])[:16], kirilim_fiyat=float(d.c.iat[kir[-1]]) if len(kir) and alt.iat[-1] else None,
                        kirilim_bar=str(d.t.iat[kir[-1]])[:10] if len(kir) and alt.iat[-1] else None)
     return out
@@ -94,7 +99,7 @@ def durum(sym, bist, P=None):
 def emirler(sym, M):
     """Merdiven emirleri (haftalik.py oneri sonrası en üste eklenir; tip stop = tetiklenmiş, uyari = seviye satırı, merdiven=True). En ağır tetik en üstte; tetiklenmeyenler seviye satırı."""
     E, ust = [], None
-    if M.get('1H', {}).get('alti'):
+    if M.get('1H', {}).get('gecerli'):
         x = M['1H']; ust = 'SAT — TAMAMEN ÇIK (haftalık stop)'
         ne = 'bu hafta kırıldı' if x['yeni'] else f"{x['kac_bar']} haftadır altında (kırılım {x['kirilim_bar']}, {x['kirilim_fiyat']:.4g})"
         E.append(dict(tip='stop', merdiven=True, kalan=0, emir='SAT — TAMAMEN ÇIK (haftalık stop)', fiyat=x['seviye'],
@@ -106,6 +111,11 @@ def emirler(sym, M):
     for tf in ('1s', '4s', '1H'):
         x = M.get(tf)
         if not x or (ust and tf in ('4s', '1H') and x['alti']) or (ust and 'haftalık' in ust): continue
+        if tf == '1H' and x['alti'] and not x['gecerli']:
+            E.append(dict(tip='uyari', merdiven=True, seviye=True, kalan=0, emir='Merdiven haftalık: ESKİ kırılım (yürürlük öncesi) — emirler düşmez',
+                          fiyat=x['seviye'], kaynak=f"Haftalık {x['yontem']} {x['seviye']:.4g}",
+                          kosul=f"{x['kac_bar']} haftadır altında (kırılım {x['kirilim_kapanis']}, {x['kirilim_fiyat']:.4g}). Cuma kapanışı çizgi üstüne çıkıp sonra yeniden altına kapanırsa → TAMAMEN ÇIK"))
+            continue
         if tf == '1s' and x['alti'] and not ust:
             E.append(dict(tip='stop', merdiven=True, kalan=2, emir='Sat — elde en fazla 2 porsiyon (1s stop)', fiyat=x['seviye'], kaynak=f"1s {x['yontem']} {x['seviye']:.4g}",
                           kosul=f"Son 1s kapanış {x['kapanis']:.4g} çizginin altında; geri alım 1s kapanış çizgi üstüne dönünce ve salınım teyidiyle"))
