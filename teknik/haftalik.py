@@ -228,6 +228,23 @@ def db_satirlar(f):
     return out
 
 
+def merdiven_uygula(s, o, pazar):
+    """Stop merdiveni (v2.7, 17.12.2026'dan bağlayıcı; kod/merdiven.py). Haftalık stop → tüm alım/satış emirleri düşer, tek emir TAMAMEN ÇIK;
+    4s stop → geri alım 4s kapanış çizgi üstüne dönene kadar yok. Merdiven satırları en üste."""
+    import merdiven as MD
+    o['merdiven'] = MD.durum(s, pazar == 'bist', DATA)
+    o['merdiven_ust'], ME = MD.emirler(s, o['merdiven'])
+    E = o['emirler']
+    if o['merdiven'].get('1H', {}).get('alti'):
+        E = [e for e in E if e['tip'] == 'uyari']
+        o['alarmlar'] = [x for x in o['alarmlar'] if x['yon'] == 'cross_down' and 'B hedefi' in x['ad']]
+    elif o['merdiven'].get('4s', {}).get('alti'):
+        for e in E:
+            if e['tip'] == 'al': e['kosul'] += ' · Merdiven: 4s kapanış çizgi üstüne dönmeden geri alım yok'
+            if e['emir'] == 'Kenardaki porsiyon': e['metin'] = 'Kullanma (4s stop)'
+    o['emirler'] = ME + E
+
+
 def porsiyon_yukle(pazar, dosya):
     """Porsiyon boyları: pano veritabanı data/porsiyon/<pazar> (db_get as_file) ya da düz JSON {hisse: adet}."""
     if not dosya or not os.path.exists(dosya): return {}
@@ -253,6 +270,10 @@ def porsiyon_doldur(o, adet, p):
     if not o.get('gercek'):
         o['gercek'] = f"{num(adet)} adet · 1 porsiyon {num(p)}" + (f" · fazla {num(fazla)}" if fazla else '') + \
                       (f" · ticaretten satılmış {num(satilmis)}" if satilmis else '')
+    for e in o['emirler']:
+        if e.get('merdiven') and not e.get('seviye') and e.get('kalan') is not None:
+            x = max(0.0, adet - e['kalan'] * p); e['adet'] = num(x) if x > 0 else None
+            if x <= 0: e['emir'] += ' (zaten en fazla %d porsiyon)' % e['kalan']
     sat = [e for e in o['emirler'] if e['tip'] == 'sat']
     kalan = ticaret
     if sat and fazla:
@@ -263,7 +284,7 @@ def porsiyon_doldur(o, adet, p):
         if x <= 0: e['emir'] += ' (ticaret porsiyonu kalmadı)'
     for e in o['emirler']:
         if e['tip'] == 'al' and satilmis > 0: e['adet'] = num(int(satilmis / 2) or satilmis)      # yarım; teyitle kalan yarım
-        elif e['tip'] == 'stop' and cekirdek > 0: e['adet'] = num(min(p, cekirdek))
+        elif e['tip'] == 'stop' and not e.get('merdiven') and cekirdek > 0: e['adet'] = num(min(p, cekirdek))
         elif e['tip'] == 'sigorta': e['adet'] = None                                              # satılanların yarısı: o gün belli olur
 
 
@@ -360,7 +381,9 @@ def cmd_analiz(a):
         d = load(s); ref = str(d.index[-1].date()); I = IND[s]
         I['E'] = {str(k): v for k, v in I['E'].items()}
         o = oneri(s, RES[s], I, d); plan['hisseler'][s] = o
+        merdiven_uygula(s, o, a.pazar)
         if s in POZ: porsiyon_doldur(o, float(POZ[s]), PORS.get(s))
+        if o.get('merdiven_ust'): print(f"\n⛔ {s}: {o['merdiven_ust']}")
         print(f"\n## {s} {tr(o['kapanis'])} · ATR {tr(o['atr'])} · {o['mod']} · RS {I['rs']} · son 3 gün {tr(o['A']['tetik'])} / {tr(o['B']['tetik'])}")
         for b in o['bolgeler']:
             print(f"  {b['guc']:7} {tr(b['alt'])}–{tr(b['ust'])} {b['rol']:7} {tr(b['puan'],1)}{' (düşürüldü)' if b['dusuruldu'] else ''} | {b['not_'][:110]}")
@@ -368,6 +391,7 @@ def cmd_analiz(a):
         print(f"  B: <{tr(o['B']['tetik'])} → {o['B']['h1']} / {o['B']['h2']}   A: >{tr(o['A']['tetik'])} → {o['A']['h1']} / {o['A']['h2']}")
         print('  emir:', ' | '.join(f"{x['tip']} {x['metin']}" + (f" ×{x['adet']}" if x.get('adet') else '') for x in o['emirler'] if x['fiyat']))
         if o.get('pozisyon'): print('  pozisyon:', o['gercek'])
+        print('  merdiven:', ' · '.join(f"{k} {x['yontem']} {tr(x['seviye'])}{' ALTINDA' if x['alti'] else ''}" for k, x in o['merdiven'].items()) or 'veri yok (1h/4h/1D pkl)')
         dg = denge_golge(a.pazar, s, d, o)
         print(f"  denge (gölge): SAT ≥ {tr(dg['sat'])}" + (f" ×{dg['sat_adet']}" if dg['sat_adet'] else '') + f" · AL ≤ {tr(dg['al'])}" +
               (f" ×{dg['al_adet']}" if dg['al_adet'] else '') + f" · çapa {tr(dg['capa'])}" + (' · bu hafta: ' + ', '.join(f"{x['tip']} {tr(x['fiyat'])}" for x in dg['yeni_olay']) if dg['yeni_olay'] else ''))
@@ -494,7 +518,8 @@ def cmd_yayinla(a):
     json.dump(DZ, open(dz, 'w'), ensure_ascii=False, indent=1)
     # 6) haftalık defter bölümü
     po = os.path.join(IS, f'puan_ozet_{pz}.txt')
-    md = [f"# Hafta {T} — {pz.upper()} (yöntem {p['surum']}; {p['ref']} kapanışı)\n", f"**Rejim:** {p['rejim']}\n", nakit_metin(nakit_durum(p)) + '\n']
+    md = [f"# Hafta {T} — {pz.upper()} (yöntem {p['surum']}; {p['ref']} kapanışı)\n"]
+    md += merdiven_ust_satirlar(p) + [f"**Rejim:** {p['rejim']}\n", nakit_metin(nakit_durum(p)) + '\n']
     if p.get('notlar'): md.append(p['notlar'] + '\n')
     if os.path.exists(po): md.append('**Karne (`puan.py`):**\n```\n' + open(po).read().strip() + '\n```\n')
     if p.get('onceki_sonuclar'):
@@ -507,6 +532,7 @@ def cmd_yayinla(a):
     md.append('\n**v1 bölgeleri (kontrol):** ' + ' — '.join(f"{h} {p['hisseler'][h]['v1']}" for h in H) + '\n')
     md.append('## Salınım emirleri\n\n| Hisse | Mod | Emir | Tip | Fiyat | Koşul | Kaynak |\n|---|---|---|---|---|---|---|')
     md += [f"| {r['hisse']} | {r['mod']} | {r['emir']} | {r['tip']} | {r['fiyat_metin']} | {r['kosul']} | {r['kaynak']} |" for r in rows]
+    md += merdiven_tablo(p)
     if any(p['hisseler'][h].get('denge') for h in H):
         md.append('\n## Denge (gölge · v2.5 taslak, bilgi amaçlı)\n\nTicaret bölümü %50 hisse / %50 nakit; günlük kapanış eşiği geçerse dengelenir, çapa yenilenir.\n\n| Hisse | Çapa | SAT eşiği (kapanış) | AL eşiği (kapanış) | Bu hafta |\n|---|---|---|---|---|')
         for h in H:
@@ -515,9 +541,32 @@ def cmd_yayinla(a):
     yol = os.path.join(IS, f"defter_{pz}_{T.replace('-','')}.md"); open(yol, 'w').write('\n'.join(md) + '\n'); cikti.append(yol.replace(KOK + '/', '') + f'  → Proje claude/defter/{T}_{pz}.md')
     kisa_defter(p, rows, rep, meta, DZ); izleme(meta, ALL)
     cikti += ['is/tahmin_defteri.md  → Proje claude/tahmin_defteri.md', 'is/izleme_listesi.md  → Proje claude/izleme_listesi.md']
+    for l in merdiven_ust_satirlar(p): print(l.replace('**', ''))
     print(nakit_metin(nakit_durum(p)).replace('**', ''))
     print('Üretildi:\n  ' + '\n  '.join(cikti))
     print('Repo değişiklikleri: teknik/veri/{bolgeler.csv,cizgiler.csv,pano_seviyeler.json,pano_tahminler.json,pano_fiyat_yedek.json}, docs/teknik/data/')
+
+
+def merdiven_ust_satirlar(p):
+    """4s / haftalık stop tetiklenen hisseler: defterin ve hissenin EN ÜSTÜNDE net SAT satırı (kullanıcı isteği)."""
+    out = []
+    for h, o in p['hisseler'].items():
+        if not o.get('merdiven_ust'): continue
+        e = next((e for e in o['emirler'] if e.get('merdiven') and not e.get('seviye')), {})
+        out.append(f"### ⛔ {h}: {o['merdiven_ust']}" + (f" — {e['adet']} adet" if e.get('adet') else '') + f"\n{e.get('kaynak', '')}. {e.get('kosul', '')}\n")
+    return out
+
+
+def merdiven_tablo(p):
+    H = [h for h, o in p['hisseler'].items() if o.get('merdiven')]
+    if not H: return []
+    md = ['\n## Stop merdiveni (v2.7, bağlayıcı)\n', 'Kapanış çizginin altında: 1 s → elde en fazla 2 porsiyon · 4 s → en fazla 1 · haftalık (cuma) → tamamen çık · 15 dk yalnız uyarı (Pine). Çizgiler hareketli; anlık değer Pine "Claude Stop Merdiveni".\n',
+          '| Hisse | 1 saat | 4 saat | Haftalık |', '|---|---|---|---|']
+    for h in H:
+        M = p['hisseler'][h]['merdiven']
+        f = lambda k: (f"{M[k]['yontem']} {tr(M[k]['seviye'])}" + (' **ALTINDA**' if M[k]['alti'] else '')) if k in M else '—'
+        md.append(f"| {h} | {f('1s')} | {f('4s')} | {f('1H')} |")
+    return md
 
 
 HISSE_TABLO = [('BIENY', 'BIST', 'Yapı ürünleri (seramik)', 'BIST:XTAST'), ('RKLB', 'NASDAQ', 'Uzay / roket', 'NASDAQ:UFO'),
@@ -536,7 +585,7 @@ def kisa_defter(p, rows, rep, meta, DZ):
           "tablo verisi repoda (`teknik/veri/pano_tahminler.json`, `pano_seviyeler.json`, `docs/teknik/data/salinim.json`). 14.11.2026 öncesi: `claude/tahmin_defteri_arsiv.md`, `_arsiv_2.md`.\n",
           "## Dizin\n", "| Tarih | Pazar | Yöntem | Dosya |", "|---|---|---|---|"]
     md += [f"| {x['tarih']} | {x['pazar'].upper()} | {x['surum']} | `{x['dosya']}` |" for x in DZ[:12]]
-    md += ['', f"## Güncel plan — {pz.upper()} ({T}, adetli)\n", f"**Rejim:** {p['rejim']}\n", nakit_metin(nakit_durum(p)) + '\n',
+    md += ['', f"## Güncel plan — {pz.upper()} ({T}, adetli)\n"] + merdiven_ust_satirlar(p) + [f"**Rejim:** {p['rejim']}\n", nakit_metin(nakit_durum(p)) + '\n',
            '| Hisse | Kapanış | Mod | B (önce) | A | Sigorta | Çekirdek stop | Gerçek durum |', '|---|---|---|---|---|---|---|---|']
     for h, o in p['hisseler'].items():
         md.append(f"| {h} | {tr(o['kapanis'])} | {o['mod']} | {tr(o['B']['tetik'])} altı → {o['B']['h1']} / {o['B']['h2']} | {tr(o['A']['tetik'])} üstü → {o['A']['h1']} / {o['A']['h2']} | {tr(o['sigorta'])} | {tr(o['stop'])} | {o.get('gercek','')} |")

@@ -34,6 +34,7 @@ Akış ve kural özeti (yöntem v2.4, kural dondurma 08.01.2027'ye kadar) aşağ
 
 - TradingView layout **Günlük_2**; kullanıcının kendi çizimlerine ve göstergelerine dokunma, grafiğin sembolünü değiştirdiysen geri al.
 - Stoplar gevşetilmez (kural daha aşağı derse eski stop korunur ve not düşülür).
+- **Stop merdiveni bağlayıcı (17.12.2026, kullanıcı kararı):** 15 dk uyarı · 1 s ≤2 porsiyon · 4 s ≤1 porsiyon · haftalık tamamen çık (kapanışla). 4 s / haftalık tetikte hissenin en üstünde net "SAT" (oturum kartı › B).
 - Önce geçen analizin tahminleri puanlanır (`puan` + `onceki_sonuclar`), sonra yeni plan.
 - Kullanıcıya çıktı: karne 3–5 satır · seviye/emir tablosu (porsiyon dili, adetli) · yapılanlar · riskler metin içinde.
 
@@ -50,5 +51,5 @@ Akış ve kural özeti (yöntem v2.4, kural dondurma 08.01.2027'ye kadar) aşağ
   - Her güncellemede kullanıcıya **tek satır**: hedef oran · mevcut oran · ilk kademe satışlar sonrası · tüm satışlar sonrası (`haftalik.py` `nakit_metin` üretir; plana `rejim_kod` yazılır).
   - Bandın altında: yeni alım yok, satışlar sırayla (önce fazla porsiyon ve kaçırılmış stop, sonra ilk kademe). Üst sınırı aşacak ikinci kademe ticaret satışları rejim kötüleşmedikçe yapılmaz.
   - Bandın üstünde: ticaret satışı yok; geri alım/kenardaki porsiyon yalnız kendi destek kurallarıyla (risk-off'ta yok).
-  - Çekirdek stoplar ve plan dışı fazla porsiyon satışı banttan bağımsız, her zaman uygulanır.
+  - Çekirdek stoplar, stop merdiveni ve plan dışı fazla porsiyon satışı banttan bağımsız, her zaman uygulanır.
   - Oranlar yalnız sohbette ve özel panoda/defterde; tutar ve mevcut oran herkese açık dosyaya girmez.

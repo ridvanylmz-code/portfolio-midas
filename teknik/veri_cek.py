@@ -20,7 +20,7 @@ KOK = os.path.dirname(os.path.abspath(__file__))
 HAM = os.path.join(KOK, 'is', 'ham')
 
 LISTE = {
-    'bist': [(f'BIST:{s}', '4h', 5000) for s in ['BIENY', 'SASA', 'SMRTG', 'MIATK', 'THYAO']]
+    'bist': [(f'BIST:{s}', iv, n) for s in ['BIENY', 'SASA', 'SMRTG', 'MIATK', 'THYAO'] for iv, n in [('4h', 5000), ('1h', 1500)]]   # 1h: stop merdiveni
             + [(f'BIST:{s}', '1D', 1500) for s in ['XU100', 'XTAST', 'XKMYA', 'XUSIN', 'XBLSM', 'XULAS']],
     'abd': [(s, iv, n) for s in ['NASDAQ:RKLB', 'NASDAQ:SGML', 'NYSE:UAMY'] for iv, n in [('1D', 1600), ('1h', 1500)]]
            + [('NASDAQ:CRWV', '1h', 3500), ('NASDAQ:WYFI', '1h', 3500)]

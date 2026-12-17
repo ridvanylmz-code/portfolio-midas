@@ -1,6 +1,6 @@
 # Haftalık analiz — oturum kartı (yöntem v2.4)
 
-Her analizde okunacak **tek** belge budur. Tam kural metni (Proje `claude/haftalik-teknik-analiz-yontemi.md`, `claude/salinim_stratejisi.md`) yalnız aşağıdaki özetin cevaplamadığı bir kural sorusunda açılır. Kural dondurma: 08.01.2027'ye kadar kural değişmez.
+Her analizde okunacak **tek** belge budur. Tam kural metni (Proje `claude/haftalik-teknik-analiz-yontemi.md`, `claude/salinim_stratejisi.md`) yalnız aşağıdaki özetin cevaplamadığı bir kural sorusunda açılır. Kural dondurma: 08.01.2027'ye kadar kural değişmez (tek istisna: kullanıcı kararıyla 17.12.2026'dan bağlayıcı **stop merdiveni**, aşağıda B).
 
 ## A. Akış (komutlar)
 
@@ -17,6 +17,7 @@ git clone https://github.com/ridvanylmz-code/portfolio-midas.git && cd portfolio
 
 | İş | Nasıl |
 |---|---|
+| Pine merdiven | "Claude Stop Merdiveni" (`USER;f2d72a4c9cba4925a7038803c91279a0`), kaynak `python3 teknik/kod/merdiven.py pine` → `teknik/is/merdiven.pine`. Yalnız `merdiven.py` SECIM değişirse: md5 `teknik/veri/merdiven_pine.md5` ile karşılaştır → farklıysa `update-pine-script` + md5 commit. Alarm: hisse başına **tek** alarm, koşul "Any alert() function call" (4 periyodun hepsi; ≤5 sınırına 1 sayılır) |
 | Pine | Kaynak repoda üretilir (`yayinla` → `teknik/is/bolgeler.pine`); **`get-pine-script-source` çağrılmaz**. `python3 teknik/haftalik.py pine-kontrol` → DEĞİŞMEDİ ise atla (0 çağrı); DEĞİŞTİ ise `update-pine-script` (`USER;1a93bd48668a4240a5176742bd31f615`, 1 çağrı) → `pine-kontrol --kaydet` → `teknik/veri/pine_son.sha` commit. Grafik eski sürümde kalırsa göstergeyi yeniden ekle |
 | Alarmlar (yalnız fark) | `list-alerts` (1 çağrı, dosyaya düşer) → `python3 teknik/haftalik.py alarm-fark --liste <dosya> --pazar abd` → `is/alarm_sil_<pazar>.json` boş değilse **tek** `delete-alert` → yalnız `is/alarm_kur_<pazar>.json`'dakiler için `create-alert` (`resolution 120`, `auto_deactivate true`). Aynı kalan (sembol + yön + fiyat + emir metni) aktif alarma dokunulmaz; çalmış, süresi 8 günden az kalmış ve artık planda olmayan silinir. Kullanıcının kendi alarmlarına (adında `(v2.x` yok) dokunulmaz. BIST: Chrome, `currency-id TRY`; aynı fark listeleri kullanılır |
 | Artifact pano + defter (tek akış) | `python3 teknik/haftalik.py pano --plan <plan>` dosya listesini basar → **1 `upload_asset`** (6 dosya: adetli `is/pano_salinim.json`, seviyeler, tahminler, fiyat_yedek, izleme listesi, defter) + **1 `db_list datasets` as_file** → `haftalik.py pano --plan <plan> --yukleme <upload sonucu JSON> --surumler <db_list dosyası> [--porsiyon-surum N]` → `teknik/is/pano_ops.json` → **1 `db_write`** (datasets güncelle + defter + `data/defter_dizin` + `data/porsiyon/<pazar>`). Elle JSON yazılmaz. `fiyat_yedek`: canlı TradingView fiyatı gelmezse pano son analiz fiyatına geçer (yenileme ayarı `dash/settings.updates = day`: pano günde en fazla 1 fiyat çağrısı + grafik başına 1). Projede JSON kopyası tutulmaz |
@@ -44,6 +45,11 @@ git clone https://github.com/ridvanylmz-code/portfolio-midas.git && cd portfolio
 - **S1** satış yalnız dirençte · **S3** kaçırılan emir kovalanmaz, sonraki bölgeye taşınır · **S5** plan gerçek pozisyondan kurulur; plan dışı alım yalnız kaydedilir, fazla porsiyon için dirençte satış önerilir.
 - **Filtreler:** R/Ö ≥ 2; bir sonraki dirence 1,5 ATR'den yakın kırılım tetiği yok; bilançodan 2 işlem günü önce 1 ticaret porsiyonu nakde; porsiyon riski ≤ portföyün %1'i; açılışın ilk 15–30 dk kovalama yok; 15 dk sinyal üretmez.
 - **Kenardaki porsiyon:** bir alt KRİTİK destekte (ÖNEMLİ ise yarım); Savunma ve risk-off'ta kullanılmaz.
+
+**Stop merdiveni (v2.7, 17.12.2026'dan BAĞLAYICI; kod `teknik/kod/merdiven.py`, araştırma `v27_stop_test.py`):** hisse başına 4 çizgi (yöntem `SECIM`), tetik = o periyodun bar **kapanışı** çizgi altında (fitil sayılmaz).
+- 15 dk → yalnız uyarı (satış yok) · 1 s → elde en fazla 2 porsiyon · 4 s → en fazla 1 porsiyon · haftalık (cuma kapanışı) → tamamen çık. Satışlar birikimli, her kademe bir kez.
+- 4 s ve haftalık tetikte `analiz`/`yayinla` hissenin ve defterin **en üstüne** "⛔ <HİSSE>: SAT …" yazar; kullanıcıya çıktıda da ilk satır budur. Haftalık tetikte o hissenin tüm alım/satış emirleri düşer; geri giriş yalnız haftalık kapanış çizgi üstüne dönünce. 4 s tetikte geri alım 4 s kapanış çizgi üstüne dönmeden yok.
+- Çekirdek stop (KRİTİK destek) ayrıca geçerli; hangisi önce gelirse. Merdiven nakit bandından bağımsız uygulanır. "Altta başka destek var" diye ertelenmez.
 
 **Öncelik:** haftalık plan bağlayıcı; repo günlük analizi ve 15 dk Pine alarmı bilgi amaçlı (çelişki tek satırla yazılır).
 **Tarz:** Türkçe, kısa, tablolar, porsiyon dili; "yatırım tavsiyesi değildir" satırı yok; riskler metnin içinde.
