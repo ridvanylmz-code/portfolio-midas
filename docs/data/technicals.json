@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T02:04:13+00:00",
+  "updated": "2026-12-17T02:43:34+00:00",
   "source_note": "TV = tradingview-ta (gayriresmi), TD = Twelve Data günlük mumlardan hesaplandı",
   "log": [
     "Liste 41 sembol; ilk 40 alındı",
@@ -10,8 +10,8 @@
     "TD  RKLB: RSI 46.5 SMA50 56.23 (250 bar)",
     "TD  S: RSI 66.0 SMA50 25.31 (250 bar)",
     "TD  SGML: RSI 34.8 SMA50 5.93 (250 bar)",
-    "TD  TENB: HATA RuntimeError: You have run out of API credits for the current minute. 9 API credits were used, with the current limit being 8. Wait fo",
-    "TD  TSLA: HATA RuntimeError: You have run out of API credits for the current minute. 10 API credits were used, with the current limit being 8. Wait f",
+    "TD  TENB: RSI 56.8 SMA50 45.83 (250 bar)",
+    "TD  TSLA: RSI 44.5 SMA50 381.28 (250 bar)",
     "TD  UAMY: RSI 34.1 SMA50 2.75 (250 bar)",
     "TD  WYFI: RSI 52.3 SMA50 10.11 (250 bar)",
     "TD  TEAM: RSI 28.3 SMA50 169.84 (250 bar)",
@@ -44,7 +44,7 @@
     "TD  MRVL: RSI 50.8 SMA50 183.8 (250 bar)",
     "TD  AMD: RSI 49.6 SMA50 498.96 (250 bar)",
     "TD  NVDA: RSI 33.0 SMA50 177.92 (250 bar)",
-    "Özet: 40 hisse, TV başarılı 40, TD başarılı 38"
+    "Özet: 40 hisse, TV başarılı 40, TD başarılı 40"
   ],
   "tickers": {
     "CRWV": {
@@ -327,12 +327,11 @@
           "signal": 2.69,
           "hist": -0.168
         },
-        "atr14": 3.25,
+        "atr14": 3.24,
         "support20": 39.0,
         "resistance20": 58.43,
-        "vol_ratio": 0.66,
-        "bars": 250,
-        "stale": true
+        "vol_ratio": 0.93,
+        "bars": 250
       }
     },
     "TSLA": {
@@ -356,25 +355,24 @@
       },
       "td": {
         "date": "2026-12-16",
-        "close": 363.44,
+        "close": 363.56,
         "rsi14": 44.5,
-        "sma20": 381.17,
-        "sma50": 381.27,
+        "sma20": 381.18,
+        "sma50": 381.28,
         "sma200": 379.28,
         "above_sma20": false,
         "above_sma50": false,
         "above_sma200": false,
         "macd": {
-          "macd": -6.569,
-          "signal": -2.547,
-          "hist": -4.022
+          "macd": -6.559,
+          "signal": -2.545,
+          "hist": -4.015
         },
         "atr14": 18.49,
         "support20": 343.6,
         "resistance20": 430.5,
-        "vol_ratio": 2.9,
-        "bars": 250,
-        "stale": true
+        "vol_ratio": 0.75,
+        "bars": 250
       }
     },
     "UAMY": {
