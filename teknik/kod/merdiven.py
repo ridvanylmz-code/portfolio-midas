@@ -27,7 +27,7 @@ SECIM = {   # v27_stop_test: şans testi (p ≤ 0,10) + iki dönem geçenler; di
     'THYAO': {'4s': 'EMA89'},
 }
 KALAN = {'1s': 2, '4s': 1, '1H': 0}
-YURURLUK = '2026-12-17'   # haftalık: bu tarihten önce kapanışla kırılmış (ve o günden beri altında kalan) stop emir düşürmez (kullanıcı kararı 17.12.2026);
+YURURLUK = '2026-12-17'   # 4s ve haftalık: bu tarihten önce kapanışla kırılmış (ve o günden beri altında kalan) stop emir düşürmez (kullanıcı kararı 17.12.2026);
                           # çizgi üstüne kapanıp yeniden altına kapanırsa (yeni kırılım) geçerli olur          # tetikte elde kalacak en fazla porsiyon
 TF_AD = {'15dk': '15 dk', '1s': '1 saat', '4s': '4 saat', '1H': 'haftalık'}
 
@@ -89,7 +89,7 @@ def durum(sym, bist, P=None):
         kir = np.where(alt & ~alt.shift(1, fill_value=False))[0]
         ts = d['t_son'] if 't_son' in d else d.t
         kir_tarih = str(ts.iat[kir[-1]])[:10] if len(kir) and alt.iat[-1] else None
-        gecerli = bool(alt.iat[-1]) and (tf != '1H' or (kir_tarih or '') >= YURURLUK)
+        gecerli = bool(alt.iat[-1]) and (tf not in ('4s', '1H') or (kir_tarih or '') >= YURURLUK)
         out[tf] = dict(gecerli=gecerli, kirilim_kapanis=kir_tarih, yontem=ad, seviye=round(float(L.iat[-1]), 4), kapanis=float(d.c.iat[-1]), alti=bool(alt.iat[-1]), kac_bar=kac,
                        yeni=kac == 1, bar=str(d.t.iat[-1])[:16], kirilim_fiyat=float(d.c.iat[kir[-1]]) if len(kir) and alt.iat[-1] else None,
                        kirilim_bar=str(d.t.iat[kir[-1]])[:10] if len(kir) and alt.iat[-1] else None)
@@ -104,17 +104,18 @@ def emirler(sym, M):
         ne = 'bu hafta kırıldı' if x['yeni'] else f"{x['kac_bar']} haftadır altında (kırılım {x['kirilim_bar']}, {x['kirilim_fiyat']:.4g})"
         E.append(dict(tip='stop', merdiven=True, kalan=0, emir='SAT — TAMAMEN ÇIK (haftalık stop)', fiyat=x['seviye'],
                       kaynak=f"Haftalık {x['yontem']} {x['seviye']:.4g}", kosul=f"Cuma kapanışı {x['kapanis']:.4g} çizginin altında; {ne}. Geri giriş yalnız haftalık kapanış çizgi üstüne dönünce"))
-    elif M.get('4s', {}).get('alti'):
+    elif M.get('4s', {}).get('gecerli'):
         x = M['4s']; ust = 'SAT — elde en fazla 1 porsiyon kalsın (4 saatlik stop)'
         E.append(dict(tip='stop', merdiven=True, kalan=1, emir='SAT — elde en fazla 1 porsiyon (4s stop)', fiyat=x['seviye'],
                       kaynak=f"4s {x['yontem']} {x['seviye']:.4g}", kosul=f"4s kapanış {x['kapanis']:.4g} çizginin altında ({x['kac_bar']} bar). Geri alım 4s kapanış çizgi üstüne dönmeden yok"))
     for tf in ('1s', '4s', '1H'):
         x = M.get(tf)
-        if not x or (ust and tf in ('4s', '1H') and x['alti']) or (ust and 'haftalık' in ust): continue
-        if tf == '1H' and x['alti'] and not x['gecerli']:
-            E.append(dict(tip='uyari', merdiven=True, seviye=True, kalan=0, emir='Merdiven haftalık: ESKİ kırılım (yürürlük öncesi) — emirler düşmez',
-                          fiyat=x['seviye'], kaynak=f"Haftalık {x['yontem']} {x['seviye']:.4g}",
-                          kosul=f"{x['kac_bar']} haftadır altında (kırılım {x['kirilim_kapanis']}, {x['kirilim_fiyat']:.4g}). Cuma kapanışı çizgi üstüne çıkıp sonra yeniden altına kapanırsa → TAMAMEN ÇIK"))
+        if not x or (ust and tf in ('4s', '1H') and x['gecerli']) or (ust and 'haftalık' in ust): continue
+        if tf in ('4s', '1H') and x['alti'] and not x['gecerli']:
+            E.append(dict(tip='uyari', merdiven=True, seviye=True, kalan=0, emir=f"Merdiven {TF_AD[tf]}: ESKİ kırılım (yürürlük öncesi) — emirler düşmez",
+                          fiyat=x['seviye'], kaynak=f"{TF_AD[tf]} {x['yontem']} {x['seviye']:.4g}",
+                          kosul=f"{x['kac_bar']} {'haftadır' if tf == '1H' else 'bardır'} altında (kırılım {x['kirilim_kapanis']}, {x['kirilim_fiyat']:.4g}). " +
+                                ("Cuma kapanışı çizgi üstüne çıkıp sonra yeniden altına kapanırsa → TAMAMEN ÇIK" if tf == '1H' else "4s kapanış çizgi üstüne çıkıp sonra yeniden altına kapanırsa → SAT, elde en fazla 1 porsiyon")))
             continue
         if tf == '1s' and x['alti'] and not ust:
             E.append(dict(tip='stop', merdiven=True, kalan=2, emir='Sat — elde en fazla 2 porsiyon (1s stop)', fiyat=x['seviye'], kaynak=f"1s {x['yontem']} {x['seviye']:.4g}",

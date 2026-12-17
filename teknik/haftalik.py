@@ -238,7 +238,7 @@ def merdiven_uygula(s, o, pazar):
     if o['merdiven'].get('1H', {}).get('gecerli'):            # yürürlük (17.12.2026) öncesi eski kırılım emir düşürmez
         E = [e for e in E if e['tip'] == 'uyari']
         o['alarmlar'] = [x for x in o['alarmlar'] if x['yon'] == 'cross_down' and 'B hedefi' in x['ad']]
-    elif o['merdiven'].get('4s', {}).get('alti'):
+    elif o['merdiven'].get('4s', {}).get('gecerli'):
         for e in E:
             if e['tip'] == 'al': e['kosul'] += ' · Merdiven: 4s kapanış çizgi üstüne dönmeden geri alım yok'
             if e['emir'] == 'Kenardaki porsiyon': e['metin'] = 'Kullanma (4s stop)'

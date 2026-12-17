@@ -34,7 +34,7 @@ Akış ve kural özeti (yöntem v2.4, kural dondurma 08.01.2027'ye kadar) aşağ
 
 - TradingView layout **Günlük_2**; kullanıcının kendi çizimlerine ve göstergelerine dokunma, grafiğin sembolünü değiştirdiysen geri al.
 - Stoplar gevşetilmez (kural daha aşağı derse eski stop korunur ve not düşülür).
-- **Stop merdiveni bağlayıcı (17.12.2026, kullanıcı kararı):** 15 dk uyarı · 1 s ≤2 porsiyon · 4 s ≤1 porsiyon · haftalık tamamen çık (kapanışla). 4 s / haftalık tetikte hissenin en üstünde net "SAT" (oturum kartı › B). Haftalıkta yalnız 17.12.2026 sonrası yeni kırılım emir düşürür.
+- **Stop merdiveni bağlayıcı (17.12.2026, kullanıcı kararı):** 15 dk uyarı · 1 s ≤2 porsiyon · 4 s ≤1 porsiyon · haftalık tamamen çık (kapanışla). 4 s / haftalık tetikte hissenin en üstünde net "SAT" (oturum kartı › B). 4 s ve haftalıkta yalnız 17.12.2026 sonrası yeni kırılım geçerli.
 - Önce geçen analizin tahminleri puanlanır (`puan` + `onceki_sonuclar`), sonra yeni plan.
 - Kullanıcıya çıktı: karne 3–5 satır · seviye/emir tablosu (porsiyon dili, adetli) · yapılanlar · riskler metin içinde.
 
