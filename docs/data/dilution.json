@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T18:30:56+00:00",
+ "updated": "2026-12-18T00:00:47+00:00",
  "source": "SEC EDGAR (data.sec.gov submissions + XBRL companyfacts)",
  "method": "takip-listesi-tarama dilüsyon tablosu; shelf 3 yıl, satışlar (424B) 12 ay geriye; FCF = faaliyet nakit akışı − yatırım harcaması (son 12 ay); nakit ömrü = (nakit + kısa vadeli yatırım) / çeyreklik yakım",
  "errors": [],
@@ -335,6 +335,64 @@
    "checked": "2026-12-17",
    "role": "aday"
   },
+  "AVGO": {
+   "cik": 1730168,
+   "name": "Broadcom Inc.",
+   "risk": "Düşük",
+   "text": "2026-12-17 (SEC EDGAR); nakit $28,62 mlr (2026-11-01), serbest nakit akışı yıllık $45,28 mlr; serbest nakit akışı pozitif; 1 adet 424B türü belirlenemedi; okunanların hepsi borç ihracı; etkin shelf: S-3ASR 2024-07-08 (genel kayıt; 12 ayda hisse satışı yok).",
+   "reasons": [
+    "serbest nakit akışı pozitif",
+    "1 adet 424B türü belirlenemedi; okunanların hepsi borç ihracı",
+    "etkin shelf: S-3ASR 2024-07-08 (genel kayıt; 12 ayda hisse satışı yok)"
+   ],
+   "fin": {
+    "unit": "USD",
+    "cash": 28624000000,
+    "cash_date": "2026-11-01",
+    "ocf_ttm": 47239000000,
+    "capex_ttm": 1958000000,
+    "fcf_ttm": 45281000000,
+    "fcf_basis": "yıllık",
+    "fcf_end": "2026-11-01",
+    "runway_q": null
+   },
+   "shelf": [
+    {
+     "form": "S-3ASR",
+     "date": "2024-07-08",
+     "url": "https://www.sec.gov/Archives/edgar/data/1730168/000114036124032570/ny20032136x2_s3asr.htm"
+    }
+   ],
+   "takedowns": [
+    {
+     "form": "424B3",
+     "date": "2026-09-18",
+     "url": "https://www.sec.gov/Archives/edgar/data/1730168/000119312526395593/d154803d424b3.htm",
+     "kind": "borç"
+    },
+    {
+     "form": "424B3",
+     "date": "2026-06-17",
+     "url": "https://www.sec.gov/Archives/edgar/data/1730168/000119312526274187/d227938d424b3.htm",
+     "kind": "borç"
+    },
+    {
+     "form": "424B3",
+     "date": "2026-06-17",
+     "url": "https://www.sec.gov/Archives/edgar/data/1730168/000119312526274169/d227941d424b3.htm",
+     "kind": "borç"
+    },
+    {
+     "form": "424B5",
+     "date": "2026-01-06",
+     "url": "https://www.sec.gov/Archives/edgar/data/1730168/000119312526003525/d917883d424b5.htm",
+     "kind": "diğer"
+    }
+   ],
+   "registrations": [],
+   "checked": "2026-12-17",
+   "role": "aday"
+  },
   "BEKE": {
    "cik": 1809587,
    "name": "KE Holdings Inc.",
@@ -452,31 +510,6 @@
      "url": "https://www.sec.gov/Archives/edgar/data/1676238/000095010325007111/dp229887_s3asr.htm"
     }
    ],
-   "takedowns": [],
-   "registrations": [],
-   "checked": "2026-12-17",
-   "role": "aday"
-  },
-  "BTG": {
-   "cik": 1429937,
-   "name": "B2GOLD CORP",
-   "risk": "Düşük",
-   "text": "2026-12-17 (SEC EDGAR); nakit $380 mn (2025-12-31), serbest nakit akışı yıllık $896 mn; serbest nakit akışı pozitif.",
-   "reasons": [
-    "serbest nakit akışı pozitif"
-   ],
-   "fin": {
-    "unit": "USD",
-    "cash": 380424000,
-    "cash_date": "2025-12-31",
-    "ocf_ttm": 895836000,
-    "capex_ttm": 0,
-    "fcf_ttm": 895836000,
-    "fcf_basis": "yıllık",
-    "fcf_end": "2025-12-31",
-    "runway_q": null
-   },
-   "shelf": [],
    "takedowns": [],
    "registrations": [],
    "checked": "2026-12-17",
@@ -1258,10 +1291,10 @@
    "cik": 1468748,
    "name": "Kodiak Sciences Inc.",
    "risk": "Yüksek",
-   "text": "2026-12-17 (SEC EDGAR); nakit $89 mn (2026-09-30), serbest nakit akışı son 12 ay −$173 mn; serbest nakit akışı negatif, nakit ömrü 2,1 çeyrek (< 4); ATM programı: son 424B5 2026-12-16; etkin shelf: S-3ASR 2026-10-20.",
+   "text": "2026-12-17 (SEC EDGAR); nakit $89 mn (2026-09-30), serbest nakit akışı son 12 ay −$173 mn; serbest nakit akışı negatif, nakit ömrü 2,1 çeyrek (< 4); ATM programı: son 424B5 2026-12-17; etkin shelf: S-3ASR 2026-10-20.",
    "reasons": [
     "serbest nakit akışı negatif, nakit ömrü 2,1 çeyrek (< 4)",
-    "ATM programı: son 424B5 2026-12-16",
+    "ATM programı: son 424B5 2026-12-17",
     "etkin shelf: S-3ASR 2026-10-20"
    ],
    "fin": {
@@ -1283,6 +1316,12 @@
     }
    ],
    "takedowns": [
+    {
+     "form": "424B5",
+     "date": "2026-12-17",
+     "url": "https://www.sec.gov/Archives/edgar/data/1468748/000119312526501548/d184221d424b5.htm",
+     "kind": "ATM"
+    },
     {
      "form": "424B5",
      "date": "2026-12-16",
@@ -1392,92 +1431,6 @@
     }
    ],
    "takedowns": [],
-   "registrations": [],
-   "checked": "2026-12-17",
-   "role": "aday"
-  },
-  "META": {
-   "cik": 1326801,
-   "name": "Meta Platforms, Inc.",
-   "risk": "Orta",
-   "text": "2026-12-17 (SEC EDGAR); nakit $82,45 mlr (2026-09-30), serbest nakit akışı son 12 ay $28,65 mlr; hisse satışı: son 424B5 2026-10-28; etkin shelf: S-3ASR 2026-10-26.",
-   "reasons": [
-    "hisse satışı: son 424B5 2026-10-28",
-    "etkin shelf: S-3ASR 2026-10-26"
-   ],
-   "fin": {
-    "unit": "USD",
-    "cash": 82449000000,
-    "cash_date": "2026-09-30",
-    "ocf_ttm": 133087000000,
-    "capex_ttm": 104438000000,
-    "fcf_ttm": 28649000000,
-    "fcf_basis": "son 12 ay",
-    "fcf_end": "2026-09-30",
-    "runway_q": null
-   },
-   "shelf": [
-    {
-     "form": "S-3ASR",
-     "date": "2026-10-26",
-     "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526431009/d127909ds3asr.htm"
-    },
-    {
-     "form": "S-3ASR",
-     "date": "2026-04-30",
-     "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526194008/d102985ds3asr.htm"
-    }
-   ],
-   "takedowns": [
-    {
-     "form": "424B5",
-     "date": "2026-11-06",
-     "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526450754/d44678d424b5.htm",
-     "kind": "borç"
-    },
-    {
-     "form": "424B5",
-     "date": "2026-11-05",
-     "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526448015/d135326d424b5.htm",
-     "kind": "borç"
-    },
-    {
-     "form": "424B5",
-     "date": "2026-11-04",
-     "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526446110/d44678d424b5.htm",
-     "kind": "diğer"
-    },
-    {
-     "form": "424B5",
-     "date": "2026-11-03",
-     "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526444440/d135326d424b5.htm",
-     "kind": "diğer"
-    },
-    {
-     "form": "424B5",
-     "date": "2026-10-28",
-     "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526436410/d94886d424b5.htm",
-     "kind": "hisse"
-    },
-    {
-     "form": "424B5",
-     "date": "2026-10-28",
-     "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526436405/d133631d424b5.htm",
-     "kind": "hisse"
-    },
-    {
-     "form": "424B5",
-     "date": "2026-10-26",
-     "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526431043/d133631d424b5.htm",
-     "kind": "okunmadı"
-    },
-    {
-     "form": "424B5",
-     "date": "2026-10-26",
-     "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526431040/d94886d424b5.htm",
-     "kind": "okunmadı"
-    }
-   ],
    "registrations": [],
    "checked": "2026-12-17",
    "role": "aday"
@@ -2320,6 +2273,31 @@
     "fcf_ttm": 1028002000,
     "fcf_basis": "son 12 ay",
     "fcf_end": "2026-09-30",
+    "runway_q": null
+   },
+   "shelf": [],
+   "takedowns": [],
+   "registrations": [],
+   "checked": "2026-12-17",
+   "role": "aday"
+  },
+  "WPM": {
+   "cik": 1323404,
+   "name": "Wheaton Precious Metals Corp.",
+   "risk": "Düşük",
+   "text": "2026-12-17 (SEC EDGAR); nakit $1,15 mlr (2025-12-31), serbest nakit akışı yıllık $1,90 mlr; serbest nakit akışı pozitif.",
+   "reasons": [
+    "serbest nakit akışı pozitif"
+   ],
+   "fin": {
+    "unit": "USD",
+    "cash": 1153593000,
+    "cash_date": "2025-12-31",
+    "ocf_ttm": 1904981000,
+    "capex_ttm": 0,
+    "fcf_ttm": 1904981000,
+    "fcf_basis": "yıllık",
+    "fcf_end": "2025-12-31",
     "runway_q": null
    },
    "shelf": [],
