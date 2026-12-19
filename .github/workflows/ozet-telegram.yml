@@ -1,0 +1,52 @@
+name: Haftalık özet - Telegram
+
+# Claude Code zamanlanmış görevleri (cumartesi BIST, pazar ABD) bitince kısa özeti buradan gönderir:
+#   gh api -X POST repos/ridvanylmz-code/portfolio-midas/actions/workflows/ozet-telegram.yml/dispatches \
+#     -f ref=main -f 'inputs[pazar]=bist' -f 'inputs[mesaj]=...'
+# Repo herkese açık olabilir ve girdiler Actions kaydında görünür: mesaja adet, maliyet, nakit oranı YAZILMAZ.
+
+on:
+  workflow_dispatch:
+    inputs:
+      pazar:
+        description: "Hangi bot: bist ya da abd"
+        type: choice
+        options: [bist, abd]
+        default: bist
+      mesaj:
+        description: "Düz metin özet (kişisel veri yok)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  gonder:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Gönder
+        env:
+          PAZAR: ${{ inputs.pazar }}
+          MESAJ: ${{ inputs.mesaj }}
+          TG_ABD_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TG_ABD_CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TG_BIST_TOKEN: ${{ secrets.BIST_TELEGRAM_BOT_TOKEN }}
+          TG_BIST_CHAT: ${{ secrets.BIST_TELEGRAM_CHAT_ID }}
+        run: |
+          python - <<'PY'
+          import html, os, sys
+          sys.path.insert(0, "scripts")
+          b = os.environ["PAZAR"] == "bist"
+          os.environ["TELEGRAM_BOT_TOKEN"] = os.environ["TG_BIST_TOKEN" if b else "TG_ABD_TOKEN"]
+          os.environ["TELEGRAM_CHAT_ID"] = os.environ["TG_BIST_CHAT" if b else "TG_ABD_CHAT"]
+          from common import send_telegram_now
+          metin = "🤖 <b>Haftalık otomatik güncelleme</b>\n" + html.escape(os.environ["MESAJ"].replace("\\n", "\n"))
+          sys.exit(0 if send_telegram_now(metin) else 1)
+          PY
