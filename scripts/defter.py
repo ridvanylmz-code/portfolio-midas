@@ -1593,7 +1593,10 @@ def main(argv=None):
         return args.fn(args)
     except (ValueError, common.VaultError) as ex:
         common.send_telegram(f"❌ Defter: {ex}")
-        print(f"::error::{type(ex).__name__}")
+        # IBKR Flex hataları yalnız IBKR'nin hata kodu/metnini taşır (tutar, token yok): GitHub e-postasında
+        # ve kayıtta da görünsün. Diğer hatalar tutar içerebileceği için yalnız tür adı yazılır.
+        msg = str(ex)
+        print(f"::error::{msg}" if msg.startswith(("IBKR Flex", "IBKR raporunda")) else f"::error::{type(ex).__name__}")
         return 1
 
 
