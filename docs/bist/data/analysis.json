@@ -1,23 +1,23 @@
 {
- "updated": "2026-12-16",
- "note": "Fiyatlar 16 Ara 2026 (TradingView connector (BIST, 16 Ara Çarşamba kapanışı; 17 Ara gece çekildi). Fiyat ve teknik veriler.); trend verisi (4S Trend / 15dk Trend / 15dk Tamam yada Devam / Elliott) Yahoo Finance 15dk mumlarından (gecikmeli). Günlük göstergeler TradingView 1D. Adil değer = analist ortalama hedefi, kendi tahminim değil. Kısa sözlük: 4S Trend = 4 saatlik mumlarda kısa/uzun hareketli ortalama ilişkisi (yukarı = kısa üstte); 15dk Trend = 15 dakikalık mumlarda aynı mantık, daha kısa vade; 15dk Tamam yada Devam = 15 dakikalık ATR tabanlı trend çizgisi (yukarı = Devam, aşağı = Tamam); RSI = ivme (30 altı aşırı satım, 70 üstü aşırı alım); MACD = ivme/trend dönüşü; ADX = trend gücü; Elliott = fiyatın 5 itki + 3 düzeltme dalgası yaptığı varsayımı, kural tabanlı ve kesin değildir. Sermaye artırımı notları otomatik haber/KAP taramasıdır: yatırım kararından önce KAP'tan doğrulayın (bedelli sermaye artırımı kontrolü zorunlu). BIST: yalnızca spot (T+2), günlük ±%10 fiyat sınırı. Yazılı notlar sabittir; trend satırları canlı güncellenir. Yatırım tavsiyesi değildir. Temel veriler: İş Yatırım (borsapy): şirket kartı + mali tablolar, 18 Ara 2026 çekildi.",
+ "updated": "2026-12-18",
+ "note": "Fiyatlar 18 Ara 2026 (TradingView connector (BIST, 18 Ara Cuma kapanışı; 19 Ara gece çekildi). Fiyat ve teknik veriler.); trend verisi (4S Trend / 15dk Trend / 15dk Tamam yada Devam / Elliott) Yahoo Finance 15dk mumlarından (gecikmeli). Günlük göstergeler TradingView 1D. Adil değer = analist ortalama hedefi, kendi tahminim değil. Kısa sözlük: 4S Trend = 4 saatlik mumlarda kısa/uzun hareketli ortalama ilişkisi (yukarı = kısa üstte); 15dk Trend = 15 dakikalık mumlarda aynı mantık, daha kısa vade; 15dk Tamam yada Devam = 15 dakikalık ATR tabanlı trend çizgisi (yukarı = Devam, aşağı = Tamam); RSI = ivme (30 altı aşırı satım, 70 üstü aşırı alım); MACD = ivme/trend dönüşü; ADX = trend gücü; Elliott = fiyatın 5 itki + 3 düzeltme dalgası yaptığı varsayımı, kural tabanlı ve kesin değildir. Sermaye artırımı notları otomatik haber/KAP taramasıdır: yatırım kararından önce KAP'tan doğrulayın (bedelli sermaye artırımı kontrolü zorunlu). BIST: yalnızca spot (T+2), günlük ±%10 fiyat sınırı. Yazılı notlar sabittir; trend satırları canlı güncellenir. Yatırım tavsiyesi değildir. Temel veriler: İş Yatırım (borsapy): şirket kartı + mali tablolar, 18 Ara 2026 çekildi.",
  "tickers": {
   "AHGAZ": {
    "name": "Ahlatci Dogal Gaz Dagitim Enerji ve Yatirim AS",
    "momentum": {
-    "status": "Güçlü",
-    "text": "16 Ara kapanışı ₺48,48 (+%0,79). 4S Trend yukarı, 15dk Trend yukarı, 15dk Tamam yada Devam: Devam; Elliott Yükseliş · Dalga 3 (güçlü itki). Günlük RSI 65,5."
+    "status": "Karışık",
+    "text": "18 Ara kapanışı ₺43,96 (−%9,66). 4S Trend yukarı, 15dk Trend aşağı, 15dk Tamam yada Devam: Tamam; Elliott Düşüş · Dalga 1 oluşuyor. Günlük RSI 41,0."
    },
    "technical": [
-    "16 Ara kapanışı ₺48,48 (+%0,79); trend verisi son fiyatı ₺48,38",
-    "4S Trend yukarı: kısa ortalama 47,87 > uzun ortalama 47,04; son kesişim 21 mum önce. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
-    "15dk Trend yukarı: kısa 48,29 > uzun 48,03 (417 mum önce kesişti)",
-    "15dk Tamam yada Devam: Devam (yukarı), çizgi ₺48,21 (fiyata %0,3 uzak; 97 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
-    "Elliott (4S, muhtemel sayım, Yükseliş · Dalga 3 (güçlü itki)): Yükseliş sayımı ₺45,54 seviyesinden başlıyor; son uç ₺48,46 (%6,4 yukarı). Dalga 3 genelde sayımın en sert ve en uzun dalgasıdır; bu yüzden yukarı yönün sürmesi daha olağan senaryodur. Geçici tepki (Dalga 4) bölgesi ₺47,34 – ₺46,66. Sayım ₺45,54 altında kapanışta geçersiz olur (dalga 2, dalga 1 başlangıcını aşamaz). Kural tabanlı, 4S mumlarda (eşik %2,0); kesin değildir.",
-    "Günlük RSI 65,5: alıcı baskısı. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
-    "Günlük MACD 0,83 sinyalin (0,44) üstünde (boğa); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
-    "ADX 15,5: trend gücü zayıf (<20, belirgin trend yok); ADX yönü değil gücü gösterir; Stochastic %K 99,3; CCI 113",
-    "Fiyat günlük 20 günlük ortalamanın (46,28) üstünde, SMA50'nin (45,92) üstünde, SMA200'ün (35,64) üstünde. TradingView günlük özeti: Al"
+    "18 Ara kapanışı ₺43,96 (−%9,66); trend verisi son fiyatı ₺44,62",
+    "4S Trend yukarı: kısa ortalama 47,56 > uzun ortalama 47,23; son kesişim 25 mum önce. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
+    "15dk Trend aşağı: kısa 47,57 < uzun 48,11 (5 mum önce kesişti)",
+    "15dk Tamam yada Devam: Tamam (aşağı), çizgi ₺46,96 (fiyata %−5,2 uzak; 9 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
+    "Elliott (4S, muhtemel sayım, Düşüş · Dalga 1 oluşuyor): Düşüş sayımı ₺49,30 seviyesinden başlıyor; son uç ₺44,36 (%10,0 aşağı). Bu ilk itki dalgası sayılıyor, hareket erken evrede olabilir. Sayım doğruysa önce Dalga 2 ile yukarı yönlü bir tepki (₺46,25 – ₺47,41 bandı, hareketin %38–62'si) gelir, ardından genelde daha sert Dalga 3 başlar. Sayım ₺49,30 üstünde kapanışta geçersiz olur (dalga 2, dalga 1 başlangıcını aşamaz). Kural tabanlı, 4S mumlarda (eşik %2,8); kesin değildir.",
+    "Günlük RSI 41,0: satıcı baskısı. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
+    "Günlük MACD 0,59 sinyalin (0,55) üstünde (boğa); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
+    "ADX 16,7: trend gücü zayıf (<20, belirgin trend yok); ADX yönü değil gücü gösterir; Stochastic %K 69,4; CCI 7",
+    "Fiyat günlük 20 günlük ortalamanın (46,27) altında, SMA50'nin (45,85) altında, SMA200'ün (35,86) üstünde. TradingView günlük özeti: Sat"
    ],
    "fundamental": {
     "metrics": [
@@ -66,7 +66,7 @@
       "Takvimde tarih yok"
      ]
     ],
-    "fair_value": "Analist ortalama hedefi ₺65,00 (kapanışa göre +%34; TradingView verisi). Adil değer = analist hedefi, kendi tahminim değil."
+    "fair_value": "Analist ortalama hedefi ₺65,00 (kapanışa göre +%48; TradingView verisi). Adil değer = analist hedefi, kendi tahminim değil."
    },
    "news": []
   },
@@ -74,18 +74,18 @@
    "name": "Akis Gayrimenkul Yatirim Ortakligi A.S.",
    "momentum": {
     "status": "Zayıf",
-    "text": "16 Ara kapanışı ₺7,47 (−%3,86). 4S Trend aşağı, 15dk Trend aşağı, 15dk Tamam yada Devam: Tamam; Elliott Düşüş · Dalga 5 (olgun, düzeltme riski). Günlük RSI 20,8 (aşırı satım bölgesi)."
+    "text": "18 Ara kapanışı ₺7,32 (−%3,30). 4S Trend aşağı, 15dk Trend aşağı, 15dk Tamam yada Devam: Tamam; Elliott Yükseliş · Dalga 2 (düzeltme). Günlük RSI 22,1 (aşırı satım bölgesi)."
    },
    "technical": [
-    "16 Ara kapanışı ₺7,47 (−%3,86); trend verisi son fiyatı ₺7,52",
-    "4S Trend aşağı: kısa ortalama 7,75 < uzun ortalama 7,93; son kesişim 39 mum önce. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
-    "15dk Trend aşağı: kısa 7,68 < uzun 7,75 (341 mum önce kesişti)",
-    "15dk Tamam yada Devam: Tamam (aşağı), çizgi ₺7,62 (fiyata %−1,4 uzak; 67 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
-    "Elliott (4S, muhtemel sayım, Düşüş · Dalga 5 (olgun, düzeltme riski)): Düşüş sayımı ₺8,52 seviyesinden başlıyor; son uç ₺7,50 (%12,0 aşağı). Dalga 5 son itkidir: yorgunluk ve yukarı yönlü düzeltme riski yüksek. Düzeltme bölgesi ₺7,89 – ₺8,13. Bu, dibin/tepenin geldiği anlamına gelmez. Sayım ₺8,52 üstünde kapanışta geçersiz olur (dalga 2, dalga 1 başlangıcını aşamaz). Kural tabanlı, 4S mumlarda (eşik %3,0); kesin değildir.",
-    "Günlük RSI 20,8: aşırı satım. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
-    "Günlük MACD −0,32 sinyalin (−0,28) altında (ayı); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
-    "ADX 39,8: güçlü trend; ADX yönü değil gücü gösterir; Stochastic %K 7,8; CCI −157",
-    "Fiyat günlük 20 günlük ortalamanın (8,16) altında, SMA50'nin (8,75) altında, SMA200'ün (9,19) altında. TradingView günlük özeti: Güçlü Sat"
+    "18 Ara kapanışı ₺7,32 (−%3,30); trend verisi son fiyatı ₺7,46",
+    "4S Trend aşağı: kısa ortalama 7,60 < uzun ortalama 7,79; son kesişim 43 mum önce. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
+    "15dk Trend aşağı: kısa 7,55 < uzun 7,59 (407 mum önce kesişti)",
+    "15dk Tamam yada Devam: Tamam (aşağı), çizgi ₺7,63 (fiyata %−2,3 uzak; 0 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
+    "Elliott (4S, muhtemel sayım, Yükseliş · Dalga 2 (düzeltme)): Yükseliş sayımı ₺7,45 seviyesinden başlıyor; son uç ₺7,46 (%0,1 yukarı). Şu an düzeltme dalgası (Dalga 2) sürüyor; bugüne kadarki ucu ₺7,46. Düzeltme bitince ana yön (yukarı) devam eder. Dalga 1'in ucu bu veride tutulmadığı için tepki hedefi hesaplanmıyor. Sayım ₺7,45 altında kapanışta geçersiz olur (dalga 2, dalga 1 başlangıcını aşamaz). Kural tabanlı, 4S mumlarda (eşik %2,9); kesin değildir.",
+    "Günlük RSI 22,1: aşırı satım. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
+    "Günlük MACD −0,35 sinyalin (−0,30) altında (ayı); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
+    "ADX 43,5: çok güçlü trend; ADX yönü değil gücü gösterir; Stochastic %K 3,8; CCI −154",
+    "Fiyat günlük 20 günlük ortalamanın (8,03) altında, SMA50'nin (8,68) altında, SMA200'ün (9,18) altında. TradingView günlük özeti: Güçlü Sat"
    ],
    "fundamental": {
     "metrics": [
@@ -134,7 +134,7 @@
       "Takvimde tarih yok"
      ]
     ],
-    "fair_value": "Analist ortalama hedefi ₺14,51 (kapanışa göre +%94; İş Yatırım verisi). Adil değer = analist hedefi, kendi tahminim değil."
+    "fair_value": "Analist ortalama hedefi ₺14,51 (kapanışa göre +%98; İş Yatırım verisi). Adil değer = analist hedefi, kendi tahminim değil."
    },
    "dilution": {
     "risk": "Düşük",
@@ -171,18 +171,18 @@
    "name": "DARPHANE ALTIN SERTIFIKASI",
    "momentum": {
     "status": "Zayıf",
-    "text": "16 Ara kapanışı ₺65,80 (−%0,99). 4S Trend aşağı, 15dk Trend aşağı, 15dk Tamam yada Devam: Tamam; Elliott Düşüş · Dalga 3 (güçlü itki). Günlük RSI 32,1."
+    "text": "18 Ara kapanışı ₺65,92 (−%0,23). 4S Trend aşağı, 15dk Trend aşağı, 15dk Tamam yada Devam: Tamam; Elliott Düşüş · Dalga 3 (güçlü itki). Günlük RSI 33,9."
    },
    "technical": [
-    "16 Ara kapanışı ₺65,80 (−%0,99); trend verisi son fiyatı ₺65,80",
-    "4S Trend aşağı: kısa ortalama 66,52 < uzun ortalama 67,20; son kesişim 48 mum önce. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
-    "15dk Trend aşağı: kısa 66,08 < uzun 66,39 (212 mum önce kesişti)",
-    "15dk Tamam yada Devam: Tamam (aşağı), çizgi ₺66,12 (fiyata %−0,5 uzak; 40 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
+    "18 Ara kapanışı ₺65,92 (−%0,23); trend verisi son fiyatı ₺65,92",
+    "4S Trend aşağı: kısa ortalama 66,21 < uzun ortalama 66,82; son kesişim 52 mum önce. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
+    "15dk Trend aşağı: kısa 66,00 < uzun 66,13 (280 mum önce kesişti)",
+    "15dk Tamam yada Devam: Tamam (aşağı), çizgi ₺66,11 (fiyata %−0,3 uzak; 38 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
     "Elliott (4S, muhtemel sayım, Düşüş · Dalga 3 (güçlü itki)): Düşüş sayımı ₺69,47 seviyesinden başlıyor; son uç ₺65,70 (%5,4 aşağı). Dalga 3 genelde sayımın en sert ve en uzun dalgasıdır; bu yüzden aşağı yönün sürmesi daha olağan senaryodur. Geçici tepki (Dalga 4) bölgesi ₺67,14 – ₺68,03. Sayım ₺69,47 üstünde kapanışta geçersiz olur (dalga 2, dalga 1 başlangıcını aşamaz). Kural tabanlı, 4S mumlarda (eşik %2,0); kesin değildir.",
-    "Günlük RSI 32,1: satıcı baskısı. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
-    "Günlük MACD −0,91 sinyalin (−0,77) altında (ayı); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
-    "ADX 24,7: trend gücü orta; ADX yönü değil gücü gösterir; Stochastic %K 6,1; CCI −180",
-    "Fiyat günlük 20 günlük ortalamanın (67,87) altında, SMA50'nin (69,50) altında, SMA200'ün (74,92) altında. TradingView günlük özeti: Güçlü Sat"
+    "Günlük RSI 33,9: satıcı baskısı. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
+    "Günlük MACD −0,97 sinyalin (−0,84) altında (ayı); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
+    "ADX 26,3: güçlü trend; ADX yönü değil gücü gösterir; Stochastic %K 6,1; CCI −137",
+    "Fiyat günlük 20 günlük ortalamanın (67,53) altında, SMA50'nin (69,32) altında, SMA200'ün (74,66) altında. TradingView günlük özeti: Sat"
    ],
    "fundamental": {
     "metrics": [
@@ -192,7 +192,7 @@
      ],
      [
       "Kapanış",
-      "₺65,80"
+      "₺65,92"
      ]
     ],
     "fair_value": "Şirket değil (fon/sertifika): bilanço, analist hedefi ve sermaye artırımı verisi yok."
@@ -227,19 +227,19 @@
   "ALTNY": {
    "name": "Altinay Savunma Teknolojileri A.S.",
    "momentum": {
-    "status": "Güçlü",
-    "text": "16 Ara kapanışı ₺11,17 (+%7,71). 4S Trend yukarı, 15dk Trend yukarı, 15dk Tamam yada Devam: Devam; Elliott Yükseliş · Dalga 3 (güçlü itki). Günlük RSI 57,8."
+    "status": "Karışık",
+    "text": "18 Ara kapanışı ₺10,94 (−%0,55). 4S Trend yukarı, 15dk Trend yukarı, 15dk Tamam yada Devam: Tamam; Elliott Yükseliş · Dalga 3 (güçlü itki). Günlük RSI 54,3."
    },
    "technical": [
-    "16 Ara kapanışı ₺11,17 (+%7,71); trend verisi son fiyatı ₺11,18",
-    "4S Trend yukarı: kısa ortalama 10,65 > uzun ortalama 10,45; son kesişim 5 mum önce. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
-    "15dk Trend yukarı: kısa 10,93 > uzun 10,70 (31 mum önce kesişti)",
-    "15dk Tamam yada Devam: Devam (yukarı), çizgi ₺10,96 (fiyata %2,0 uzak; 31 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
-    "Elliott (4S, muhtemel sayım, Yükseliş · Dalga 3 (güçlü itki)): Yükseliş sayımı ₺9,89 seviyesinden başlıyor; son uç ₺11,40 (%15,3 yukarı). Dalga 3 genelde sayımın en sert ve en uzun dalgasıdır; bu yüzden yukarı yönün sürmesi daha olağan senaryodur. Geçici tepki (Dalga 4) bölgesi ₺10,82 – ₺10,47. Sayım ₺9,89 altında kapanışta geçersiz olur (dalga 2, dalga 1 başlangıcını aşamaz). Kural tabanlı, 4S mumlarda (eşik %4,8); kesin değildir.",
-    "Günlük RSI 57,8: alıcı baskısı. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
-    "Günlük MACD −0,13 sinyalin (−0,26) üstünde (boğa); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
-    "ADX 17,0: trend gücü zayıf (<20, belirgin trend yok); ADX yönü değil gücü gösterir; Stochastic %K 67,3; CCI 150",
-    "Fiyat günlük 20 günlük ortalamanın (10,48) üstünde, SMA50'nin (10,90) üstünde, SMA200'ün (14,77) altında. TradingView günlük özeti: Al"
+    "18 Ara kapanışı ₺10,94 (−%0,55); trend verisi son fiyatı ₺11,05",
+    "4S Trend yukarı: kısa ortalama 10,87 > uzun ortalama 10,63; son kesişim 9 mum önce. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
+    "15dk Trend yukarı: kısa 10,95 > uzun 10,89 (97 mum önce kesişti)",
+    "15dk Tamam yada Devam: Tamam (aşağı), çizgi ₺11,06 (fiyata %−0,1 uzak; 31 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
+    "Elliott (4S, muhtemel sayım, Yükseliş · Dalga 3 (güçlü itki)): Yükseliş sayımı ₺9,89 seviyesinden başlıyor; son uç ₺11,40 (%15,3 yukarı). Dalga 3 genelde sayımın en sert ve en uzun dalgasıdır; bu yüzden yukarı yönün sürmesi daha olağan senaryodur. Geçici tepki (Dalga 4) bölgesi ₺10,82 – ₺10,47. Sayım ₺9,89 altında kapanışta geçersiz olur (dalga 2, dalga 1 başlangıcını aşamaz). Kural tabanlı, 4S mumlarda (eşik %5,3); kesin değildir.",
+    "Günlük RSI 54,3: nötr. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
+    "Günlük MACD −0,04 sinyalin (−0,19) üstünde (boğa); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
+    "ADX 18,2: trend gücü zayıf (<20, belirgin trend yok); ADX yönü değil gücü gösterir; Stochastic %K 76,2; CCI 157",
+    "Fiyat günlük 20 günlük ortalamanın (10,57) üstünde, SMA50'nin (10,83) üstünde, SMA200'ün (14,71) altında. TradingView günlük özeti: Nötr"
    ],
    "fundamental": {
     "metrics": [
@@ -327,18 +327,18 @@
    "name": "Baskent Dogalgaz Dagitim Gayrimenkul Yatirim Ortakligi AS",
    "momentum": {
     "status": "Karışık",
-    "text": "16 Ara kapanışı ₺31,76 (+%3,45). 4S Trend aşağı, 15dk Trend yukarı, 15dk Tamam yada Devam: Devam; Elliott Düşüş · Dalga 2 (düzeltme). Günlük RSI 45,0."
+    "text": "18 Ara kapanışı ₺30,54 (−%4,08). 4S Trend yukarı, 15dk Trend aşağı, 15dk Tamam yada Devam: Tamam; Elliott Yükseliş · Dalga 2 (düzeltme). Günlük RSI 40,1."
    },
    "technical": [
-    "16 Ara kapanışı ₺31,76 (+%3,45); trend verisi son fiyatı ₺32,02",
-    "4S Trend aşağı: kısa ortalama 30,85 < uzun ortalama 31,11; son kesişim 36 mum önce. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
-    "15dk Trend yukarı: kısa 32,15 > uzun 31,22 (46 mum önce kesişti)",
-    "15dk Tamam yada Devam: Devam (yukarı), çizgi ₺32,02 (fiyata %0,0 uzak; 95 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
-    "Elliott (4S, muhtemel sayım, Düşüş · Dalga 2 (düzeltme)): Düşüş sayımı ₺35,02 seviyesinden başlıyor; son uç ₺33,30 (%4,9 aşağı). Şu an düzeltme dalgası (Dalga 2) sürüyor; bugüne kadarki ucu ₺33,30. Düzeltme bitince ana yön (aşağı) devam eder. Dalga 1'in ucu bu veride tutulmadığı için tepki hedefi hesaplanmıyor. Sayım ₺35,02 üstünde kapanışta geçersiz olur (dalga 2, dalga 1 başlangıcını aşamaz). Kural tabanlı, 4S mumlarda (eşik %4,9); kesin değildir.",
-    "Günlük RSI 45,0: satıcı baskısı. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
-    "Günlük MACD −1,44 sinyalin (−1,40) altında (ayı); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
-    "ADX 21,7: trend gücü orta; ADX yönü değil gücü gösterir; Stochastic %K 34,2; CCI −28",
-    "Fiyat günlük 20 günlük ortalamanın (32,15) altında, SMA50'nin (34,79) altında, SMA200'ün (44,05) altında. TradingView günlük özeti: Sat"
+    "18 Ara kapanışı ₺30,54 (−%4,08); trend verisi son fiyatı ₺31,32",
+    "4S Trend yukarı: kısa ortalama 31,35 > uzun ortalama 31,30; son kesişim 1 mum önce. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
+    "15dk Trend aşağı: kısa 31,53 < uzun 31,54 (1 mum önce kesişti)",
+    "15dk Tamam yada Devam: Tamam (aşağı), çizgi ₺31,89 (fiyata %−1,8 uzak; 24 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
+    "Elliott (4S, muhtemel sayım, Yükseliş · Dalga 2 (düzeltme)): Yükseliş sayımı ₺28,40 seviyesinden başlıyor; son uç ₺30,80 (%8,5 yukarı). Şu an düzeltme dalgası (Dalga 2) sürüyor; bugüne kadarki ucu ₺30,80. Düzeltme bitince ana yön (yukarı) devam eder. Dalga 1'in ucu bu veride tutulmadığı için tepki hedefi hesaplanmıyor. Sayım ₺28,40 altında kapanışta geçersiz olur (dalga 2, dalga 1 başlangıcını aşamaz). Kural tabanlı, 4S mumlarda (eşik %5,2); kesin değildir.",
+    "Günlük RSI 40,1: satıcı baskısı. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
+    "Günlük MACD −1,26 sinyalin (−1,35) üstünde (boğa); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
+    "ADX 19,2: trend gücü zayıf (<20, belirgin trend yok); ADX yönü değil gücü gösterir; Stochastic %K 45,0; CCI −51",
+    "Fiyat günlük 20 günlük ortalamanın (31,97) altında, SMA50'nin (34,47) altında, SMA200'ün (43,89) altında. TradingView günlük özeti: Sat"
    ],
    "fundamental": {
     "metrics": [
@@ -394,19 +394,19 @@
   "BIENY": {
    "name": "Bien Yapi Urunleri Sanayi Turizm Ve Ticaret Anonim Sirketi",
    "momentum": {
-    "status": "Zayıf",
-    "text": "16 Ara kapanışı ₺12,53 (−%3,32). 4S Trend aşağı, 15dk Trend aşağı, 15dk Tamam yada Devam: Tamam; Elliott Düşüş · Dalga 3 (güçlü itki). Günlük RSI 46,3."
+    "status": "Karışık",
+    "text": "18 Ara kapanışı ₺12,87 (+%2,63). 4S Trend aşağı, 15dk Trend yukarı, 15dk Tamam yada Devam: Devam; Elliott Yükseliş · Dalga 1 oluşuyor. Günlük RSI 48,9."
    },
    "technical": [
-    "16 Ara kapanışı ₺12,53 (−%3,32); trend verisi son fiyatı ₺12,52",
-    "4S Trend aşağı: kısa ortalama 12,92 < uzun ortalama 13,11; son kesişim 8 mum önce. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
-    "15dk Trend aşağı: kısa 12,62 < uzun 12,84 (62 mum önce kesişti)",
-    "15dk Tamam yada Devam: Tamam (aşağı), çizgi ₺12,59 (fiyata %−0,6 uzak; 32 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
-    "Elliott (4S, muhtemel sayım, Düşüş · Dalga 3 (güçlü itki)): Düşüş sayımı ₺15,00 seviyesinden başlıyor; son uç ₺12,28 (%18,1 aşağı). Dalga 3 genelde sayımın en sert ve en uzun dalgasıdır; bu yüzden aşağı yönün sürmesi daha olağan senaryodur. Geçici tepki (Dalga 4) bölgesi ₺13,32 – ₺13,96. Sayım ₺15,00 üstünde kapanışta geçersiz olur (dalga 2, dalga 1 başlangıcını aşamaz). Kural tabanlı, 4S mumlarda (eşik %7,2); kesin değildir.",
-    "Günlük RSI 46,3: nötr. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
-    "Günlük MACD 0,03 sinyalin (0,08) altında (ayı); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
-    "ADX 26,9: güçlü trend; ADX yönü değil gücü gösterir; Stochastic %K 26,9; CCI −20",
-    "Fiyat günlük 20 günlük ortalamanın (13,06) altında, SMA50'nin (12,66) altında, SMA200'ün (19,73) altında. TradingView günlük özeti: Güçlü Sat"
+    "18 Ara kapanışı ₺12,87 (+%2,63); trend verisi son fiyatı ₺12,93",
+    "4S Trend aşağı: kısa ortalama 12,85 < uzun ortalama 13,00; son kesişim 12 mum önce. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
+    "15dk Trend yukarı: kısa 12,98 > uzun 12,90 (25 mum önce kesişti)",
+    "15dk Tamam yada Devam: Devam (yukarı), çizgi ₺12,78 (fiyata %1,2 uzak; 65 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
+    "Elliott (4S, muhtemel sayım, Yükseliş · Dalga 1 oluşuyor): Yükseliş sayımı ₺12,28 seviyesinden başlıyor; son uç ₺13,79 (%12,3 yukarı). Bu ilk itki dalgası sayılıyor, hareket erken evrede olabilir. Sayım doğruysa önce Dalga 2 ile aşağı yönlü bir tepki (₺13,21 – ₺12,86 bandı, hareketin %38–62'si) gelir, ardından genelde daha sert Dalga 3 başlar. Sayım ₺12,28 altında kapanışta geçersiz olur (dalga 2, dalga 1 başlangıcını aşamaz). Kural tabanlı, 4S mumlarda (eşik %6,2); kesin değildir.",
+    "Günlük RSI 48,9: nötr. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
+    "Günlük MACD −0,02 sinyalin (0,05) altında (ayı); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
+    "ADX 26,4: güçlü trend; ADX yönü değil gücü gösterir; Stochastic %K 15,0; CCI 1",
+    "Fiyat günlük 20 günlük ortalamanın (12,99) altında, SMA50'nin (12,61) üstünde, SMA200'ün (19,63) altında. TradingView günlük özeti: Sat"
    ],
    "fundamental": {
     "metrics": [
@@ -477,19 +477,19 @@
   "DOFER": {
    "name": "Dofer Yapi Maizemeleri Sanayi ve Ticaret A.S.",
    "momentum": {
-    "status": "Zayıf",
-    "text": "16 Ara kapanışı ₺17,34 (−%1,48). 4S Trend aşağı, 15dk Trend aşağı, 15dk Tamam yada Devam: Tamam; Elliott Düşüş · Dalga 4 (düzeltme). Günlük RSI 42,0."
+    "status": "Karışık",
+    "text": "18 Ara kapanışı ₺16,85 (−%0,30). 4S Trend aşağı, 15dk Trend aşağı, 15dk Tamam yada Devam: Devam; Elliott Düşüş · Dalga 1 oluşuyor. Günlük RSI 37,7."
    },
    "technical": [
-    "16 Ara kapanışı ₺17,34 (−%1,48); trend verisi son fiyatı ₺17,20",
-    "4S Trend aşağı: kısa ortalama 17,38 < uzun ortalama 17,50; son kesişim 18 mum önce. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
-    "15dk Trend aşağı: kısa 17,39 < uzun 17,44 (7 mum önce kesişti)",
-    "15dk Tamam yada Devam: Tamam (aşağı), çizgi ₺17,41 (fiyata %−1,2 uzak; 23 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
-    "Elliott (4S, muhtemel sayım, Düşüş · Dalga 4 (düzeltme)): Düşüş sayımı ₺18,92 seviyesinden başlıyor; son uç ₺17,90 (%5,4 aşağı). Şu an düzeltme dalgası (Dalga 4) sürüyor; bugüne kadarki ucu ₺17,90. Düzeltme bitince ana yön (aşağı) devam eder. Dalga 1'in ucu bu veride tutulmadığı için tepki hedefi hesaplanmıyor. Sayım ₺18,92 üstünde kapanışta geçersiz olur (dalga 2, dalga 1 başlangıcını aşamaz). Kural tabanlı, 4S mumlarda (eşik %4,4); kesin değildir.",
-    "Günlük RSI 42,0: satıcı baskısı. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
-    "Günlük MACD −0,44 sinyalin (−0,46) üstünde (boğa); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
-    "ADX 12,8: trend gücü zayıf (<20, belirgin trend yok); ADX yönü değil gücü gösterir; Stochastic %K 32,3; CCI −59",
-    "Fiyat günlük 20 günlük ortalamanın (17,79) altında, SMA50'nin (18,59) altında, SMA200'ün (28,13) altında. TradingView günlük özeti: Sat"
+    "18 Ara kapanışı ₺16,85 (−%0,30); trend verisi son fiyatı ₺16,83",
+    "4S Trend aşağı: kısa ortalama 17,08 < uzun ortalama 17,31; son kesişim 22 mum önce. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
+    "15dk Trend aşağı: kısa 16,91 < uzun 17,05 (72 mum önce kesişti)",
+    "15dk Tamam yada Devam: Devam (yukarı), çizgi ₺16,75 (fiyata %0,5 uzak; 17 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
+    "Elliott (4S, muhtemel sayım, Düşüş · Dalga 1 oluşuyor): Düşüş sayımı ₺17,90 seviyesinden başlıyor; son uç ₺16,59 (%7,3 aşağı). Bu ilk itki dalgası sayılıyor, hareket erken evrede olabilir. Sayım doğruysa önce Dalga 2 ile yukarı yönlü bir tepki (₺17,09 – ₺17,40 bandı, hareketin %38–62'si) gelir, ardından genelde daha sert Dalga 3 başlar. Sayım ₺17,90 üstünde kapanışta geçersiz olur (dalga 2, dalga 1 başlangıcını aşamaz). Kural tabanlı, 4S mumlarda (eşik %3,8); kesin değildir.",
+    "Günlük RSI 37,7: satıcı baskısı. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
+    "Günlük MACD −0,47 sinyalin (−0,46) altında (ayı); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
+    "ADX 13,3: trend gücü zayıf (<20, belirgin trend yok); ADX yönü değil gücü gösterir; Stochastic %K 14,9; CCI −129",
+    "Fiyat günlük 20 günlük ortalamanın (17,62) altında, SMA50'nin (18,39) altında, SMA200'ün (27,98) altında. TradingView günlük özeti: Sat"
    ],
    "fundamental": {
     "metrics": [
@@ -553,18 +553,18 @@
    "name": "Dogan Sirketler Grubu Holding A.S.",
    "momentum": {
     "status": "Güçlü",
-    "text": "16 Ara kapanışı ₺18,01 (+%8,17). 4S Trend yukarı, 15dk Trend yukarı, 15dk Tamam yada Devam: Devam; Elliott Yükseliş · Dalga 1 oluşuyor. Günlük RSI 69,0."
+    "text": "18 Ara kapanışı ₺17,70 (−%0,95). 4S Trend yukarı, 15dk Trend yukarı, 15dk Tamam yada Devam: Devam; Elliott Yükseliş · Dalga 2 (düzeltme). Günlük RSI 65,3."
    },
    "technical": [
-    "16 Ara kapanışı ₺18,01 (+%8,17); trend verisi son fiyatı ₺18,30",
-    "4S Trend yukarı: kısa ortalama 16,62 > uzun ortalama 15,78; son kesişim 3 mum önce. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
-    "15dk Trend yukarı: kısa 18,04 > uzun 17,11 (112 mum önce kesişti)",
-    "15dk Tamam yada Devam: Devam (yukarı), çizgi ₺18,29 (fiyata %0,1 uzak; 98 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
-    "Elliott (4S, muhtemel sayım, Yükseliş · Dalga 1 oluşuyor): Yükseliş sayımı ₺14,16 seviyesinden başlıyor; son uç ₺18,31 (%29,3 yukarı). Bu ilk itki dalgası sayılıyor, hareket erken evrede olabilir. Sayım doğruysa önce Dalga 2 ile aşağı yönlü bir tepki (₺16,72 – ₺15,75 bandı, hareketin %38–62'si) gelir, ardından genelde daha sert Dalga 3 başlar. Sayım ₺14,16 altında kapanışta geçersiz olur (dalga 2, dalga 1 başlangıcını aşamaz). Kural tabanlı, 4S mumlarda (eşik %3,9); kesin değildir.",
-    "Günlük RSI 69,0: alıcı baskısı. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
-    "Günlük MACD −0,17 sinyalin (−0,52) üstünde (boğa); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
-    "ADX 38,6: güçlü trend; ADX yönü değil gücü gösterir; Stochastic %K 84,7; CCI 290",
-    "Fiyat günlük 20 günlük ortalamanın (15,67) üstünde, SMA50'nin (16,48) üstünde, SMA200'ün (20,12) altında. TradingView günlük özeti: Al"
+    "18 Ara kapanışı ₺17,70 (−%0,95); trend verisi son fiyatı ₺17,70",
+    "4S Trend yukarı: kısa ortalama 17,36 > uzun ortalama 16,44; son kesişim 7 mum önce. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
+    "15dk Trend yukarı: kısa 17,73 > uzun 17,64 (178 mum önce kesişti)",
+    "15dk Tamam yada Devam: Devam (yukarı), çizgi ₺17,40 (fiyata %1,7 uzak; 1 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
+    "Elliott (4S, muhtemel sayım, Yükseliş · Dalga 2 (düzeltme)): Yükseliş sayımı ₺14,16 seviyesinden başlıyor; son uç ₺17,39 (%22,8 yukarı). Şu an düzeltme dalgası (Dalga 2) sürüyor; bugüne kadarki ucu ₺17,39. Düzeltme bitince ana yön (yukarı) devam eder. Dalga 1'in ucu bu veride tutulmadığı için tepki hedefi hesaplanmıyor. Sayım ₺14,16 altında kapanışta geçersiz olur (dalga 2, dalga 1 başlangıcını aşamaz). Kural tabanlı, 4S mumlarda (eşik %4,5); kesin değildir.",
+    "Günlük RSI 65,3: alıcı baskısı. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
+    "Günlük MACD 0,16 sinyalin (−0,30) üstünde (boğa); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
+    "ADX 37,1: güçlü trend; ADX yönü değil gücü gösterir; Stochastic %K 89,2; CCI 172",
+    "Fiyat günlük 20 günlük ortalamanın (16,06) üstünde, SMA50'nin (16,46) üstünde, SMA200'ün (20,10) altında. TradingView günlük özeti: Nötr"
    ],
    "fundamental": {
     "metrics": [
@@ -609,7 +609,7 @@
       "Takvimde tarih yok"
      ]
     ],
-    "fair_value": "Analist ortalama hedefi ₺35,83 (kapanışa göre +%99; İş Yatırım verisi). Adil değer = analist hedefi, kendi tahminim değil."
+    "fair_value": "Analist ortalama hedefi ₺35,83 (kapanışa göre +%102; İş Yatırım verisi). Adil değer = analist hedefi, kendi tahminim değil."
    },
    "dilution": {
     "risk": "Düşük",
@@ -652,18 +652,18 @@
    "name": "Emek Elektrik Endustrisi A.S.",
    "momentum": {
     "status": "Karışık",
-    "text": "16 Ara kapanışı ₺5,20 (−%3,52). 4S Trend yukarı, 15dk Trend yukarı, 15dk Tamam yada Devam: Tamam; Elliott Yükseliş · Dalga 3 (güçlü itki). Günlük RSI 46,1."
+    "text": "18 Ara kapanışı ₺5,06 (+%0,60). 4S Trend yukarı, 15dk Trend aşağı, 15dk Tamam yada Devam: Tamam; Elliott Yükseliş · Dalga 2 (düzeltme). Günlük RSI 43,9."
    },
    "technical": [
-    "16 Ara kapanışı ₺5,20 (−%3,52); trend verisi son fiyatı ₺5,29",
-    "4S Trend yukarı: kısa ortalama 5,22 > uzun ortalama 5,13; son kesişim 2 mum önce. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
-    "15dk Trend yukarı: kısa 5,65 > uzun 5,44 (90 mum önce kesişti)",
-    "15dk Tamam yada Devam: Tamam (aşağı), çizgi ₺5,94 (fiyata %−12,2 uzak; 4 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
-    "Elliott (4S, muhtemel sayım, Yükseliş · Dalga 3 (güçlü itki)): Yükseliş sayımı ₺4,62 seviyesinden başlıyor; son uç ₺5,92 (%28,1 yukarı). Dalga 3 genelde sayımın en sert ve en uzun dalgasıdır; bu yüzden yukarı yönün sürmesi daha olağan senaryodur. Geçici tepki (Dalga 4) bölgesi ₺5,42 – ₺5,12. Sayım ₺4,62 altında kapanışta geçersiz olur (dalga 2, dalga 1 başlangıcını aşamaz). Kural tabanlı, 4S mumlarda (eşik %7,5); kesin değildir.",
-    "Günlük RSI 46,1: nötr. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
-    "Günlük MACD −0,28 sinyalin (−0,35) üstünde (boğa); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
-    "ADX 20,2: trend gücü orta; ADX yönü değil gücü gösterir; Stochastic %K 50,6; CCI 42",
-    "Fiyat günlük 20 günlük ortalamanın (5,22) altında, SMA50'nin (5,74) altında, SMA200'ün (15,80) altında. TradingView günlük özeti: Sat"
+    "18 Ara kapanışı ₺5,06 (+%0,60); trend verisi son fiyatı ₺5,08",
+    "4S Trend yukarı: kısa ortalama 5,13 > uzun ortalama 5,12; son kesişim 6 mum önce. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
+    "15dk Trend aşağı: kısa 5,09 < uzun 5,18 (46 mum önce kesişti)",
+    "15dk Tamam yada Devam: Tamam (aşağı), çizgi ₺5,13 (fiyata %−1,0 uzak; 70 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
+    "Elliott (4S, muhtemel sayım, Yükseliş · Dalga 2 (düzeltme)): Yükseliş sayımı ₺4,62 seviyesinden başlıyor; son uç ₺4,99 (%8,0 yukarı). Şu an düzeltme dalgası (Dalga 2) sürüyor; bugüne kadarki ucu ₺4,99. Düzeltme bitince ana yön (yukarı) devam eder. Dalga 1'in ucu bu veride tutulmadığı için tepki hedefi hesaplanmıyor. Sayım ₺4,62 altında kapanışta geçersiz olur (dalga 2, dalga 1 başlangıcını aşamaz). Kural tabanlı, 4S mumlarda (eşik %8,2); kesin değildir.",
+    "Günlük RSI 43,9: satıcı baskısı. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
+    "Günlük MACD −0,24 sinyalin (−0,32) üstünde (boğa); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
+    "ADX 18,9: trend gücü zayıf (<20, belirgin trend yok); ADX yönü değil gücü gösterir; Stochastic %K 36,7; CCI −16",
+    "Fiyat günlük 20 günlük ortalamanın (5,19) altında, SMA50'nin (5,66) altında, SMA200'ün (15,66) altında. TradingView günlük özeti: Sat"
    ],
    "fundamental": {
     "metrics": [
@@ -734,19 +734,19 @@
   "EMPAE": {
    "name": "Empa Elektronik Sanayi ve Ticaret A.S.",
    "momentum": {
-    "status": "Zayıf",
-    "text": "16 Ara kapanışı ₺30,40 (−%3,31). 4S Trend aşağı, 15dk Trend aşağı, 15dk Tamam yada Devam: Tamam; Elliott Düşüş · Dalga 1 oluşuyor. Günlük RSI 34,6."
+    "status": "Karışık",
+    "text": "18 Ara kapanışı ₺30,54 (−%0,52). 4S Trend aşağı, 15dk Trend aşağı, 15dk Tamam yada Devam: Devam; Elliott Düşüş · Dalga 1 oluşuyor. Günlük RSI 35,8."
    },
    "technical": [
-    "16 Ara kapanışı ₺30,40 (−%3,31); trend verisi son fiyatı ₺30,38",
-    "4S Trend aşağı: kısa ortalama 31,06 < uzun ortalama 31,53; son kesişim 40 mum önce. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
-    "15dk Trend aşağı: kısa 30,67 < uzun 31,06 (48 mum önce kesişti)",
-    "15dk Tamam yada Devam: Tamam (aşağı), çizgi ₺30,73 (fiyata %−1,1 uzak; 29 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
-    "Elliott (4S, muhtemel sayım, Düşüş · Dalga 1 oluşuyor): Düşüş sayımı ₺32,94 seviyesinden başlıyor; son uç ₺30,20 (%8,3 aşağı). Bu ilk itki dalgası sayılıyor, hareket erken evrede olabilir. Sayım doğruysa önce Dalga 2 ile yukarı yönlü bir tepki (₺31,25 – ₺31,89 bandı, hareketin %38–62'si) gelir, ardından genelde daha sert Dalga 3 başlar. Sayım ₺32,94 üstünde kapanışta geçersiz olur (dalga 2, dalga 1 başlangıcını aşamaz). Kural tabanlı, 4S mumlarda (eşik %5,2); kesin değildir.",
-    "Günlük RSI 34,6: satıcı baskısı. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
-    "Günlük MACD −1,85 sinyalin (−2,10) üstünde (boğa); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
-    "ADX 21,2: trend gücü orta; ADX yönü değil gücü gösterir; Stochastic %K 28,4; CCI −102",
-    "Fiyat günlük 20 günlük ortalamanın (32,76) altında, SMA50'nin (36,74) altında, SMA200'ün (56,81) altında. TradingView günlük özeti: Sat"
+    "18 Ara kapanışı ₺30,54 (−%0,52); trend verisi son fiyatı ₺30,38",
+    "4S Trend aşağı: kısa ortalama 30,64 < uzun ortalama 31,16; son kesişim 44 mum önce. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
+    "15dk Trend aşağı: kısa 30,34 < uzun 30,53 (114 mum önce kesişti)",
+    "15dk Tamam yada Devam: Devam (yukarı), çizgi ₺29,94 (fiyata %1,4 uzak; 8 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
+    "Elliott (4S, muhtemel sayım, Düşüş · Dalga 1 oluşuyor): Düşüş sayımı ₺32,94 seviyesinden başlıyor; son uç ₺29,86 (%9,4 aşağı). Bu ilk itki dalgası sayılıyor, hareket erken evrede olabilir. Sayım doğruysa önce Dalga 2 ile yukarı yönlü bir tepki (₺31,04 – ₺31,76 bandı, hareketin %38–62'si) gelir, ardından genelde daha sert Dalga 3 başlar. Sayım ₺32,94 üstünde kapanışta geçersiz olur (dalga 2, dalga 1 başlangıcını aşamaz). Kural tabanlı, 4S mumlarda (eşik %5,0); kesin değildir.",
+    "Günlük RSI 35,8: satıcı baskısı. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
+    "Günlük MACD −1,75 sinyalin (−1,98) üstünde (boğa); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
+    "ADX 21,5: trend gücü orta; ADX yönü değil gücü gösterir; Stochastic %K 12,5; CCI −128",
+    "Fiyat günlük 20 günlük ortalamanın (32,37) altında, SMA50'nin (36,21) altında, SMA200'ün (56,83) altında. TradingView günlük özeti: Sat"
    ],
    "fundamental": {
     "metrics": [
@@ -821,19 +821,19 @@
   "ENERY": {
    "name": "Enerya Enerji A.S.",
    "momentum": {
-    "status": "Güçlü",
-    "text": "16 Ara kapanışı ₺16,14 (+%0,69). 4S Trend yukarı, 15dk Trend yukarı, 15dk Tamam yada Devam: Devam; Elliott Yükseliş · Dalga 3 (güçlü itki). Günlük RSI 75,8 (aşırı alım bölgesi)."
+    "status": "Karışık",
+    "text": "18 Ara kapanışı ₺15,00 (−%7,75). 4S Trend yukarı, 15dk Trend aşağı, 15dk Tamam yada Devam: Tamam; Elliott Yükseliş · Dalga 4 (düzeltme). Günlük RSI 49,3."
    },
    "technical": [
-    "16 Ara kapanışı ₺16,14 (+%0,69); trend verisi son fiyatı ₺16,14",
-    "4S Trend yukarı: kısa ortalama 15,95 > uzun ortalama 15,60; son kesişim 24 mum önce. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
-    "15dk Trend yukarı: kısa 16,10 > uzun 16,01 (436 mum önce kesişti)",
-    "15dk Tamam yada Devam: Devam (yukarı), çizgi ₺16,08 (fiyata %0,4 uzak; 229 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
-    "Elliott (4S, muhtemel sayım, Yükseliş · Dalga 3 (güçlü itki)): Yükseliş sayımı ₺13,75 seviyesinden başlıyor; son uç ₺16,16 (%17,5 yukarı). Dalga 3 genelde sayımın en sert ve en uzun dalgasıdır; bu yüzden yukarı yönün sürmesi daha olağan senaryodur. Geçici tepki (Dalga 4) bölgesi ₺15,24 – ₺14,67. Sayım ₺13,75 altında kapanışta geçersiz olur (dalga 2, dalga 1 başlangıcını aşamaz). Kural tabanlı, 4S mumlarda (eşik %2,0); kesin değildir.",
-    "Günlük RSI 75,8: aşırı alım. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
-    "Günlük MACD 0,52 sinyalin (0,44) üstünde (boğa); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
-    "ADX 23,1: trend gücü orta; ADX yönü değil gücü gösterir; Stochastic %K 98,9; CCI 132",
-    "Fiyat günlük 20 günlük ortalamanın (15,19) üstünde, SMA50'nin (14,33) üstünde, SMA200'ün (10,82) üstünde. TradingView günlük özeti: Al"
+    "18 Ara kapanışı ₺15,00 (−%7,75); trend verisi son fiyatı ₺14,90",
+    "4S Trend yukarı: kısa ortalama 15,86 > uzun ortalama 15,70; son kesişim 28 mum önce. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
+    "15dk Trend aşağı: kısa 15,90 < uzun 16,06 (5 mum önce kesişti)",
+    "15dk Tamam yada Devam: Tamam (aşağı), çizgi ₺15,89 (fiyata %−6,7 uzak; 8 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
+    "Elliott (4S, muhtemel sayım, Yükseliş · Dalga 4 (düzeltme)): Yükseliş sayımı ₺13,75 seviyesinden başlıyor; son uç ₺14,73 (%7,1 yukarı). Şu an düzeltme dalgası (Dalga 4) sürüyor; bugüne kadarki ucu ₺14,73. Düzeltme bitince ana yön (yukarı) devam eder. Dalga 1'in ucu bu veride tutulmadığı için tepki hedefi hesaplanmıyor. Sayım ₺13,75 altında kapanışta geçersiz olur (dalga 2, dalga 1 başlangıcını aşamaz). Kural tabanlı, 4S mumlarda (eşik %2,1); kesin değildir.",
+    "Günlük RSI 49,3: nötr. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
+    "Günlük MACD 0,45 sinyalin (0,46) altında (ayı); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
+    "ADX 24,0: trend gücü orta; ADX yönü değil gücü gösterir; Stochastic %K 74,8; CCI 29",
+    "Fiyat günlük 20 günlük ortalamanın (15,26) altında, SMA50'nin (14,39) üstünde, SMA200'ün (10,88) üstünde. TradingView günlük özeti: Nötr"
    ],
    "fundamental": {
     "metrics": [
@@ -882,7 +882,7 @@
       "Takvimde tarih yok"
      ]
     ],
-    "fair_value": "Analist ortalama hedefi ₺20,00 (kapanışa göre +%24; TradingView verisi). Adil değer = analist hedefi, kendi tahminim değil."
+    "fair_value": "Analist ortalama hedefi ₺20,00 (kapanışa göre +%33; TradingView verisi). Adil değer = analist hedefi, kendi tahminim değil."
    },
    "news": [
     {
@@ -902,19 +902,19 @@
   "FROTO": {
    "name": "Ford Otomotiv Sanayi A.S.",
    "momentum": {
-    "status": "Zayıf",
-    "text": "16 Ara kapanışı ₺60,40 (−%1,63). 4S Trend aşağı, 15dk Trend aşağı, 15dk Tamam yada Devam: Tamam; Elliott Yükseliş · Dalga 2 (düzeltme). Günlük RSI 31,6. Sonraki bilanço 11 Şub 2027."
+    "status": "Karışık",
+    "text": "18 Ara kapanışı ₺63,15 (+%2,43). 4S Trend aşağı, 15dk Trend yukarı, 15dk Tamam yada Devam: Devam; Elliott Yükseliş · Dalga 1 oluşuyor. Günlük RSI 41,9. Sonraki bilanço 11 Şub 2027."
    },
    "technical": [
-    "16 Ara kapanışı ₺60,40 (−%1,63); trend verisi son fiyatı ₺60,35",
-    "4S Trend aşağı: kısa ortalama 61,29 < uzun ortalama 63,14; son kesişim 37 mum önce. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
-    "15dk Trend aşağı: kısa 60,85 < uzun 61,15 (29 mum önce kesişti)",
-    "15dk Tamam yada Devam: Tamam (aşağı), çizgi ₺61,21 (fiyata %−1,4 uzak; 33 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
-    "Elliott (4S, muhtemel sayım, Yükseliş · Dalga 2 (düzeltme)): Yükseliş sayımı ₺60,10 seviyesinden başlıyor; son uç ₺60,20 (%0,2 yukarı). Şu an düzeltme dalgası (Dalga 2) sürüyor; bugüne kadarki ucu ₺60,20. Düzeltme bitince ana yön (yukarı) devam eder. Dalga 1'in ucu bu veride tutulmadığı için tepki hedefi hesaplanmıyor. Sayım ₺60,10 altında kapanışta geçersiz olur (dalga 2, dalga 1 başlangıcını aşamaz). Kural tabanlı, 4S mumlarda (eşik %3,4); kesin değildir.",
-    "Günlük RSI 31,6: satıcı baskısı. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
-    "Günlük MACD −2,63 sinyalin (−2,01) altında (ayı); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
-    "ADX 27,0: güçlü trend; ADX yönü değil gücü gösterir; Stochastic %K 6,0; CCI −122",
-    "Fiyat günlük 20 günlük ortalamanın (65,25) altında, SMA50'nin (68,81) altında, SMA200'ün (84,20) altında. TradingView günlük özeti: Sat"
+    "18 Ara kapanışı ₺63,15 (+%2,43); trend verisi son fiyatı ₺63,20",
+    "4S Trend aşağı: kısa ortalama 61,90 < uzun ortalama 62,82; son kesişim 41 mum önce. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
+    "15dk Trend yukarı: kısa 62,24 > uzun 61,73 (8 mum önce kesişti)",
+    "15dk Tamam yada Devam: Devam (yukarı), çizgi ₺62,47 (fiyata %1,2 uzak; 20 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
+    "Elliott (4S, muhtemel sayım, Yükseliş · Dalga 1 oluşuyor): Yükseliş sayımı ₺59,75 seviyesinden başlıyor; son uç ₺64,35 (%7,7 yukarı). Bu ilk itki dalgası sayılıyor, hareket erken evrede olabilir. Sayım doğruysa önce Dalga 2 ile aşağı yönlü bir tepki (₺62,59 – ₺61,51 bandı, hareketin %38–62'si) gelir, ardından genelde daha sert Dalga 3 başlar. Sayım ₺59,75 altında kapanışta geçersiz olur (dalga 2, dalga 1 başlangıcını aşamaz). Kural tabanlı, 4S mumlarda (eşik %3,9); kesin değildir.",
+    "Günlük RSI 41,9: satıcı baskısı. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
+    "Günlük MACD −2,41 sinyalin (−2,18) altında (ayı); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
+    "ADX 25,4: güçlü trend; ADX yönü değil gücü gösterir; Stochastic %K 15,5; CCI −66",
+    "Fiyat günlük 20 günlük ortalamanın (64,74) altında, SMA50'nin (68,35) altında, SMA200'ün (83,68) altında. TradingView günlük özeti: Sat"
    ],
    "fundamental": {
     "metrics": [
@@ -963,7 +963,7 @@
       "11 Şub 2027 (TradingView takvimi)"
      ]
     ],
-    "fair_value": "Analist ortalama hedefi ₺112,00 (kapanışa göre +%85; İş Yatırım verisi). Adil değer = analist hedefi, kendi tahminim değil."
+    "fair_value": "Analist ortalama hedefi ₺112,00 (kapanışa göre +%77; İş Yatırım verisi). Adil değer = analist hedefi, kendi tahminim değil."
    },
    "news": [
     {
@@ -1002,18 +1002,18 @@
    "name": "Istanbul Silver B Tipi Gumus Borsa Yatirim Fonu",
    "momentum": {
     "status": "Zayıf",
-    "text": "16 Ara kapanışı ₺430,40 (−%2,34). 4S Trend aşağı, 15dk Trend aşağı, 15dk Tamam yada Devam: Tamam; Elliott Düşüş · Dalga 3 (güçlü itki). Günlük RSI 35,7."
+    "text": "18 Ara kapanışı ₺435,60 (−%1,56). 4S Trend aşağı, 15dk Trend aşağı, 15dk Tamam yada Devam: Tamam; Elliott Düşüş · Dalga 2 (düzeltme). Günlük RSI 39,3."
    },
    "technical": [
-    "16 Ara kapanışı ₺430,40 (−%2,34); trend verisi son fiyatı ₺430,70",
-    "4S Trend aşağı: kısa ortalama 440,94 < uzun ortalama 449,20; son kesişim 6 mum önce. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
-    "15dk Trend aşağı: kısa 434,04 < uzun 438,99 (131 mum önce kesişti)",
-    "15dk Tamam yada Devam: Tamam (aşağı), çizgi ₺435,59 (fiyata %−1,1 uzak; 37 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
-    "Elliott (4S, muhtemel sayım, Düşüş · Dalga 3 (güçlü itki)): Düşüş sayımı ₺480,00 seviyesinden başlıyor; son uç ₺429,80 (%10,5 aşağı). Dalga 3 genelde sayımın en sert ve en uzun dalgasıdır; bu yüzden aşağı yönün sürmesi daha olağan senaryodur. Geçici tepki (Dalga 4) bölgesi ₺448,98 – ₺460,82. Sayım ₺480,00 üstünde kapanışta geçersiz olur (dalga 2, dalga 1 başlangıcını aşamaz). Kural tabanlı, 4S mumlarda (eşik %3,5); kesin değildir.",
-    "Günlük RSI 35,7: satıcı baskısı. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
-    "Günlük MACD −14,57 sinyalin (−15,85) üstünde (boğa); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
-    "ADX 33,7: güçlü trend; ADX yönü değil gücü gösterir; Stochastic %K 23,6; CCI −77",
-    "Fiyat günlük 20 günlük ortalamanın (457,71) altında, SMA50'nin (498,49) altında, SMA200'ün (601,63) altında. TradingView günlük özeti: Sat"
+    "18 Ara kapanışı ₺435,60 (−%1,56); trend verisi son fiyatı ₺435,50",
+    "4S Trend aşağı: kısa ortalama 439,58 < uzun ortalama 445,92; son kesişim 10 mum önce. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
+    "15dk Trend aşağı: kısa 437,49 < uzun 438,92 (25 mum önce kesişti)",
+    "15dk Tamam yada Devam: Tamam (aşağı), çizgi ₺438,56 (fiyata %−0,7 uzak; 32 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
+    "Elliott (4S, muhtemel sayım, Düşüş · Dalga 2 (düzeltme)): Düşüş sayımı ₺458,10 seviyesinden başlıyor; son uç ₺446,80 (%2,5 aşağı). Şu an düzeltme dalgası (Dalga 2) sürüyor; bugüne kadarki ucu ₺446,80. Düzeltme bitince ana yön (aşağı) devam eder. Dalga 1'in ucu bu veride tutulmadığı için tepki hedefi hesaplanmıyor. Sayım ₺458,10 üstünde kapanışta geçersiz olur (dalga 2, dalga 1 başlangıcını aşamaz). Kural tabanlı, 4S mumlarda (eşik %3,4); kesin değildir.",
+    "Günlük RSI 39,3: satıcı baskısı. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
+    "Günlük MACD −14,11 sinyalin (−15,22) üstünde (boğa); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
+    "ADX 32,4: güçlü trend; ADX yönü değil gücü gösterir; Stochastic %K 12,7; CCI −59",
+    "Fiyat günlük 20 günlük ortalamanın (454,30) altında, SMA50'nin (493,02) altında, SMA200'ün (597,75) altında. TradingView günlük özeti: Sat"
    ],
    "fundamental": {
     "metrics": [
@@ -1023,7 +1023,7 @@
      ],
      [
       "Kapanış",
-      "₺430,40"
+      "₺435,60"
      ]
     ],
     "fair_value": "Şirket değil (fon/sertifika): bilanço, analist hedefi ve sermaye artırımı verisi yok."
@@ -1059,18 +1059,18 @@
    "name": "Gimat Magazacilik Insaat Sanayi ve Ticaret A.S.",
    "momentum": {
     "status": "Karışık",
-    "text": "16 Ara kapanışı ₺47,44 (−%1,70). 4S Trend yukarı, 15dk Trend yukarı, 15dk Tamam yada Devam: Tamam; Elliott Yükseliş · Dalga 2 (düzeltme). Günlük RSI 51,8."
+    "text": "18 Ara kapanışı ₺47,36 (+%0,08). 4S Trend yukarı, 15dk Trend aşağı, 15dk Tamam yada Devam: Tamam; Elliott Yükseliş · Dalga 2 (düzeltme). Günlük RSI 51,5."
    },
    "technical": [
-    "16 Ara kapanışı ₺47,44 (−%1,70); trend verisi son fiyatı ₺47,58",
-    "4S Trend yukarı: kısa ortalama 47,80 > uzun ortalama 47,25; son kesişim 21 mum önce. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
-    "15dk Trend yukarı: kısa 48,03 > uzun 48,02 (127 mum önce kesişti)",
-    "15dk Tamam yada Devam: Tamam (aşağı), çizgi ₺47,98 (fiyata %−0,8 uzak; 64 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
-    "Elliott (4S, muhtemel sayım, Yükseliş · Dalga 2 (düzeltme)): Yükseliş sayımı ₺45,86 seviyesinden başlıyor; son uç ₺47,24 (%3,0 yukarı). Şu an düzeltme dalgası (Dalga 2) sürüyor; bugüne kadarki ucu ₺47,24. Düzeltme bitince ana yön (yukarı) devam eder. Dalga 1'in ucu bu veride tutulmadığı için tepki hedefi hesaplanmıyor. Sayım ₺45,86 altında kapanışta geçersiz olur (dalga 2, dalga 1 başlangıcını aşamaz). Kural tabanlı, 4S mumlarda (eşik %2,8); kesin değildir.",
-    "Günlük RSI 51,8: nötr. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
-    "Günlük MACD 0,11 sinyalin (−0,22) üstünde (boğa); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
-    "ADX 18,6: trend gücü zayıf (<20, belirgin trend yok); ADX yönü değil gücü gösterir; Stochastic %K 75,1; CCI 91",
-    "Fiyat günlük 20 günlük ortalamanın (46,96) üstünde, SMA50'nin (47,79) altında, SMA200'ün (43,26) üstünde. TradingView günlük özeti: Al"
+    "18 Ara kapanışı ₺47,36 (+%0,08); trend verisi son fiyatı ₺47,40",
+    "4S Trend yukarı: kısa ortalama 47,67 > uzun ortalama 47,37; son kesişim 25 mum önce. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
+    "15dk Trend aşağı: kısa 47,70 < uzun 47,73 (65 mum önce kesişti)",
+    "15dk Tamam yada Devam: Tamam (aşağı), çizgi ₺47,92 (fiyata %−1,1 uzak; 34 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
+    "Elliott (4S, muhtemel sayım, Yükseliş · Dalga 2 (düzeltme)): Yükseliş sayımı ₺45,86 seviyesinden başlıyor; son uç ₺46,86 (%2,2 yukarı). Şu an düzeltme dalgası (Dalga 2) sürüyor; bugüne kadarki ucu ₺46,86. Düzeltme bitince ana yön (yukarı) devam eder. Dalga 1'in ucu bu veride tutulmadığı için tepki hedefi hesaplanmıyor. Sayım ₺45,86 altında kapanışta geçersiz olur (dalga 2, dalga 1 başlangıcını aşamaz). Kural tabanlı, 4S mumlarda (eşik %3,0); kesin değildir.",
+    "Günlük RSI 51,5: nötr. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
+    "Günlük MACD 0,13 sinyalin (−0,09) üstünde (boğa); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
+    "ADX 19,4: trend gücü zayıf (<20, belirgin trend yok); ADX yönü değil gücü gösterir; Stochastic %K 60,3; CCI 72",
+    "Fiyat günlük 20 günlük ortalamanın (47,03) üstünde, SMA50'nin (47,80) altında, SMA200'ün (43,47) üstünde. TradingView günlük özeti: Al"
    ],
    "fundamental": {
     "metrics": [
@@ -1119,18 +1119,18 @@
    "name": "Hareket Proje Tasimaciligi ve Yuk Muhendisligi AS",
    "momentum": {
     "status": "Güçlü",
-    "text": "16 Ara kapanışı ₺7,80 (−%2,13). 4S Trend yukarı, 15dk Trend yukarı, 15dk Tamam yada Devam: Devam; Elliott Yükseliş · Dalga 3 (güçlü itki). Günlük RSI 56,2."
+    "text": "18 Ara kapanışı ₺7,96 (+%5,57). 4S Trend yukarı, 15dk Trend yukarı, 15dk Tamam yada Devam: Devam; Elliott Düşüş · Dalga 2 (düzeltme). Günlük RSI 57,4."
    },
    "technical": [
-    "16 Ara kapanışı ₺7,80 (−%2,13); trend verisi son fiyatı ₺7,84",
-    "4S Trend yukarı: kısa ortalama 7,73 > uzun ortalama 7,50; son kesişim 10 mum önce. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
-    "15dk Trend yukarı: kısa 7,82 > uzun 7,78 (186 mum önce kesişti)",
-    "15dk Tamam yada Devam: Devam (yukarı), çizgi ₺7,72 (fiyata %1,6 uzak; 1 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
-    "Elliott (4S, muhtemel sayım, Yükseliş · Dalga 3 (güçlü itki)): Yükseliş sayımı ₺6,31 seviyesinden başlıyor; son uç ₺8,08 (%28,1 yukarı). Dalga 3 genelde sayımın en sert ve en uzun dalgasıdır; bu yüzden yukarı yönün sürmesi daha olağan senaryodur. Geçici tepki (Dalga 4) bölgesi ₺7,40 – ₺6,99. Sayım ₺6,31 altında kapanışta geçersiz olur (dalga 2, dalga 1 başlangıcını aşamaz). Kural tabanlı, 4S mumlarda (eşik %7,5); kesin değildir.",
-    "Günlük RSI 56,2: alıcı baskısı. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
-    "Günlük MACD 0,13 sinyalin (0,01) üstünde (boğa); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
-    "ADX 12,2: trend gücü zayıf (<20, belirgin trend yok); ADX yönü değil gücü gösterir; Stochastic %K 87,6; CCI 115",
-    "Fiyat günlük 20 günlük ortalamanın (7,37) üstünde, SMA50'nin (7,63) üstünde, SMA200'ün (6,67) üstünde. TradingView günlük özeti: Al"
+    "18 Ara kapanışı ₺7,96 (+%5,57); trend verisi son fiyatı ₺7,91",
+    "4S Trend yukarı: kısa ortalama 7,67 > uzun ortalama 7,53; son kesişim 14 mum önce. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
+    "15dk Trend yukarı: kısa 7,72 > uzun 7,68 (6 mum önce kesişti)",
+    "15dk Tamam yada Devam: Devam (yukarı), çizgi ₺7,67 (fiyata %3,0 uzak; 35 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
+    "Elliott (4S, muhtemel sayım, Düşüş · Dalga 2 (düzeltme)): Düşüş sayımı ₺8,14 seviyesinden başlıyor; son uç ₺8,00 (%1,7 aşağı). Şu an düzeltme dalgası (Dalga 2) sürüyor; bugüne kadarki ucu ₺8,00. Düzeltme bitince ana yön (aşağı) devam eder. Dalga 1'in ucu bu veride tutulmadığı için tepki hedefi hesaplanmıyor. Sayım ₺8,14 üstünde kapanışta geçersiz olur (dalga 2, dalga 1 başlangıcını aşamaz). Kural tabanlı, 4S mumlarda (eşik %7,5); kesin değildir.",
+    "Günlük RSI 57,4: alıcı baskısı. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
+    "Günlük MACD 0,15 sinyalin (0,06) üstünde (boğa); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
+    "ADX 10,8: trend gücü zayıf (<20, belirgin trend yok); ADX yönü değil gücü gösterir; Stochastic %K 80,5; CCI 104",
+    "Fiyat günlük 20 günlük ortalamanın (7,44) üstünde, SMA50'nin (7,59) üstünde, SMA200'ün (6,70) üstünde. TradingView günlük özeti: Güçlü Al"
    ],
    "fundamental": {
     "metrics": [
@@ -1214,18 +1214,18 @@
    "name": "Kayseri Seker Fabrikasi AS",
    "momentum": {
     "status": "Zayıf",
-    "text": "16 Ara kapanışı ₺1,93 (−%3,98). 4S Trend aşağı, 15dk Trend aşağı, 15dk Tamam yada Devam: Tamam; Elliott Yükseliş · Dalga 2 (düzeltme). Günlük RSI 35,5."
+    "text": "18 Ara kapanışı ₺1,90 (−%2,56). 4S Trend aşağı, 15dk Trend aşağı, 15dk Tamam yada Devam: Tamam; Elliott Düşüş · Dalga 3 (güçlü itki). Günlük RSI 34,8."
    },
    "technical": [
-    "16 Ara kapanışı ₺1,93 (−%3,98); trend verisi son fiyatı ₺1,94",
-    "4S Trend aşağı: kısa ortalama 2,00 < uzun ortalama 2,01. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
-    "15dk Trend aşağı: kısa 1,97 < uzun 2,00 (28 mum önce kesişti)",
-    "15dk Tamam yada Devam: Tamam (aşağı), çizgi ₺1,97 (fiyata %−1,7 uzak; 64 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
-    "Elliott (4S, muhtemel sayım, Yükseliş · Dalga 2 (düzeltme)): Yükseliş sayımı ₺1,90 seviyesinden başlıyor; son uç ₺1,93 (%1,6 yukarı). Şu an düzeltme dalgası (Dalga 2) sürüyor; bugüne kadarki ucu ₺1,93. Düzeltme bitince ana yön (yukarı) devam eder. Dalga 1'in ucu bu veride tutulmadığı için tepki hedefi hesaplanmıyor. Sayım ₺1,90 altında kapanışta geçersiz olur (dalga 2, dalga 1 başlangıcını aşamaz). Kural tabanlı, 4S mumlarda (eşik %4,6); kesin değildir.",
-    "Günlük RSI 35,5: satıcı baskısı. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
-    "Günlük MACD −0,12 sinyalin (−0,14) üstünde (boğa); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
-    "ADX 49,9: çok güçlü trend; ADX yönü değil gücü gösterir; Stochastic %K 47,4; CCI −96",
-    "Fiyat günlük 20 günlük ortalamanın (2,08) altında, SMA50'nin (2,35) altında, SMA200'ün (3,83) altında. TradingView günlük özeti: Sat"
+    "18 Ara kapanışı ₺1,90 (−%2,56); trend verisi son fiyatı ₺1,90",
+    "4S Trend aşağı: kısa ortalama 1,96 < uzun ortalama 1,99. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
+    "15dk Trend aşağı: kısa 1,94 < uzun 1,96 (94 mum önce kesişti)",
+    "15dk Tamam yada Devam: Tamam (aşağı), çizgi ₺1,94 (fiyata %−2,4 uzak; 30 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
+    "Elliott (4S, muhtemel sayım, Düşüş · Dalga 3 (güçlü itki)): Düşüş sayımı ₺2,16 seviyesinden başlıyor; son uç ₺1,83 (%15,3 aşağı). Dalga 3 genelde sayımın en sert ve en uzun dalgasıdır; bu yüzden aşağı yönün sürmesi daha olağan senaryodur. Geçici tepki (Dalga 4) bölgesi ₺1,96 – ₺2,03. Sayım ₺2,16 üstünde kapanışta geçersiz olur (dalga 2, dalga 1 başlangıcını aşamaz). Kural tabanlı, 4S mumlarda (eşik %4,9); kesin değildir.",
+    "Günlük RSI 34,8: satıcı baskısı. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
+    "Günlük MACD −0,11 sinyalin (−0,13) üstünde (boğa); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
+    "ADX 47,7: çok güçlü trend; ADX yönü değil gücü gösterir; Stochastic %K 17,3; CCI −122",
+    "Fiyat günlük 20 günlük ortalamanın (2,05) altında, SMA50'nin (2,31) altında, SMA200'ün (3,80) altında. TradingView günlük özeti: Sat"
    ],
    "fundamental": {
     "metrics": [
@@ -1274,18 +1274,18 @@
    "name": "Kuzey Boru A.S.",
    "momentum": {
     "status": "Zayıf",
-    "text": "16 Ara kapanışı ₺9,53 (−%3,54). 4S Trend aşağı, 15dk Trend aşağı, 15dk Tamam yada Devam: Tamam; Elliott Yükseliş · Dalga 2 (düzeltme). Günlük RSI 41,1."
+    "text": "18 Ara kapanışı ₺9,43 (+%0,64). 4S Trend aşağı, 15dk Trend aşağı, 15dk Tamam yada Devam: Tamam; Elliott Yükseliş · Dalga 2 (düzeltme). Günlük RSI 40,4."
    },
    "technical": [
-    "16 Ara kapanışı ₺9,53 (−%3,54); trend verisi son fiyatı ₺9,51",
-    "4S Trend aşağı: kısa ortalama 9,67 < uzun ortalama 9,85; son kesişim 17 mum önce. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
-    "15dk Trend aşağı: kısa 9,63 < uzun 9,69 (17 mum önce kesişti)",
-    "15dk Tamam yada Devam: Tamam (aşağı), çizgi ₺9,66 (fiyata %−1,6 uzak; 21 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
-    "Elliott (4S, muhtemel sayım, Yükseliş · Dalga 2 (düzeltme)): Yükseliş sayımı ₺9,25 seviyesinden başlıyor; son uç ₺9,50 (%2,7 yukarı). Şu an düzeltme dalgası (Dalga 2) sürüyor; bugüne kadarki ucu ₺9,50. Düzeltme bitince ana yön (yukarı) devam eder. Dalga 1'in ucu bu veride tutulmadığı için tepki hedefi hesaplanmıyor. Sayım ₺9,25 altında kapanışta geçersiz olur (dalga 2, dalga 1 başlangıcını aşamaz). Kural tabanlı, 4S mumlarda (eşik %3,9); kesin değildir.",
-    "Günlük RSI 41,1: satıcı baskısı. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
-    "Günlük MACD −0,25 sinyalin (−0,20) altında (ayı); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
-    "ADX 11,5: trend gücü zayıf (<20, belirgin trend yok); ADX yönü değil gücü gösterir; Stochastic %K 20,5; CCI −99",
-    "Fiyat günlük 20 günlük ortalamanın (10,05) altında, SMA50'nin (10,08) altında, SMA200'ün (19,09) altında. TradingView günlük özeti: Sat"
+    "18 Ara kapanışı ₺9,43 (+%0,64); trend verisi son fiyatı ₺9,41",
+    "4S Trend aşağı: kısa ortalama 9,51 < uzun ortalama 9,71; son kesişim 21 mum önce. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
+    "15dk Trend aşağı: kısa 9,41 < uzun 9,49 (83 mum önce kesişti)",
+    "15dk Tamam yada Devam: Tamam (aşağı), çizgi ₺9,47 (fiyata %−0,6 uzak; 62 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
+    "Elliott (4S, muhtemel sayım, Yükseliş · Dalga 2 (düzeltme)): Yükseliş sayımı ₺9,25 seviyesinden başlıyor; son uç ₺9,31 (%0,6 yukarı). Şu an düzeltme dalgası (Dalga 2) sürüyor; bugüne kadarki ucu ₺9,31. Düzeltme bitince ana yön (yukarı) devam eder. Dalga 1'in ucu bu veride tutulmadığı için tepki hedefi hesaplanmıyor. Sayım ₺9,25 altında kapanışta geçersiz olur (dalga 2, dalga 1 başlangıcını aşamaz). Kural tabanlı, 4S mumlarda (eşik %3,7); kesin değildir.",
+    "Günlük RSI 40,4: satıcı baskısı. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
+    "Günlük MACD −0,29 sinyalin (−0,23) altında (ayı); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
+    "ADX 12,1: trend gücü zayıf (<20, belirgin trend yok); ADX yönü değil gücü gösterir; Stochastic %K 8,4; CCI −109",
+    "Fiyat günlük 20 günlük ortalamanın (9,93) altında, SMA50'nin (10,00) altında, SMA200'ün (18,98) altında. TradingView günlük özeti: Sat"
    ],
    "fundamental": {
     "metrics": [
@@ -1342,18 +1342,18 @@
    "name": "Kaleseramik Canakkale Kalebodur Seramik A.S.",
    "momentum": {
     "status": "Karışık",
-    "text": "16 Ara kapanışı ₺14,70 (+%2,73). 4S Trend yukarı, 15dk Trend yukarı, 15dk Tamam yada Devam: Tamam; Elliott Düşüş · Dalga 2 (düzeltme). Günlük RSI 49,6."
+    "text": "18 Ara kapanışı ₺14,61 (+%1,18). 4S Trend yukarı, 15dk Trend aşağı, 15dk Tamam yada Devam: Tamam; Elliott Yükseliş · Dalga 2 (düzeltme). Günlük RSI 49,1."
    },
    "technical": [
-    "16 Ara kapanışı ₺14,70 (+%2,73); trend verisi son fiyatı ₺14,72",
-    "4S Trend yukarı: kısa ortalama 14,53 > uzun ortalama 14,44; son kesişim 1 mum önce. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
-    "15dk Trend yukarı: kısa 14,89 > uzun 14,64 (100 mum önce kesişti)",
-    "15dk Tamam yada Devam: Tamam (aşağı), çizgi ₺15,31 (fiyata %−4,0 uzak; 5 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
-    "Elliott (4S, muhtemel sayım, Düşüş · Dalga 2 (düzeltme)): Düşüş sayımı ₺16,04 seviyesinden başlıyor; son uç ₺15,69 (%2,2 aşağı). Şu an düzeltme dalgası (Dalga 2) sürüyor; bugüne kadarki ucu ₺15,69. Düzeltme bitince ana yön (aşağı) devam eder. Dalga 1'in ucu bu veride tutulmadığı için tepki hedefi hesaplanmıyor. Sayım ₺16,04 üstünde kapanışta geçersiz olur (dalga 2, dalga 1 başlangıcını aşamaz). Kural tabanlı, 4S mumlarda (eşik %5,8); kesin değildir.",
-    "Günlük RSI 49,6: nötr. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
-    "Günlük MACD −0,31 sinyalin (−0,39) üstünde (boğa); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
-    "ADX 16,7: trend gücü zayıf (<20, belirgin trend yok); ADX yönü değil gücü gösterir; Stochastic %K 37,2; CCI 34",
-    "Fiyat günlük 20 günlük ortalamanın (14,54) üstünde, SMA50'nin (15,28) altında, SMA200'ün (23,02) altında. TradingView günlük özeti: Nötr"
+    "18 Ara kapanışı ₺14,61 (+%1,18); trend verisi son fiyatı ₺14,47",
+    "4S Trend yukarı: kısa ortalama 14,48 > uzun ortalama 14,44; son kesişim 5 mum önce. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
+    "15dk Trend aşağı: kısa 14,43 < uzun 14,49 (38 mum önce kesişti)",
+    "15dk Tamam yada Devam: Tamam (aşağı), çizgi ₺14,49 (fiyata %−0,2 uzak; 71 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
+    "Elliott (4S, muhtemel sayım, Yükseliş · Dalga 2 (düzeltme)): Yükseliş sayımı ₺14,20 seviyesinden başlıyor; son uç ₺14,30 (%0,7 yukarı). Şu an düzeltme dalgası (Dalga 2) sürüyor; bugüne kadarki ucu ₺14,30. Düzeltme bitince ana yön (yukarı) devam eder. Dalga 1'in ucu bu veride tutulmadığı için tepki hedefi hesaplanmıyor. Sayım ₺14,20 altında kapanışta geçersiz olur (dalga 2, dalga 1 başlangıcını aşamaz). Kural tabanlı, 4S mumlarda (eşik %5,3); kesin değildir.",
+    "Günlük RSI 49,1: nötr. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
+    "Günlük MACD −0,24 sinyalin (−0,34) üstünde (boğa); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
+    "ADX 17,2: trend gücü zayıf (<20, belirgin trend yok); ADX yönü değil gücü gösterir; Stochastic %K 44,4; CCI −13",
+    "Fiyat günlük 20 günlük ortalamanın (14,54) üstünde, SMA50'nin (15,12) altında, SMA200'ün (22,90) altında. TradingView günlük özeti: Sat"
    ],
    "fundamental": {
     "metrics": [
@@ -1436,19 +1436,19 @@
   "MIATK": {
    "name": "MIA Teknoloji AS",
    "momentum": {
-    "status": "Karışık",
-    "text": "16 Ara kapanışı ₺21,72 (−%1,36). 4S Trend yukarı, 15dk Trend aşağı, 15dk Tamam yada Devam: Tamam; Elliott Yükseliş · Dalga 2 (düzeltme). Günlük RSI 44,9."
+    "status": "Güçlü",
+    "text": "18 Ara kapanışı ₺22,90 (+%3,71). 4S Trend yukarı, 15dk Trend yukarı, 15dk Tamam yada Devam: Devam; Elliott Yükseliş · Dalga 1 oluşuyor. Günlük RSI 53,9."
    },
    "technical": [
-    "16 Ara kapanışı ₺21,72 (−%1,36); trend verisi son fiyatı ₺21,74",
-    "4S Trend yukarı: kısa ortalama 21,73 > uzun ortalama 21,61; son kesişim 7 mum önce. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
-    "15dk Trend aşağı: kısa 21,72 < uzun 21,75 (53 mum önce kesişti)",
-    "15dk Tamam yada Devam: Tamam (aşağı), çizgi ₺22,01 (fiyata %−1,2 uzak; 24 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
-    "Elliott (4S, muhtemel sayım, Yükseliş · Dalga 2 (düzeltme)): Yükseliş sayımı ₺19,24 seviyesinden başlıyor; son uç ₺21,24 (%10,4 yukarı). Şu an düzeltme dalgası (Dalga 2) sürüyor; bugüne kadarki ucu ₺21,24. Düzeltme bitince ana yön (yukarı) devam eder. Dalga 1'in ucu bu veride tutulmadığı için tepki hedefi hesaplanmıyor. Sayım ₺19,24 altında kapanışta geçersiz olur (dalga 2, dalga 1 başlangıcını aşamaz). Kural tabanlı, 4S mumlarda (eşik %5,4); kesin değildir.",
-    "Günlük RSI 44,9: satıcı baskısı. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
-    "Günlük MACD −0,55 sinyalin (−0,78) üstünde (boğa); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
-    "ADX 9,5: trend gücü zayıf (<20, belirgin trend yok); ADX yönü değil gücü gösterir; Stochastic %K 73,4; CCI −7",
-    "Fiyat günlük 20 günlük ortalamanın (22,03) altında, SMA50'nin (23,69) altında, SMA200'ün (33,81) altında. TradingView günlük özeti: Sat"
+    "18 Ara kapanışı ₺22,90 (+%3,71); trend verisi son fiyatı ₺23,60",
+    "4S Trend yukarı: kısa ortalama 22,49 > uzun ortalama 22,01; son kesişim 11 mum önce. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
+    "15dk Trend yukarı: kısa 23,00 > uzun 22,47 (58 mum önce kesişti)",
+    "15dk Tamam yada Devam: Devam (yukarı), çizgi ₺22,84 (fiyata %3,2 uzak; 46 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
+    "Elliott (4S, muhtemel sayım, Yükseliş · Dalga 1 oluşuyor): Yükseliş sayımı ₺21,24 seviyesinden başlıyor; son uç ₺23,82 (%12,1 yukarı). Bu ilk itki dalgası sayılıyor, hareket erken evrede olabilir. Sayım doğruysa önce Dalga 2 ile aşağı yönlü bir tepki (₺22,83 – ₺22,23 bandı, hareketin %38–62'si) gelir, ardından genelde daha sert Dalga 3 başlar. Sayım ₺21,24 altında kapanışta geçersiz olur (dalga 2, dalga 1 başlangıcını aşamaz). Kural tabanlı, 4S mumlarda (eşik %4,8); kesin değildir.",
+    "Günlük RSI 53,9: nötr. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
+    "Günlük MACD −0,36 sinyalin (−0,65) üstünde (boğa); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
+    "ADX 9,7: trend gücü zayıf (<20, belirgin trend yok); ADX yönü değil gücü gösterir; Stochastic %K 75,9; CCI 117",
+    "Fiyat günlük 20 günlük ortalamanın (22,12) üstünde, SMA50'nin (23,44) altında, SMA200'ün (33,66) altında. TradingView günlük özeti: Al"
    ],
    "fundamental": {
     "metrics": [
@@ -1525,19 +1525,19 @@
   "RYGYO": {
    "name": "Reysas Gayrimenkul Yatirim Ortakligi A.S.",
    "momentum": {
-    "status": "Zayıf",
-    "text": "16 Ara kapanışı ₺38,76 (−%5,37). 4S Trend aşağı, 15dk Trend aşağı, 15dk Tamam yada Devam: Tamam; Elliott Yükseliş · Dalga 2 (düzeltme). Günlük RSI 36,8."
+    "status": "Güçlü",
+    "text": "18 Ara kapanışı ₺42,20 (+%5,08). 4S Trend yukarı, 15dk Trend yukarı, 15dk Tamam yada Devam: Devam; Elliott Düşüş · Dalga 2 (düzeltme). Günlük RSI 50,0."
    },
    "technical": [
-    "16 Ara kapanışı ₺38,76 (−%5,37); trend verisi son fiyatı ₺39,12",
-    "4S Trend aşağı: kısa ortalama 39,82 < uzun ortalama 40,09; son kesişim 58 mum önce. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
-    "15dk Trend aşağı: kısa 39,85 < uzun 40,07 (9 mum önce kesişti)",
-    "15dk Tamam yada Devam: Tamam (aşağı), çizgi ₺39,76 (fiyata %−1,6 uzak; 25 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
-    "Elliott (4S, muhtemel sayım, Yükseliş · Dalga 2 (düzeltme)): Yükseliş sayımı ₺37,12 seviyesinden başlıyor; son uç ₺38,94 (%4,9 yukarı). Şu an düzeltme dalgası (Dalga 2) sürüyor; bugüne kadarki ucu ₺38,94. Düzeltme bitince ana yön (yukarı) devam eder. Dalga 1'in ucu bu veride tutulmadığı için tepki hedefi hesaplanmıyor. Sayım ₺37,12 altında kapanışta geçersiz olur (dalga 2, dalga 1 başlangıcını aşamaz). Kural tabanlı, 4S mumlarda (eşik %6,0); kesin değildir.",
-    "Günlük RSI 36,8: satıcı baskısı. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
-    "Günlük MACD −1,99 sinyalin (−2,11) üstünde (boğa); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
-    "ADX 33,6: güçlü trend; ADX yönü değil gücü gösterir; Stochastic %K 42,8; CCI −62",
-    "Fiyat günlük 20 günlük ortalamanın (41,45) altında, SMA50'nin (45,96) altında, SMA200'ün (38,50) üstünde. TradingView günlük özeti: Sat"
+    "18 Ara kapanışı ₺42,20 (+%5,08); trend verisi son fiyatı ₺41,44",
+    "4S Trend yukarı: kısa ortalama 40,39 > uzun ortalama 40,27; son kesişim 0 mum önce. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
+    "15dk Trend yukarı: kısa 40,66 > uzun 40,34 (37 mum önce kesişti)",
+    "15dk Tamam yada Devam: Devam (yukarı), çizgi ₺40,66 (fiyata %1,9 uzak; 57 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
+    "Elliott (4S, muhtemel sayım, Düşüş · Dalga 2 (düzeltme)): Düşüş sayımı ₺41,56 seviyesinden başlıyor; son uç ₺41,52 (%0,1 aşağı). Şu an düzeltme dalgası (Dalga 2) sürüyor; bugüne kadarki ucu ₺41,52. Düzeltme bitince ana yön (aşağı) devam eder. Dalga 1'in ucu bu veride tutulmadığı için tepki hedefi hesaplanmıyor. Sayım ₺41,56 üstünde kapanışta geçersiz olur (dalga 2, dalga 1 başlangıcını aşamaz). Kural tabanlı, 4S mumlarda (eşik %5,6); kesin değildir.",
+    "Günlük RSI 50,0: nötr. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
+    "Günlük MACD −1,56 sinyalin (−1,96) üstünde (boğa); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
+    "ADX 31,7: güçlü trend; ADX yönü değil gücü gösterir; Stochastic %K 52,3; CCI 3",
+    "Fiyat günlük 20 günlük ortalamanın (41,41) üstünde, SMA50'nin (45,71) altında, SMA200'ün (38,60) üstünde. TradingView günlük özeti: Al"
    ],
    "fundamental": {
     "metrics": [
@@ -1590,18 +1590,18 @@
    "name": "Reysas Tasimacilik ve Lojistik Ticaret Anonim Sirketi",
    "momentum": {
     "status": "Karışık",
-    "text": "16 Ara kapanışı ₺22,62 (−%5,43). 4S Trend yukarı, 15dk Trend aşağı, 15dk Tamam yada Devam: Devam; Elliott Yükseliş · Dalga 2 (düzeltme). Günlük RSI 41,8."
+    "text": "18 Ara kapanışı ₺22,46 (+%0,54). 4S Trend aşağı, 15dk Trend aşağı, 15dk Tamam yada Devam: Devam; Elliott Yükseliş · Dalga 2 (düzeltme). Günlük RSI 41,2."
    },
    "technical": [
-    "16 Ara kapanışı ₺22,62 (−%5,43); trend verisi son fiyatı ₺23,18",
-    "4S Trend yukarı: kısa ortalama 23,29 > uzun ortalama 23,12; son kesişim 4 mum önce. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
-    "15dk Trend aşağı: kısa 23,49 < uzun 23,49 (0 mum önce kesişti)",
-    "15dk Tamam yada Devam: Devam (yukarı), çizgi ₺23,00 (fiyata %0,8 uzak; 7 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
-    "Elliott (4S, muhtemel sayım, Yükseliş · Dalga 2 (düzeltme)): Yükseliş sayımı ₺21,38 seviyesinden başlıyor; son uç ₺23,02 (%7,7 yukarı). Şu an düzeltme dalgası (Dalga 2) sürüyor; bugüne kadarki ucu ₺23,02. Düzeltme bitince ana yön (yukarı) devam eder. Dalga 1'in ucu bu veride tutulmadığı için tepki hedefi hesaplanmıyor. Sayım ₺21,38 altında kapanışta geçersiz olur (dalga 2, dalga 1 başlangıcını aşamaz). Kural tabanlı, 4S mumlarda (eşik %4,9); kesin değildir.",
-    "Günlük RSI 41,8: satıcı baskısı. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
-    "Günlük MACD −0,59 sinyalin (−0,68) üstünde (boğa); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
-    "ADX 21,1: trend gücü orta; ADX yönü değil gücü gösterir; Stochastic %K 59,0; CCI −16",
-    "Fiyat günlük 20 günlük ortalamanın (23,46) altında, SMA50'nin (24,73) altında, SMA200'ün (22,98) altında. TradingView günlük özeti: Güçlü Sat"
+    "18 Ara kapanışı ₺22,46 (+%0,54); trend verisi son fiyatı ₺22,52",
+    "4S Trend aşağı: kısa ortalama 22,77 < uzun ortalama 22,90; son kesişim 2 mum önce. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
+    "15dk Trend aşağı: kısa 22,49 < uzun 22,70 (66 mum önce kesişti)",
+    "15dk Tamam yada Devam: Devam (yukarı), çizgi ₺22,28 (fiyata %1,1 uzak; 31 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
+    "Elliott (4S, muhtemel sayım, Yükseliş · Dalga 2 (düzeltme)): Yükseliş sayımı ₺21,38 seviyesinden başlıyor; son uç ₺22,24 (%4,0 yukarı). Şu an düzeltme dalgası (Dalga 2) sürüyor; bugüne kadarki ucu ₺22,24. Düzeltme bitince ana yön (yukarı) devam eder. Dalga 1'in ucu bu veride tutulmadığı için tepki hedefi hesaplanmıyor. Sayım ₺21,38 altında kapanışta geçersiz olur (dalga 2, dalga 1 başlangıcını aşamaz). Kural tabanlı, 4S mumlarda (eşik %4,9); kesin değildir.",
+    "Günlük RSI 41,2: satıcı baskısı. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
+    "Günlük MACD −0,60 sinyalin (−0,65) üstünde (boğa); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
+    "ADX 19,9: trend gücü zayıf (<20, belirgin trend yok); ADX yönü değil gücü gösterir; Stochastic %K 33,1; CCI −60",
+    "Fiyat günlük 20 günlük ortalamanın (23,27) altında, SMA50'nin (24,66) altında, SMA200'ün (23,01) altında. TradingView günlük özeti: Sat"
    ],
    "fundamental": {
     "metrics": [
@@ -1688,19 +1688,19 @@
   "SASA": {
    "name": "Sasa Polyester Sanayi A.S.",
    "momentum": {
-    "status": "Zayıf",
-    "text": "16 Ara kapanışı ₺1,22 (−%3,94). 4S Trend aşağı, 15dk Trend aşağı, 15dk Tamam yada Devam: Tamam; Elliott Düşüş · Dalga 5 (olgun, düzeltme riski). Günlük RSI 25,8 (aşırı satım bölgesi)."
+    "status": "Karışık",
+    "text": "18 Ara kapanışı ₺1,28 (+%2,40). 4S Trend aşağı, 15dk Trend yukarı, 15dk Tamam yada Devam: Devam; Elliott Düşüş · Dalga 2 (düzeltme). Günlük RSI 35,7."
    },
    "technical": [
-    "16 Ara kapanışı ₺1,22 (−%3,94); trend verisi son fiyatı ₺1,23",
-    "4S Trend aşağı: kısa ortalama 1,27 < uzun ortalama 1,31; son kesişim 44 mum önce. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
-    "15dk Trend aşağı: kısa 1,25 < uzun 1,27 (61 mum önce kesişti)",
-    "15dk Tamam yada Devam: Tamam (aşağı), çizgi ₺1,26 (fiyata %−2,9 uzak; 59 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
-    "Elliott (4S, muhtemel sayım, Düşüş · Dalga 5 (olgun, düzeltme riski)): Düşüş sayımı ₺1,52 seviyesinden başlıyor; son uç ₺1,22 (%19,7 aşağı). Dalga 5 son itkidir: yorgunluk ve yukarı yönlü düzeltme riski yüksek. Düzeltme bölgesi ₺1,33 – ₺1,41. Bu, dibin/tepenin geldiği anlamına gelmez. Sayım ₺1,52 üstünde kapanışta geçersiz olur (dalga 2, dalga 1 başlangıcını aşamaz). Kural tabanlı, 4S mumlarda (eşik %4,4); kesin değildir.",
-    "Günlük RSI 25,8: aşırı satım. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
-    "Günlük MACD −0,09 sinyalin (−0,09) altında (ayı); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
-    "ADX 34,4: güçlü trend; ADX yönü değil gücü gösterir; Stochastic %K 6,4; CCI −135",
-    "Fiyat günlük 20 günlük ortalamanın (1,37) altında, SMA50'nin (1,54) altında, SMA200'ün (2,29) altında. TradingView günlük özeti: Güçlü Sat"
+    "18 Ara kapanışı ₺1,28 (+%2,40); trend verisi son fiyatı ₺1,29",
+    "4S Trend aşağı: kısa ortalama 1,28 < uzun ortalama 1,30; son kesişim 48 mum önce. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
+    "15dk Trend yukarı: kısa 1,28 > uzun 1,27 (20 mum önce kesişti)",
+    "15dk Tamam yada Devam: Devam (yukarı), çizgi ₺1,25 (fiyata %3,0 uzak; 52 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
+    "Elliott (4S, muhtemel sayım, Düşüş · Dalga 2 (düzeltme)): Düşüş sayımı ₺1,33 seviyesinden başlıyor; son uç ₺1,31 (%1,5 aşağı). Şu an düzeltme dalgası (Dalga 2) sürüyor; bugüne kadarki ucu ₺1,31. Düzeltme bitince ana yön (aşağı) devam eder. Dalga 1'in ucu bu veride tutulmadığı için tepki hedefi hesaplanmıyor. Sayım ₺1,33 üstünde kapanışta geçersiz olur (dalga 2, dalga 1 başlangıcını aşamaz). Kural tabanlı, 4S mumlarda (eşik %4,0); kesin değildir.",
+    "Günlük RSI 35,7: satıcı baskısı. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
+    "Günlük MACD −0,08 sinyalin (−0,09) üstünde (boğa); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
+    "ADX 35,3: güçlü trend; ADX yönü değil gücü gösterir; Stochastic %K 11,1; CCI −78",
+    "Fiyat günlük 20 günlük ortalamanın (1,35) altında, SMA50'nin (1,52) altında, SMA200'ün (2,28) altında. TradingView günlük özeti: Sat"
    ],
    "fundamental": {
     "metrics": [
@@ -1749,6 +1749,12 @@
    },
    "news": [
     {
+     "date": "11 Ara 2026",
+     "title": "PET cips ithalatına üç yıl süreyle ek mali yükümlülük getirildi",
+     "src": "Matriks",
+     "url": "https://www.tradingview.com/news/matriks:6971292:0/"
+    },
+    {
      "date": "16 Kas 2026",
      "title": "Sasa, 500 mn $'lık yeni ihraç tavanı onayı için SPK'ya başvurdu",
      "src": "Matriks",
@@ -1771,31 +1777,25 @@
      "title": "Bilanço analizi - SASA (Gedik Yatırım)",
      "src": "Matriks",
      "url": "https://www.tradingview.com/news/matriks:6880705:0/"
-    },
-    {
-     "date": "6 Kas 2026",
-     "title": "Sasa Polyester 3Ç'de 1,9 mlr TL zarar etti (geçen yıl 797,9 mn TL zarar)",
-     "src": "Reuters",
-     "url": "https://www.tradingview.com/news/reuters.com,2026:newsml_L5N46N0D2:0/"
     }
    ]
   },
   "SDTTR": {
    "name": "SDT Uzay ve Savunma Teknolojileri A.S.",
    "momentum": {
-    "status": "Güçlü",
-    "text": "16 Ara kapanışı ₺10,39 (+%9,95). 4S Trend yukarı, 15dk Trend yukarı, 15dk Tamam yada Devam: Devam; Elliott Yükseliş · Dalga 3 (güçlü itki). Günlük RSI 51,3."
+    "status": "Karışık",
+    "text": "18 Ara kapanışı ₺9,76 (−%2,20). 4S Trend yukarı, 15dk Trend aşağı, 15dk Tamam yada Devam: Tamam; Elliott Yükseliş · Dalga 2 (düzeltme). Günlük RSI 44,9."
    },
    "technical": [
-    "16 Ara kapanışı ₺10,39 (+%9,95); trend verisi son fiyatı ₺10,39",
-    "4S Trend yukarı: kısa ortalama 9,74 > uzun ortalama 9,57; son kesişim 1 mum önce. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
-    "15dk Trend yukarı: kısa 10,24 > uzun 9,90 (96 mum önce kesişti)",
-    "15dk Tamam yada Devam: Devam (yukarı), çizgi ₺10,36 (fiyata %0,3 uzak; 32 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
-    "Elliott (4S, muhtemel sayım, Yükseliş · Dalga 3 (güçlü itki)): Yükseliş sayımı ₺8,65 seviyesinden başlıyor; son uç ₺10,39 (%20,1 yukarı). Dalga 3 genelde sayımın en sert ve en uzun dalgasıdır; bu yüzden yukarı yönün sürmesi daha olağan senaryodur. Geçici tepki (Dalga 4) bölgesi ₺9,73 – ₺9,31. Sayım ₺8,65 altında kapanışta geçersiz olur (dalga 2, dalga 1 başlangıcını aşamaz). Kural tabanlı, 4S mumlarda (eşik %5,0); kesin değildir.",
-    "Günlük RSI 51,3: nötr. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
-    "Günlük MACD −0,64 sinyalin (−0,86) üstünde (boğa); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
-    "ADX 29,3: güçlü trend; ADX yönü değil gücü gösterir; Stochastic %K 46,5; CCI 76",
-    "Fiyat günlük 20 günlük ortalamanın (9,87) üstünde, SMA50'nin (11,60) altında, SMA200'ün (18,96) altında. TradingView günlük özeti: Nötr"
+    "18 Ara kapanışı ₺9,76 (−%2,20); trend verisi son fiyatı ₺9,76",
+    "4S Trend yukarı: kısa ortalama 9,82 > uzun ortalama 9,67; son kesişim 5 mum önce. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
+    "15dk Trend aşağı: kısa 9,80 < uzun 9,85 (22 mum önce kesişti)",
+    "15dk Tamam yada Devam: Tamam (aşağı), çizgi ₺9,89 (fiyata %−1,3 uzak; 64 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
+    "Elliott (4S, muhtemel sayım, Yükseliş · Dalga 2 (düzeltme)): Yükseliş sayımı ₺8,65 seviyesinden başlıyor; son uç ₺9,61 (%11,1 yukarı). Şu an düzeltme dalgası (Dalga 2) sürüyor; bugüne kadarki ucu ₺9,61. Düzeltme bitince ana yön (yukarı) devam eder. Dalga 1'in ucu bu veride tutulmadığı için tepki hedefi hesaplanmıyor. Sayım ₺8,65 altında kapanışta geçersiz olur (dalga 2, dalga 1 başlangıcını aşamaz). Kural tabanlı, 4S mumlarda (eşik %6,6); kesin değildir.",
+    "Günlük RSI 44,9: satıcı baskısı. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
+    "Günlük MACD −0,51 sinyalin (−0,74) üstünde (boğa); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
+    "ADX 28,4: güçlü trend; ADX yönü değil gücü gösterir; Stochastic %K 59,8; CCI 60",
+    "Fiyat günlük 20 günlük ortalamanın (9,87) altında, SMA50'nin (11,38) altında, SMA200'ün (18,82) altında. TradingView günlük özeti: Sat"
    ],
    "fundamental": {
     "metrics": [
@@ -1881,18 +1881,18 @@
    "name": "Smart Gunes Enerjisi Teknolojileri Arastirma Gelistirme Uretim Sanayi ve Ticaret",
    "momentum": {
     "status": "Zayıf",
-    "text": "16 Ara kapanışı ₺3,23 (−%3,58). 4S Trend aşağı, 15dk Trend aşağı, 15dk Tamam yada Devam: Tamam; Elliott Düşüş · Dalga 5 (olgun, düzeltme riski). Günlük RSI 29,9 (aşırı satım bölgesi)."
+    "text": "18 Ara kapanışı ₺3,32 (+%1,84). 4S Trend aşağı, 15dk Trend aşağı, 15dk Tamam yada Devam: Tamam; Elliott Düşüş · Dalga 1 oluşuyor. Günlük RSI 34,4."
    },
    "technical": [
-    "16 Ara kapanışı ₺3,23 (−%3,58); trend verisi son fiyatı ₺3,22",
-    "4S Trend aşağı: kısa ortalama 3,32 < uzun ortalama 3,46; son kesişim 36 mum önce. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
-    "15dk Trend aşağı: kısa 3,27 < uzun 3,31 (57 mum önce kesişti)",
-    "15dk Tamam yada Devam: Tamam (aşağı), çizgi ₺3,28 (fiyata %−2,0 uzak; 68 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
-    "Elliott (4S, muhtemel sayım, Düşüş · Dalga 5 (olgun, düzeltme riski)): Düşüş sayımı ₺4,70 seviyesinden başlıyor; son uç ₺3,22 (%31,5 aşağı). Dalga 5 son itkidir: yorgunluk ve yukarı yönlü düzeltme riski yüksek. Düzeltme bölgesi ₺3,79 – ₺4,13. Bu, dibin/tepenin geldiği anlamına gelmez. Sayım ₺4,70 üstünde kapanışta geçersiz olur (dalga 2, dalga 1 başlangıcını aşamaz). Kural tabanlı, 4S mumlarda (eşik %5,3); kesin değildir.",
-    "Günlük RSI 29,9: aşırı satım. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
-    "Günlük MACD −0,27 sinyalin (−0,24) altında (ayı); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
-    "ADX 25,7: güçlü trend; ADX yönü değil gücü gösterir; Stochastic %K 10,3; CCI −108",
-    "Fiyat günlük 20 günlük ortalamanın (3,66) altında, SMA50'nin (4,02) altında, SMA200'ün (7,99) altında. TradingView günlük özeti: Güçlü Sat"
+    "18 Ara kapanışı ₺3,32 (+%1,84); trend verisi son fiyatı ₺3,26",
+    "4S Trend aşağı: kısa ortalama 3,28 < uzun ortalama 3,39; son kesişim 40 mum önce. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
+    "15dk Trend aşağı: kısa 3,26 < uzun 3,27 (123 mum önce kesişti)",
+    "15dk Tamam yada Devam: Tamam (aşağı), çizgi ₺3,30 (fiyata %−1,1 uzak; 33 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
+    "Elliott (4S, muhtemel sayım, Düşüş · Dalga 1 oluşuyor): Düşüş sayımı ₺3,52 seviyesinden başlıyor; son uç ₺3,22 (%8,5 aşağı). Bu ilk itki dalgası sayılıyor, hareket erken evrede olabilir. Sayım doğruysa önce Dalga 2 ile yukarı yönlü bir tepki (₺3,33 – ₺3,41 bandı, hareketin %38–62'si) gelir, ardından genelde daha sert Dalga 3 başlar. Sayım ₺3,52 üstünde kapanışta geçersiz olur (dalga 2, dalga 1 başlangıcını aşamaz). Kural tabanlı, 4S mumlarda (eşik %4,0); kesin değildir.",
+    "Günlük RSI 34,4: satıcı baskısı. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
+    "Günlük MACD −0,26 sinyalin (−0,25) altında (ayı); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
+    "ADX 26,8: güçlü trend; ADX yönü değil gücü gösterir; Stochastic %K 5,9; CCI −82",
+    "Fiyat günlük 20 günlük ortalamanın (3,59) altında, SMA50'nin (3,96) altında, SMA200'ün (7,95) altında. TradingView günlük özeti: Sat"
    ],
    "fundamental": {
     "metrics": [
@@ -1945,6 +1945,12 @@
    },
    "news": [
     {
+     "date": "17 Ara 2026",
+     "title": "YEO Teknoloji bağlı ortaklığı Reap Batarya ile Smart Güneş arasında 5,15 mn USD bedelli batarya depolama tedarik sözleşmeleri imzalandı",
+     "src": "Matriks",
+     "url": "https://www.tradingview.com/news/matriks:6985897:0/"
+    },
+    {
      "date": "17 Kas 2026",
      "title": "Smart Güneş: üç GES projesi için toplam 33 mn $ (KDV hariç) anahtar teslim sözleşme imzalandı",
      "src": "Matriks",
@@ -1967,31 +1973,25 @@
      "title": "SPK, SMRTG dahil 7 şirketin borçlanma aracı ihraç başvurusunu onayladı",
      "src": "Matriks",
      "url": "https://www.tradingview.com/news/matriks:6830973:0/"
-    },
-    {
-     "date": "8 Eki 2026",
-     "title": "Smart Güneş: Arçelik Pazarlama ile 19,5 mn $ panel tedarik sözleşmesi",
-     "src": "Matriks",
-     "url": "https://www.tradingview.com/news/matriks:6801215:0/"
     }
    ]
   },
   "SOKM": {
    "name": "Sok Marketler Ticaret AS",
    "momentum": {
-    "status": "Zayıf",
-    "text": "16 Ara kapanışı ₺35,52 (−%3,64). 4S Trend aşağı, 15dk Trend aşağı, 15dk Tamam yada Devam: Tamam; Elliott Yükseliş · Dalga 2 (düzeltme). Günlük RSI 27,9 (aşırı satım bölgesi). Sonraki bilanço 16 Mar 2027."
+    "status": "Karışık",
+    "text": "18 Ara kapanışı ₺35,84 (+%0,28). 4S Trend aşağı, 15dk Trend aşağı, 15dk Tamam yada Devam: Devam; Elliott Düşüş · Dalga 2 (düzeltme). Günlük RSI 30,2. Sonraki bilanço 16 Mar 2027."
    },
    "technical": [
-    "16 Ara kapanışı ₺35,52 (−%3,64); trend verisi son fiyatı ₺35,64",
-    "4S Trend aşağı: kısa ortalama 35,99 < uzun ortalama 36,34; son kesişim 69 mum önce. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
-    "15dk Trend aşağı: kısa 36,11 < uzun 36,17 (4 mum önce kesişti)",
-    "15dk Tamam yada Devam: Tamam (aşağı), çizgi ₺36,16 (fiyata %−1,5 uzak; 31 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
-    "Elliott (4S, muhtemel sayım, Yükseliş · Dalga 2 (düzeltme)): Yükseliş sayımı ₺34,42 seviyesinden başlıyor; son uç ₺35,56 (%3,3 yukarı). Şu an düzeltme dalgası (Dalga 2) sürüyor; bugüne kadarki ucu ₺35,56. Düzeltme bitince ana yön (yukarı) devam eder. Dalga 1'in ucu bu veride tutulmadığı için tepki hedefi hesaplanmıyor. Sayım ₺34,42 altında kapanışta geçersiz olur (dalga 2, dalga 1 başlangıcını aşamaz). Kural tabanlı, 4S mumlarda (eşik %2,7); kesin değildir.",
-    "Günlük RSI 27,9: aşırı satım. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
-    "Günlük MACD −3,11 sinyalin (−3,61) üstünde (boğa); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
-    "ADX 63,6: çok güçlü trend; ADX yönü değil gücü gösterir; Stochastic %K 30,3; CCI −55",
-    "Fiyat günlük 20 günlük ortalamanın (38,28) altında, SMA50'nin (46,81) altında, SMA200'ün (51,34) altında. TradingView günlük özeti: Sat"
+    "18 Ara kapanışı ₺35,84 (+%0,28); trend verisi son fiyatı ₺35,72",
+    "4S Trend aşağı: kısa ortalama 35,81 < uzun ortalama 36,13; son kesişim 73 mum önce. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
+    "15dk Trend aşağı: kısa 35,68 < uzun 35,80 (70 mum önce kesişti)",
+    "15dk Tamam yada Devam: Devam (yukarı), çizgi ₺35,32 (fiyata %1,1 uzak; 7 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
+    "Elliott (4S, muhtemel sayım, Düşüş · Dalga 2 (düzeltme)): Düşüş sayımı ₺37,10 seviyesinden başlıyor; son uç ₺36,12 (%2,6 aşağı). Şu an düzeltme dalgası (Dalga 2) sürüyor; bugüne kadarki ucu ₺36,12. Düzeltme bitince ana yön (aşağı) devam eder. Dalga 1'in ucu bu veride tutulmadığı için tepki hedefi hesaplanmıyor. Sayım ₺37,10 üstünde kapanışta geçersiz olur (dalga 2, dalga 1 başlangıcını aşamaz). Kural tabanlı, 4S mumlarda (eşik %2,6); kesin değildir.",
+    "Günlük RSI 30,2: satıcı baskısı. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
+    "Günlük MACD −2,78 sinyalin (−3,34) üstünde (boğa); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
+    "ADX 62,3: çok güçlü trend; ADX yönü değil gücü gösterir; Stochastic %K 30,0; CCI −57",
+    "Fiyat günlük 20 günlük ortalamanın (37,83) altında, SMA50'nin (46,03) altında, SMA200'ün (51,06) altında. TradingView günlük özeti: Sat"
    ],
    "fundamental": {
     "metrics": [
@@ -2032,7 +2032,7 @@
       "16 Mar 2027 (TradingView takvimi)"
      ]
     ],
-    "fair_value": "Analist hedefi ₺95,86 (+%170) ama fiyatla tutarsız görünüyor (veri/birim hatası olabilir), güvenilir sayılmadı."
+    "fair_value": "Analist hedefi ₺95,86 (+%167) ama fiyatla tutarsız görünüyor (veri/birim hatası olabilir), güvenilir sayılmadı."
    },
    "news": [
     {
@@ -2071,18 +2071,18 @@
    "name": "Turkcell Iletisim Hizmetleri A.S.",
    "momentum": {
     "status": "Karışık",
-    "text": "16 Ara kapanışı ₺79,55 (−%3,05). 4S Trend aşağı, 15dk Trend yukarı, 15dk Tamam yada Devam: Tamam; Elliott Yükseliş · Dalga 3 (güçlü itki). Günlük RSI 36,9. Sonraki bilanço 12 Şub 2027."
+    "text": "18 Ara kapanışı ₺82,55 (+%2,04). 4S Trend aşağı, 15dk Trend yukarı, 15dk Tamam yada Devam: Devam; Elliott Yükseliş · Dalga 3 (güçlü itki). Günlük RSI 44,0. Sonraki bilanço 12 Şub 2027."
    },
    "technical": [
-    "16 Ara kapanışı ₺79,55 (−%3,05); trend verisi son fiyatı ₺79,60",
-    "4S Trend aşağı: kısa ortalama 79,82 < uzun ortalama 81,30; son kesişim 37 mum önce. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
-    "15dk Trend yukarı: kısa 80,44 > uzun 79,99 (76 mum önce kesişti)",
-    "15dk Tamam yada Devam: Tamam (aşağı), çizgi ₺80,78 (fiyata %−1,5 uzak; 25 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
-    "Elliott (4S, muhtemel sayım, Yükseliş · Dalga 3 (güçlü itki)): Yükseliş sayımı ₺75,15 seviyesinden başlıyor; son uç ₺82,20 (%9,4 yukarı). Dalga 3 genelde sayımın en sert ve en uzun dalgasıdır; bu yüzden yukarı yönün sürmesi daha olağan senaryodur. Geçici tepki (Dalga 4) bölgesi ₺79,51 – ₺77,84. Sayım ₺75,15 altında kapanışta geçersiz olur (dalga 2, dalga 1 başlangıcını aşamaz). Kural tabanlı, 4S mumlarda (eşik %3,9); kesin değildir.",
-    "Günlük RSI 36,9: satıcı baskısı. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
-    "Günlük MACD −3,72 sinyalin (−3,36) altında (ayı); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
-    "ADX 39,5: güçlü trend; ADX yönü değil gücü gösterir; Stochastic %K 34,1; CCI −71",
-    "Fiyat günlük 20 günlük ortalamanın (84,43) altında, SMA50'nin (91,07) altında, SMA200'ün (103,19) altında. TradingView günlük özeti: Güçlü Sat"
+    "18 Ara kapanışı ₺82,55 (+%2,04); trend verisi son fiyatı ₺82,65",
+    "4S Trend aşağı: kısa ortalama 81,28 < uzun ortalama 81,53; son kesişim 41 mum önce. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
+    "15dk Trend yukarı: kısa 82,23 > uzun 81,51 (142 mum önce kesişti)",
+    "15dk Tamam yada Devam: Devam (yukarı), çizgi ₺81,82 (fiyata %1,0 uzak; 22 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
+    "Elliott (4S, muhtemel sayım, Yükseliş · Dalga 3 (güçlü itki)): Yükseliş sayımı ₺75,15 seviyesinden başlıyor; son uç ₺83,20 (%10,7 yukarı). Dalga 3 genelde sayımın en sert ve en uzun dalgasıdır; bu yüzden yukarı yönün sürmesi daha olağan senaryodur. Geçici tepki (Dalga 4) bölgesi ₺80,12 – ₺78,23. Sayım ₺75,15 altında kapanışta geçersiz olur (dalga 2, dalga 1 başlangıcını aşamaz). Kural tabanlı, 4S mumlarda (eşik %3,5); kesin değildir.",
+    "Günlük RSI 44,0: satıcı baskısı. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
+    "Günlük MACD −3,23 sinyalin (−3,36) üstünde (boğa); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
+    "ADX 38,0: güçlü trend; ADX yönü değil gücü gösterir; Stochastic %K 38,1; CCI −36",
+    "Fiyat günlük 20 günlük ortalamanın (83,95) altında, SMA50'nin (90,35) altında, SMA200'ün (102,85) altında. TradingView günlük özeti: Sat"
    ],
    "fundamental": {
     "metrics": [
@@ -2131,7 +2131,7 @@
       "12 Şub 2027 (TradingView takvimi)"
      ]
     ],
-    "fair_value": "Analist ortalama hedefi ₺124,05 (kapanışa göre +%56; İş Yatırım verisi). Adil değer = analist hedefi, kendi tahminim değil."
+    "fair_value": "Analist ortalama hedefi ₺124,05 (kapanışa göre +%50; İş Yatırım verisi). Adil değer = analist hedefi, kendi tahminim değil."
    },
    "dilution": {
     "risk": "Düşük",
@@ -2173,19 +2173,19 @@
   "THYAO": {
    "name": "Turk Hava Yollari A.O.",
    "momentum": {
-    "status": "Karışık",
-    "text": "16 Ara kapanışı ₺327,75 (−%2,89). 4S Trend yukarı, 15dk Trend yukarı, 15dk Tamam yada Devam: Tamam; Elliott Yükseliş · Dalga 2 (düzeltme). Günlük RSI 59,7. Sonraki bilanço 3 Mar 2027."
+    "status": "Güçlü",
+    "text": "18 Ara kapanışı ₺337,75 (+%2,04). 4S Trend yukarı, 15dk Trend yukarı, 15dk Tamam yada Devam: Devam; Elliott Düşüş · Dalga 2 (düzeltme). Günlük RSI 65,3. Sonraki bilanço 3 Mar 2027."
    },
    "technical": [
-    "16 Ara kapanışı ₺327,75 (−%2,89); trend verisi son fiyatı ₺327,75",
-    "4S Trend yukarı: kısa ortalama 329,51 > uzun ortalama 324,05; son kesişim 7 mum önce. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
-    "15dk Trend yukarı: kısa 332,82 > uzun 332,24 (154 mum önce kesişti)",
-    "15dk Tamam yada Devam: Tamam (aşağı), çizgi ₺333,18 (fiyata %−1,7 uzak; 14 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
-    "Elliott (4S, muhtemel sayım, Yükseliş · Dalga 2 (düzeltme)): Yükseliş sayımı ₺326,25 seviyesinden başlıyor; son uç ₺327,50 (%0,4 yukarı). Şu an düzeltme dalgası (Dalga 2) sürüyor; bugüne kadarki ucu ₺327,50. Düzeltme bitince ana yön (yukarı) devam eder. Dalga 1'in ucu bu veride tutulmadığı için tepki hedefi hesaplanmıyor. Sayım ₺326,25 altında kapanışta geçersiz olur (dalga 2, dalga 1 başlangıcını aşamaz). Kural tabanlı, 4S mumlarda (eşik %3,2); kesin değildir.",
-    "Günlük RSI 59,7: alıcı baskısı. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
-    "Günlük MACD 7,16 sinyalin (6,52) üstünde (boğa); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
-    "ADX 23,9: trend gücü orta; ADX yönü değil gücü gösterir; Stochastic %K 79,7; CCI 114",
-    "Fiyat günlük 20 günlük ortalamanın (318,78) üstünde, SMA50'nin (298,91) üstünde, SMA200'ün (304,44) üstünde. TradingView günlük özeti: Al"
+    "18 Ara kapanışı ₺337,75 (+%2,04); trend verisi son fiyatı ₺336,75",
+    "4S Trend yukarı: kısa ortalama 333,07 > uzun ortalama 327,58; son kesişim 11 mum önce. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
+    "15dk Trend yukarı: kısa 335,18 > uzun 333,53 (22 mum önce kesişti)",
+    "15dk Tamam yada Devam: Devam (yukarı), çizgi ₺333,66 (fiyata %0,9 uzak; 51 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
+    "Elliott (4S, muhtemel sayım, Düşüş · Dalga 2 (düzeltme)): Düşüş sayımı ₺340,25 seviyesinden başlıyor; son uç ₺338,75 (%0,4 aşağı). Şu an düzeltme dalgası (Dalga 2) sürüyor; bugüne kadarki ucu ₺338,75. Düzeltme bitince ana yön (aşağı) devam eder. Dalga 1'in ucu bu veride tutulmadığı için tepki hedefi hesaplanmıyor. Sayım ₺340,25 üstünde kapanışta geçersiz olur (dalga 2, dalga 1 başlangıcını aşamaz). Kural tabanlı, 4S mumlarda (eşik %3,2); kesin değildir.",
+    "Günlük RSI 65,3: alıcı baskısı. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
+    "Günlük MACD 7,81 sinyalin (6,90) üstünde (boğa); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
+    "ADX 25,0: güçlü trend; ADX yönü değil gücü gösterir; Stochastic %K 77,0; CCI 135",
+    "Fiyat günlük 20 günlük ortalamanın (321,64) üstünde, SMA50'nin (300,88) üstünde, SMA200'ün (304,80) üstünde. TradingView günlük özeti: Güçlü Al"
    ],
    "fundamental": {
     "metrics": [
@@ -2230,13 +2230,19 @@
       "3 Mar 2027 (TradingView takvimi)"
      ]
     ],
-    "fair_value": "Analist ortalama hedefi ₺584,50 (kapanışa göre +%78; İş Yatırım verisi). Adil değer = analist hedefi, kendi tahminim değil."
+    "fair_value": "Analist ortalama hedefi ₺584,50 (kapanışa göre +%73; İş Yatırım verisi). Adil değer = analist hedefi, kendi tahminim değil."
    },
    "dilution": {
     "risk": "Düşük",
     "text": "Bedelli sermaye artırımı kararı veya beklentisi görmedim. Bilanço beklentisi haberleri izlenmeli. (Otomatik haber/KAP taramasıdır; KAP'tan doğrulayın.)"
    },
    "news": [
+    {
+     "date": "17 Ara 2026",
+     "title": "İş Yatırım THYAO için 584,5 TL hedef fiyat belirledi, AL tavsiyesini korudu (önceki 490 TL)",
+     "src": "Matriks",
+     "url": "https://www.tradingview.com/news/matriks:6987047:0/"
+    },
     {
      "date": "10 Ara 2026",
      "title": "JPMorgan: THYAO için hedef fiyat 585 TL, tavsiye Endeks Üstü Getiri",
@@ -2260,31 +2266,25 @@
      "title": "SunExpress’ten kış sezonuna özel avantajlar",
      "src": "Matriks",
      "url": "https://www.tradingview.com/news/matriks:6924817:0/"
-    },
-    {
-     "date": "13 Kas 2026",
-     "title": "Trafik verileri - THYAO (Destek Yatırım)",
-     "src": "Matriks",
-     "url": "https://www.tradingview.com/news/matriks:6902730:0/"
     }
    ]
   },
   "TKFEN": {
    "name": "Tekfen Holding Anonim Sirketi",
    "momentum": {
-    "status": "Zayıf",
-    "text": "16 Ara kapanışı ₺180,90 (−%1,63). 4S Trend aşağı, 15dk Trend aşağı, 15dk Tamam yada Devam: Tamam; Elliott Yükseliş · Dalga 2 (düzeltme). Günlük RSI 40,3. Sonraki bilanço 5 Mar 2027."
+    "status": "Karışık",
+    "text": "18 Ara kapanışı ₺183,50 (−%1,40). 4S Trend aşağı, 15dk Trend yukarı, 15dk Tamam yada Devam: Devam; Elliott Düşüş · Dalga 2 (düzeltme). Günlük RSI 44,1. Sonraki bilanço 5 Mar 2027."
    },
    "technical": [
-    "16 Ara kapanışı ₺180,90 (−%1,63); trend verisi son fiyatı ₺181,50",
-    "4S Trend aşağı: kısa ortalama 184,07 < uzun ortalama 185,57; son kesişim 14 mum önce. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
-    "15dk Trend aşağı: kısa 182,24 < uzun 183,88 (27 mum önce kesişti)",
-    "15dk Tamam yada Devam: Tamam (aşağı), çizgi ₺181,87 (fiyata %−0,2 uzak; 41 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
-    "Elliott (4S, muhtemel sayım, Yükseliş · Dalga 2 (düzeltme)): Yükseliş sayımı ₺177,20 seviyesinden başlıyor; son uç ₺179,40 (%1,2 yukarı). Şu an düzeltme dalgası (Dalga 2) sürüyor; bugüne kadarki ucu ₺179,40. Düzeltme bitince ana yön (yukarı) devam eder. Dalga 1'in ucu bu veride tutulmadığı için tepki hedefi hesaplanmıyor. Sayım ₺177,20 altında kapanışta geçersiz olur (dalga 2, dalga 1 başlangıcını aşamaz). Kural tabanlı, 4S mumlarda (eşik %3,7); kesin değildir.",
-    "Günlük RSI 40,3: satıcı baskısı. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
-    "Günlük MACD −3,36 sinyalin (−3,53) üstünde (boğa); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
-    "ADX 10,2: trend gücü zayıf (<20, belirgin trend yok); ADX yönü değil gücü gösterir; Stochastic %K 29,9; CCI −139",
-    "Fiyat günlük 20 günlük ortalamanın (187,47) altında, SMA50'nin (196,17) altında, SMA200'ün (166,18) üstünde. TradingView günlük özeti: Sat"
+    "18 Ara kapanışı ₺183,50 (−%1,40); trend verisi son fiyatı ₺187,20",
+    "4S Trend aşağı: kısa ortalama 185,27 < uzun ortalama 185,63; son kesişim 18 mum önce. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
+    "15dk Trend yukarı: kısa 186,79 > uzun 185,73 (36 mum önce kesişti)",
+    "15dk Tamam yada Devam: Devam (yukarı), çizgi ₺185,99 (fiyata %0,7 uzak; 65 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
+    "Elliott (4S, muhtemel sayım, Düşüş · Dalga 2 (düzeltme)): Düşüş sayımı ₺190,70 seviyesinden başlıyor; son uç ₺189,60 (%0,6 aşağı). Şu an düzeltme dalgası (Dalga 2) sürüyor; bugüne kadarki ucu ₺189,60. Düzeltme bitince ana yön (aşağı) devam eder. Dalga 1'in ucu bu veride tutulmadığı için tepki hedefi hesaplanmıyor. Sayım ₺190,70 üstünde kapanışta geçersiz olur (dalga 2, dalga 1 başlangıcını aşamaz). Kural tabanlı, 4S mumlarda (eşik %3,1); kesin değildir.",
+    "Günlük RSI 44,1: satıcı baskısı. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
+    "Günlük MACD −3,03 sinyalin (−3,36) üstünde (boğa); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
+    "ADX 9,7: trend gücü zayıf (<20, belirgin trend yok); ADX yönü değil gücü gösterir; Stochastic %K 28,0; CCI −37",
+    "Fiyat günlük 20 günlük ortalamanın (186,97) altında, SMA50'nin (193,09) altında, SMA200'ün (167,32) üstünde. TradingView günlük özeti: Sat"
    ],
    "fundamental": {
     "metrics": [
@@ -2361,19 +2361,19 @@
   "TOASO": {
    "name": "Tofas Turk Otomobil Fabrikasi A.S.",
    "momentum": {
-    "status": "Karışık",
-    "text": "16 Ara kapanışı ₺278,75 (+%0,09). 4S Trend yukarı, 15dk Trend yukarı, 15dk Tamam yada Devam: Tamam; Elliott Yükseliş · Dalga 5 (olgun, düzeltme riski). Günlük RSI 64,6. Sonraki bilanço 16 Şub 2027."
+    "status": "Güçlü",
+    "text": "18 Ara kapanışı ₺288,00 (+%0,26). 4S Trend yukarı, 15dk Trend yukarı, 15dk Tamam yada Devam: Devam; Elliott Yükseliş · Dalga 5 (olgun, düzeltme riski). Günlük RSI 68,3. Sonraki bilanço 16 Şub 2027."
    },
    "technical": [
-    "16 Ara kapanışı ₺278,75 (+%0,09); trend verisi son fiyatı ₺279,00",
-    "4S Trend yukarı: kısa ortalama 275,64 > uzun ortalama 266,74; son kesişim 15 mum önce. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
-    "15dk Trend yukarı: kısa 281,15 > uzun 278,19 (212 mum önce kesişti)",
-    "15dk Tamam yada Devam: Tamam (aşağı), çizgi ₺282,63 (fiyata %−1,3 uzak; 2 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
-    "Elliott (4S, muhtemel sayım, Yükseliş · Dalga 5 (olgun, düzeltme riski)): Yükseliş sayımı ₺231,30 seviyesinden başlıyor; son uç ₺288,00 (%24,5 yukarı). Dalga 5 son itkidir: yorgunluk ve aşağı yönlü düzeltme riski yüksek. Düzeltme bölgesi ₺266,34 – ₺252,96. Bu, dibin/tepenin geldiği anlamına gelmez. Sayım ₺231,30 altında kapanışta geçersiz olur (dalga 2, dalga 1 başlangıcını aşamaz). Kural tabanlı, 4S mumlarda (eşik %4,7); kesin değildir.",
-    "Günlük RSI 64,6: alıcı baskısı. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
-    "Günlük MACD 8,21 sinyalin (5,01) üstünde (boğa); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
-    "ADX 18,9: trend gücü zayıf (<20, belirgin trend yok); ADX yönü değil gücü gösterir; Stochastic %K 84,3; CCI 178",
-    "Fiyat günlük 20 günlük ortalamanın (258,13) üstünde, SMA50'nin (245,31) üstünde, SMA200'ün (278,92) altında. TradingView günlük özeti: Al"
+    "18 Ara kapanışı ₺288,00 (+%0,26); trend verisi son fiyatı ₺287,00",
+    "4S Trend yukarı: kısa ortalama 283,08 > uzun ortalama 273,54; son kesişim 19 mum önce. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
+    "15dk Trend yukarı: kısa 286,96 > uzun 284,72 (278 mum önce kesişti)",
+    "15dk Tamam yada Devam: Devam (yukarı), çizgi ₺285,62 (fiyata %0,5 uzak; 20 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
+    "Elliott (4S, muhtemel sayım, Yükseliş · Dalga 5 (olgun, düzeltme riski)): Yükseliş sayımı ₺231,30 seviyesinden başlıyor; son uç ₺290,75 (%25,7 yukarı). Dalga 5 son itkidir: yorgunluk ve aşağı yönlü düzeltme riski yüksek. Düzeltme bölgesi ₺268,04 – ₺254,01. Bu, dibin/tepenin geldiği anlamına gelmez. Sayım ₺231,30 altında kapanışta geçersiz olur (dalga 2, dalga 1 başlangıcını aşamaz). Kural tabanlı, 4S mumlarda (eşik %4,5); kesin değildir.",
+    "Günlük RSI 68,3: alıcı baskısı. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
+    "Günlük MACD 10,40 sinyalin (6,80) üstünde (boğa); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
+    "ADX 21,7: trend gücü orta; ADX yönü değil gücü gösterir; Stochastic %K 90,4; CCI 140",
+    "Fiyat günlük 20 günlük ortalamanın (263,48) üstünde, SMA50'nin (246,18) üstünde, SMA200'ün (278,63) üstünde. TradingView günlük özeti: Al"
    ],
    "fundamental": {
     "metrics": [
@@ -2422,7 +2422,7 @@
       "16 Şub 2027 (TradingView takvimi)"
      ]
     ],
-    "fair_value": "Analist ortalama hedefi ₺450,00 (kapanışa göre +%61; İş Yatırım verisi). Adil değer = analist hedefi, kendi tahminim değil."
+    "fair_value": "Analist ortalama hedefi ₺450,00 (kapanışa göre +%56; İş Yatırım verisi). Adil değer = analist hedefi, kendi tahminim değil."
    },
    "news": [
     {
@@ -2461,18 +2461,18 @@
    "name": "TR Dogal Enerji Kaynaklari Arastirma ve Uretim Anonim Sirketi",
    "momentum": {
     "status": "Zayıf",
-    "text": "16 Ara kapanışı ₺68,80 (−%2,13). 4S Trend aşağı, 15dk Trend aşağı, 15dk Tamam yada Devam: Tamam; Elliott Düşüş · Dalga 1 oluşuyor. Günlük RSI 41,8."
+    "text": "18 Ara kapanışı ₺67,35 (−%4,74). 4S Trend aşağı, 15dk Trend aşağı, 15dk Tamam yada Devam: Tamam; Elliott Düşüş · Dalga 2 (düzeltme). Günlük RSI 40,5."
    },
    "technical": [
-    "16 Ara kapanışı ₺68,80 (−%2,13); trend verisi son fiyatı ₺68,60",
-    "4S Trend aşağı: kısa ortalama 69,93 < uzun ortalama 70,79; son kesişim 5 mum önce. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
-    "15dk Trend aşağı: kısa 69,37 < uzun 69,97 (123 mum önce kesişti)",
-    "15dk Tamam yada Devam: Tamam (aşağı), çizgi ₺69,77 (fiyata %−1,7 uzak; 36 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
-    "Elliott (4S, muhtemel sayım, Düşüş · Dalga 1 oluşuyor): Düşüş sayımı ₺74,35 seviyesinden başlıyor; son uç ₺68,15 (%8,3 aşağı). Bu ilk itki dalgası sayılıyor, hareket erken evrede olabilir. Sayım doğruysa önce Dalga 2 ile yukarı yönlü bir tepki (₺70,52 – ₺71,98 bandı, hareketin %38–62'si) gelir, ardından genelde daha sert Dalga 3 başlar. Sayım ₺74,35 üstünde kapanışta geçersiz olur (dalga 2, dalga 1 başlangıcını aşamaz). Kural tabanlı, 4S mumlarda (eşik %4,8); kesin değildir.",
-    "Günlük RSI 41,8: satıcı baskısı. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
-    "Günlük MACD −1,83 sinyalin (−2,11) üstünde (boğa); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
-    "ADX 22,3: trend gücü orta; ADX yönü değil gücü gösterir; Stochastic %K 49,2; CCI −67",
-    "Fiyat günlük 20 günlük ortalamanın (71,87) altında, SMA50'nin (77,00) altında, SMA200'ün (91,67) altında. TradingView günlük özeti: Güçlü Sat"
+    "18 Ara kapanışı ₺67,35 (−%4,74); trend verisi son fiyatı ₺69,05",
+    "4S Trend aşağı: kısa ortalama 70,01 < uzun ortalama 70,58; son kesişim 9 mum önce. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
+    "15dk Trend aşağı: kısa 69,91 < uzun 70,13 (18 mum önce kesişti)",
+    "15dk Tamam yada Devam: Tamam (aşağı), çizgi ₺70,15 (fiyata %−1,6 uzak; 29 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
+    "Elliott (4S, muhtemel sayım, Düşüş · Dalga 2 (düzeltme)): Düşüş sayımı ₺74,35 seviyesinden başlıyor; son uç ₺71,30 (%4,1 aşağı). Şu an düzeltme dalgası (Dalga 2) sürüyor; bugüne kadarki ucu ₺71,30. Düzeltme bitince ana yön (aşağı) devam eder. Dalga 1'in ucu bu veride tutulmadığı için tepki hedefi hesaplanmıyor. Sayım ₺74,35 üstünde kapanışta geçersiz olur (dalga 2, dalga 1 başlangıcını aşamaz). Kural tabanlı, 4S mumlarda (eşik %4,2); kesin değildir.",
+    "Günlük RSI 40,5: satıcı baskısı. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
+    "Günlük MACD −1,87 sinyalin (−2,00) üstünde (boğa); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
+    "ADX 23,2: trend gücü orta; ADX yönü değil gücü gösterir; Stochastic %K 26,0; CCI −79",
+    "Fiyat günlük 20 günlük ortalamanın (71,34) altında, SMA50'nin (76,09) altında, SMA200'ün (91,16) altında. TradingView günlük özeti: Güçlü Sat"
    ],
    "fundamental": {
     "metrics": [
@@ -2559,19 +2559,19 @@
   "TRGYO": {
    "name": "Torunlar Gayrimenkul Yatirim Ortakligi A.S.",
    "momentum": {
-    "status": "Karışık",
-    "text": "16 Ara kapanışı ₺80,85 (−%0,25). 4S Trend yukarı, 15dk Trend yukarı, 15dk Tamam yada Devam: Tamam; Elliott Yükseliş · Dalga 1 oluşuyor. Günlük RSI 44,0. Sonraki bilanço 5 Mar 2027."
+    "status": "Güçlü",
+    "text": "18 Ara kapanışı ₺84,15 (+%0,90). 4S Trend yukarı, 15dk Trend yukarı, 15dk Tamam yada Devam: Devam; Elliott Yükseliş · Dalga 1 oluşuyor. Günlük RSI 55,2. Sonraki bilanço 5 Mar 2027."
    },
    "technical": [
-    "16 Ara kapanışı ₺80,85 (−%0,25); trend verisi son fiyatı ₺81,05",
-    "4S Trend yukarı: kısa ortalama 80,94 > uzun ortalama 80,82; son kesişim 2 mum önce. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
-    "15dk Trend yukarı: kısa 81,44 > uzun 81,27 (92 mum önce kesişti)",
-    "15dk Tamam yada Devam: Tamam (aşağı), çizgi ₺81,61 (fiyata %−0,7 uzak; 1 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
-    "Elliott (4S, muhtemel sayım, Yükseliş · Dalga 1 oluşuyor): Yükseliş sayımı ₺77,90 seviyesinden başlıyor; son uç ₺82,70 (%6,2 yukarı). Bu ilk itki dalgası sayılıyor, hareket erken evrede olabilir. Sayım doğruysa önce Dalga 2 ile aşağı yönlü bir tepki (₺80,87 – ₺79,73 bandı, hareketin %38–62'si) gelir, ardından genelde daha sert Dalga 3 başlar. Sayım ₺77,90 altında kapanışta geçersiz olur (dalga 2, dalga 1 başlangıcını aşamaz). Kural tabanlı, 4S mumlarda (eşik %2,7); kesin değildir.",
-    "Günlük RSI 44,0: satıcı baskısı. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
-    "Günlük MACD −1,55 sinyalin (−1,81) üstünde (boğa); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
-    "ADX 27,1: güçlü trend; ADX yönü değil gücü gösterir; Stochastic %K 50,8; CCI −4",
-    "Fiyat günlük 20 günlük ortalamanın (81,66) altında, SMA50'nin (85,37) altında, SMA200'ün (91,55) altında. TradingView günlük özeti: Sat"
+    "18 Ara kapanışı ₺84,15 (+%0,90); trend verisi son fiyatı ₺83,40",
+    "4S Trend yukarı: kısa ortalama 82,33 > uzun ortalama 81,58; son kesişim 6 mum önce. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
+    "15dk Trend yukarı: kısa 83,01 > uzun 82,59 (158 mum önce kesişti)",
+    "15dk Tamam yada Devam: Devam (yukarı), çizgi ₺82,41 (fiyata %1,2 uzak; 10 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
+    "Elliott (4S, muhtemel sayım, Yükseliş · Dalga 1 oluşuyor): Yükseliş sayımı ₺77,90 seviyesinden başlıyor; son uç ₺84,25 (%8,2 yukarı). Bu ilk itki dalgası sayılıyor, hareket erken evrede olabilir. Sayım doğruysa önce Dalga 2 ile aşağı yönlü bir tepki (₺81,82 – ₺80,33 bandı, hareketin %38–62'si) gelir, ardından genelde daha sert Dalga 3 başlar. Sayım ₺77,90 altında kapanışta geçersiz olur (dalga 2, dalga 1 başlangıcını aşamaz). Kural tabanlı, 4S mumlarda (eşik %2,8); kesin değildir.",
+    "Günlük RSI 55,2: alıcı baskısı. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
+    "Günlük MACD −0,90 sinyalin (−1,54) üstünde (boğa); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
+    "ADX 23,9: trend gücü orta; ADX yönü değil gücü gösterir; Stochastic %K 81,5; CCI 146",
+    "Fiyat günlük 20 günlük ortalamanın (82,05) üstünde, SMA50'nin (85,08) altında, SMA200'ün (91,56) altında. TradingView günlük özeti: Al"
    ],
    "fundamental": {
     "metrics": [
@@ -2620,7 +2620,7 @@
       "5 Mar 2027 (TradingView takvimi)"
      ]
     ],
-    "fair_value": "Analist ortalama hedefi ₺143,32 (kapanışa göre +%77; İş Yatırım verisi). Adil değer = analist hedefi, kendi tahminim değil."
+    "fair_value": "Analist ortalama hedefi ₺143,32 (kapanışa göre +%70; İş Yatırım verisi). Adil değer = analist hedefi, kendi tahminim değil."
    },
    "news": [
     {
@@ -2640,19 +2640,19 @@
   "TUPRS": {
    "name": "Tupras Turkiye Petrol Rafinerileri A.S.",
    "momentum": {
-    "status": "Karışık",
-    "text": "16 Ara kapanışı ₺324,75 (+%1,17). 4S Trend aşağı, 15dk Trend yukarı, 15dk Tamam yada Devam: Devam; Elliott Düşüş · Dalga 2 (düzeltme). Günlük RSI 44,4. Sonraki bilanço 11 Şub 2027."
+    "status": "Güçlü",
+    "text": "18 Ara kapanışı ₺347,50 (+%5,86). 4S Trend yukarı, 15dk Trend yukarı, 15dk Tamam yada Devam: Devam; Elliott Yükseliş · Dalga 1 oluşuyor. Günlük RSI 56,2. Sonraki bilanço 11 Şub 2027."
    },
    "technical": [
-    "16 Ara kapanışı ₺324,75 (+%1,17); trend verisi son fiyatı ₺325,25",
-    "4S Trend aşağı: kısa ortalama 324,62 < uzun ortalama 328,02; son kesişim 14 mum önce. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
-    "15dk Trend yukarı: kısa 324,69 > uzun 324,28 (6 mum önce kesişti)",
-    "15dk Tamam yada Devam: Devam (yukarı), çizgi ₺323,91 (fiyata %0,4 uzak; 10 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
-    "Elliott (4S, muhtemel sayım, Düşüş · Dalga 2 (düzeltme)): Düşüş sayımı ₺340,00 seviyesinden başlıyor; son uç ₺329,50 (%3,1 aşağı). Şu an düzeltme dalgası (Dalga 2) sürüyor; bugüne kadarki ucu ₺329,50. Düzeltme bitince ana yön (aşağı) devam eder. Dalga 1'in ucu bu veride tutulmadığı için tepki hedefi hesaplanmıyor. Sayım ₺340,00 üstünde kapanışta geçersiz olur (dalga 2, dalga 1 başlangıcını aşamaz). Kural tabanlı, 4S mumlarda (eşik %3,2); kesin değildir.",
-    "Günlük RSI 44,4: satıcı baskısı. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
-    "Günlük MACD −6,07 sinyalin (−6,02) altında (ayı); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
-    "ADX 17,4: trend gücü zayıf (<20, belirgin trend yok); ADX yönü değil gücü gösterir; Stochastic %K 19,3; CCI −48",
-    "Fiyat günlük 20 günlük ortalamanın (331,69) altında, SMA50'nin (346,85) altında, SMA200'ün (307,45) üstünde. TradingView günlük özeti: Sat"
+    "18 Ara kapanışı ₺347,50 (+%5,86); trend verisi son fiyatı ₺345,25",
+    "4S Trend yukarı: kısa ortalama 333,25 > uzun ortalama 331,15; son kesişim 1 mum önce. Kısa ortalama uzunun üstündeyse 4 saatlik görünüm yukarı, altındaysa aşağıdır",
+    "15dk Trend yukarı: kısa 339,01 > uzun 334,50 (72 mum önce kesişti)",
+    "15dk Tamam yada Devam: Devam (yukarı), çizgi ₺339,30 (fiyata %1,7 uzak; 17 mumdur bu yönde). Fiyat çizginin ters tarafına geçince yön değişir: 'Devam' iken çizginin altı 'Tamam', 'Tamam' iken üstü 'Devam' demektir; ani sinyal ve geçici stop gibi okunur",
+    "Elliott (4S, muhtemel sayım, Yükseliş · Dalga 1 oluşuyor): Yükseliş sayımı ₺316,00 seviyesinden başlıyor; son uç ₺345,50 (%9,3 yukarı). Bu ilk itki dalgası sayılıyor, hareket erken evrede olabilir. Sayım doğruysa önce Dalga 2 ile aşağı yönlü bir tepki (₺334,23 – ₺327,27 bandı, hareketin %38–62'si) gelir, ardından genelde daha sert Dalga 3 başlar. Sayım ₺316,00 altında kapanışta geçersiz olur (dalga 2, dalga 1 başlangıcını aşamaz). Kural tabanlı, 4S mumlarda (eşik %3,4); kesin değildir.",
+    "Günlük RSI 56,2: alıcı baskısı. RSI, aşırı alım/satım ve ivmeyi ölçer; 50 üstü alıcı, altı satıcı baskısı demektir",
+    "Günlük MACD −3,68 sinyalin (−5,49) üstünde (boğa); MACD iki hareketli ortalamanın farkıdır, sinyal çizgisini yukarı kesmesi ivme dönüşüdür",
+    "ADX 15,7: trend gücü zayıf (<20, belirgin trend yok); ADX yönü değil gücü gösterir; Stochastic %K 43,8; CCI 105",
+    "Fiyat günlük 20 günlük ortalamanın (332,90) üstünde, SMA50'nin (344,93) üstünde, SMA200'ün (308,61) üstünde. TradingView günlük özeti: Al"
    ],
    "fundamental": {
     "metrics": [
@@ -2701,7 +2701,7 @@
       "11 Şub 2027 (TradingView takvimi)"
      ]
     ],
-    "fair_value": "Analist ortalama hedefi ₺477,00 (kapanışa göre +%47; İş Yatırım verisi). Adil değer = analist hedefi, kendi tahminim değil."
+    "fair_value": "Analist ortalama hedefi ₺477,00 (kapanışa göre +%37; İş Yatırım verisi). Adil değer = analist hedefi, kendi tahminim değil."
    },
    "news": [
     {
