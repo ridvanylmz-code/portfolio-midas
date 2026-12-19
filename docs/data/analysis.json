@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-17",
- "note": "Fiyatlar 16 Ara (Çarşamba) normal seans kapanışı, TradingView. Takip listesi 17 Ara: GKOS, KNSA, TENB, S (GMAB stopla çıktı). Adil değer = analist ortalama hedefi. Stop = kapanış − 2×ATR, takip eden, yalnız yukarı; pozisyonlarda 16 Ara haftalık plan stopu bağlayıcıdır. Temel veriler: SEC EDGAR companyfacts + FMP + Finnhub takvimi, 18 Ara 2026 çekildi.",
+ "updated": "2026-12-20",
+ "note": "Fiyatlar 18 Ara (Cuma) normal seans kapanışı, TradingView. Takip listesi 20 Ara: GKOS, KNSA, TENB, S (değişiklik yok; risk-off'ta 5. yer boş). Adil değer = analist ortalama hedefi. Stop = kapanış − 2×ATR, takip eden, yalnız yukarı; pozisyonlarda haftalık teknik plan stopu bağlayıcıdır. Temel veriler: SEC EDGAR + FMP (18 Ara), dilüsyon SEC EDGAR (19 Ara).",
  "tickers": {
   "RKLB": {
    "name": "Rocket Lab",
    "momentum": {
-    "status": "Zayıf",
-    "text": "16 Ara kapanış $53,79 (−%5,7), gün içi 50,52. Plan stopu 53,22'nin hemen üstünde: altı kapanışta 1 porsiyon çekirdek sat. Dilüsyon yüksek."
+    "status": "Toparlanıyor",
+    "text": "18 Ara kapanış $59,93 (+%5,6); EMA20 (56,17) ve EMA50 (57,91) üstüne çıktı, trend 2/7. Momentum kırık değil; 56 altı kapanışta 1 porsiyon sat. Dilüsyon yüksek."
    },
    "technical": [
-    "16 Ara kapanış $53,79 (−%5,66), TradingView, normal seans",
-    "EMA20 55,67, EMA50 57,87, SMA200 76,33: fiyat EMA20 altında, EMA50 altında, SMA200 altında",
-    "RSI 46,5; ATR 4,40 (%8,2); stop $53,22 (haftalık plan çekirdek stopu)"
+    "18 Ara kapanış $59,93 (+%5,6), hafta +%5,2; TradingView, normal seans (Cuma)",
+    "EMA20 56,17, EMA50 57,91, SMA200 76,20: fiyat EMA20 üstünde, EMA50 üstünde, SMA200 altında",
+    "RSI 55,9; ATR 4,38 (%7,3); kapanış − 2×ATR = $51,16; trend 2/7 (Düşüş)"
    ],
    "fundamental": {
     "metrics": [
@@ -61,22 +61,22 @@
     "17 Kas: Q3 sonrası Neutron gecikmesi, Iridium anlaşması, 100. Electron (TradingView)"
    ],
    "dilution": {
-    "risk": "Orta",
-    "text": "2026-12-16 (SEC EDGAR); nakit $4,61 mlr (2026-09-30), serbest nakit akışı son 12 ay −$326 mn; serbest nakit akışı negatif, nakit ömrü 56,6 çeyrek; ortak satışı (sulandırmaz): son 424B7 2026-05-08; etkin shelf: S-3ASR 2025-03-11."
+    "risk": "Yüksek",
+    "text": "2026-12-19 (SEC EDGAR); nakit $4,61 mlr (2026-09-30), serbest nakit akışı son 12 ay −$326 mn; serbest nakit akışı negatif ve 12 ayda hisse/ATM satışı var; ATM programı: son 424B5 2026-08-13; ortak satışı (sulandırmaz): son 424B7 2026-05-08; etkin shelf: S-3ASR 2025-03-11."
    },
-   "technical_date": "2026-12-17",
-   "momentum_date": "2026-12-17"
+   "technical_date": "2026-12-20",
+   "momentum_date": "2026-12-20"
   },
   "CRWV": {
    "name": "CoreWeave",
    "momentum": {
-    "status": "Kırık",
-    "text": "16 Ara kapanış $47,16 (+%14,4). Planın 46,09 satışı tetiklendi: yapmadıysan 1 porsiyon sat. Sigorta 48,67 üstü kapanış; plan çekirdek stopu 32,22."
+    "status": "Toparlanıyor",
+    "text": "18 Ara kapanış $55,51; hafta +%24,6, EMA20 (47,86) ve SMA50 (53,14) üstüne döndü, EMA50 (54,84) sınırda. Trend 2/7, dilüsyon yüksek: geri alım yok, haftalık plandaki direnç satışlarına uy."
    },
    "technical": [
-    "16 Ara kapanış $47,16 (+%14,35), TradingView, normal seans",
-    "EMA20 46,57, EMA50 54,95, SMA200 84,11: fiyat EMA20 üstünde, EMA50 altında, SMA200 altında",
-    "RSI 48,6; ATR 5,21 (%11,0); stop $32,22 (haftalık plan çekirdek stopu)"
+    "18 Ara kapanış $55,51 (+%7,6), hafta +%24,6; TradingView, normal seans (Cuma)",
+    "EMA20 47,86, EMA50 54,84, SMA200 83,88: fiyat EMA20 üstünde, EMA50 üstünde, SMA200 altında",
+    "RSI 57,5; ATR 5,23 (%9,4); kapanış − 2×ATR = $45,05; trend 2/7 (Düşüş)"
    ],
    "fundamental": {
     "metrics": [
@@ -119,93 +119,27 @@
     "date": "2026-12-18"
    },
    "news": [
-    "16 Ara: hisse +%14; Mizuho 'nötr' korudu, hedefi 60'tan 50'ye indirdi; 15 Ara: finans müdürü 2,7 mn $ hisse sattı",
-    "11 Ara: 'Investors Smell Trouble' (WSJ); 10 Ara: Nvidia neocloud riskini işaret etti, CRWV/NBIS/IREN düştü (GuruFocus)",
-    "10 Ara: Nscale veri merkezi yatırımını durdurdu (Barron's); Teksas şebekesi 18 YZ projesini erteledi"
+    "19 Ara: çeyrek satış +%168, net zarar 709 mn $; 4,3 mlr $ kredi %7,4 göstergeyle; analistler bölünmüş (TradingView)",
+    "18 Ara: Oppenheimer güçlü yükseliş potansiyeli gördü; Mizuho hedef düşürdü, Citizens 'Outperform' (TradingView)",
+    "16 Ara: hisse +%14; Mizuho 'nötr' korudu, hedefi 60'tan 50'ye indirdi; 15 Ara: finans müdürü 2,7 mn $ hisse sattı"
    ],
    "dilution": {
     "risk": "Yüksek",
-    "text": "2026-12-16 (SEC EDGAR); nakit $4,18 mlr (2026-09-30), serbest nakit akışı son 12 ay −$20,42 mlr; serbest nakit akışı negatif, nakit ömrü 0,8 çeyrek (< 4); etkin shelf: S-3ASR 2026-12-07."
+    "text": "2026-12-19 (SEC EDGAR); nakit $4,18 mlr (2026-09-30), serbest nakit akışı son 12 ay −$20,42 mlr; serbest nakit akışı negatif, nakit ömrü 0,8 çeyrek (< 4); ATM programı: son 424B5 2026-09-17; etkin shelf: S-3ASR 2026-12-07."
    },
-   "technical_date": "2026-12-17",
-   "momentum_date": "2026-12-17"
-  },
-  "WYFI": {
-   "name": "WhiteFiber",
-   "momentum": {
-    "status": "Zayıf",
-    "text": "16 Ara kapanış $9,67 (+%5,8), tepe 10,06. Haftalık planın 9,31 ve 9,53 satışları tetiklendi: yapmadıysan 1 porsiyon + 1 porsiyon daha sat. Plan çekirdek stopu 7,89."
-   },
-   "technical": [
-    "16 Ara kapanış $9,67 (+%5,80), TradingView, normal seans",
-    "EMA20 9,03, EMA50 10,91, SMA200 19,55: fiyat EMA20 üstünde, EMA50 altında, SMA200 altında",
-    "RSI 52,3; ATR 1,16 (%12,0); stop $7,89 (haftalık plan çekirdek stopu)"
-   ],
-   "fundamental": {
-    "metrics": [
-     [
-      "Piyasa değeri",
-      "$479,6 mn"
-     ],
-     [
-      "Gelir (TTM)",
-      "$98,3 mn (+%34 y/y)"
-     ],
-     [
-      "Net sonuç (TTM)",
-      "−$130,0 mn"
-     ],
-     [
-      "Serbest nakit akışı",
-      "−$391,0 mn"
-     ],
-     [
-      "Net marj",
-      "−%132,2"
-     ],
-     [
-      "PD/DD",
-      "1,22"
-     ],
-     [
-      "Borç/Özsermaye",
-      "0,11"
-     ],
-     [
-      "Dönem",
-      "30 Eyl 2026 itibarıyla son 12 ay (SEC EDGAR + FMP)"
-     ],
-     [
-      "Sonraki bilanço",
-      "24 Mar 2027 (Finnhub)"
-     ]
-    ],
-    "fair_value": "Analist ortalama hedefi $40,75 (eski). Cantor 16 Kas'ta 36→24'e indirdi; ortalama düşecek, temkinli oku.",
-    "target_price": 40.75,
-    "earn_date": "2027-03-24",
-    "date": "2026-12-18"
-   },
-   "news": [
-    "16 Kas: Cantor Overweight, hedef 36→24",
-    "Q3 gelir beklentinin altında; 298,5 mn $ tahvil ihracı"
-   ],
-   "dilution": {
-    "risk": "Yüksek",
-    "text": "2026-12-16 (SEC EDGAR); nakit $139 mn (2026-09-30), serbest nakit akışı son 12 ay −$391 mn; serbest nakit akışı negatif, nakit ömrü 1,4 çeyrek (< 4)."
-   },
-   "technical_date": "2026-12-17",
-   "momentum_date": "2026-12-17"
+   "technical_date": "2026-12-20",
+   "momentum_date": "2026-12-20"
   },
   "SGML": {
    "name": "Sigma Lithium",
    "momentum": {
     "status": "Kırık",
-    "text": "16 Ara kapanış $3,65, tepe 3,73. 15 Ara'da 3,56 stopu kırıldı; planın 3,73 satışı tetiklendi: yapmadıysan 1 porsiyon çekirdek sat. Dilüsyon yüksek."
+    "text": "18 Ara kapanış $3,77 (−%3,3); EMA20 (4,19) ve EMA50 (5,60) altında, trend 0/7. İlk dirençte 1 porsiyon sat; 4,19 üstü kapanışta sattığını geri al. Dilüsyon yüksek."
    },
    "technical": [
-    "16 Ara kapanış $3,650 (+%4,29), TradingView, normal seans",
-    "EMA20 4,27, EMA50 5,75, SMA200 11,50: fiyat EMA20 altında, EMA50 altında, SMA200 altında",
-    "RSI 34,8; ATR 0,416 (%11,4); stop $3,56 (haftalık plan çekirdek stopu)"
+    "18 Ara kapanış $3,77 (−%3,3), hafta −%2,6; TradingView, normal seans (Cuma)",
+    "EMA20 4,19, EMA50 5,60, SMA200 11,42: fiyat EMA20 altında, EMA50 altında, SMA200 altında",
+    "RSI 38,0; ATR 0,40 (%10,6); kapanış − 2×ATR = $2,97; trend 0/7 (Güçlü düşüş)"
    ],
    "fundamental": {
     "metrics": [
@@ -252,21 +186,21 @@
    ],
    "dilution": {
     "risk": "Yüksek",
-    "text": "2026-12-16 (SEC EDGAR); nakit $6 mn (2025-12-31), serbest nakit akışı yıllık −$7 mn; serbest nakit akışı negatif, nakit ömrü 3,3 çeyrek (< 4)."
+    "text": "2026-12-19 (SEC EDGAR); nakit $6 mn (2025-12-31), serbest nakit akışı yıllık −$7 mn; serbest nakit akışı negatif, nakit ömrü 3,3 çeyrek (< 4)."
    },
-   "technical_date": "2026-12-17",
-   "momentum_date": "2026-12-17"
+   "technical_date": "2026-12-20",
+   "momentum_date": "2026-12-20"
   },
   "UAMY": {
    "name": "United States Antimony",
    "momentum": {
     "status": "Kırık",
-    "text": "16 Ara kapanış $1,86, tepe 1,94. 14 Ara'da 1,95 çekirdek stopu kırıldı; planın 1,91 satışı tetiklendi: yapmadıysan 1 porsiyon çekirdek sat. Dilüsyon yüksek."
+    "text": "18 Ara kapanış $2,17 (+%9,0); EMA20 (2,25) ve EMA50 (2,80) altında, trend 0/7. Tepki satış fırsatı: 2,25 altında kaldıkça ilk dirençte 1 porsiyon sat. Dilüsyon yüksek."
    },
    "technical": [
-    "16 Ara kapanış $1,860 (−%1,59), TradingView, normal seans",
-    "EMA20 2,28, EMA50 2,87, SMA200 6,26: fiyat EMA20 altında, EMA50 altında, SMA200 altında",
-    "RSI 34,1; ATR 0,237 (%12,7); stop $1,95 (haftalık plan çekirdek stopu)"
+    "18 Ara kapanış $2,17 (+%9,1), hafta +%0,9; TradingView, normal seans (Cuma)",
+    "EMA20 2,25, EMA50 2,80, SMA200 6,19: fiyat EMA20 altında, EMA50 altında, SMA200 altında",
+    "RSI 44,5; ATR 0,23 (%10,6); kapanış − 2×ATR = $1,71; trend 0/7 (Güçlü düşüş)"
    ],
    "fundamental": {
     "metrics": [
@@ -328,21 +262,21 @@
    ],
    "dilution": {
     "risk": "Yüksek",
-    "text": "2026-12-16 (SEC EDGAR); nakit $31 mn (2026-09-30), serbest nakit akışı son 12 ay −$68 mn; serbest nakit akışı negatif, nakit ömrü 1,8 çeyrek (< 4); etkin shelf: S-3ASR 2025-10-16."
+    "text": "2026-12-19 (SEC EDGAR); nakit $31 mn (2026-09-30), serbest nakit akışı son 12 ay −$68 mn; serbest nakit akışı negatif, nakit ömrü 1,8 çeyrek (< 4); etkin shelf: S-3ASR 2025-10-16."
    },
-   "technical_date": "2026-12-17",
-   "momentum_date": "2026-12-17"
+   "technical_date": "2026-12-20",
+   "momentum_date": "2026-12-20"
   },
   "TSLA": {
    "name": "Tesla",
    "momentum": {
-    "status": "Kırık",
-    "text": "16 Ara kapanış $363,56; EMA20 (375,92) ve EMA50 (377,93) altında. 390,18 stopu delik; 380 üstü kapanış gelmeden geri alım yok."
+    "status": "Toparlanıyor",
+    "text": "18 Ara kapanış $393,33; hafta +%13,7, EMA20 (377,59) ve EMA50 (378,46) üstüne döndü, trend 5/7. Momentum onarıldı; 377 altı kapanışta 1 porsiyon sat."
    },
    "technical": [
-    "16 Ara kapanış $363,56 (−%0,72), TradingView, normal seans",
-    "EMA20 375,92, EMA50 377,93, SMA200 379,28: fiyat EMA20 altında, EMA50 altında, SMA200 altında",
-    "RSI 44,5; ATR 18,49 (%5,1); stop $390,18 (kapanış − 2×ATR, yalnız yukarı)"
+    "18 Ara kapanış $393,33 (+%4,6), hafta +%13,7; TradingView, normal seans (Cuma)",
+    "EMA20 377,59, EMA50 378,46, SMA200 379,07: fiyat EMA20 üstünde, EMA50 üstünde, SMA200 üstünde",
+    "RSI 55,3; ATR 18,48 (%4,7); kapanış − 2×ATR = $356,37; trend 5/7 (Yükseliş)"
    ],
    "fundamental": {
     "metrics": [
@@ -389,26 +323,27 @@
     "date": "2026-12-18"
    },
    "news": [
-    "21 Kas: Tesla ve SpaceX yönetim kurulu komiteleri birleşmeyi inceliyor (TradingView)",
-    "20 Kas: Tesla −%7,6, yapay zekâ satışıyla birlikte"
+    "19 Ara: AB denetimli FSD'yi onayladı; robotaksi operasyonu kaza sonrası durduruldu (TradingView)",
+    "18 Ara: SpaceX birleşme görüşmesi sona erdi, hisse haftanın kaybını büyük ölçüde geri aldı (Stocktwits)",
+    "21 Kas: Tesla ve SpaceX yönetim kurulu komiteleri birleşmeyi inceliyor (TradingView)"
    ],
    "dilution": {
     "risk": "Düşük",
-    "text": "2026-12-16 (SEC EDGAR); nakit $45,45 mlr (2026-09-30), serbest nakit akışı son 12 ay $3,30 mlr; serbest nakit akışı pozitif."
+    "text": "2026-12-19 (SEC EDGAR); nakit $45,45 mlr (2026-09-30), serbest nakit akışı son 12 ay $3,30 mlr; serbest nakit akışı pozitif."
    },
-   "technical_date": "2026-12-17",
-   "momentum_date": "2026-12-17"
+   "technical_date": "2026-12-20",
+   "momentum_date": "2026-12-20"
   },
   "KNSA": {
    "name": "Kiniksa Pharmaceuticals",
    "momentum": {
     "status": "Güçlü",
-    "text": "16 Ara kapanış $104,13; EMA20 (102,37) üstünde. Stop 100,48. 106 üstü kapanışta yarım porsiyon al."
+    "text": "18 Ara kapanış $105,45; EMA20 (102,83) üstünde, trend 7/7. Stop 100,48 korunur. 106 üstü kapanışta yarım porsiyon al (risk-off: yarım boy)."
    },
    "technical": [
-    "16 Ara kapanış $104,13 (+%0,12), TradingView, normal seans",
-    "EMA20 102,37, EMA50 95,10, SMA200 69,12: fiyat EMA20 üstünde, EMA50 üstünde, SMA200 üstünde",
-    "RSI 55,9; ATR 4,20 (%4,0); stop $100,48 (kapanış − 2×ATR, yalnız yukarı)"
+    "18 Ara kapanış $105,45 (+%1,1), hafta +%5,0; TradingView, normal seans (Cuma)",
+    "EMA20 102,83, EMA50 95,85, SMA200 69,70: fiyat EMA20 üstünde, EMA50 üstünde, SMA200 üstünde",
+    "RSI 57,9; ATR 4,11 (%3,9); kapanış − 2×ATR = $97,23; trend 7/7 (Güçlü yükseliş)"
    ],
    "fundamental": {
     "metrics": [
@@ -461,22 +396,22 @@
    ],
    "dilution": {
     "risk": "Düşük",
-    "text": "2026-12-16 (SEC EDGAR); nakit $569 mn (2026-09-30), serbest nakit akışı son 12 ay $197 mn; serbest nakit akışı pozitif; etkin shelf: S-3 2024-06-28 (genel kayıt; 12 ayda hisse satışı yok)."
+    "text": "2026-12-19 (SEC EDGAR); nakit $569 mn (2026-09-30), serbest nakit akışı son 12 ay $197 mn; serbest nakit akışı pozitif; etkin shelf: S-3 2024-06-28 (genel kayıt; 12 ayda hisse satışı yok)."
    },
    "macro": "Faize ve yapay zekâya duyarsız; yazılım ağırlıklı listeyi dengeler.",
-   "technical_date": "2026-12-17",
-   "momentum_date": "2026-12-17"
+   "technical_date": "2026-12-20",
+   "momentum_date": "2026-12-20"
   },
   "GKOS": {
    "name": "Glaukos",
    "momentum": {
     "status": "Güçlü",
-    "text": "16 Ara kapanış $267,82; EMA20 (255,20) üstünde, trend 7/7. Stop 245,77'ye taşındı. Kovalama; 255–260'a geri çekilmede yarım porsiyon al."
+    "text": "18 Ara kapanış $267,19; EMA20 (256,94) üstünde, trend 7/7. Stop 245,77 korunur. Kovalama; 257–260'a geri çekilmede yarım porsiyon al."
    },
    "technical": [
-    "16 Ara kapanış $267,82 (+%2,46), TradingView, normal seans",
-    "EMA20 255,20, EMA50 231,90, SMA200 162,69: fiyat EMA20 üstünde, EMA50 üstünde, SMA200 üstünde",
-    "RSI 64,5; ATR 11,63 (%4,3); stop $245,77 (kapanış − 2×ATR, yalnız yukarı)"
+    "18 Ara kapanış $267,19 (+%1,9), hafta +%6,5; TradingView, normal seans (Cuma)",
+    "EMA20 256,94, SMA50 228,70, SMA200 164,20: fiyat EMA20 üstünde, SMA50 üstünde, SMA200 üstünde",
+    "RSI 62,1; ATR 11,57 (%4,3); kapanış − 2×ATR = $244,04; trend 7/7 (Güçlü yükseliş)"
    ],
    "fundamental": {
     "metrics": [
@@ -519,11 +454,11 @@
    ],
    "dilution": {
     "risk": "Düşük",
-    "text": "2026-12-16 (SEC EDGAR); nakit $162 mn (2026-09-30), serbest nakit akışı son 12 ay $36 mn; serbest nakit akışı pozitif."
+    "text": "2026-12-19 (SEC EDGAR); nakit $162 mn (2026-09-30), serbest nakit akışı son 12 ay $36 mn; serbest nakit akışı pozitif."
    },
    "macro": "Sağlık savunması; tıbbi cihaz geri ödemesine bağlı, faize orta duyarlı.",
-   "technical_date": "2026-12-17",
-   "momentum_date": "2026-12-17"
+   "technical_date": "2026-12-20",
+   "momentum_date": "2026-12-20"
   },
   "TENB": {
    "name": "Tenable",
@@ -562,30 +497,31 @@
       "2 Şub 2027 (Finnhub)"
      ]
     ],
-    "fair_value": "Analist ortalama hedefi $37,2 (S&P Global/StockAnalysis, 28 Eki 2026; 23 analist, 'Tut'). Aralık başındaki sıçramadan önce; hedefler fiyatın çok altında, momentum hissesi olarak izlenir.",
+    "fair_value": "Analist ortalama hedefi $37,2 (28 Eki, eski). 16–18 Ara'da JPMorgan 65, Canaccord 58, Wells Fargo 50'ye çıkardı; ortalama yukarı dönecek, momentum hissesi olarak izlenir.",
     "target_price": 37.2,
     "earn_date": "2027-02-02",
     "date": "2026-12-18"
    },
    "macro": "Kurumsal BT/güvenlik bütçesi; risk iştahına orta duyarlı, faize düşük duyarlı. Sağlık ağırlıklı listeyi çeşitlendirir.",
    "news": [
-    "4 Ara: SentinelOne 3. çeyrek beklentiyi aştı, yıllık rehberliği yükseltti; siber güvenlik grubunu destekledi (TradingView)",
-    "2 Ara: TD Cowen şifreleme geçişini çok yıllı güvenlik yatırım döngüsü olarak gördü; siber hisseler topluca yükseldi (TradingView)"
+    "18 Ara: Wells Fargo hedefi 45→50 (Eşit ağırlık); 17 Ara: JPMorgan 41→65 (Overweight); Canaccord 54→58 (Al)",
+    "17 Ara: Tenable One'a Mistral YZ modeli seçeneği eklendi (GlobeNewswire)",
+    "4 Ara: SentinelOne 3. çeyrek beklentiyi aştı, yıllık rehberliği yükseltti; siber güvenlik grubunu destekledi (TradingView)"
    ],
    "technical": [
-    "16 Ara kapanış $52,13 (−%0,50), TradingView, normal seans",
-    "EMA20 50,65, EMA50 46,38, SMA200 32,97: fiyat EMA20 üstünde, EMA50 üstünde, SMA200 üstünde",
-    "RSI 56,8; ATR 3,25 (%6,2); stop $49,58 (kapanış − 2×ATR, yalnız yukarı)"
+    "18 Ara kapanış $57,18 (+%7,8), hafta +%8,0; TradingView, normal seans (Cuma)",
+    "EMA20 51,47, EMA50 47,06, SMA200 33,31: fiyat EMA20 üstünde, EMA50 üstünde, SMA200 üstünde",
+    "RSI 66,0; ATR 3,37 (%5,9); kapanış − 2×ATR = $50,44; trend 7/7 (Güçlü yükseliş)"
    ],
-   "technical_date": "2026-12-17",
+   "technical_date": "2026-12-20",
    "momentum": {
     "status": "Güçlü",
-    "text": "16 Ara kapanış $52,13; EMA20 (50,65) üstünde, RSI 56,8. Stop 49,58. 55,66 üstü kapanışta yarım porsiyon al."
+    "text": "18 Ara kapanış $57,18 (+%7,8); EMA20 (51,47) üstünde, RSI 66, trend 7/7. Stop 50,44'e taşındı. Kovalama; 53–54'e geri çekilmede yarım porsiyon al."
    },
-   "momentum_date": "2026-12-17",
+   "momentum_date": "2026-12-20",
    "dilution": {
     "risk": "Düşük",
-    "text": "2026-12-16 (SEC EDGAR); nakit $495 mn (2026-09-30), serbest nakit akışı son 12 ay $280 mn; serbest nakit akışı pozitif."
+    "text": "2026-12-19 (SEC EDGAR); nakit $495 mn (2026-09-30), serbest nakit akışı son 12 ay $280 mn; serbest nakit akışı pozitif."
    }
   },
   "S": {
@@ -630,16 +566,16 @@
     "date": "2026-12-18"
    },
    "technical": [
-    "16 Ara kapanış $31,85 (+%0,06), TradingView, normal seans",
-    "EMA20 28,77, EMA50 26,07, SMA200 19,60: fiyat EMA20 üstünde, EMA50 üstünde, SMA200 üstünde",
-    "RSI 66,0; ATR 1,77 (%5,6); stop $28,39 (kapanış − 2×ATR, yalnız yukarı)"
+    "18 Ara kapanış $34,01 (+%6,1), hafta +%7,1; TradingView, normal seans (Cuma)",
+    "EMA20 29,55, EMA50 26,61, SMA200 19,79: fiyat EMA20 üstünde, EMA50 üstünde, SMA200 üstünde",
+    "RSI 71,4; ATR 1,79 (%5,3); kapanış − 2×ATR = $30,43; trend 7/7 (Güçlü yükseliş)"
    ],
    "momentum": {
     "status": "Güçlü",
-    "text": "16 Ara kapanış $31,85; EMA20 (28,77) %11 üstünde, RSI 66. Stop 28,39'a taşındı. Kovalama; 29–30 bandına geri çekilmede yarım porsiyon al."
+    "text": "18 Ara kapanış $34,01 (+%6,1); EMA20 (29,55) %15 üstünde, RSI 71. Stop 30,43'e taşındı. Aşırı uzadı; 31–32'ye geri çekilmede yarım porsiyon al."
    },
-   "technical_date": "2026-12-17",
-   "momentum_date": "2026-12-17",
+   "technical_date": "2026-12-20",
+   "momentum_date": "2026-12-20",
    "news": [
     "11 Ara: Jefferies 2027'de siber güvenlikte değerleme genişlemesinin sınırlı kalacağını söyledi",
     "10 Ara: MITRE ATT&CK testlerinde saldırı adımlarının %100'ünü tespit etti; CEO 1,2 mn $ hisse sattı"
@@ -647,7 +583,7 @@
    "macro": "Siber güvenlik sürücüsü; TENB ile aynı grup: ikisine birden tam boyut girme. Faize orta duyarlı yazılım.",
    "dilution": {
     "risk": "Düşük",
-    "text": "2026-12-16 (SEC EDGAR); nakit $1,64 mlr (2026-10-31), serbest nakit akışı son 12 ay $69 mn; serbest nakit akışı pozitif."
+    "text": "2026-12-19 (SEC EDGAR); nakit $1,64 mlr (2026-10-31), serbest nakit akışı son 12 ay $69 mn; serbest nakit akışı pozitif."
    }
   }
  }

@@ -1,192 +1,190 @@
 {
- "updated": "2026-12-17",
- "sections_date": "2026-12-17",
+ "updated": "2026-12-20",
+ "sections_date": "2026-12-20",
  "sections": {
   "veri": [
-   "Fiyatlar 16 Ara (Çarşamba) normal seans kapanışı, TradingView; sektör tablosu market.json 16 Ara 20:45 UTC anlık görüntüsü (kapanıştan 15 dk önce)",
-   "Temel veri 16 Ara, dilüsyon 16 Ara (SEC EDGAR); TradingView günlük çağrı kotası %10'un altına indi, haber taraması kısıtlı tutuldu"
+   "Fiyatlar 18 Ara (Cuma) normal seans kapanışı, TradingView; sektör tablosu market.json 19 Ara 00:45 UTC (kapanış sonrası) anlık görüntüsü",
+   "Temel veri 18 Ara (SEC EDGAR + FMP), dilüsyon 19 Ara (SEC EDGAR); trend taraması 19 Ara 05:04 UTC"
   ],
   "piyasa": [
-   "SPY $696,15 (+%1,1) · QQQ $638,94 (+%2,0) · IWM $258,54 (+%0,8) · RSP $208,96 (+%0,7), 16 Ara kapanış",
-   "Hafta (5 gün): SPY −%3,5, QQQ −%0,9, IWM −%4,3; 1 ay SPY −%7,0"
+   "SPY $727,39 (+%1,1) · QQQ $677,90 (+%1,6) · IWM $266,81 (+%0,7) · RSP $215,04 (+%1,2), 18 Ara Cuma kapanışı",
+   "Hafta: SPY +%3,5, QQQ +%7,0, IWM +%1,1, DIA +%0,9; 1 ay SPY −%0,8, 3 ay −%4,5"
   ],
   "teknik": [
-   "SPY EMA20 (718,7), EMA50 (735,7), SMA200 (735,5) altında, RSI 36,1; 16 Ara tepkisi direnç altında kaldı",
-   "QQQ EMA20 (650,0) ve SMA200 (686,5) altında, RSI 44; yarı iletkende (SMH +%5,5) sert tepki, trend 0/7",
-   "SMA50 üstündeki hisse oranı %30'a indi (12 Ara %39; 1398 hisselik havuz); VIX 23,68"
+   "SPY EMA20 (719,6) üstüne döndü ama SMA50 (742,0) ve SMA200 (735,9) altında; RSI 51,5, trend 3/7",
+   "QQQ EMA20 (654,1) üstünde, EMA50 (672,1) üstüne çıktı; yarı iletken (SMH) haftada +%12,9 ile tepkiyi taşıdı",
+   "VIX 17,39 (Cuma −%14,7), 20'nin altına indi; SMA50 üstündeki hisse oranı %40 (16 Ara %30)"
   ],
   "rejim": [
-   "Risk-off (savunma) 2/7, genişlik zayıflıyor",
-   "Nakit %35-40 bandında olmalı, üst banda (%40) yaklaş; yeni alım yalnız lider gruplardan, yarım porsiyonla",
-   "SPY 735 (SMA200/EMA50) üstü kapanış Nötr'e dönüş şartı; 744 (SMA50) üstü risk artırma şartı"
+   "Risk-off (savunma) 2/7; genişlik %40'a toparlandı ama SPY hâlâ SMA50 ve SMA200 altında",
+   "Nakit hedef %50 (bant %40–70); bandın altındaysan yeni alım yok, satışlar önce fazla porsiyon ve kaçırılmış stoptan",
+   "Nötr'e dönüş şartı: SPY 736 (SMA200) üstü kapanış; 742 (SMA50) üstü ve genişlik %50 üstü risk artırma şartı"
   ],
   "makro": [
-   "16 Ara: Kasım perakende satışlar aylık %0,0 (beklenti %0,0, önceki %0,3); tüketim yavaşlıyor",
-   "15 Ara: Kasım ÜFE aylık −%0,1 (beklenti −%0,2)",
-   "9 Ara: Fed faizi %4,00-4,25'e çıkardı; Kasım TÜFE yıllık %3,7"
+   "9 Ara: Fed faizi %4,00–4,25'e çıkardı; Başkan Warsh sıkı politikanın risk iştahını frenleyeceğini söyledi",
+   "Kasım TÜFE yıllık %3,7; Kasım perakende satışlar aylık %0,0, tüketim yavaşlıyor",
+   "18 Ara: kurumsal tahvil piyasasında YZ yatırımı kaynaklı baskı (WSJ); YZ altyapı hisselerinde tepki kırılgan"
   ],
   "sektor": [
-   "Lider: siber güvenlik (CIBR, RS +19,6, 7/7), biyoteknoloji (XBI 7/7), sağlık, gayrimenkul (XLRE 6/7)",
-   "Zayıf: Bitcoin (IBIT hafta −%11,8), Bitcoin madencileri, nadir toprak (REMX), bakır, uranyum, nükleer",
-   "Ayrışanlar: 16 Ara yarı iletken (+%6,1), Bitcoin madencileri (+%4,6) ve teknoloji (+%3,3) tepkisi; trendleri hâlâ 0–1/7"
+   "Lider: siber güvenlik (CIBR, RS +22,7, 7/7, hafta +%9,7), yazılım (IGV 6/7), biyoteknoloji (XBI 7/7), iletişim, döngüsel tüketim, gayrimenkul",
+   "Zayıflayan: sağlık (XLV) ve temel tüketim (XLP) haftada −%1; savunmadan büyümeye kısmi dönüş",
+   "Geride: Bitcoin (IBIT RS −27,5), Bitcoin madencileri, bakır, nadir toprak, uranyum; hepsi trend 0–1/7",
+   "Ayrışanlar: yarı iletken (+%12,9), kuantum (+%9,7), teknoloji (+%9,1) haftanın en güçlüleri ama trend 1–2/7, tepki sayılır"
   ],
   "takip": [
-   "16 Ara: GKOS, KNSA, TENB, S (4 hisse; Risk-off'ta 5. yer boş, nakit)",
-   "Değişen: GMAB çıktı (14 Ara kapanış 52,90 < stop 55,66, kural 1)",
-   "Yedek aday: ZS (siber güvenlik, RS +49,5, 7/7, dilüsyon düşük); TENB ve S ile aynı sürücü olduğu için eklenmedi"
+   "20 Ara: GKOS, KNSA, TENB, S (4 hisse; değişiklik yok, risk-off'ta 5. yer boş, nakit)",
+   "Dördü de stopun üstünde ve trend 7/7; stoplar TENB 50,44, S 30,43'e yükseldi, GKOS 245,77 ve KNSA 100,48 korunur",
+   "Yedek aday: ZS (siber güvenlik, RS +56, 7/7) ve P (Everpure, RS +37, 7/7, dilüsyon düşük); TENB ve S ile sürücü çakışması nedeniyle eklenmedi"
   ],
   "pozisyon": [
-   "Semboller: CRWV, RKLB, SGML, TSLA, UAMY, WYFI (holdings.json 16 Ara)"
+   "Semboller: CRWV, RKLB, SGML, TSLA, UAMY (holdings.json 18 Ara); WYFI artık listede yok"
   ],
   "takvim": [
-   "17 Ara: konut başlangıçları ve inşaat izinleri",
-   "23 Ara: çekirdek PCE, 3. çeyrek GSYH (son), dayanıklı mal siparişleri",
-   "24 Ara yarım gün, 25 Ara Noel tatili (ABD borsaları kapalı)"
+   "23 Ara: çekirdek PCE (beklenti aylık %0,2), 3. çeyrek GSYH son (%4,3), dayanıklı mal siparişleri, kişisel gelir/harcama",
+   "24 Ara yarım gün, 25 Ara Noel tatili (ABD borsaları kapalı); 1 Oca Yılbaşı tatili",
+   "5 Oca ISM imalat ve JOLTS; 7 Oca ISM hizmet; 8 Oca Aralık tarım dışı istihdam (beklenti 75 bin)"
   ]
  },
  "groups": {
   "CIBR": {
-   "note": "16 Ara: #1, 7/7, RS +19,6, hafta −2,0%. Lider. Ol. Grup 7/7, en güçlü; TENB ve S buradan."
-  },
-  "XBI": {
-   "note": "16 Ara: #2, 7/7, RS +9,9, hafta −1,1%. Lider. Ol. Trend 7/7; seçici kal, dilüsyonu yüksek adaylar çok."
-  },
-  "XLV": {
-   "note": "16 Ara: #3, 5/7, RS +7,9, hafta −4,5%. Lider. Ol. Savunma; GKOS, KNSA buradan. GMAB stopla çıktı."
-  },
-  "XLP": {
-   "note": "16 Ara: #4, 4/7, RS +6,8, hafta −4,4%. Lider, trend zayıf. İzle."
-  },
-  "XLRE": {
-   "note": "16 Ara: #5, 6/7, RS +6,8, hafta −0,2%. Lider. Ol."
-  },
-  "XLC": {
-   "note": "16 Ara: #6, 4/7, RS +4,9, hafta −2,7%. Lider, trend zayıf. İzle."
-  },
-  "XLY": {
-   "note": "16 Ara: #7, 2/7, RS +4,8, hafta −3,2%. RS artıda ama trend bozuk. Bekle."
+   "note": "18 Ara: #1, 7/7, RS +22,7, hafta +9,7%. Lider. Ol. TENB ve S buradan; JPMorgan/Canaccord TENB hedeflerini yükseltti."
   },
   "IGV": {
-   "note": "16 Ara: #8, 3/7, RS +4,7, hafta −3,7%. Lider, trend zayıf. İzle."
+   "note": "18 Ara: #2, 6/7, RS +7,7, hafta +7,5%. Lider. Ol."
   },
-  "XLU": {
-   "note": "16 Ara: #9, 1/7, RS +4,3, hafta −3,7%. RS artıda ama trend bozuk. Bekle."
+  "XBI": {
+   "note": "18 Ara: #3, 7/7, RS +7,0, hafta +1,1%. Lider. Ol."
+  },
+  "XLC": {
+   "note": "18 Ara: #4, 5/7, RS +6,1, hafta +3,5%. Lider. Ol."
+  },
+  "XLV": {
+   "note": "18 Ara: #5, 5/7, RS +5,2, hafta −1,0%. Zayıflayan. Azalt / kâr al. GKOS ve KNSA buradan; grup zayıflıyor, hisseler hâlâ 7/7."
+  },
+  "XLP": {
+   "note": "18 Ara: #6, 5/7, RS +4,4, hafta −1,1%. Zayıflayan. Azalt / kâr al."
+  },
+  "XLY": {
+   "note": "18 Ara: #7, 6/7, RS +4,3, hafta +2,3%. Lider. Ol. TSLA bu grupta; hafta +%13,7."
+  },
+  "XLRE": {
+   "note": "18 Ara: #8, 6/7, RS +4,2, hafta +1,8%. Lider. Ol."
   },
   "ITA": {
-   "note": "16 Ara: #10, 2/7, RS +3,1, hafta −3,1%. RS artıda ama trend bozuk. Bekle."
+   "note": "18 Ara: #9, 4/7, RS +3,2, hafta +0,7%. Lider. İzle (trend zayıfladı)."
   },
-  "JETS": {
-   "note": "16 Ara: #11, 0/7, RS +2,3, hafta +0,1%. RS artıda ama trend bozuk. Bekle."
-  },
-  "XHB": {
-   "note": "16 Ara: #12, 0/7, RS +1,0, hafta −6,2%. RS artıda ama trend bozuk. Bekle."
+  "XLU": {
+   "note": "18 Ara: #10, 1/7, RS +2,3, hafta −0,4%. Lider. İzle (trend zayıfladı)."
   },
   "PAVE": {
-   "note": "16 Ara: #13, 0/7, RS +0,8, hafta −3,9%. RS artıda ama trend bozuk. Bekle."
-  },
-  "XLI": {
-   "note": "16 Ara: #14, 0/7, RS +0,7, hafta −3,7%. RS artıda ama trend bozuk. Bekle."
-  },
-  "XLF": {
-   "note": "16 Ara: #15, 2/7, RS +0,5, hafta −5,7%. RS artıda ama trend bozuk. Bekle."
-  },
-  "XLB": {
-   "note": "16 Ara: #16, 1/7, RS +0,1, hafta −6,3%. RS artıda ama trend bozuk. Bekle."
+   "note": "18 Ara: #11, 1/7, RS +0,5, hafta +2,0%. Lider. İzle (trend zayıfladı)."
   },
   "AIQ": {
-   "note": "16 Ara: #17, 1/7, RS −0,8, hafta −0,2%. Geride. Uzak dur."
+   "note": "18 Ara: #12, 3/7, RS +0,4, hafta +8,2%. Toparlanan. Erken giriş adayı."
   },
-  "XLE": {
-   "note": "16 Ara: #18, 2/7, RS −0,9, hafta −8,6%. Geride. Uzak dur."
+  "XLF": {
+   "note": "18 Ara: #13, 3/7, RS +0,3, hafta +1,0%. Zayıflayan. Azalt / kâr al. Banka kuralı: yatırım yok."
   },
-  "KWEB": {
-   "note": "16 Ara: #19, 0/7, RS −1,2, hafta −0,9%. Geride. Uzak dur."
-  },
-  "UFO": {
-   "note": "16 Ara: #20, 0/7, RS −1,5, hafta −1,2%. Geride. Uzak dur. RKLB bu grupta; trend 0/7."
-  },
-  "DTCR": {
-   "note": "16 Ara: #21, 1/7, RS −1,9, hafta +3,3%. Geride. Uzak dur. 16 Ara +%2,8 tepki (CRWV +%14); trend 1/7, uzak dur."
+  "XLI": {
+   "note": "18 Ara: #14, 1/7, RS +0,3, hafta +1,9%. Lider. İzle (trend zayıfladı)."
   },
   "QTUM": {
-   "note": "16 Ara: #22, 1/7, RS −2,2, hafta −0,5%. Geride. Uzak dur."
+   "note": "18 Ara: #15, 2/7, RS −0,0, hafta +9,7%. Toparlanan. İzle."
   },
-  "BOTZ": {
-   "note": "16 Ara: #23, 0/7, RS −2,8, hafta −1,4%. Geride. Uzak dur."
+  "XLE": {
+   "note": "18 Ara: #16, 2/7, RS −0,4, hafta +0,7%. Geride. Uzak dur."
+  },
+  "JETS": {
+   "note": "18 Ara: #17, 1/7, RS −0,6, hafta −1,2%. Zayıflayan. Azalt / kâr al."
+  },
+  "UFO": {
+   "note": "18 Ara: #18, 2/7, RS −1,2, hafta +4,4%. Toparlanan. İzle. RKLB bu grupta; hisse EMA50 üstüne döndü."
+  },
+  "XLB": {
+   "note": "18 Ara: #19, 1/7, RS −1,5, hafta −2,0%. Zayıflayan. Azalt / kâr al."
   },
   "XLK": {
-   "note": "16 Ara: #24, 1/7, RS −3,5, hafta −0,9%. Geride. Uzak dur."
+   "note": "18 Ara: #20, 2/7, RS −1,8, hafta +9,1%. Toparlanan. İzle."
   },
-  "GDX": {
-   "note": "16 Ara: #25, 0/7, RS −4,8, hafta −8,0%. Geride. Uzak dur."
+  "XHB": {
+   "note": "18 Ara: #21, 0/7, RS −1,8, hafta −4,7%. Zayıflayan. Azalt / kâr al."
   },
-  "ICLN": {
-   "note": "16 Ara: #26, 0/7, RS −6,0, hafta −0,7%. Geride. Uzak dur."
+  "DTCR": {
+   "note": "18 Ara: #22, 2/7, RS −2,6, hafta +7,6%. Toparlanan. İzle. CRWV haftada +%24,6; YZ altyapısında tepki, trend 2/7."
   },
-  "LIT": {
-   "note": "16 Ara: #27, 0/7, RS −7,6, hafta −0,0%. Geride. Uzak dur."
+  "BOTZ": {
+   "note": "18 Ara: #23, 1/7, RS −3,0, hafta +5,6%. Toparlanan. İzle."
+  },
+  "KWEB": {
+   "note": "18 Ara: #24, 0/7, RS −4,7, hafta −1,5%. Toparlanan. İzle."
   },
   "SMH": {
-   "note": "16 Ara: #28, 0/7, RS −7,9, hafta +3,0%. Geride. Uzak dur. 16 Ara +%6 tepki; trend 0/7, tek gün dönüş sayılmaz."
+   "note": "18 Ara: #25, 1/7, RS −6,0, hafta +12,9%. Toparlanan. İzle. Haftada +%12,9 tepki; trend 1/7, 3 aylık RS hâlâ eksi."
+  },
+  "GDX": {
+   "note": "18 Ara: #26, 0/7, RS −7,1, hafta −4,0%. Toparlanan. İzle."
+  },
+  "ICLN": {
+   "note": "18 Ara: #27, 1/7, RS −7,6, hafta +3,2%. Toparlanan. İzle."
   },
   "TAN": {
-   "note": "16 Ara: #29, 0/7, RS −8,4, hafta −0,4%. Geride. Uzak dur."
+   "note": "18 Ara: #28, 1/7, RS −7,8, hafta +6,0%. Toparlanan. İzle."
   },
-  "KRE": {
-   "note": "16 Ara: #30, 0/7, RS −8,4, hafta −7,7%. Geride. Uzak dur."
+  "LIT": {
+   "note": "18 Ara: #29, 1/7, RS −10,4, hafta +2,5%. Toparlanan. İzle. SGML bu grupta; trend 1/7."
   },
   "SIL": {
-   "note": "16 Ara: #31, 0/7, RS −9,0, hafta −8,2%. Geride. Uzak dur."
+   "note": "18 Ara: #30, 0/7, RS −10,5, hafta −2,6%. Toparlanan. İzle."
   },
   "NLR": {
-   "note": "16 Ara: #32, 0/7, RS −11,6, hafta −1,7%. Geride. Uzak dur."
+   "note": "18 Ara: #31, 1/7, RS −10,9, hafta +6,1%. Toparlanan. İzle."
+  },
+  "KRE": {
+   "note": "18 Ara: #32, 0/7, RS −11,2, hafta −3,5%. Geride. Uzak dur. Banka kuralı: yatırım yok."
   },
   "URA": {
-   "note": "16 Ara: #33, 0/7, RS −13,6, hafta −3,4%. Geride. Uzak dur."
+   "note": "18 Ara: #33, 1/7, RS −12,7, hafta +5,8%. Toparlanan. İzle."
   },
   "COPX": {
-   "note": "16 Ara: #34, 0/7, RS −14,8, hafta −7,6%. Geride. Uzak dur."
+   "note": "18 Ara: #34, 0/7, RS −13,9, hafta −0,1%. Geride. Uzak dur."
   },
   "REMX": {
-   "note": "16 Ara: #35, 0/7, RS −15,9, hafta −0,9%. Geride. Uzak dur. SGML, UAMY bu grupta; dip sinyali yok."
-  },
-  "IBIT": {
-   "note": "16 Ara: #36, 0/7, RS −25,8, hafta −11,8%. Geride. Uzak dur. Haftada −%11,8; risk iştahı kırık."
+   "note": "18 Ara: #35, 0/7, RS −17,2, hafta +2,6%. Toparlanan. İzle. UAMY bu grupta; RS −17, uzak dur."
   },
   "WGMI": {
-   "note": "16 Ara: #37, 0/7, RS −27,7, hafta −2,9%. Geride. Uzak dur. 16 Ara +%4,6 tepki ama trend 0/7."
+   "note": "18 Ara: #36, 1/7, RS −24,8, hafta +7,0%. Geride. Uzak dur."
+  },
+  "IBIT": {
+   "note": "18 Ara: #37, 0/7, RS −27,5, hafta −1,8%. Geride. Uzak dur."
   }
  },
  "stocks": {
-  "TSLA": {
-   "note": "16 Ara: $363,56, EMA20 (375,92) ve EMA50 (377,93) altında, RSI 44,5. 390,18 stopu 4 Ara'dan beri delik; 380 üstü kapanış gelmeden geri alım yok."
-  },
-  "WYFI": {
-   "note": "16 Ara: $9,67 (+%5,8), gün tepesi 10,06. Planın 9,31 ve 9,53 satışları tetiklendi: yapmadıysan 1 porsiyon + 1 porsiyon daha sat. Sigorta 9,92 üstü kapanış."
+  "RKLB": {
+   "note": "18 Ara: $59,93 (+%5,6); EMA20 (56,17) ve EMA50 (57,91) üstüne çıktı, trend 2/7. Momentum kırık değil; 56 altı kapanışta 1 porsiyon sat. Dilüsyon yüksek."
   },
   "CRWV": {
-   "note": "16 Ara: $47,16 (+%14,4), Mizuho hedefi 60'tan 50'ye indirdi. Planın 46,09 satışı tetiklendi: yapmadıysan 1 porsiyon sat. Sigorta 48,67 üstü kapanış."
+   "note": "18 Ara: $55,51; hafta +%24,6, EMA20 (47,86) ve SMA50 (53,14) üstüne döndü, EMA50 (54,84) sınırda. Trend 2/7, dilüsyon yüksek: geri alım yok, haftalık plandaki direnç satışlarına uy."
   },
   "SGML": {
-   "note": "16 Ara: $3,65, gün tepesi 3,73. 15 Ara stop kırılımının satışı 3,73'te tetiklendi: yapmadıysan 1 porsiyon çekirdek sat. Dilüsyon yüksek."
+   "note": "18 Ara: $3,77 (−%3,3); EMA20 (4,19) ve EMA50 (5,60) altında, trend 0/7. İlk dirençte 1 porsiyon sat; 4,19 üstü kapanışta sattığını geri al. Dilüsyon yüksek."
   },
   "UAMY": {
-   "note": "16 Ara: $1,86, gün tepesi 1,94. Kaçırılan çekirdek stop satışı 1,91'de tetiklendi: yapmadıysan 1 porsiyon çekirdek sat. Dilüsyon yüksek."
+   "note": "18 Ara: $2,17 (+%9,0); EMA20 (2,25) ve EMA50 (2,80) altında, trend 0/7. Tepki satış fırsatı: 2,25 altında kaldıkça ilk dirençte 1 porsiyon sat. Dilüsyon yüksek."
   },
-  "RKLB": {
-   "note": "16 Ara: $53,79 (−%5,7), gün içi 50,52'ye indi. Plan stopu 53,22'nin hemen üstünde: altı kapanışta 1 porsiyon çekirdek sat."
-  },
-  "GKOS": {
-   "note": "16 Ara: $267,82 (+%2,5), EMA20 (255,20) üstünde, trend 7/7, RS +49. Stop 245,77'ye taşındı. Kovalama; 255–260'a geri çekilmede yarım porsiyon al."
+  "TSLA": {
+   "note": "18 Ara: $393,33; hafta +%13,7, EMA20 (377,59) ve EMA50 (378,46) üstüne döndü, trend 5/7. Momentum onarıldı; 377 altı kapanışta 1 porsiyon sat."
   },
   "KNSA": {
-   "note": "16 Ara: $104,13, EMA20 (102,37) üstünde. Stop 100,48. Alım yok; 106 üstü kapanışta yarım porsiyon al."
+   "note": "18 Ara: $105,45; EMA20 (102,83) üstünde, trend 7/7. Stop 100,48 korunur. 106 üstü kapanışta yarım porsiyon al (risk-off: yarım boy)."
+  },
+  "GKOS": {
+   "note": "18 Ara: $267,19; EMA20 (256,94) üstünde, trend 7/7. Stop 245,77 korunur. Kovalama; 257–260'a geri çekilmede yarım porsiyon al."
   },
   "TENB": {
-   "note": "16 Ara: $52,13, EMA20 (50,65) üstünde, RSI 56,8. Stop 49,58. 55,66 üstü kapanışta yarım porsiyon al."
+   "note": "18 Ara: $57,18 (+%7,8); EMA20 (51,47) üstünde, RSI 66, trend 7/7. Stop 50,44'e taşındı. Kovalama; 53–54'e geri çekilmede yarım porsiyon al."
   },
   "S": {
-   "note": "16 Ara: $31,85, EMA20 (28,77) %11 üstünde, RSI 66. Stop 28,39'a taşındı. Kovalama; 29–30 bandına geri çekilmede yarım porsiyon al."
+   "note": "18 Ara: $34,01 (+%6,1); EMA20 (29,55) %15 üstünde, RSI 71. Stop 30,43'e taşındı. Aşırı uzadı; 31–32'ye geri çekilmede yarım porsiyon al."
   }
  }
 }
