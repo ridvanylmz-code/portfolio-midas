@@ -45,7 +45,7 @@ Dil: Türkçe, kısa, uygulanabilir. Basit tablolar. Sade Türkçe terimler.
 `docs/bist/data/sector_notes.json`. Genel yorum **başlıklı bölümlerle** yazılır (`sections` + `sections_date`; `summary` yazılmaz, varsa sil): biçim `notes/yontem/RAPOR-SABLONU.md`.
 - Bölümler: veri, piyasa, teknik, rejim, makro, sektor, takip, pozisyon, takvim. Her satır tek bilgi, en fazla 1–2 kısa cümle, madde işareti yok.
 - `updated` ve `sections_date` aynı gün (güncellemenin yapıldığı gün). Fiyatların tarihi ve seansı `piyasa` ya da `veri` satırında yazılı olsun.
-- Rejim, puan, genişlik ve nakit bandı **aynı çalışmadaki** market-bist.json'dan. Direktif: "nakit %X–Y". Risk-off'ta yeni alım yok.
+- Rejim etiketi, puan ve genişlik **aynı çalışmadaki** market-bist.json'dan. **Nakit bandı market-bist.json'dan alınmaz**; CLAUDE.md › Portföy kurallarındaki rejim tablosu geçerlidir: risk-on hedef %10 (bant %0–20) · nötr %30 (%20–40) · risk-off %50 (%40–70). Direktif: "nakit hedef %X (bant %Y–Z)". Risk-off'ta yeni alım yok. Mevcut nakit oranı herkese açık dosyaya yazılmaz.
 - `groups`: market-bist.json'daki her grup için tarihli not ("27 Kas: Lider (RS +14,8), 5 günde −%1,0. …"). Banka grubuna "yatırım dışı" yaz.
 - `stocks`: her pozisyon için tarihli not (kapanış, günlük değişim, 5 gün, RSI, trend başlıkları, günlük x/7, teknik plan seviyeleri).
 - Push öncesi: `python -m pytest tests/test_sector_notes.py -q` geçmeli.

@@ -33,11 +33,11 @@ Kullanıcıyla ortak gibi doğrudan konuş; kaçamak ifade ve "yatırım tavsiye
 4. **Temel veri TradingView'dan alınmaz:** `docs/data/fundamentals.json` (SEC EDGAR + FMP; `fundamentals.yml` hafta içi 19:07 İstanbul) `analysis.json`'daki `fundamental.metrics`, `target_price`, `earn_date` alanlarını kendisi yazar. Bu alanları elle yeniden yazma; yalnız `fair_value` metnine haber notu eklenebilir. `updated` 3 günden eskiyse `gh api -X POST repos/ridvanylmz-code/portfolio-midas/actions/workflows/fundamentals.yml/dispatches -f ref=main -f 'inputs[market]=us'` ile tetikle, bitince `git pull`.
 
 ## Adımlar
-1. Rejim ve nakit: rejim etiketini ve puanı yaz. Direktifi "nakit %X-Y bandında olmalı" biçiminde ver. Düşüş rejiminde üst banda, yükselişte alt banda yaklaş.
+1. Rejim ve nakit: rejim etiketini ve puanı yaz. Nakit bandı CLAUDE.md › Portföy kurallarındaki rejim tablosundan: risk-on hedef %10 (bant %0–20) · nötr %30 (%20–40) · risk-off %50 (%40–70). Direktifi "nakit hedef %X (bant %Y–Z)" biçiminde ver. Mevcut nakit oranı herkese açık dosyaya yazılmaz.
 2. Sektör yorumu: `docs/data/sector_notes.json`. Genel yorum **başlıklı bölümlerle** yazılır (`sections` + `sections_date`; `summary` yazılmaz, varsa sil): biçim `notes/yontem/RAPOR-SABLONU.md`.
    - Bölümler: veri, piyasa, teknik, rejim, makro, sektor, takip, takvim (ABD'de `pozisyon` bölümüne sembol dışında bilgi yazma). Her satır tek bilgi, en fazla 1–2 kısa cümle, madde işareti yok.
    - `updated` ve `sections_date` aynı gün (güncellemenin yapıldığı gün). Fiyatların tarihi ve seansı `piyasa` ya da `veri` satırında.
-   - Rejim, puan, genişlik ve nakit bandı **aynı çalışmadaki** market.json'dan.
+   - Rejim, puan ve genişlik **aynı çalışmadaki** market.json'dan; nakit bandı market.json'dan değil, CLAUDE.md rejim tablosundan.
    - `groups` ve `stocks` notları: lider ve zayıf sektörler haber ve momentum gerekçesiyle, her not tarihli.
    - Push öncesi: `python -m pytest tests/test_sector_notes.py -q` geçmeli.
 3. Aday seçimi ve takip listesi: `takip-listesi-tarama` skill'ini Skill aracıyla yükle ve uygula.
