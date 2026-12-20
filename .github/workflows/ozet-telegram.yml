@@ -47,6 +47,6 @@ jobs:
           os.environ["TELEGRAM_BOT_TOKEN"] = os.environ["TG_BIST_TOKEN" if b else "TG_ABD_TOKEN"]
           os.environ["TELEGRAM_CHAT_ID"] = os.environ["TG_BIST_CHAT" if b else "TG_ABD_CHAT"]
           from common import send_telegram_now
-          metin = "🤖 <b>Haftalık otomatik güncelleme</b>\n" + html.escape(os.environ["MESAJ"].replace("\\n", "\n"))
+          metin = "🤖 " + html.escape(os.environ["MESAJ"].replace("\\n", "\n"))
           sys.exit(0 if send_telegram_now(metin) else 1)
           PY
