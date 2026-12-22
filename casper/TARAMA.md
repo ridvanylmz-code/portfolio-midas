@@ -16,10 +16,11 @@ python3 casper/tarama.py <çalışma klasörü>
 Normal hisse tarayıcısı (`/screener`) kişisel gösterge çalıştırmaz; `tradingview.com/pine-screener` çalıştırır.
 1. Grafikte Göstergeler › My scripts › **Casper** yanındaki yıldıza bas.
 2. Ürünler › Tarayıcılar › **Pine** sayfasını aç.
-3. Kaynak: izleme listen ya da bir endeks. Gösterge: **Casper**. Periyot: 1 hafta, 1 gün, 4 saat ya da 1 saat.
+3. Kaynak: S&P 500 için endeks sekmesinden **S&P 500**; BIST için izleme listesi **Casper BIST100** (90 hisse) ya da **Casper BIST Tümü** (608 hisse). Gösterge: **Casper**. Periyot: 1 hafta, 1 gün, 4 saat ya da 1 saat.
 4. Filtre: "1) Yeni giriş" ya da "2) Kırılıma yakın" = doğru, sonra **Tara**.
 
 Banka ve alkol üreticileri bu filtrelere takılmaz (gösterge eler). Sütunlar: durum, giriş, güncel stop, 1.00, girişe uzaklık, risk, kazanç/risk, haftalık yön.
+BIST listeleri 22.12.2026 tarihlidir, kendiliğinden güncellenmez (kaynak: `casper/listeler/`). SAHOL, TradingView'de banka sınıfında olduğu için elenir.
 Tarayıcı yaklaşık son 500 barı hesaplar; çok eski açık planlar grafiktekinden farklı görünebilir.
 
 ## Kurallar
