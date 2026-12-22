@@ -27,22 +27,23 @@ def uyeler():
     U["neden_disarida"] = ["önceki testte kullanıldı" if s in ESKI else ("banka/alkol" if i in SEKTOR or (p == "BIST" and s in KOD) else "") for p, s, i in zip(U.pazar, U.sym, U.endustri)]
     return U
 
-def indir(a):
+def indir(a, ara="1d", yas=None):
+    """ara: 1d (2010'dan) ya da 60m (son ~2 yıl). yas: dosya bu kadar saniyeden eskiyse yeniden indirip üzerine yazar."""
     pazar, sym, k = a; y = sym + ".IS" if pazar == "BIST" else sym.replace(".", "-"); f = f"{k}/{pazar}_{sym.replace('/', '-')}.csv"
-    if os.path.exists(f): return sym, "var"
+    if os.path.exists(f) and (yas is None or time.time() - os.path.getmtime(f) < yas): return sym, "var"
     for i in range(4):
         try:
-            r = requests.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{y}", headers=H, timeout=30, params=dict(period1=1262304000, period2=int(time.time()), interval="1d"))
-            if r.status_code == 404: return sym, "404"
+            r = requests.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{y}", headers=H, timeout=(10, 25), params=dict(period1=1262304000 if ara == "1d" else int(time.time()) - (58 if ara == "30m" else 725) * 86400, period2=int(time.time()), interval=ara))
+            if r.status_code in (404, 422): return sym, str(r.status_code)
             r.raise_for_status(); d = r.json()["chart"]["result"][0]; q = d["indicators"]["quote"][0]
             b = pd.DataFrame(dict(t=np.array(d["timestamp"]) + d["meta"]["gmtoffset"], o=q["open"], h=q["high"], l=q["low"], c=q["close"], v=q["volume"]))
-            b["t"] = pd.to_datetime(b.t, unit="s").dt.strftime("%Y-%m-%d"); b.to_csv(f, index=False); return sym, len(b)
+            b["t"] = pd.to_datetime(b.t, unit="s").dt.strftime("%Y-%m-%d" if ara == "1d" else "%Y-%m-%d %H:%M"); b.to_csv(f, index=False); return sym, len(b)
         except Exception as ex: h = repr(ex)[:80]; time.sleep(3 * 2 ** i)
     return sym, h
 
 if __name__ == "__main__":
-    k = sys.argv[1]; os.makedirs(k, exist_ok=True); U = uyeler(); U.to_csv(os.path.join(os.path.dirname(os.path.abspath(__file__)), "genis_uyeler.csv"), index=False)
+    k = sys.argv[1]; ara = sys.argv[2] if len(sys.argv) > 2 else "1d"; os.makedirs(k, exist_ok=True); U = uyeler(); U.to_csv(os.path.join(os.path.dirname(os.path.abspath(__file__)), "genis_uyeler.csv"), index=False)
     print(U.groupby(["pazar", "neden_disarida"]).size(), "giriş tarihi olan S&P:", U.endekse_giris.notna().sum())
     A = U[U.neden_disarida == ""]
-    with ThreadPoolExecutor(4) as ex: R = list(ex.map(indir, [(p, s, k) for p, s in zip(A.pazar, A.sym)]))
+    with ThreadPoolExecutor(4) as ex: R = list(ex.map(lambda x: indir(x, ara), [(p, s, k) for p, s in zip(A.pazar, A.sym)]))
     print("indirilen", sum(isinstance(x, int) or x == "var" for _, x in R), "/", len(R), "| sorunlu:", [x for x in R if isinstance(x[1], str) and x[1] != "var"])

@@ -1,0 +1,52 @@
+# Casper taraması ve göstergesi (v3)
+
+İzleme amaçlıdır. 8 Ocak 2027'ye kadar mevcut kurallar, plan ve alarmlar değişmez.
+
+## Durum
+| Parça | Nerede |
+|---|---|
+| Tarama | `casper/tarama/son.md` (özet), `casper/tarama/son.csv` (tamamı) |
+| Gösterge | TradingView › Göstergeler › My scripts › **Casper** (kaynak: `casper/casper.pine`) |
+
+```bash
+python3 casper/tarama.py <çalışma klasörü>
+```
+
+## Kurallar
+1. **Dip:** son 50 barın dibi, ardından en az 2 ATR yükseliş ve en az %23,6 geri çekilme.
+2. **Giriş:** ilk tepenin (P1) üstünde kapanış. Stop, geri çekilmenin dibi.
+3. **1.00:** 1 porsiyon sat.
+4. **Kalan 3 porsiyon:** yükselen dip stopu, kapanışla. 1.00'den sonra günlükte haftalık, haftalıkta aylık dip kullanılır. 4 saat ve 1 saatte kendi periyodu.
+
+## Test: ne eklendi, ne çıkarıldı (PLAN5.md, önceden yazıldı)
+| Öğe | Geliştirme | Görülmemiş dönem | Karar |
+|---|---|---|---|
+| Haftalıkta aylık stop | +2,66R (t 3,5) | +1,20R (t 3,2) | **Eklendi** |
+| Günlükte haftalık stop | +0,37R (t 4,2) | +0,51R (t 4,4) | **Eklendi** |
+| 4 saatte günlük stop | +0,10R (t 1,4) | −0,03R (t −2,4) | Yok |
+| 1 saatte günlük stop | +0,09R (t 1,8) | −0,01R (t −0,1) | Yok |
+| Haftalık puan: zirveye yakın + güçlü yükseliş | +1,54R (t 3,4) | +0,39R (t 1,8) | Puan olarak eklendi, zayıf kanıt |
+| Günlük puan: derin geri çekilme + 1.00 yakın + güçlü kapanış | +0,30R (t 3,7) | +0,14R (t 1,6) | Puan olarak eklendi, zayıf kanıt |
+| 1 saat: sığ geri çekilme | +0,11R (t 2,5) | +0,02R (t 0,3) | Plana göre puana girecekti; tutmadığı için çıkarıldı |
+| Piyasa filtresi, hacim, 12 ve 3 aylık güç, haftalık yön, hız, uzama | t < 2 | | Puanda yok; güç sırası ve haftalık yön yalnız bilgi |
+
+Üst periyot stopu rastgele girişleri de aynı ölçüde iyileştiriyor. Kazancı birkaç büyük işlem taşır; tipik (medyan) işlemi biraz kötüleştirir. BIST'te R'ler enflasyonla şişkindir.
+
+## Sinyalin gücü (görülmemiş dönem, masraf dahil)
+| Periyot | Sinyal | Casper R | Aynı anda rastgele hisse R | Fark | t | Kazanan işlem |
+|---|---|---|---|---|---|---|
+| Haftalık | 1.947 | 2,15 | 2,19 | −0,04 | −0,2 | %46 |
+| Günlük | 10.390 | 0,97 | 1,11 | −0,15 | −2,4 | %41 |
+| 4 saat | 3.188 | 0,11 | 0,07 | +0,04 | 0,6 | %36 |
+| 1 saat | 10.990 | 0,00 | −0,02 | +0,02 | 0,9 | %34 |
+
+**Hiçbir periyotta giriş sinyali rastgele hisseden kanıtlanır biçimde iyi değil.** 1 saatte masraf sonrası kazanç sıfır. Haftalık ve günlük R'lerin çoğu yükselen piyasa ve taşıma süresinden geliyor. Güncel endeks üyeleri kullanıldığı için sayılar iyimser.
+
+## Gösterge denetimi
+`pine_denet.py`: TradingView çıktısıyla Python 14 planın 12'sinde aynı bar, stop ve çıkışı verdi (RKLB 1D, THYAO 1h, CRWV 4h, BIENY 1W). Kalan 2'si CRWV 4 saatte bir bar farklı; Yahoo'nun saatlik kapanışları TradingView'den sapıyor. Uyuşmazlıkta gösterge esas alınır.
+
+## Sınırlar
+- 4 saat ve 1 saat testi yalnız son iki yıl; testte BIST barları Yahoo saatiyle (09:30 başlangıç), taramada TradingView saatiyle.
+- Üst periyot stopu tetiklenince göstergedeki ÇIK işareti yeni haftanın (haftalıkta yeni ayın) ilk barında çıkar.
+- Haftalık puandaki 52 hafta zirvesi göstergede haftalık, taramada günlük bardan hesaplanır; sınırda 1 puan oynayabilir.
+- Tarama bilanço tarihini bilmez.

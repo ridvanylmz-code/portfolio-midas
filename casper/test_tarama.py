@@ -1,0 +1,34 @@
+"""python3 -m pytest -q casper/test_tarama.py  (internet gerekmez)"""
+import os, sys
+import numpy as np, pandas as pd, pytest
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+pytest.importorskip("numba")
+import dip_test as dt, tarama as ta, v3
+
+def gunluk(tohum, n=900):
+    g = np.random.default_rng(tohum); c = 50 * np.exp(np.cumsum(g.normal(0, .02, n))); o = np.r_[c[0], c[:-1]]; a = np.abs(g.normal(0, .008, (2, n)))
+    return pd.DataFrame(dict(t=pd.bdate_range("2021-01-04", periods=n), o=o, h=np.maximum(o, c) * (1 + a[0]), l=np.minimum(o, c) * (1 - a[1]), c=c, v=g.uniform(1, 2, n)))
+
+@pytest.mark.parametrize("tf", ["1D", "1W"])
+def test_ozellikler_ileriye_bakmaz(tf):
+    b = gunluk(1); kes = b.iloc[:700]; X = v3.seri("A", "ABD", tf, v3.topla(b, tf), b); Y = v3.seri("A", "ABD", tf, v3.topla(kes, tf), kes); n = Y.n - 1
+    for a in ("mom", "mom3", "haf", "zir", "hac", "atr"): np.testing.assert_allclose(getattr(X, a)[:n], getattr(Y, a)[:n], err_msg=a); assert np.isfinite(getattr(Y, a)[:n]).any()
+
+def test_kapanmamis_bar_atilir():
+    b = pd.DataFrame(dict(t=pd.to_datetime(["2026-12-21", "2026-12-22"]), c=[1., 2.])); T = pd.Timestamp
+    assert len(ta.tamam(b, "ABD", "1D", T("2026-12-22 16:10"))) == 1 and len(ta.tamam(b, "ABD", "1D", T("2026-12-22 16:21"))) == 2
+    w = b.iloc[:1]; assert len(ta.tamam(w, "BIST", "1W", T("2026-12-25 18:00"))) == 0 and len(ta.tamam(w, "BIST", "1W", T("2026-12-25 18:31"))) == 1
+    s = pd.DataFrame(dict(t=pd.to_datetime(["2026-12-22 09:30", "2026-12-22 13:30"]))); assert len(ta.tamam(s, "ABD", "4h", T("2026-12-22 14:00"))) == 1 and len(ta.tamam(s, "ABD", "4h", T("2026-12-22 16:20"))) == 2
+
+def test_bist_4_saat_tradingview_saatleri():
+    y = pd.DataFrame(dict(t=pd.date_range("2026-12-22 09:00", periods=10, freq="h"), o=1., h=np.arange(10.) + 2, l=.5, c=np.arange(10.), v=1.)); x = ta.dort(y)
+    assert list(x.t.dt.hour) == [9, 13, 17] and list(x.c) == [3, 7, 9] and list(x.h) == [5, 9, 11]
+
+def test_tarama_seviyeleri_ve_bayat_giris():
+    L = []; P = []
+    for i in range(200): b = gunluk(i); s = v3.seri(f"H{i}", "ABD", "1D", b, b); s.son = b.t.iloc[-1]; P.append(s)
+    e = gunluk(999)[["t", "o", "h", "l", "c", "v"]]; R = pd.DataFrame(ta.durumlar(v3.pazar_kur(P, e))); assert len(R) >= 5 and set(R.durum) <= {"Yeni giriş", "Kırılım bekliyor"}
+    for r in R.to_dict("records"):
+        s = next(x for x in P if x.sym == r["hisse"]); assert r["dip"] < r["stop"] < r["giris"] and r["h618"] < r["h786"] < r["h100"] < r["h1618"]
+        assert r["h100"] == pytest.approx(r["dip"] + (r["ilk_tepe"] - r["dip"]) / .382) and r["risk_yuzde"] == pytest.approx(100 * (r["giris"] - r["stop"]) / r["giris"])
+        assert (s.c[-1] <= r["ilk_tepe"]) if r["durum"] == "Kırılım bekliyor" else (s.c[-ta.TAZE["1D"]:] > r["ilk_tepe"]).any()

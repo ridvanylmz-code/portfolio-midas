@@ -1,6 +1,6 @@
 # Casper: dip tanımı testi (1. adım)
 
-> 2. adım (tüm sistem): [SISTEM.md](SISTEM.md) · 3. adım, v1 son karar: [GENIS.md](GENIS.md) · **v2 geliştirme: [V2.md](V2.md)**
+> 2. adım (tüm sistem): [SISTEM.md](SISTEM.md) · 3. adım, v1 son karar: [GENIS.md](GENIS.md) · v2 geliştirme: [V2.md](V2.md) · **tarama ve gösterge: [TARAMA.md](TARAMA.md)**
 
 Yalnız araştırma. Reponun bağlayıcı kurallarını, alarmlarını ve planlarını değiştirmez.
 
