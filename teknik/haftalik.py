@@ -5,8 +5,8 @@ Kurulum:  git clone https://github.com/ridvanylmz-code/portfolio-midas.git && cd
           pip install pandas numpy --break-system-packages   (gerekirse)
 
 Akış (ayrıntı: teknik/OTURUM.md):
-  1) python3 teknik/haftalik.py veri  [--klasor <araç sonucu klasörü>]
-       MCP get-ohlcv çıktılarını (dosyaya düşen .txt) bulur, sembol/aralığı kendisi tanır → teknik/is/data/
+  1) python3 teknik/haftalik.py veri --klasor teknik/is/ham
+       `teknik-data` dalından açılan mumları (yedek: MCP get-ohlcv çıktıları) okur, sembol/aralığı kendisi tanır → teknik/is/data/
   2) python3 teknik/haftalik.py puan --pazar abd
        Geçen analizin bölgelerini puan.py ile puanlar (şans 500 tekrar) → kısa özet + is/puan_ozet_<pazar>.txt
   3) python3 teknik/haftalik.py analiz --pazar abd --cfg teknik/cfg/abd_YYYYMMDD.py --tarih YYYY-MM-DD
@@ -14,16 +14,17 @@ Akış (ayrıntı: teknik/OTURUM.md):
        B/A tetik ve hedefleri, salınım emirleri, sigorta, çekirdek stop, alarmlar). Claude yalnız planı düzeltir
        (gerçek durum, adet, notlar, geçen haftanın sonuçları).
   4) python3 teknik/haftalik.py yayinla --plan teknik/is/plan_<pazar>_<tarih>.json
-       bolgeler.csv / cizgiler.csv / Pine kodu / pano JSON'ları / repo panosu (docs/teknik/data) / haftalık defter
+       Önce `kontrol` (hata varsa hiçbir dosya yazılmaz), sonra bolgeler.csv / cizgiler.csv / Pine kodu / pano JSON'ları / repo panosu (docs/teknik/data) / haftalık defter
        bölümü / alarm listesi üretir. Claude: git commit+push, update-pine-script, alarmlar, project_write (local_path).
   5) python3 teknik/haftalik.py pano --plan <plan>   → upload_asset listesi; sonra --yukleme/--surumler ile tek db_write ops
+  Denetim: python3 teknik/haftalik.py kontrol --plan <plan> [--duzelt]   (bağlayıcı kurallar; --duzelt gevşeyen stopu eskisine çeker, risk-off'ta alım emrini kaldırır)
   Yardımcı: python3 teknik/haftalik.py pozisyon --pazar abd --since YYYY-MM-DD   (tüm günlükler, kesirli adet → is/pozisyon_<pazar>.json; analizden önce)
             python3 teknik/haftalik.py alarm-sil --liste <list-alerts çıktısı> --pazar abd   (eski Claude alarm ID'leri)
 """
 import argparse, glob, json, os, pickle, re, shutil, subprocess, sys, datetime as dt
 
 KOK = os.path.dirname(os.path.abspath(__file__))
-KOD = os.path.join(KOK, 'kod'); VERI = os.path.join(KOK, 'veri'); IS = os.path.join(KOK, 'is')
+KOD = os.path.join(KOK, 'kod'); VERI = os.path.join(KOK, 'veri'); IS = os.environ.get('TA_IS') or os.path.join(KOK, 'is')   # TA_IS: testler gerçek çalışma klasörüne yazmasın
 REPO = os.path.dirname(KOK); DOCS = os.path.join(REPO, 'docs', 'teknik', 'data')
 DATA = os.path.join(IS, 'data') + '/'
 os.environ['TA_DATA'] = DATA
@@ -405,9 +406,55 @@ def cmd_analiz(a):
 
 
 # ---------------------------------------------------------------- yayinla
+def _kontrol_girdi(p):
+    """kontrol.py girdileri: geçmiş tahminler + hisse başına günlük kapanışlar (is/data)."""
+    from lib import load
+    K = {}
+    for h in p['hisseler']:
+        try: d = load(h)
+        except Exception: continue
+        K[h] = [(str(t.date()), float(c)) for t, c in d.c.items() if str(t.date()) <= p['tarih']]
+    return json.load(open(os.path.join(VERI, 'pano_tahminler.json'))), K
+
+
+def kontrol_yaz(hata, uyari=()):
+    for u in uyari: print('UYUŞMAYAN / UYARI:', u)
+    for h in hata: print('HATA:', h)
+    print(f"KONTROL: {'TEMİZ' if not hata else str(len(hata)) + ' hata'}")
+    return bool(hata)
+
+
+def _pozisyon_uyari(p):
+    import kontrol as KN
+    pf = os.path.join(IS, f"pozisyon_{p['pazar']}.json")
+    hf = os.path.join(REPO, 'docs', *(['bist'] if p['pazar'] == 'bist' else []), 'data', 'holdings.json')
+    if not (os.path.exists(pf) and os.path.exists(hf)): return []
+    return KN.pozisyon_uyari(p, json.load(open(pf))['son'], json.load(open(hf)).get('holdings'))
+
+
+def _defter_yolu(p): return os.path.join(IS, f"defter_{p['pazar']}_{p['tarih'].replace('-', '')}.md")
+
+
+def cmd_kontrol(a):
+    """Bağlayıcı kuralların denetimi: plan + (yayınlandıysa) çıktı. Hata varsa çıkış kodu 1."""
+    import kontrol as KN
+    p = json.load(open(a.plan)); TH, K = _kontrol_girdi(p)
+    if a.duzelt:
+        for h, eski, yeni, hafta in KN.stop_koru(p, TH, K, tr): print(f'{h}: stop {tr(eski)} yerine {tr(yeni)} ({hafta}) korundu')
+        for h in KN.riskoff_uygula(p): print(f'{h}: risk-off, geri alım / kenardaki porsiyon kapatıldı')
+        json.dump(p, open(a.plan, 'w'), ensure_ascii=False, indent=1)
+    hata, uyari = KN.plan_kontrol(p, TH, K, NAKIT_BANT)
+    if os.path.exists(_defter_yolu(p)): hata += KN.cikti_kontrol(p, VERI, DOCS, _defter_yolu(p))
+    else: print('(yayın çıktısı yok: yalnız plan denetlendi)')
+    if kontrol_yaz(hata, uyari + _pozisyon_uyari(p)): sys.exit(1)
+
+
 def cmd_yayinla(a):
-    import pandas as pd
-    p = json.load(open(a.plan)); pz = p['pazar']; T = p['tarih']; H = list(p['hisseler']); para = PAZAR[pz]['para']
+    import pandas as pd, kontrol as KN
+    p = json.load(open(a.plan))
+    hata, uyari = KN.plan_kontrol(p, *_kontrol_girdi(p), NAKIT_BANT)
+    if hata: kontrol_yaz(hata, uyari); sys.exit('Yayın durdu, hiçbir dosya yazılmadı: planı düzelt.')
+    pz = p['pazar']; T = p['tarih']; H = list(p['hisseler']); para = PAZAR[pz]['para']
     sym = lambda h: f"{EXCH.get(h, PAZAR[pz]['exch'])}:{h}"
     os.makedirs(IS, exist_ok=True); cikti = []
     # 1) bolgeler.csv + cizgiler.csv
@@ -545,6 +592,7 @@ def cmd_yayinla(a):
     print(nakit_metin(nakit_durum(p)).replace('**', ''))
     print('Üretildi:\n  ' + '\n  '.join(cikti))
     print('Repo değişiklikleri: teknik/veri/{bolgeler.csv,cizgiler.csv,pano_seviyeler.json,pano_tahminler.json,pano_fiyat_yedek.json}, docs/teknik/data/')
+    if kontrol_yaz(KN.cikti_kontrol(p, VERI, DOCS, _defter_yolu(p)), uyari + _pozisyon_uyari(p)): sys.exit('Çıktı denetimi hatalı: commit etme, düzeltip yeniden yayinla.')
 
 
 def merdiven_ust_satirlar(p):
@@ -804,12 +852,13 @@ if __name__ == '__main__':
     x = sp.add_parser('puan'); x.add_argument('--pazar', required=True, choices=PAZAR); x.add_argument('--analiz'); x.add_argument('--n', type=int, default=500); x.add_argument('--yalniz-son', action='store_true')
     x = sp.add_parser('analiz'); x.add_argument('--pazar', required=True, choices=PAZAR); x.add_argument('--cfg', required=True); x.add_argument('--tarih', required=True); x.add_argument('--porsiyon', help='db_get data/porsiyon/<pazar> as_file çıktısı ya da {hisse: adet} JSON')
     x = sp.add_parser('yayinla'); x.add_argument('--plan', required=True)
+    x = sp.add_parser('kontrol', help='bağlayıcı kuralların denetimi'); x.add_argument('--plan', required=True); x.add_argument('--duzelt', action='store_true', help='gevşeyen stopu eskisine çek (stop + emir + alarm + not), risk-off alım emirlerini kaldır')
     x = sp.add_parser('pozisyon'); x.add_argument('--pazar', required=True, choices=PAZAR); x.add_argument('--since', default='0000'); x.add_argument('--limit', type=int, default=300)
     x = sp.add_parser('pano'); x.add_argument('--plan', required=True); x.add_argument('--yukleme'); x.add_argument('--surumler'); x.add_argument('--porsiyon-surum', type=int)
     x = sp.add_parser('alarm-sil'); x.add_argument('--liste', required=True); x.add_argument('--pazar', required=True, choices=PAZAR)
     x = sp.add_parser('alarm-fark', help='yalnız değişen alarmları sil/kur'); x.add_argument('--liste', required=True); x.add_argument('--pazar', required=True, choices=PAZAR)
     x.add_argument('--yeni', help='varsayılan is/alarmlar_<pazar>.json'); x.add_argument('--min-gun', type=int, default=8, help='süresi bu kadar günden az kalan alarm yenilenir')
     x = sp.add_parser('pine-kontrol', help='Pine değişti mi? değişmediyse update-pine-script atlanır'); x.add_argument('--kaydet', action='store_true', help='update başarılı olduktan sonra')
-    a = ap.parse_args()
-    {'veri': cmd_veri, 'puan': cmd_puan, 'analiz': cmd_analiz, 'yayinla': cmd_yayinla, 'pozisyon': cmd_pozisyon, 'pano': cmd_pano, 'alarm-sil': cmd_alarm_sil,
+    a = ap.parse_args(); os.makedirs(IS, exist_ok=True)
+    {'veri': cmd_veri, 'puan': cmd_puan, 'analiz': cmd_analiz, 'yayinla': cmd_yayinla, 'kontrol': cmd_kontrol, 'pozisyon': cmd_pozisyon, 'pano': cmd_pano, 'alarm-sil': cmd_alarm_sil,
      'alarm-fark': cmd_alarm_fark, 'pine-kontrol': cmd_pine_kontrol}[a.k](a)

@@ -13,7 +13,7 @@ def test_alarm_fark(tmp_path):
         dict(alert_id=3, name='Benim alarmım', symbol='NASDAQ:RKLB', active=True, condition_type='cross_up', threshold=70)]}
     lf = tmp_path / 'liste.json'; lf.write_text(json.dumps(liste))
     out = subprocess.run([sys.executable, os.path.join(KOK, 'haftalik.py'), 'alarm-fark', '--liste', str(lf), '--pazar', 'abd', '--yeni', str(yf)],
-                         capture_output=True, text=True, check=True).stdout
+                         capture_output=True, text=True, check=True, env={**os.environ, 'TA_IS': str(tmp_path / 'is')}).stdout
     assert 'Aynı kalan (dokunma): 1' in out
-    assert json.load(open(os.path.join(KOK, 'is', 'alarm_sil_abd.json'))) == [2]
-    assert [x['fiyat'] for x in json.load(open(os.path.join(KOK, 'is', 'alarm_kur_abd.json')))] == [50.0]
+    assert json.load(open(os.path.join(tmp_path, 'is', 'alarm_sil_abd.json'))) == [2]
+    assert [x['fiyat'] for x in json.load(open(os.path.join(tmp_path, 'is', 'alarm_kur_abd.json')))] == [50.0]
