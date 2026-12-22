@@ -1,20 +1,20 @@
 {
-  "updated": "2026-12-21T22:36:07+00:00",
+  "updated": "2026-12-22T03:09:19+00:00",
   "source_note": "TV = tradingview-ta (gayriresmi), TD = Twelve Data günlük mumlardan hesaplandı",
   "log": [
     "Liste 41 sembol; ilk 40 alındı",
     "TV scanner: 40/40 sembol tek istekte",
     "TD  CRWV: RSI 56.6 SMA50 52.59 (250 bar)",
     "TD  GKOS: RSI 66.3 SMA50 230.89 (250 bar)",
-    "TD  KNSA: RSI 54.5 SMA50 94.89 (250 bar)",
-    "TD  RKLB: RSI 57.6 SMA50 55.62 (250 bar)",
+    "TD  KNSA: RSI 54.3 SMA50 94.89 (250 bar)",
+    "TD  RKLB: RSI 57.5 SMA50 55.62 (250 bar)",
     "TD  S: RSI 71.5 SMA50 25.77 (250 bar)",
     "TD  SGML: RSI 43.8 SMA50 5.59 (250 bar)",
-    "TD  TENB: RSI 61.7 SMA50 46.76 (250 bar)",
-    "TD  TSLA: RSI 54.6 SMA50 381.78 (250 bar)",
+    "TD  TENB: HATA RuntimeError: You have run out of API credits for the current minute. 9 API credits were used, with the current limit being 8. Wait fo",
+    "TD  TSLA: HATA RuntimeError: You have run out of API credits for the current minute. 10 API credits were used, with the current limit being 8. Wait f",
     "TD  UAMY: RSI 44.8 SMA50 2.65 (250 bar)",
     "TD  WYFI: RSI 52.3 SMA50 9.76 (250 bar)",
-    "TD  TEAM: RSI 38.4 SMA50 165.44 (250 bar)",
+    "TD  TEAM: RSI 38.3 SMA50 165.44 (250 bar)",
     "TD  MPC: RSI 46.5 SMA50 401.02 (250 bar)",
     "TD  ELF: RSI 35.5 SMA50 113.77 (250 bar)",
     "TD  ILMN: RSI 61.9 SMA50 230.19 (250 bar)",
@@ -41,10 +41,10 @@
     "TD  ANF: RSI 56.1 SMA50 164.22 (250 bar)",
     "TD  SN: RSI 62.5 SMA50 223.32 (250 bar)",
     "TD  CLF: RSI 58.1 SMA50 12.28 (250 bar)",
-    "TD  MRVL: RSI 57.7 SMA50 177.64 (250 bar)",
+    "TD  MRVL: RSI 57.6 SMA50 177.64 (250 bar)",
     "TD  AMD: RSI 56.2 SMA50 491.97 (250 bar)",
-    "TD  NVDA: RSI 46.3 SMA50 172.38 (250 bar)",
-    "Özet: 40 hisse, TV başarılı 40, TD başarılı 40"
+    "TD  NVDA: RSI 46.2 SMA50 172.38 (250 bar)",
+    "Özet: 40 hisse, TV başarılı 40, TD başarılı 38"
   ],
   "tickers": {
     "CRWV": {
@@ -150,8 +150,8 @@
       },
       "td": {
         "date": "2026-12-21",
-        "close": 103.78,
-        "rsi14": 54.5,
+        "close": 103.68,
+        "rsi14": 54.3,
         "sma20": 104.29,
         "sma50": 94.89,
         "sma200": 69.99,
@@ -159,14 +159,14 @@
         "above_sma50": true,
         "above_sma200": true,
         "macd": {
-          "macd": 2.649,
-          "signal": 3.437,
-          "hist": -0.788
+          "macd": 2.641,
+          "signal": 3.435,
+          "hist": -0.794
         },
         "atr14": 4.0,
         "support20": 95.31,
         "resistance20": 111.38,
-        "vol_ratio": 0.03,
+        "vol_ratio": 0.47,
         "bars": 250
       }
     },
@@ -191,8 +191,8 @@
       },
       "td": {
         "date": "2026-12-21",
-        "close": 61.14,
-        "rsi14": 57.6,
+        "close": 61.12,
+        "rsi14": 57.5,
         "sma20": 55.42,
         "sma50": 55.62,
         "sma200": 76.16,
@@ -200,14 +200,14 @@
         "above_sma50": true,
         "above_sma200": false,
         "macd": {
-          "macd": 0.7,
+          "macd": 0.698,
           "signal": 0.069,
-          "hist": 0.631
+          "hist": 0.63
         },
         "atr14": 4.45,
         "support20": 42.12,
         "resistance20": 65.17,
-        "vol_ratio": 1.26,
+        "vol_ratio": 1.64,
         "bars": 250
       }
     },
@@ -331,7 +331,8 @@
         "support20": 42.84,
         "resistance20": 58.72,
         "vol_ratio": 0.5,
-        "bars": 250
+        "bars": 250,
+        "stale": true
       }
     },
     "TSLA": {
@@ -372,7 +373,8 @@
         "support20": 343.6,
         "resistance20": 430.5,
         "vol_ratio": 0.87,
-        "bars": 250
+        "bars": 250,
+        "stale": true
       }
     },
     "UAMY": {
@@ -478,8 +480,8 @@
       },
       "td": {
         "date": "2026-12-21",
-        "close": 129.61,
-        "rsi14": 38.4,
+        "close": 129.55,
+        "rsi14": 38.3,
         "sma20": 134.95,
         "sma50": 165.44,
         "sma200": 125.88,
@@ -487,14 +489,14 @@
         "above_sma50": false,
         "above_sma200": true,
         "macd": {
-          "macd": -9.545,
-          "signal": -10.804,
-          "hist": 1.26
+          "macd": -9.549,
+          "signal": -10.805,
+          "hist": 1.256
         },
         "atr14": 7.67,
         "support20": 120.6,
         "resistance20": 152.15,
-        "vol_ratio": 0.58,
+        "vol_ratio": 0.72,
         "bars": 250
       }
     },
@@ -576,7 +578,7 @@
         "atr14": 5.95,
         "support20": 100.16,
         "resistance20": 128.31,
-        "vol_ratio": 1.6,
+        "vol_ratio": 1.61,
         "bars": 250
       }
     },
@@ -617,7 +619,7 @@
         "atr14": 11.33,
         "support20": 192.54,
         "resistance20": 241.13,
-        "vol_ratio": 0.77,
+        "vol_ratio": 0.95,
         "bars": 250
       }
     },
@@ -904,7 +906,7 @@
         "atr14": 3.95,
         "support20": 115.37,
         "resistance20": 131.96,
-        "vol_ratio": 0.62,
+        "vol_ratio": 0.65,
         "bars": 250
       }
     },
@@ -970,7 +972,7 @@
       },
       "td": {
         "date": "2026-12-21",
-        "close": 224.16,
+        "close": 224.23,
         "rsi14": 58.4,
         "sma20": 210.64,
         "sma50": 202.71,
@@ -979,14 +981,14 @@
         "above_sma50": true,
         "above_sma200": true,
         "macd": {
-          "macd": 4.563,
-          "signal": 3.462,
-          "hist": 1.101
+          "macd": 4.568,
+          "signal": 3.463,
+          "hist": 1.105
         },
         "atr14": 15.14,
         "support20": 184.57,
         "resistance20": 244.99,
-        "vol_ratio": 0.48,
+        "vol_ratio": 0.59,
         "bars": 250
       }
     },
@@ -1011,23 +1013,23 @@
       },
       "td": {
         "date": "2026-12-21",
-        "close": 233.88,
+        "close": 233.96,
         "rsi14": 56.5,
-        "sma20": 224.22,
+        "sma20": 224.23,
         "sma50": 208.67,
         "sma200": 151.38,
         "above_sma20": true,
         "above_sma50": true,
         "above_sma200": true,
         "macd": {
-          "macd": 8.927,
-          "signal": 9.229,
-          "hist": -0.302
+          "macd": 8.934,
+          "signal": 9.23,
+          "hist": -0.297
         },
-        "atr14": 15.34,
+        "atr14": 15.32,
         "support20": 185.44,
         "resistance20": 255.98,
-        "vol_ratio": 0.66,
+        "vol_ratio": 0.87,
         "bars": 250
       }
     },
@@ -1150,7 +1152,7 @@
         "atr14": 4.11,
         "support20": 74.24,
         "resistance20": 94.57,
-        "vol_ratio": 0.89,
+        "vol_ratio": 1.04,
         "bars": 250
       }
     },
@@ -1175,7 +1177,7 @@
       },
       "td": {
         "date": "2026-12-21",
-        "close": 207.01,
+        "close": 207.04,
         "rsi14": 68.8,
         "sma20": 180.14,
         "sma50": 180.52,
@@ -1184,14 +1186,14 @@
         "above_sma50": true,
         "above_sma200": true,
         "macd": {
-          "macd": 6.271,
+          "macd": 6.273,
           "signal": 2.903,
-          "hist": 3.368
+          "hist": 3.37
         },
         "atr14": 8.86,
         "support20": 151.51,
         "resistance20": 210.97,
-        "vol_ratio": 1.09,
+        "vol_ratio": 1.03,
         "bars": 250
       }
     },
@@ -1311,10 +1313,10 @@
           "signal": -2.689,
           "hist": 4.151
         },
-        "atr14": 9.5,
+        "atr14": 9.49,
         "support20": 154.32,
         "resistance20": 201.07,
-        "vol_ratio": 0.65,
+        "vol_ratio": 0.83,
         "bars": 250
       }
     },
@@ -1585,23 +1587,23 @@
       },
       "td": {
         "date": "2026-12-21",
-        "close": 175.08,
-        "rsi14": 57.7,
-        "sma20": 151.89,
+        "close": 174.9,
+        "rsi14": 57.6,
+        "sma20": 151.88,
         "sma50": 177.64,
-        "sma200": 195.79,
+        "sma200": 195.78,
         "above_sma20": true,
         "above_sma50": false,
         "above_sma200": false,
         "macd": {
-          "macd": -0.428,
-          "signal": -6.117,
-          "hist": 5.689
+          "macd": -0.443,
+          "signal": -6.12,
+          "hist": 5.678
         },
         "atr14": 12.01,
         "support20": 117.8,
         "resistance20": 176.92,
-        "vol_ratio": 0.41,
+        "vol_ratio": 0.57,
         "bars": 250
       }
     },
@@ -1642,7 +1644,7 @@
         "atr14": 35.47,
         "support20": 370.4,
         "resistance20": 515.64,
-        "vol_ratio": 0.58,
+        "vol_ratio": 0.66,
         "bars": 250
       }
     },
@@ -1667,8 +1669,8 @@
       },
       "td": {
         "date": "2026-12-21",
-        "close": 141.48,
-        "rsi14": 46.3,
+        "close": 141.44,
+        "rsi14": 46.2,
         "sma20": 140.19,
         "sma50": 172.38,
         "sma200": 198.75,
@@ -1676,14 +1678,14 @@
         "above_sma50": false,
         "above_sma200": false,
         "macd": {
-          "macd": -10.632,
+          "macd": -10.635,
           "signal": -13.554,
-          "hist": 2.922
+          "hist": 2.919
         },
         "atr14": 9.18,
         "support20": 118.25,
         "resistance20": 171.5,
-        "vol_ratio": 1.99,
+        "vol_ratio": 0.75,
         "bars": 250
       }
     }
