@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """casper.pine ile Python aynı planı veriyor mu?
   python3 casper/pine_denet.py <tarama çalışma klasörü> <TradingView çıktıları: BORSA_SEMBOL_periyot.json, run-pine-indicator "values" (columns)>
+Çıktı göstergenin 1.0 sürümünden alınır (k_ denetim sütunları yalnız 1.0 ve 2.0'da var; hesaplama aynı).
 Karşılaştırılan: her planın giriş barı, ilk stopu, 1.00 satışı ve kapanış barı."""
 import glob, json, os, sys
 import numpy as np, pandas as pd

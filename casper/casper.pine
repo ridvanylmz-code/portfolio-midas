@@ -244,14 +244,6 @@ if sYuk and not sSat
 if sSat
     alert(bas + "ÇIK, stop altında kapanış " + f_yaz(HL), alert.freq_once_per_bar)
 
-// --- denetim çıktıları (grafikte görünmez)
-plot(sGir ? gE : na, "k_giris", display = display.data_window)
-plot(sGir ? gS : na, "k_stop", display = display.data_window)
-plot(sHed ? 1 : na, "k_hedef", display = display.data_window)
-plot(sSat ? 1 : na, "k_cik", display = display.data_window)
-plot(D, "k_dip", display = display.data_window)
-plot(acik ? HL : na, "k_iz", display = display.data_window)
-
 // --- Pine tarayıcısı: sütunlar ve filtreler (tradingview.com/pine-screener)
 string ind = syminfo.industry
 bool elenen = ind == "Major Banks" or ind == "Regional Banks" or ind == "Savings Banks" or ind == "Beverages: Alcoholic" or (syminfo.prefix == "BIST" and str.contains(",AKBNK,GARAN,YKBNK,ISCTR,ISBTR,ISATR,ISKUR,HALKB,VAKBN,TSKB,SKBNK,ALBRK,QNBTR,AEFES,", "," + syminfo.ticker + ","))
@@ -271,8 +263,9 @@ plot(uzak, "Girişe uzaklık %", display = display.data_window + display.pine_sc
 plot(acik ? 100 * (close - tS) / close : 100 * (tE - tS) / tE, "Stopa risk %", display = display.data_window + display.pine_screener)
 plot((tT - (acik ? close : tE)) / ((acik ? close : tE) - tS), "Kazanç / risk", display = display.data_window + display.pine_screener)
 plot(hv ? 1 : 0, "Haftalık yön: 1 yukarı", display = display.data_window + display.pine_screener)
-alertcondition(tYeni, "1) Yeni giriş", "Casper yeni giriş: {{ticker}} {{interval}}")
-alertcondition(tYakin, "2) Kırılıma yakın (1 ATR)", "Casper kırılıma yakın: {{ticker}} {{interval}}")
-alertcondition(tBek, "3) Kırılım bekliyor (hepsi)", "Casper kırılım bekliyor: {{ticker}} {{interval}}")
-alertcondition(sSat, "4) ÇIK: stop altında kapanış", "Casper çık: {{ticker}} {{interval}}")
-alertcondition(sHed, "5) 1.00 görüldü: 1 porsiyon sat", "Casper 1.00: {{ticker}} {{interval}}")
+alertcondition(tYeni or tYakin, "Yeni giriş veya yakın", "Casper yeni giriş veya yakın: {{ticker}} {{interval}}")
+alertcondition(tYeni, "Yeni giriş", "Casper yeni giriş: {{ticker}} {{interval}}")
+alertcondition(tYakin, "Kırılıma yakın (1 ATR)", "Casper kırılıma yakın: {{ticker}} {{interval}}")
+alertcondition(tBek, "Kırılım bekliyor (hepsi)", "Casper kırılım bekliyor: {{ticker}} {{interval}}")
+alertcondition(sSat, "ÇIK: stop altında kapanış", "Casper çık: {{ticker}} {{interval}}")
+alertcondition(sHed, "1.00 görüldü: 1 porsiyon sat", "Casper 1.00: {{ticker}} {{interval}}")

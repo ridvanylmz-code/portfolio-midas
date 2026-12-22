@@ -17,7 +17,7 @@ Normal hisse tarayıcısı (`/screener`) kişisel gösterge çalıştırmaz; `tr
 1. Grafikte Göstergeler › My scripts › **Casper** yanındaki yıldıza bas.
 2. Ürünler › Tarayıcılar › **Pine** sayfasını aç.
 3. Kaynak: S&P 500 için endeks sekmesinden **S&P 500**; BIST için izleme listesi **Casper BIST100** (90 hisse) ya da **Casper BIST Tümü** (608 hisse). Gösterge: **Casper**. Periyot: 1 hafta, 1 gün, 4 saat ya da 1 saat.
-4. Filtre: "1) Yeni giriş" ya da "2) Kırılıma yakın" = doğru, sonra **Tara**.
+4. Filtre: **"Yeni giriş veya yakın"** = doğru, sonra **Scan**. (Ayrı görmek için "Yeni giriş" ya da "Kırılıma yakın".)
 
 Banka ve alkol üreticileri bu filtrelere takılmaz (gösterge eler). Sütunlar: durum, giriş, güncel stop, 1.00, girişe uzaklık, risk, kazanç/risk, haftalık yön.
 BIST listeleri 22.12.2026 tarihlidir, kendiliğinden güncellenmez (kaynak: `casper/listeler/`). SAHOL, TradingView'de banka sınıfında olduğu için elenir.
@@ -54,7 +54,7 @@ Tarayıcı yaklaşık son 500 barı hesaplar; çok eski açık planlar grafiktek
 **Hiçbir periyotta giriş sinyali rastgele hisseden kanıtlanır biçimde iyi değil.** 1 saatte masraf sonrası kazanç sıfır. Haftalık ve günlük R'lerin çoğu yükselen piyasa ve taşıma süresinden geliyor. Güncel endeks üyeleri kullanıldığı için sayılar iyimser.
 
 ## Gösterge denetimi
-`pine_denet.py`: TradingView çıktısıyla Python 14 planın 12'sinde aynı bar, stop ve çıkışı verdi (RKLB 1D, THYAO 1h, CRWV 4h, BIENY 1W). Kalan 2'si CRWV 4 saatte bir bar farklı; Yahoo'nun saatlik kapanışları TradingView'den sapıyor. Uyuşmazlıkta gösterge esas alınır.
+`pine_denet.py`: TradingView çıktısıyla Python 14 planın 12'sinde aynı bar, stop ve çıkışı verdi (RKLB 1D, THYAO 1h, CRWV 4h, BIENY 1W). Kalan 2'si CRWV 4 saatte bir bar farklı; Yahoo'nun saatlik kapanışları TradingView'den sapıyor. Uyuşmazlıkta gösterge esas alınır. Denetim sütunları (`k_…`) tarayıcıyı kalabalıklaştırdığı için kaldırıldı; `pine_denet.py` göstergenin 1.0 sürümünün çıktısını okur, hesaplama o sürümden beri aynıdır.
 
 ## Sınırlar
 - 4 saat ve 1 saat testi yalnız son iki yıl; testte BIST barları Yahoo saatiyle (09:30 başlangıç), taramada TradingView saatiyle.
