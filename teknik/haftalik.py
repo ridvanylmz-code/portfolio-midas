@@ -120,6 +120,8 @@ def cmd_puan(a):
         t2 = open(log + '.hepsi').read(); oz2 = t2[t2.find('ÖZET'):].split('Zaman penceresi')[0].strip()
         kar = (f'# Karne — {a.pazar.upper()} (puan.py, {dt.date.today()})\n\nSon analiz ({an}):\n' + ozet.split('Zaman penceresi')[0].strip()
                + f'\n\nBirikimli ({Bh.analiz.min()} – {Bh.analiz.max()}, şans 200 tekrar):\n' + oz2 + '\n')
+        import karne_adil as KA
+        kar += '\n' + KA.rapor(Bh, DATA, 'Birikimli') + '\n'          # gölge: bağlayıcı puanlamayı değiştirmez
         open(os.path.join(VERI, f'karne_{a.pazar}.txt'), 'w').write(kar); print('\n' + kar)
 
 
