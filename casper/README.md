@@ -1,5 +1,7 @@
 # Casper: dip tanımı testi (1. adım)
 
+> 2. adım (tüm sistem) sonucu: [SISTEM.md](SISTEM.md)
+
 Yalnız araştırma. Reponun bağlayıcı kurallarını, alarmlarını ve planlarını değiştirmez.
 
 ## Sonuç
