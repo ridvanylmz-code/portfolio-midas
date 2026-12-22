@@ -88,7 +88,7 @@ Haftalıkta gruplar 5-17 olay, sonuç çıkmaz.
 - **Tek aktif dip:** aynı düşüşte tek olay. "Onay yok" seçeneğinde yeni olay için son dipten 1 ATR yukarıda kapanış gerekir.
 - **Taban 1 (tutma):** aynı hisse, periyot ve yarıdaki bütün barlar; onay barıyla aynı ATR uzaklığı aynı sürede kırılıyor mu?
 - **Taban 2 (hedef):** aynı hisse, periyot ve yarıdan 300'e kadar rastgele bar; aynı ATR'lik stop ve hedef. Sürüklenmesiz oran (E−S)/(T−S).
-- **Oynaklık denetimi:** iki taban da oynaklığı benzer %20'lik barlarla tekrarlandı (`farkoyn`, `rasoyn` sütunları). Sonuç değişmedi.
+- **Oynaklık denetimi:** iki taban da oynaklığı benzer %20'lik barlarla tekrarlandı (`farkoyn`, `rasoyn` sütunları). Karar değişmedi; günlükte 1.00 hedefi farkı 11 puandan 8 puana, t 1,3'e indi (iz daha da zayıf).
 - **Kötü sıra önce:** aynı barda stop ve hedef varsa stop. Boşluk açılıştan dolar. Gidiş dönüş masraf %0,2.
 - **Bar içi giriş barında** L1'e değilmişse stop sayılır.
 - Stop burada L1'e **değme** ile çalışır; kapanışla stop 2. adımın konusu.
