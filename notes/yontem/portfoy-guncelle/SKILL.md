@@ -3,7 +3,7 @@ name: "portfoy-guncelle"
 description: "ABD hisse güncellemesi: yalnız Portföy_Midas projesinde ya da açıkça \"ABD güncelle\" dendiğinde kullan. Bist_Takip projesinde \"güncelle\" BIST demektir; orada bist-guncelle kullanılır."
 ---
 
-> **Güncel sürüm kuralı:** Bu skill'in asıl metni repoda durur: `notes/yontem/portfoy-guncelle/SKILL.md` (dal: main). Repo bağlandıktan sonra o dosyayı oku; buradaki metinden farklıysa **repodaki sürümü** uygula.
+> **Kaynak:** Asıl metin bu dosyadır (`main`). Hesaptaki skill yalnız buraya yönlendirir (`notes/yontem/paket/portfoy-guncelle.skill`).
 
 # ABD Analiz Güncellemesi
 
@@ -11,11 +11,14 @@ description: "ABD hisse güncellemesi: yalnız Portföy_Midas projesinde ya da a
 
 Dil: Türkçe, kısa, uygulanabilir. Basit tablolar. Sade Türkçe terimler ("yükselen hisse oranı", "taranan hisseler").
 
+**Hedef:** Rıdvan piyasanın durumunu, tetiklenen seviyeleri ve ne yapacağını bir dakikada görsün; mini uygulama aynı günün verisini göstersin. Aşağıdaki kısıtlar, dosya biçimleri ve komutlar sabittir; gerisinde karar senin.
+**Bitti:** testler geçti, commit `main`'de doğrulandı, her yorumun tarihi güncel.
+
 ## Kapsam
 - Yalnızca ABD piyasası. BIST bu skill'in kapsamında değil.
 - Portföy tutarları (adet, maliyet, K/Z, nakit oranı) okunmaz ve hesaplanmaz. portfolio.json şifrelidir; K/Z ve nakit mini uygulamada kullanıcının kendi şifresiyle hesaplanır.
 - Eldeki pozisyonların **yalnızca sembolleri** `docs/data/holdings.json` dosyasından okunur (`{"updated", "holdings": [...]}`). Dosyayı her izleme çalışması üretir. Dosya yoksa veya 7 günden eskiyse pozisyon hatırlatmasını atla ve bunu raporun ilk maddesinde veri eksikliği olarak yaz. Pozisyon uydurma.
-- Stop tanımı: `stop_atr = günlük kapanış − 2×ATR`. Takip eden stop yalnız günlük kapanışla ve yalnız yukarı taşınır. Başka bir stop formülü yazma.
+- Stop tanımı (takip listesi ve haftalık planda olmayan hisseler): `stop_atr = günlük kapanış − 2×ATR`. Haftalık planda olan hissede (`docs/teknik/data/salinim.json`) stop ve emirler o plandan gelir. Takip eden stop yalnız günlük kapanışla ve yalnız yukarı taşınır. Başka bir stop formülü yazma.
 - Kesin kısıtlar: yalnız spot; short, kaldıraç, opsiyon yok; banka hisseleri ve alkol üreticisi şirketler yok.
 
 ## Dil (zorunlu, haftalık teknik analizle ortak: teknik/OTURUM.md)
@@ -29,10 +32,10 @@ Kullanıcıyla ortak gibi doğrudan konuş; kaçamak ifade ve "yatırım tavsiye
 1. `git fetch origin market-data` ve `git show FETCH_HEAD:market.json`. Rejim, sektör puanları ve picks buradan gelir.
 2. market.json'un `updated` alanını oku. 24 saatten eskiyse raporun ilk satırında açıkça yaz; eski veriyle "al" önerme.
 3. Haber ve momentum yorumu için TradingView connector'ı tek toplu çağrıyla kullan. Her fiyatın tarihini ve seansını yaz.
-   **TradingView kota bütçesi (Premium günde 50, haftalık teknik analizle paylaşılır): en fazla 6 çağrı.** 1 `get-symbol-data-batch` (pozisyonlar + takip + adaylar + SPY/VIX, tek çağrı) · 1 `get-economic-calendar` · en fazla 4 `get-news` (SPY + yalnız listeye giren/çıkan ya da sert hareket eden hisseler). **`get-ohlcv` çağırma:** fiyat geçmişi, kapanışlar ve haftalık değişim market.json'da (`stocks`, `picks`, `benchmarks`); stop ihlali kapanışı oradan okunur. İkinci batch çağrısı yapma; sembolleri baştan tek listede topla.
+   **TradingView bütçesi: günde en fazla 40 çağrı (kota 50), haftalık teknik analizle ortak.** Genelde 1 `get-symbol-data-batch` (pozisyonlar + takip + adaylar + SPY/VIX), 1 `get-economic-calendar` ve birkaç `get-news` (SPY, listeye giren/çıkan ya da sert hareket eden hisseler) yeter; takip taramasının dilüsyon kontrolü ek çağrı isterse yap. **`get-ohlcv` çağırma:** fiyat geçmişi, kapanışlar ve haftalık değişim market.json'da (`stocks`, `picks`, `benchmarks`); stop ihlali kapanışı oradan okunur. Sembolleri baştan tek listede topla.
 4. **Temel veri TradingView'dan alınmaz:** `docs/data/fundamentals.json` (SEC EDGAR + FMP; `fundamentals.yml` hafta içi 19:07 İstanbul) `analysis.json`'daki `fundamental.metrics`, `target_price`, `earn_date` alanlarını kendisi yazar. Bu alanları elle yeniden yazma; yalnız `fair_value` metnine haber notu eklenebilir. `updated` 3 günden eskiyse `gh api -X POST repos/ridvanylmz-code/portfolio-midas/actions/workflows/fundamentals.yml/dispatches -f ref=main -f 'inputs[market]=us'` ile tetikle, bitince `git pull`.
 
-## Adımlar
+## İşin parçaları (sırası ve yöntemi sende)
 1. Rejim ve nakit: rejim etiketini ve puanı yaz. Nakit bandı CLAUDE.md › Portföy kurallarındaki rejim tablosundan: risk-on hedef %10 (bant %0–20) · nötr %30 (%20–40) · risk-off %50 (%40–70). Direktifi "nakit hedef %X (bant %Y–Z)" biçiminde ver. Mevcut nakit oranı herkese açık dosyaya yazılmaz.
 2. Sektör yorumu: `docs/data/sector_notes.json`. Genel yorum **başlıklı bölümlerle** yazılır (`sections` + `sections_date`; `summary` yazılmaz, varsa sil): biçim `notes/yontem/RAPOR-SABLONU.md`.
    - Bölümler: veri, piyasa, teknik, rejim, makro, sektor, takip, takvim (ABD'de `pozisyon` bölümüne sembol dışında bilgi yazma). Her satır tek bilgi, en fazla 1–2 kısa cümle, madde işareti yok.
@@ -45,19 +48,21 @@ Kullanıcıyla ortak gibi doğrudan konuş; kaçamak ifade ve "yatırım tavsiye
    - Her blok kendi tarihini taşır: `technical_date` ve `momentum_date` (YYYY-AA-GG). Teknik bloğu yenileyemediysen eski metni bırakma, bloğu sil.
    - Sayılar ayrı alanda durur: `fundamental.target_price` (analist ortalama hedefi, sayı) ve `fundamental.earn_date` (YYYY-AA-GG). Metne "hedefe %X" yazma; yüzdeyi ekran canlı fiyattan hesaplar.
    - `symbols.json`'da olmayan hissenin kaydını `analysis.json`'dan sil.
-5. Pozisyon kontrolü: `holdings.json` içindeki her sembol için günlük kapanışı EMA20/EMA50 ve picks/technicals içindeki stop ile karşılaştır. Momentumu kırılanı porsiyon diliyle tek satırda yaz (örn. "SGML: kapanış EMA50 altında, 1 porsiyon sat; 9,10 üstüne dönerse sattığını geri al").
+5. Pozisyon kontrolü (`holdings.json` içindeki her sembol):
+   - **Haftalık planda varsa** (`docs/teknik/data/salinim.json`): bağlayıcı olan plandır. Kapanışı planın satış, sigorta, stop ve merdiven seviyeleriyle karşılaştır; görülen emri yaz. EMA kırılması tek başına satış emri değildir, yalnız bilgi satırıdır; planla çelişirse çelişkiyi yaz. Plan emirleri burada değiştirilmez.
+   - **Planda yoksa:** günlük kapanışı EMA20/EMA50 ve picks/technicals içindeki stop ile karşılaştır; momentumu kırılanı porsiyon diliyle tek satırda yaz (örn. "XYZ: kapanış EMA50 altında, 1 porsiyon sat; 9,10 üstüne dönerse sattığını geri al").
 6. Değişiklikleri commit edip push et. Commit mesajı Türkçe ve kısa; mesajda hisse adı, alım ya da satım yazma (depo herkese açık).
 7. Yazma başarısızsa bunu raporun başında yaz ve kalan yazma adımlarını atla.
 
 ## Çıktı
-En fazla 5 içerik maddesi:
+Kısa rapor; bir dakikada okunsun. Tetiklenen çıkış (SAT / stop) varsa en üstte. Sonra:
 1. Veri tazeliği ve eksikler
 2. Rejim ve nakit bandı
 3. Öne çıkan ve zayıf sektörler
 4. Takip listesinin son hali ve bu güncellemede değişen hisseler (gerekçesiyle)
 5. Momentumu kırılan pozisyonlar, porsiyon diliyle (yoksa "yok")
 
-Madde sayısına girmeyen ek satırlar: Kaynaklar ve DEVAM.md için tek satır.
+Sonda: Kaynaklar, uyuşmayan kaynaklar ve kontrol edilemeyenler (varsa).
 
 ## Yasak
 - Pozisyon, adet, tutar uydurmak

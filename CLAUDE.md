@@ -2,10 +2,25 @@
 
 Bu repo Rıdvan'ın ABD + BIST portföy botu (`scripts/`, `docs/` web/Telegram) ve haftalık teknik analiz düzenidir (`teknik/`). Bu dosya Claude Code'un her oturumda okuduğu talimattır.
 
+## Çalışma biçimi
+
+**Hedef:** Rıdvan hangi hissede, hangi seviyede, kaç porsiyon işlem yapacağını bir dakikada anlasın. Çıkış sinyali asla kaçmasın.
+
+| İş | Nasıl çalışılır | Bütçe |
+|---|---|---|
+| **Rutin** (haftalık, ara, "güncelle") | Hazır komutlar; adımlar arası kararlar sende. İşi durduran hatayı düzelt, gördüğün diğer işleri yapma, sonda listele. `kontrol` ve testler sonda bir kez | ~30 dk |
+| **Geliştirme** (yalnız Rıdvan isteyince) | Hedef: karnede (`puan`) rastgele bölgeleri geçmek. Yöntem serbest: dene, ölç, yalnız açıkça daha iyiyse tut; seçimde kullanmadığın dönemde de sına. Yeni bir alt ajan en fazla 2 tur eleştirsin. Sonuç gölge olarak sunulur, bağlayıcı kural değişmez | ~2 saat |
+
+- Başlamadan planını bir iki cümleyle söyle; büyük adımda, plan değişince ya da uzun iş başlayınca kısa haber ver.
+- Bir yol tıkanırsa başka yol dene; üç farklı yaklaşım da olmazsa neyi denediğini ve en iyi alternatifi yaz.
+- TradingView: günde en fazla 40 çağrı (kota 50, bütün işler paylaşır).
+- Başka ajanların (Gemini, alt ajan) sonucunu ve uyarısını körü körüne kabul etme, kontrol et. Kaynaklar (plan, alarm, pano, pozisyon, haber) uyuşmuyorsa raporda ayrı satır yaz.
+- **Sor:** bağlayıcı kural değişecekse, kişisel veri açığa çıkacaksa ya da Rıdvan'ın çizimi, alarmı veya verisi silinecekse. Bunun dışında geri alınabilir işlerde sormadan ilerle.
+- **Bitti:** `haftalik.py kontrol` temiz (teknik işte), `python3 -m pytest -q` geçiyor, commit `main`'de. Raporun sonunda neyin zayıf kaldığını ya da kontrol edilemediğini bir satırda yaz.
+
 ## Genel
 
-- Yanıtlar **Türkçe**, kısa, uygulanabilir; takip için basit tablolar. Önce en önemli nokta, detay istenirse sonra.
-- Bilmiyorsan uydurma; önce kendin öğrenmeye çalış, olmazsa açıkça söyle ve yol öner.
+- Yanıtlar **Türkçe**, kısa, uygulanabilir; takip için basit tablolar. Önce en önemli nokta, detay istenirse sonra. Bilmediğini uydurma, açıkça söyle.
 - "Yatırım tavsiyesi değildir" satırı **ekleme**; riskleri analizin içinde yaz.
 - Repo herkese açık olabilir: **adet, pozisyon, ortalama maliyet, nakit** gibi kişisel veriler `teknik/is/` (gitignore) dışında hiçbir dosyaya ve commit'e girmez.
 - Bot dosyalarına (`scripts/`, `docs/data/`, `state.json`) teknik analiz işi sırasında dokunma; bot kendi commit'lerini atar (`data: ...`). Push'tan önce `git pull --rebase`.
@@ -15,7 +30,7 @@ Bu repo Rıdvan'ın ABD + BIST portföy botu (`scripts/`, `docs/` web/Telegram) 
 
 Tetik: "haftalık analiz", "ara güncelleme", hisse listesiyle "güncelle". Hisseler: ABD NASDAQ:RKLB, CRWV, SGML, WYFI, NYSE:UAMY · BIST BIENY, SASA, SMRTG, MIATK, THYAO.
 
-Akış ve kural özeti (yöntem v2.4, kural dondurma 08.01.2027'ye kadar) aşağıdaki oturum kartındadır; her analizde **yalnız onu** oku, kodu baştan okuma/yeniden yazma:
+Akış ve kural özeti (yöntem v2.4, kural dondurma 08.01.2027'ye kadar) aşağıdaki oturum kartındadır. Normal analiz için kart yeter; kodu yalnız bir şey ters giderse aç, var olan betiği yeniden yazma:
 
 @teknik/OTURUM.md
 
@@ -33,7 +48,7 @@ Akış ve kural özeti (yöntem v2.4, kural dondurma 08.01.2027'ye kadar) aşağ
 ### Değişmez kurallar
 
 - TradingView layout **Günlük_2**; kullanıcının kendi çizimlerine ve göstergelerine dokunma, grafiğin sembolünü değiştirdiysen geri al.
-- Stoplar gevşetilmez (kural daha aşağı derse eski stop korunur ve not düşülür).
+- Stoplar gevşetilmez: kural daha aşağı derse eski stop korunur ve not düşülür; yalnız eski stop günlük kapanışla kırıldıysa yenisi aşağıda olabilir. `kontrol` bunu denetler.
 - **Stop merdiveni bağlayıcı (17.12.2026, kullanıcı kararı):** 15 dk uyarı · 1 s ≤2 porsiyon · 4 s ≤1 porsiyon · haftalık tamamen çık (kapanışla). 4 s / haftalık tetikte hissenin en üstünde net "SAT" (oturum kartı › B). 4 s ve haftalıkta yalnız 17.12.2026 sonrası yeni kırılım geçerli.
 - Önce geçen analizin tahminleri puanlanır (`puan` + `onceki_sonuclar`), sonra yeni plan.
 - Kullanıcıya çıktı: karne 3–5 satır · seviye/emir tablosu (porsiyon dili, adetli) · yapılanlar · riskler metin içinde.

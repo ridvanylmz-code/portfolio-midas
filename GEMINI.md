@@ -23,7 +23,7 @@ Aşağıdakiler yalnız **Gemini'de farklı** olanlardır. CLAUDE.md / OTURUM.md
 ## Gemini'ye özel dikkat
 
 - Komutları **repo kökünden** çalıştır (`teknik/haftalik.py` yolları buna göre).
-- MCP günlük kotası ~25 çağrı: veriyi betikle çektiğin için kota yalnız batch/haber/Pine/alarm'a kalır. Alarm sırası: stop → B hedefi → sat → sigorta.
+- MCP günlük kotası 50 çağrı, en fazla 40'ını kullan (Claude ile ortak): veriyi betikle çektiğin için kota yalnız batch/haber/Pine/alarm'a kalır. Alarm sırası: stop → B hedefi → sat → sigorta.
 - `teknik/is/` gitignore'dadır ve kişisel veri (adet, nakit) yalnız orada durur. `git add` yalnız `teknik docs/teknik` (haftalık) ya da güncelle skill'lerinin dosyaları.
 - Büyük dosyaları (`*.pkl`, `tool-results`, `pano_seviyeler.json`) bağlama okuma; betiklerin özet çıktısıyla çalış.
 - Bilmediğin değeri uydurma; betik hata verirse çıktıyı göster ve dur.

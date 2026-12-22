@@ -1,8 +1,8 @@
-# Yöntem metinleri (denetim için kopya)
+# Yöntem metinleri (asıl kaynak)
 
-Kopyalanma tarihi: 13.11.2026. Asıl kaynak Claude hesabındaki skill'lerdir.
+Asıl kaynak bu klasördür (22.12.2026'dan beri). Hesaptaki skill'ler yalnız buraya yönlendiren kısa metinlerdir: `paket/*.skill` (Claude → Ayarlar → Skills → ilgili skill → dosyayı yükle; bir kez yeter). Kural değişince yalnız buradaki `SKILL.md` düzenlenir.
 
-**13.11.2026 denetim güncellemesi:** `portfoy-guncelle/SKILL.md` ve `takip-listesi-tarama/SKILL.md` denetim bulgularına (B5, B14, B19, B28, B30, B35, B37) göre güncellendi. Bu depodaki sürüm artık hesaptakinden **yenidir**: hesaptaki skill'lerin bu iki dosyayla değiştirilmesi gerekir (Claude → Ayarlar → Skills → ilgili skill → dosyayı yükle). Değişikliklerin özeti: `notes/DENETIM-SKILL-ONERILERI.md`.
+Önceki denetim: `notes/DENETIM-SKILL-ONERILERI.md`.
 
 | Klasör | Görev |
 |---|---|

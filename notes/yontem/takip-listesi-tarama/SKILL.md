@@ -3,7 +3,7 @@ name: "takip-listesi-tarama"
 description: "market.json picks listesinden 5 hisselik ABD takip listesini seçip repoda güncellemek istendiğinde kullan. Her güncellemede mevcut listeyi yeniden kontrol eder."
 ---
 
-> **Güncel sürüm kuralı:** Bu skill'in asıl metni repoda durur: `notes/yontem/takip-listesi-tarama/SKILL.md` (dal: main). Repo bağlandıktan sonra o dosyayı oku; buradaki metinden farklıysa **repodaki sürümü** uygula.
+> **Kaynak:** Asıl metin bu dosyadır (`main`). Hesaptaki skill yalnız buraya yönlendirir (`notes/yontem/paket/takip-listesi-tarama.skill`).
 
 # ABD Takip Listesi Seçimi
 

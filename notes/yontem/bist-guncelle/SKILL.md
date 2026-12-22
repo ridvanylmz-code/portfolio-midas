@@ -3,13 +3,16 @@ name: "bist-guncelle"
 description: "BIST tam güncellemesi: Bist_Takip projesinde \"güncelle\", \"güncelle bizi\" ya da \"tam güncelleme\" dendiğinde kullan. ABD için değil; ABD'de portfoy-guncelle kullanılır."
 ---
 
-> **Güncel sürüm kuralı:** Bu skill'in asıl metni repoda durur: `notes/yontem/bist-guncelle/SKILL.md` (dal: main). Repo bağlandıktan sonra o dosyayı oku; buradaki metinden farklıysa **repodaki sürümü** uygula.
+> **Kaynak:** Asıl metin bu dosyadır (`main`). Hesaptaki skill yalnız buraya yönlendirir (`notes/yontem/paket/bist-guncelle.skill`).
 
 # BIST Tam Güncelleme
 
 Önce proje kontrolü: oturum Portföy_Midas projesindeyse ya da kullanıcı açıkça "ABD" dediyse bu skill'i kullanma; `portfoy-guncelle` kullan.
 
 Dil: Türkçe, kısa, uygulanabilir. Basit tablolar. Sade Türkçe terimler.
+
+**Hedef:** Rıdvan piyasanın durumunu, tetiklenen seviyeleri ve ne yapacağını bir dakikada görsün; mini uygulama aynı günün verisini göstersin. Aşağıdaki kısıtlar, dosya biçimleri ve komutlar sabittir; gerisinde karar senin.
+**Bitti:** testler geçti, commit `main`'de doğrulandı, her yorumun tarihi güncel.
 
 ## Kapsam
 - Yalnız BIST. ABD dosyalarına (`docs/data/*`, `market-data` dalı) yazma.
@@ -24,7 +27,7 @@ Dil: Türkçe, kısa, uygulanabilir. Basit tablolar. Sade Türkçe terimler.
 - Stop: ATR tabanlı (`stop_atr = günlük kapanış − 2×ATR`); takip eden stop yalnız günlük kapanışla ve yalnız yukarı taşınır. Teknik planda (haftalık analiz) yazılı stop varsa o bağlayıcıdır.
 
 ## 0. Repo bağlantısı
-1. `add_repo` ile `ridvanylmz-code/portfolio-midas` (`access: push`), `/home/claude/portfolio-midas`'a shallow clone.
+1. `add_repo` ile `ridvanylmz-code/portfolio-midas` (`access: push`) ve çalışma dizinine shallow clone; repo zaten oturumdaysa atla.
 2. Bu proje için push izni kalıcıdır; ayrıca sorma. Push reddedilirse raporun ilk satırına "repo güncellenmedi: push izni yok" yaz.
 3. Bot main'e sık veri commit'i atar: push öncesi daima `git fetch --depth=50 origin main && git rebase origin/main`.
 
@@ -38,7 +41,7 @@ Dil: Türkçe, kısa, uygulanabilir. Basit tablolar. Sade Türkçe terimler.
 
 ## 2. Hisse analizi (mini uygulama Momentum/Teknik/Temel/Haber)
 1. `bist/tv_snapshot.json`: `symbols[T]` teknik alanlarını güncelle, `asof` (YYYY-AA-GG), `asof_label` ("27 Kas kapanışı"), `source`; yeni haberleri `news[T]`'ye ekle (en yeni 5).
-2. `python3 scripts/build_analysis.py --trend <trend-bist.json yolu>` → `docs/bist/data/analysis.json` (32 hissenin tamamı, kendi tarihini taşır).
+2. `python3 scripts/build_analysis.py --trend <trend-bist.json yolu>` → `docs/bist/data/analysis.json` (`symbols.json`'daki bütün hisseler, kendi tarihini taşır).
 3. Sermaye artırımı notları `bist/research.json`'da; yeni bedelli haberi varsa KAP'tan doğrulayıp ekle.
 
 ## 3. Piyasa ve sektör yorumu
@@ -64,7 +67,7 @@ Dil: Türkçe, kısa, uygulanabilir. Basit tablolar. Sade Türkçe terimler.
 3. Rebase + push; `git ls-remote origin main` ile doğrula. Başarısızsa raporun başında yaz.
 
 ## Çıktı
-Kısa, en fazla 6 madde:
+Kısa rapor; bir dakikada okunsun. Tetiklenen çıkış (SAT / stop) varsa en üstte. Sonra:
 1. Veri tazeliği ve eksikler (hangi günün kapanışı)
 2. Piyasa ve rejim: endeks, seviyeler, nakit bandı, dönüş şartı
 3. Lider / zayıf sektörler
@@ -72,7 +75,7 @@ Kısa, en fazla 6 madde:
 5. Takip listesi ve liste dışı adaylar (izle)
 6. Haftanın takvimi
 
-Sonda: Kaynaklar.
+Sonda: Kaynaklar, uyuşmayan kaynaklar ve kontrol edilemeyenler (varsa).
 
 ## Yasak
 - Pozisyon, adet, tutar uydurmak; şifreli dosyayı açmaya çalışmak
