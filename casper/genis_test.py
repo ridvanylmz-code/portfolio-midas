@@ -31,7 +31,7 @@ def parcalar(f):
     g = (b.c / b.c.shift()).fillna(1); kes = ((g - 1).abs() > .22) if pazar == "BIST" else ((g > 3) | (g < 1 / 3)); p = kes.cumsum(); L = []
     for _, x in b.groupby(p):
         if len(x) < 300: continue
-        x = x.reset_index(drop=True); s = NS(sym=sym, pazar=pazar, tf="1D", n=len(x), b=pd.DataFrame(dict(t=pd.to_datetime(x.t, utc=True))), **{k: x[k].to_numpy(float) for k in "ohlc"})
+        x = x.reset_index(drop=True); s = NS(sym=sym, pazar=pazar, tf="1D", n=len(x), b=pd.DataFrame(dict(t=pd.to_datetime(x.t, utc=True))), **{k: x[k].to_numpy(float) for k in "ohlcv"})
         s.atr = dt.wilder(s.h, s.l, s.c, 14); L.append(s)
     return L, dict(sym=sym, pazar=pazar, ham=ham, kalan=sum(s.n for s in L), bolunme=int(kes.sum()), bozuk=bozuk)
 
