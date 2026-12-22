@@ -1,28 +1,28 @@
-# Karne — BIST (puan.py, 2026-12-22)
+# Karne — BIST (puan.py, 2026-12-23)
 
 Son analiz (2026-12-18):
 ÖZET
 Bölge dokunma oranı: gerçek %100 · şans ort. —
-Bölge isabeti (dokunulanlarda): gerçek %25 (n=4) · şans ort. %44 · gerçekten iyi şans oranı %61 (tek yönlü p)
+Bölge isabeti (dokunulanlarda): gerçek %40 (n=5) · şans ort. %57 · gerçekten iyi şans oranı %72 (tek yönlü p)
   KRİTİK: — (n=0)
   ÖNEMLİ: %33 (n=3)
-  İzleme: %0 (n=1)
+  İzleme: %50 (n=2)
   direnc: %0 (n=2)
-  destek: %0 (n=1)
+  destek: %50 (n=2)
   pivot: %100 (n=1)
 
 Birikimli (2026-11-01 – 2026-12-18, şans 200 tekrar):
 ÖZET
-Bölge dokunma oranı: gerçek %61 · şans ort. %38
-Bölge isabeti (dokunulanlarda): gerçek %58 (n=116) · şans ort. %58 · gerçekten iyi şans oranı %55 (tek yönlü p)
+Bölge dokunma oranı: gerçek %58 · şans ort. %37
+Bölge isabeti (dokunulanlarda): gerçek %58 (n=118) · şans ort. %59 · gerçekten iyi şans oranı %56 (tek yönlü p)
   KRİTİK: %91 (n=11)
-  ÖNEMLİ: %62 (n=63)
-  İzleme: %43 (n=42)
-  direnc: %58 (n=52)
-  destek: %44 (n=43)
+  ÖNEMLİ: %62 (n=64)
+  İzleme: %44 (n=43)
+  direnc: %58 (n=53)
+  destek: %45 (n=44)
   pivot: %86 (n=21)
 
 Adil karne (gölge, karne_adil.py): Birikimli: isabet %45 · şans %43 · fark +2 puan [-6, +9] → karar için az veri (n=73, 6 hafta)
   KRİTİK: örnek az (n=9)
-  ÖNEMLİ: isabet %57 · şans %51 · fark +5 puan [-9, +20] → karar için az veri (n=29, 6 hafta)
-  İzleme: isabet %26 · şans %32 · fark -7 puan [-14, +6] → karar için az veri (n=35, 6 hafta)
+  ÖNEMLİ: isabet %57 · şans %51 · fark +6 puan [-8, +21] → karar için az veri (n=29, 6 hafta)
+  İzleme: isabet %26 · şans %33 · fark -7 puan [-14, +6] → karar için az veri (n=35, 6 hafta)
