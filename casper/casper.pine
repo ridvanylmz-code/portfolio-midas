@@ -251,3 +251,28 @@ plot(sHed ? 1 : na, "k_hedef", display = display.data_window)
 plot(sSat ? 1 : na, "k_cik", display = display.data_window)
 plot(D, "k_dip", display = display.data_window)
 plot(acik ? HL : na, "k_iz", display = display.data_window)
+
+// --- Pine tarayıcısı: sütunlar ve filtreler (tradingview.com/pine-screener)
+string ind = syminfo.industry
+bool elenen = ind == "Major Banks" or ind == "Regional Banks" or ind == "Savings Banks" or ind == "Beverages: Alcoholic" or (syminfo.prefix == "BIST" and str.contains(",AKBNK,GARAN,YKBNK,ISCTR,ISBTR,ISATR,ISKUR,HALKB,VAKBN,TSKB,SKBNK,ALBRK,QNBTR,AEFES,", "," + syminfo.ticker + ","))
+int   taze = (timeframe.isweekly ? 1 : timeframe.isdaily ? 2 : timeframe.multiplier >= 240 ? 2 : 3) - (barstate.isconfirmed ? 1 : 0)
+bool  tYeni = not elenen and acik and not hed and bar_index - gb <= taze and close >= HL
+bool  tBek = not elenen and bekler and not acik
+float tE = acik ? gE : tBek ? H : na
+float tS = acik ? HL : tBek ? pl : na
+float tT = acik ? gT : tBek ? D + (H - D) / 0.382 : na
+float uzak = tBek ? 100 * (H / close - 1) : na
+bool  tYakin = tBek and H - close <= atr
+plot(elenen ? na : tYeni ? 2 : tBek ? 1 : acik ? 3 : 0, "Durum: 1 bekliyor, 2 yeni giriş, 3 açık plan", display = display.data_window + display.pine_screener)
+plot(tE, "Giriş", display = display.data_window + display.pine_screener)
+plot(tS, "Güncel stop", display = display.data_window + display.pine_screener)
+plot(tT, "1.00 hedefi", display = display.data_window + display.pine_screener)
+plot(uzak, "Girişe uzaklık %", display = display.data_window + display.pine_screener)
+plot(acik ? 100 * (close - tS) / close : 100 * (tE - tS) / tE, "Stopa risk %", display = display.data_window + display.pine_screener)
+plot((tT - (acik ? close : tE)) / ((acik ? close : tE) - tS), "Kazanç / risk", display = display.data_window + display.pine_screener)
+plot(hv ? 1 : 0, "Haftalık yön: 1 yukarı", display = display.data_window + display.pine_screener)
+alertcondition(tYeni, "1) Yeni giriş", "Casper yeni giriş: {{ticker}} {{interval}}")
+alertcondition(tYakin, "2) Kırılıma yakın (1 ATR)", "Casper kırılıma yakın: {{ticker}} {{interval}}")
+alertcondition(tBek, "3) Kırılım bekliyor (hepsi)", "Casper kırılım bekliyor: {{ticker}} {{interval}}")
+alertcondition(sSat, "4) ÇIK: stop altında kapanış", "Casper çık: {{ticker}} {{interval}}")
+alertcondition(sHed, "5) 1.00 görüldü: 1 porsiyon sat", "Casper 1.00: {{ticker}} {{interval}}")

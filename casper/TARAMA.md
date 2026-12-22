@@ -12,6 +12,16 @@
 python3 casper/tarama.py <çalışma klasörü>
 ```
 
+## TradingView'de tarama (Pine tarayıcısı)
+Normal hisse tarayıcısı (`/screener`) kişisel gösterge çalıştırmaz; `tradingview.com/pine-screener` çalıştırır.
+1. Grafikte Göstergeler › My scripts › **Casper** yanındaki yıldıza bas.
+2. Ürünler › Tarayıcılar › **Pine** sayfasını aç.
+3. Kaynak: izleme listen ya da bir endeks. Gösterge: **Casper**. Periyot: 1 hafta, 1 gün, 4 saat ya da 1 saat.
+4. Filtre: "1) Yeni giriş" ya da "2) Kırılıma yakın" = doğru, sonra **Tara**.
+
+Banka ve alkol üreticileri bu filtrelere takılmaz (gösterge eler). Sütunlar: durum, giriş, güncel stop, 1.00, girişe uzaklık, risk, kazanç/risk, haftalık yön.
+Tarayıcı yaklaşık son 500 barı hesaplar; çok eski açık planlar grafiktekinden farklı görünebilir.
+
 ## Kurallar
 1. **Dip:** son 50 barın dibi, ardından en az 2 ATR yükseliş ve en az %23,6 geri çekilme.
 2. **Giriş:** ilk tepenin (P1) üstünde kapanış. Stop, geri çekilmenin dibi.
