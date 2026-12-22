@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T18:15:45+00:00",
+ "updated": "2026-12-22T19:35:59+00:00",
  "source": "SEC EDGAR (data.sec.gov submissions + XBRL companyfacts)",
  "method": "takip-listesi-tarama dilüsyon tablosu; shelf 3 yıl, satışlar (424B) 12 ay geriye; FCF = faaliyet nakit akışı − yatırım harcaması (son 12 ay); nakit ömrü = (nakit + kısa vadeli yatırım) / çeyreklik yakım",
  "errors": [],
@@ -559,6 +559,38 @@
    "checked": "2026-12-22",
    "role": "aday"
   },
+  "CHTR": {
+   "cik": 1091667,
+   "name": "CHARTER COMMUNICATIONS, INC. /MO/",
+   "risk": "Düşük",
+   "text": "2026-12-22 (SEC EDGAR); nakit $573 mn (2026-09-30), serbest nakit akışı son 12 ay $3,93 mlr; serbest nakit akışı pozitif; etkin shelf: S-3ASR 2026-07-27 (genel kayıt; 12 ayda hisse satışı yok).",
+   "reasons": [
+    "serbest nakit akışı pozitif",
+    "etkin shelf: S-3ASR 2026-07-27 (genel kayıt; 12 ayda hisse satışı yok)"
+   ],
+   "fin": {
+    "unit": "USD",
+    "cash": 573000000,
+    "cash_date": "2026-09-30",
+    "ocf_ttm": 16017000000,
+    "capex_ttm": 12088000000,
+    "fcf_ttm": 3929000000,
+    "fcf_basis": "son 12 ay",
+    "fcf_end": "2026-09-30",
+    "runway_q": null
+   },
+   "shelf": [
+    {
+     "form": "S-3ASR",
+     "date": "2026-07-27",
+     "url": "https://www.sec.gov/Archives/edgar/data/1091667/000110465926087151/tm2621265-1_s3asr.htm"
+    }
+   ],
+   "takedowns": [],
+   "registrations": [],
+   "checked": "2026-12-22",
+   "role": "aday"
+  },
   "CHWY": {
    "cik": 1766502,
    "name": "Chewy, Inc.",
@@ -1078,31 +1110,6 @@
      "kind": "okunmadı"
     }
    ],
-   "registrations": [],
-   "checked": "2026-12-22",
-   "role": "aday"
-  },
-  "ISRG": {
-   "cik": 1035267,
-   "name": "INTUITIVE SURGICAL INC",
-   "risk": "Düşük",
-   "text": "2026-12-22 (SEC EDGAR); nakit $4,04 mlr (2026-09-30), serbest nakit akışı son 12 ay $3,60 mlr; serbest nakit akışı pozitif.",
-   "reasons": [
-    "serbest nakit akışı pozitif"
-   ],
-   "fin": {
-    "unit": "USD",
-    "cash": 4042500000,
-    "cash_date": "2026-09-30",
-    "ocf_ttm": 4089500000,
-    "capex_ttm": 491500000,
-    "fcf_ttm": 3598000000,
-    "fcf_basis": "son 12 ay",
-    "fcf_end": "2026-09-30",
-    "runway_q": null
-   },
-   "shelf": [],
-   "takedowns": [],
    "registrations": [],
    "checked": "2026-12-22",
    "role": "aday"
@@ -1754,6 +1761,31 @@
    "checked": "2026-12-22",
    "role": "aday"
   },
+  "RBLX": {
+   "cik": 1315098,
+   "name": "Roblox Corp",
+   "risk": "Düşük",
+   "text": "2026-12-22 (SEC EDGAR); nakit $3,20 mlr (2026-09-30), serbest nakit akışı son 12 ay $1,57 mlr; serbest nakit akışı pozitif.",
+   "reasons": [
+    "serbest nakit akışı pozitif"
+   ],
+   "fin": {
+    "unit": "USD",
+    "cash": 3196000000,
+    "cash_date": "2026-09-30",
+    "ocf_ttm": 1949358000,
+    "capex_ttm": 380978000,
+    "fcf_ttm": 1568380000,
+    "fcf_basis": "son 12 ay",
+    "fcf_end": "2026-09-30",
+    "runway_q": null
+   },
+   "shelf": [],
+   "takedowns": [],
+   "registrations": [],
+   "checked": "2026-12-22",
+   "role": "aday"
+  },
   "RGLD": {
    "cik": 85535,
    "name": "ROYAL GOLD INC",
@@ -2074,38 +2106,6 @@
      "kind": "ATM"
     }
    ],
-   "registrations": [],
-   "checked": "2026-12-22",
-   "role": "aday"
-  },
-  "SN": {
-   "cik": 1957132,
-   "name": "SharkNinja, Inc.",
-   "risk": "Düşük",
-   "text": "2026-12-22 (SEC EDGAR); nakit $488 mn (2026-09-30), serbest nakit akışı son 12 ay $509 mn; serbest nakit akışı pozitif; etkin shelf: F-3ASR 2025-08-20 (genel kayıt; 12 ayda hisse satışı yok).",
-   "reasons": [
-    "serbest nakit akışı pozitif",
-    "etkin shelf: F-3ASR 2025-08-20 (genel kayıt; 12 ayda hisse satışı yok)"
-   ],
-   "fin": {
-    "unit": "USD",
-    "cash": 487815000,
-    "cash_date": "2026-09-30",
-    "ocf_ttm": 694443000,
-    "capex_ttm": 185773000,
-    "fcf_ttm": 508670000,
-    "fcf_basis": "son 12 ay",
-    "fcf_end": "2026-09-30",
-    "runway_q": null
-   },
-   "shelf": [
-    {
-     "form": "F-3ASR",
-     "date": "2025-08-20",
-     "url": "https://www.sec.gov/Archives/edgar/data/1957132/000110465925080923/tm2523852-1_f3asr.htm"
-    }
-   ],
-   "takedowns": [],
    "registrations": [],
    "checked": "2026-12-22",
    "role": "aday"
