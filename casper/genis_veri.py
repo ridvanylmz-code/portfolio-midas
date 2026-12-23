@@ -36,8 +36,8 @@ def indir(a, ara="1d", yas=None):
             r = requests.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{y}", headers=H, timeout=(10, 25), params=dict(period1=1262304000 if ara == "1d" else int(time.time()) - (58 if ara == "30m" else 725) * 86400, period2=int(time.time()), interval=ara))
             if r.status_code in (404, 422): return sym, str(r.status_code)
             r.raise_for_status(); d = r.json()["chart"]["result"][0]; q = d["indicators"]["quote"][0]
-            b = pd.DataFrame(dict(t=np.array(d["timestamp"]) + d["meta"]["gmtoffset"], o=q["open"], h=q["high"], l=q["low"], c=q["close"], v=q["volume"]))
-            b["t"] = pd.to_datetime(b.t, unit="s").dt.strftime("%Y-%m-%d" if ara == "1d" else "%Y-%m-%d %H:%M"); b.to_csv(f, index=False); return sym, len(b)
+            b = pd.DataFrame(dict(t=pd.to_datetime(d["timestamp"], unit="s", utc=True).tz_convert(d["meta"]["exchangeTimezoneName"]).tz_localize(None), o=q["open"], h=q["high"], l=q["low"], c=q["close"], v=q["volume"]))
+            b["t"] = b.t.dt.strftime("%Y-%m-%d" if ara == "1d" else "%Y-%m-%d %H:%M"); b.to_csv(f, index=False); return sym, len(b)
         except Exception as ex: h = repr(ex)[:80]; time.sleep(3 * 2 ** i)
     return sym, h
 

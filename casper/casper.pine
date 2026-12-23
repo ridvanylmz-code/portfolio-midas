@@ -11,14 +11,14 @@ string UMOD = input.string("Otomatik", "1.00 sonrası üst periyot stopu", ["Oto
 float  NDUS = input.float(0.382, "Net dip: düşüş, son yükselişin en az", step = 0.01, group = gK, tooltip = "Son stoptan tepeye yükselişin bu kadarı geri verilmeli.")
 float  NATR = input.float(2.0, "Net dip: düşüş en az (ATR)", step = 0.5, group = gK, tooltip = "Küçük dalgaları eler.")
 float  NDON = input.float(0.5, "Net dip: dönüş, düşüşün en az", step = 0.05, group = gK, tooltip = "Kapanış düşüşün bu kadarını geri alınca dip kesinleşir, stop oraya çıkar. Önceki tepenin aşılması gerekmez.")
-string SMOD = input.string("Otomatik", "Hassas stop: 1 porsiyon", ["Otomatik", "Açık", "Kapalı"], group = gK, tooltip = "Otomatik: yalnız 1 saat ve altında. Düşüş en az 1,25 ATR ve yükselişin üçte biriyse hassas dip sayılır; altında kapanışta 1 porsiyon satılır (bir kez), kalanlar normal stopta kalır.")
+string SMOD = input.string("Otomatik", "Hassas stop: 1 porsiyon", ["Otomatik", "Kapalı"], group = gK, tooltip = "Otomatik: her periyotta, grafiğin kendi barlarıyla. Düşüş en az 1,25 ATR ve yükselişin üçte biriyse hassas dip sayılır; altında kapanışta 1 porsiyon satılır (bir kez), kalanlar normal stopta kalır.")
 string gG  = "Görünüm"
 bool   GEC  = input.bool(true, "Geçmiş işaretler", group = gG)
 bool   TAB  = input.bool(true, "Tablo", group = gG)
 
 string UST = timeframe.isweekly ? "1M" : timeframe.isdaily ? "1W" : "1D"
 bool   HFT = UMOD == "Açık" or (UMOD == "Otomatik" and (timeframe.isdaily or timeframe.isweekly))
-bool   HAS = SMOD == "Açık" or (SMOD == "Otomatik" and timeframe.in_seconds() <= 3600)
+bool   HAS = SMOD != "Kapalı"
 float  atr = ta.atr(14)
 float  uatr = request.security(syminfo.tickerid, UST, ta.atr(14)[1], lookahead = barmerge.lookahead_on)
 float  lo  = ta.lowest(low, N - 1)[1]

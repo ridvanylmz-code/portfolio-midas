@@ -1,6 +1,6 @@
 # Casper taraması
 
-Tarama: 23.12.2026 13:11 (İstanbul) · 585 hisse · yalnız kapanmış barlar · izleme amaçlı
+Tarama: 23.12.2026 13:32 (İstanbul) · 585 hisse · yalnız kapanmış barlar · izleme amaçlı
 
 **Uyarı:** testlerde bu sinyaller, aynı anda alınan rastgele hisselerden daha iyi çıkmadı. 4 saat ve 1 saatte masraf sonrası ortalama kazanç sıfıra yakın. Liste bir plan çizer, kazanç vaat etmez.
 
@@ -8,7 +8,7 @@ Puan yalnız haftalık ve günlükte var (testte ayırt edici çıkan özellikle
 
 ## Haftalık
 
-Satış planı: 1.00'de 1 porsiyon, kalan 3 porsiyon stopla. 1.00'den sonra stop aylık net yükselen dibe taşınır, üst periyodun kapanışıyla çalışır.
+Satış planı: 1.00'de 1 porsiyon, hassas stop altında kapanışta 1 porsiyon, normal stop altında kapanışta kalanlar. 1.00'den sonra normal stop aylık net yükselen dibe taşınır, üst periyodun kapanışıyla çalışır.
 
 ### Yeni giriş: 2
 
@@ -38,7 +38,7 @@ _8 hisse daha: `son.csv`_
 
 ## Günlük
 
-Satış planı: 1.00'de 1 porsiyon, kalan 3 porsiyon stopla. 1.00'den sonra stop haftalık net yükselen dibe taşınır, üst periyodun kapanışıyla çalışır.
+Satış planı: 1.00'de 1 porsiyon, hassas stop altında kapanışta 1 porsiyon, normal stop altında kapanışta kalanlar. 1.00'den sonra normal stop haftalık net yükselen dibe taşınır, üst periyodun kapanışıyla çalışır.
 
 ### Yeni giriş: 10
 
@@ -76,7 +76,7 @@ _8 hisse daha: `son.csv`_
 
 ## 4 saat
 
-Satış planı: 1.00'de 1 porsiyon, kalan 3 porsiyon stopla. 1.00'den sonra stop 4 saatlik net yükselen dibe taşınır, aynı periyodun kapanışıyla çalışır.
+Satış planı: 1.00'de 1 porsiyon, hassas stop altında kapanışta 1 porsiyon, normal stop altında kapanışta kalanlar. 1.00'den sonra normal stop 4 saatlik net yükselen dibe taşınır, aynı periyodun kapanışıyla çalışır.
 
 ### Yeni giriş: 27
 
@@ -102,7 +102,6 @@ _15 hisse daha: `son.csv`_
 | Hisse | Fiyat | Giriş (üstünde kapanış) | Stop | Risk | 0.618 | 0.786 | 1.00 | K/R | Puan | Haftalık yön | Güç sırası | Periyotlar |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | **HPE** (ABD) | 48,53 | 48,73 | 41,08 | %15.7 | 55,95 | 61,09 | 67,64 | 2.5 | – | yukarı | 98 | 1D+4h |
-| **TUPRS** (BIST) | 352,75 | 356,00 | 316,00 | %11.2 | 382,41 | 401,21 | 425,16 | 1.7 | – | yukarı | 97 | 1D+4h |
 | **BDX** (ABD) | 208,56 | 210,62 | 206,74 | %1.8 | 216,88 | 221,33 | 227,01 | 4.2 | – | yukarı | 88 | 4h+1h |
 | **KO** (ABD) | 93,28 | 94,19 | 92,14 | %2.2 | 95,75 | 96,85 | 98,26 | 2.0 | – | yukarı | 87 | 4h |
 | **MAR** (ABD) | 400,42 | 405,34 | 397,17 | %2.0 | 413,90 | 420,00 | 427,76 | 2.7 | – | yukarı | 85 | 4h |
@@ -113,26 +112,29 @@ _15 hisse daha: `son.csv`_
 | **EG** (ABD) | 394,16 | 395,30 | 387,99 | %1.8 | 403,48 | 409,30 | 416,72 | 2.9 | – | yukarı | 79 | 4h+1h |
 | **PSA** (ABD) | 323,27 | 326,96 | 320,05 | %2.1 | 335,53 | 341,62 | 349,39 | 3.2 | – | yukarı | 77 | 4h |
 | **KIM** (ABD) | 24,58 | 24,83 | 24,35 | %1.9 | 25,29 | 25,61 | 26,03 | 2.5 | – | yukarı | 77 | 4h+1h |
+| **CL** (ABD) | 95,11 | 96,04 | 93,83 | %2.3 | 97,96 | 99,33 | 101,08 | 2.3 | – | yukarı | 76 | 4h+1h |
 
 _38 hisse daha: `son.csv`_
 
 ## 1 saat
 
-Satış planı: 1.00'de 1 porsiyon, kalan 3 porsiyon stopla. 1.00'den sonra stop 1 saatlik net yükselen dibe taşınır, aynı periyodun kapanışıyla çalışır.
+Satış planı: 1.00'de 1 porsiyon, hassas stop altında kapanışta 1 porsiyon, normal stop altında kapanışta kalanlar. 1.00'den sonra normal stop 1 saatlik net yükselen dibe taşınır, aynı periyodun kapanışıyla çalışır.
 
-### Yeni giriş: 7
+### Yeni giriş: 9
 
 | Hisse | Fiyat | Giriş | Stop | Risk | 0.618 | 0.786 | 1.00 | K/R | Puan | Haftalık yön | Güç sırası | Periyotlar |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| **CCOLA** (BIST) | 76,65 | 76,65 | 75,20 | %1.9 | 77,74 | 78,62 | 79,74 | 2.1 | – | yukarı | 89 | 1D+1h |
+| **CCOLA** (BIST) | 76,60 | 76,65 | 75,20 | %1.9 | 77,74 | 78,62 | 79,74 | 2.1 | – | yukarı | 89 | 1D+1h |
 | **LYV** (ABD) | 194,39 | 194,14 | 189,38 | %2.5 | 197,81 | 200,74 | 204,49 | 2.2 | – | yukarı | 82 | 1h |
 | **COST** (ABD) | 1 048 | 1 048 | 1 024 | %2.3 | 1 074 | 1 095 | 1 121 | 3.1 | – | yukarı | 80 | 4h+1h |
 | **WMT** (ABD) | 122,93 | 122,93 | 119,60 | %2.7 | 125,54 | 127,52 | 130,03 | 2.1 | – | yukarı | 53 | 4h+1h |
+| **RYSAS** (BIST) | 22,54 | 22,54 | 21,98 | %2.5 | 22,89 | 23,20 | 23,59 | 1.9 | – | aşağı | 96 | 1D+1h |
+| **TABGD** (BIST) | 166,70 | 166,70 | 163,80 | %1.7 | 170,74 | 173,69 | 177,44 | 3.7 | – | aşağı | 44 | 1h |
 | **ORLY** (ABD) | 88,15 | 88,17 | 85,92 | %2.6 | 90,54 | 92,31 | 94,58 | 2.8 | – | aşağı | 38 | 4h+1h |
 | **AZO** (ABD) | 2 971 | 2 975 | 2 934 | %1.4 | 3 020 | 3 055 | 3 099 | 3.0 | – | aşağı | 30 | 1W+1h |
 | **NKE** (ABD) | 32,62 | 32,65 | 31,99 | %2.0 | 33,42 | 33,98 | 34,71 | 3.1 | – | aşağı | 3 | 1h |
 
-### Kırılım bekliyor (girişe en çok 1 ATR kalmış): 21
+### Kırılım bekliyor (girişe en çok 1 ATR kalmış): 19
 
 | Hisse | Fiyat | Giriş (üstünde kapanış) | Stop | Risk | 0.618 | 0.786 | 1.00 | K/R | Puan | Haftalık yön | Güç sırası | Periyotlar |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -142,14 +144,14 @@ Satış planı: 1.00'de 1 porsiyon, kalan 3 porsiyon stopla. 1.00'den sonra stop
 | **REGN** (ABD) | 1 032 | 1 038 | 1 012 | %2.5 | 1 063 | 1 081 | 1 103 | 2.6 | – | yukarı | 75 | 1h |
 | **COR** (ABD) | 359,44 | 360,52 | 350,04 | %2.9 | 370,34 | 377,34 | 386,24 | 2.5 | – | yukarı | 37 | 1h |
 | **MCD** (ABD) | 283,96 | 285,11 | 280,25 | %1.7 | 291,48 | 296,01 | 301,79 | 3.4 | – | yukarı | 19 | 1h |
-| **RYSAS** (BIST) | 22,22 | 22,46 | 21,98 | %2.1 | 22,89 | 23,20 | 23,59 | 2.4 | – | aşağı | 96 | 1D+1h |
-| **ISDMR** (BIST) | 51,10 | 51,50 | 50,65 | %1.7 | 52,57 | 53,34 | 54,31 | 3.3 | – | aşağı | 92 | 1h |
 | **PM** (ABD) | 182,47 | 182,86 | 178,34 | %2.5 | 187,00 | 189,95 | 193,70 | 2.4 | – | aşağı | 67 | 4h+1h |
-| **KCAER** (BIST) | 9,03 | 9,11 | 8,94 | %1.9 | 9,27 | 9,38 | 9,53 | 2.5 | – | aşağı | 64 | 1D+1h |
+| **KCAER** (BIST) | 9,02 | 9,11 | 8,94 | %1.9 | 9,27 | 9,38 | 9,53 | 2.5 | – | aşağı | 64 | 1D+1h |
 | **GL** (ABD) | 140,57 | 140,86 | 139,38 | %1.1 | 142,57 | 143,79 | 145,34 | 3.0 | – | aşağı | 56 | 1h |
-| **MGROS** (BIST) | 407,75 | 409,50 | 404,50 | %1.2 | 413,52 | 416,37 | 420,02 | 2.1 | – | aşağı | 46 | 1D+1h |
+| **MGROS** (BIST) | 407,00 | 409,50 | 404,50 | %1.2 | 413,52 | 416,37 | 420,02 | 2.1 | – | aşağı | 46 | 1D+1h |
+| **O** (ABD) | 58,90 | 59,01 | 57,52 | %2.5 | 59,96 | 60,64 | 61,50 | 1.7 | – | aşağı | 40 | 1h |
+| **CARR** (ABD) | 49,87 | 49,89 | 48,82 | %2.1 | 51,51 | 52,67 | 54,14 | 4.0 | – | aşağı | 32 | 4h+1h |
 
-_9 hisse daha: `son.csv`_
+_7 hisse daha: `son.csv`_
 
 ## İzlediğin 10 hisse
 
@@ -164,6 +166,6 @@ _9 hisse daha: `son.csv`_
 | RKLB | 4 saat | Kırılım bekliyor | 61,44 | 50,52 | 92,70 |
 | SASA | 4 saat | Kırılım bekliyor | 1,33 | 1,24 | 1,51 |
 | SGML | 4 saat | Yeni giriş | 4,18 | 3,76 | 5,29 |
-| SMRTG | 4 saat | Kırılım bekliyor | 3,70 | 3,29 | 4,48 |
+| SMRTG | 4 saat | Kırılım bekliyor | 3,70 | 3,24 | 4,48 |
 | WYFI | Günlük | Kırılım bekliyor | 11,52 | 7,61 | 20,76 |
 | WYFI | 4 saat | Kırılım bekliyor | 11,51 | 7,61 | 20,75 |

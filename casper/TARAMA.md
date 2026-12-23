@@ -27,9 +27,10 @@ Tarayıcı yaklaşık son 500 barı hesaplar; çok eski açık planlar grafiktek
 1. **Dip:** son 50 barın dibi, ardından en az 2 ATR yükseliş ve en az %38,2 geri çekilme (23.12.2026'ya kadar %23,6; Rıdvan'ın kararı).
 2. **Giriş:** ilk tepenin (P1) üstünde kapanış. Stop, geri çekilmenin dibi.
 3. **1.00:** 1 porsiyon sat.
-4. **Kalan 3 porsiyon:** net yükselen dip stopu, kapanışla. Önceki tepenin aşılması aranmaz (Rıdvan'ın kararı, 23.12.2026).
+4. **Kalan porsiyonlar:** net yükselen dip stopu, kapanışla. Önceki tepenin aşılması aranmaz (Rıdvan'ın kararı, 23.12.2026).
    Net dip: düşüş, son stoptan tepeye yükselişin en az %38,2'si ve en az 2 ATR; kapanış düşüşün yarısını geri almış; dip mevcut stopun üstünde.
-   **İki kademeli stop, 1 saat ve altında** (Rıdvan'ın kararı, 23.12.2026): hassas stop altında kapanışta 1 porsiyon (bir kez), normal stop altında kapanışta kalanların hepsi. Hassas dip: düşüş en az 1,25 ATR ve yükselişin üçte biri. Gösterge periyoda göre kendisi açar; 15 dk test edilmedi.
+   **İki kademeli stop, bütün periyotlarda** (Rıdvan'ın kararı, 23.12.2026): hassas stop altında kapanışta 1 porsiyon (bir kez), normal stop altında kapanışta kalanların hepsi. Hassas dip: düşüş en az 1,25 ATR ve yükselişin üçte biri. İki stop da girilen periyodun kendi grafiğinden okunur; başka periyodun stopu kullanılmaz. 15 dk test edilmedi. Kademe ortalama kazancı yaklaşık onda bir düşürür, kazanan işlemi 1–3 puan artırır.
+   Denenip seçilmeyen: her girişe tek genel stop (1 porsiyon 1 saat, kalan 4 saat stopunda). Kademesiz / kendi iki stopu / genel, R, 2024 sonrası: 1 saat 0,02 / 0,02 / 0,07 (piyasadan ayrışmıyor, 1,5R üstü kayıp %9 → %15) · 4 saat 0,17 / 0,15 / 0,15 · günlük 0,31 / 0,29 / 0,21.
 
    | R · kazanan işlem | Normal | Kademeli | Hepsi hassas |
    |---|---|---|---|
@@ -90,3 +91,5 @@ Girişte en az geri çekilme, yeni stopla (R · kazanan işlem):
 - Üst periyot stopu tetiklenince göstergedeki ÇIK işareti yeni haftanın (haftalıkta yeni ayın) ilk barında çıkar.
 - Haftalık puandaki 52 hafta zirvesi göstergede haftalık, taramada günlük bardan hesaplanır; sınırda 1 puan oynayabilir.
 - Tarama bilanço tarihini bilmez.
+
+**Yaz saati düzeltmesi (23.12.2026):** `genis_veri.py` ABD saatlik zamanlarına tek ofset ekliyordu; yazın barlar bir saat erken görünüyor, 4 saatlik barlar TradingView'den farklı bölünüyordu. İndirme artık borsanın saat dilimini kullanıyor. Eski 4 saat testleri kaymış veriyle yapıldı; yeni stopun ortalaması düzeltilmiş veride 0,16 yerine 0,17R.

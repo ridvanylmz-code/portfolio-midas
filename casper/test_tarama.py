@@ -3,7 +3,7 @@ import os, sys
 import numpy as np, pandas as pd, pytest
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 pytest.importorskip("numba")
-import dip_test as dt, tarama as ta, v3
+import dip_test as dt, genis_veri as gv, tarama as ta, v3
 
 def gunluk(tohum, n=900):
     g = np.random.default_rng(tohum); c = 50 * np.exp(np.cumsum(g.normal(0, .02, n))); o = np.r_[c[0], c[:-1]]; a = np.abs(g.normal(0, .008, (2, n)))
@@ -32,3 +32,12 @@ def test_tarama_seviyeleri_ve_bayat_giris():
         s = next(x for x in P if x.sym == r["hisse"]); assert (r["ilk_tepe"] - r["stop"]) / (r["ilk_tepe"] - r["dip"]) >= .382 - 1e-9 and r["dip"] < r["stop"] < r["giris"] and r["h618"] < r["h786"] < r["h100"] < r["h1618"]
         assert r["h100"] == pytest.approx(r["dip"] + (r["ilk_tepe"] - r["dip"]) / .382) and r["risk_yuzde"] == pytest.approx(100 * (r["giris"] - r["stop"]) / r["giris"])
         assert (s.c[-1] <= r["ilk_tepe"]) if r["durum"] == "Kırılım bekliyor" else (s.c[-ta.TAZE["1D"]:] > r["ilk_tepe"]).any()
+
+def test_indirme_yaz_saatini_borsa_saatine_cevirir(tmp_path, monkeypatch):
+    t = [int(pd.Timestamp(x, tz="America/New_York").timestamp()) for x in ("2026-07-14 09:30", "2026-12-14 09:30")]; q = dict.fromkeys(("open", "high", "low", "close", "volume"), [1., 1.])
+    class Y:
+        status_code = 200
+        def raise_for_status(self): pass
+        def json(self): return dict(chart=dict(result=[dict(timestamp=t, meta=dict(gmtoffset=-18000, exchangeTimezoneName="America/New_York"), indicators=dict(quote=[q]))]))
+    monkeypatch.setattr(gv.requests, "get", lambda *a, **k: Y()); gv.indir(("ABD", "X", str(tmp_path)), "60m")
+    assert list(pd.read_csv(tmp_path / "ABD_X.csv").t) == ["2026-07-14 09:30", "2026-12-14 09:30"]
