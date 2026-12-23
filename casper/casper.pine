@@ -11,12 +11,16 @@ string UMOD = input.string("Otomatik", "1.00 sonrası üst periyot stopu", ["Oto
 float  NDUS = input.float(0.382, "Net dip: düşüş, son yükselişin en az", step = 0.01, group = gK, tooltip = "Son stoptan tepeye yükselişin bu kadarı geri verilmeli.")
 float  NATR = input.float(2.0, "Net dip: düşüş en az (ATR)", step = 0.5, group = gK, tooltip = "Küçük dalgaları eler.")
 float  NDON = input.float(0.5, "Net dip: dönüş, düşüşün en az", step = 0.05, group = gK, tooltip = "Kapanış düşüşün bu kadarını geri alınca dip kesinleşir, stop oraya çıkar. Önceki tepenin aşılması gerekmez.")
+string SMOD = input.string("Otomatik", "Stop hassasiyeti", ["Otomatik", "Hassas", "Normal"], group = gK, tooltip = "Otomatik: 1 saat ve altında hassas (düşüş en az 1,25 ATR ve yükselişin üçte biri), diğer periyotlarda yukarıdaki net dip eşikleri.")
 string gG  = "Görünüm"
 bool   GEC  = input.bool(true, "Geçmiş işaretler", group = gG)
 bool   TAB  = input.bool(true, "Tablo", group = gG)
 
 string UST = timeframe.isweekly ? "1M" : timeframe.isdaily ? "1W" : "1D"
 bool   HFT = UMOD == "Açık" or (UMOD == "Otomatik" and (timeframe.isdaily or timeframe.isweekly))
+bool   HAS = SMOD == "Hassas" or (SMOD == "Otomatik" and timeframe.in_seconds() <= 3600)
+float  eDUS = HAS ? 1.0 / 3.0 : NDUS
+float  eATR = HAS ? 1.25 : NATR
 float  atr = ta.atr(14)
 float  uatr = request.security(syminfo.tickerid, UST, ta.atr(14)[1], lookahead = barmerge.lookahead_on)
 float  lo  = ta.lowest(low, N - 1)[1]
@@ -71,7 +75,7 @@ f_iz(float h1, float l1, float c1, float a1, float hl0, float pk0, float pl0) =>
         if h1 <= pk
             p := math.min(p, l1)
         float d = pk - p
-        if p > hl and p < 1e17 and d >= NDUS * (pk - hl) and d >= NATR * nz(a1) and c1 >= p + NDON * d
+        if p > hl and p < 1e17 and d >= eDUS * (pk - hl) and d >= eATR * nz(a1) and c1 >= p + NDON * d
             hl := p
             pk := h1
             p := 1e18
@@ -220,7 +224,7 @@ if barstate.islast
         string du = acik ? (hed ? "Pozisyonda, 3 porsiyon" : "Pozisyonda, 4 porsiyon") : bekler ? "Kırılım bekliyor" : not na(D) and not bitti ? "Dip var, ilk tepe bekleniyor" : "Kurulum yok"
         f_sat(0, "Casper", du, acik ? color.teal : bekler ? color.orange : color.gray)
         f_sat(1, "Giriş", var1 ? f_yaz(e0) : "–", chart.fg_color)
-        f_sat(2, "Stop (kapanışla)", var1 ? f_yaz(s0) : "–", color.red)
+        f_sat(2, HAS ? "Stop (hassas, kapanışla)" : "Stop (kapanışla)", var1 ? f_yaz(s0) : "–", color.red)
         f_sat(3, acik ? "Stopa uzaklık" : "Risk", var1 ? str.tostring(100 * (acik ? close - s0 : e0 - s0) / (acik ? close : e0), "#.0") + "%" : "–", chart.fg_color)
         f_sat(4, "1.00", var1 ? f_yaz(d0 + birim) : "–", color.orange)
         f_sat(5, "Puan", acik and puanMax > 0 ? str.tostring(puan) + "/" + str.tostring(puanMax) : "–", chart.fg_color)

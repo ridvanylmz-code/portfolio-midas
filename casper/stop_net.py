@@ -7,7 +7,8 @@ from multiprocessing import Pool
 import numpy as np, pandas as pd
 import dip_test as dt, v2_gelistirme as v2, v3
 
-DUS, KAT, DON = .382, 2.0, .5; BURA = os.path.dirname(os.path.abspath(__file__))
+DUS, KAT, DON = .382, 2.0, .5; HASSAS = {"1h": (1 / 3, 1.25, .5)}  # 1 saat: Rıdvan'ın kararı, 23.12.2026; stop_net.csv karşılaştırması tek (normal) eşikle
+BURA = os.path.dirname(os.path.abspath(__file__))
 
 @dt.njit(cache=True)
 def cik(o, h, l, c, hs, atr, ua, e, S, T3, ust, iz, oran=DUS, kat=KAT, don=DON):

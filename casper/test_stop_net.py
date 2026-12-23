@@ -24,3 +24,8 @@ def test_stop_altinda_kapanis_cikar_ve_stop_dusmez():
 
 def test_ust_periyot_yalniz_kapanan_ust_barda():
     *_, h, iz = yol([100, 126, 105, 124, 125, 126], T3=125, ust=True, hs=[0, 1, 1, 0, 0, 1]); assert h and list(iz) == [90, 90, 90, 90, 90, 105]
+
+def test_hassas_esik_kucuk_net_dibi_de_alir():
+    c = np.array([100, 110, 103, 107, 108.]); iz = [np.empty(5) for _ in range(2)]; f = np.zeros(5, bool); a = np.full(5, 5.)          # düşüş 7: 1,4 ATR, %35
+    for z, es in zip(iz, ((), sn.HASSAS["1h"])): sn.cik(c, c, c, c, f, a, a, 0, 90., 1e9, False, z, *es)
+    assert (iz[0] == 90).all() and list(iz[1]) == [90, 90, 90, 103, 103]
