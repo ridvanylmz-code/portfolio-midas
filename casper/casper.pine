@@ -6,7 +6,7 @@ indicator("Casper", "Casper", overlay = true, max_lines_count = 100, max_labels_
 string gK  = "Kural"
 int    N    = input.int(50, "Dip: son kaç bar", minval = 10, group = gK)
 float  KATR = input.float(2.0, "İlk yükseliş en az (ATR)", step = 0.5, group = gK)
-float  PULL = input.float(0.236, "Geri çekilme en az", step = 0.01, group = gK)
+float  PULL = input.float(0.382, "Geri çekilme en az", step = 0.01, group = gK)
 string UMOD = input.string("Otomatik", "1.00 sonrası üst periyot stopu", ["Otomatik", "Açık", "Kapalı"], group = gK, tooltip = "Otomatik: günlükte haftalık, haftalıkta aylık dip. 4 saat ve 1 saatte kapalı (testte faydası çıkmadı).")
 float  NDUS = input.float(0.382, "Net dip: düşüş, son yükselişin en az", step = 0.01, group = gK, tooltip = "Son stoptan tepeye yükselişin bu kadarı geri verilmeli.")
 float  NATR = input.float(2.0, "Net dip: düşüş en az (ATR)", step = 0.5, group = gK, tooltip = "Küçük dalgaları eler.")

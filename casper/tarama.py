@@ -11,7 +11,7 @@ import numpy as np, pandas as pd
 import dip_test as dt, genis_veri as gv, v3
 
 BURA = os.path.dirname(os.path.abspath(__file__)); TZ = {"BIST": "Europe/Istanbul", "ABD": "America/New_York"}; KAPANIS = {"BIST": 18 * 60 + 10, "ABD": 16 * 60}
-IZLE = [("BIST", s) for s in dt.BIST] + [("ABD", s) for s in list(dt.US) + dt.US_YENI]; GECIKME = pd.Timedelta(minutes=20)      # Yahoo gecikmesi
+IZLE = [("BIST", s) for s in dt.BIST] + [("ABD", s) for s in list(dt.US) + dt.US_YENI]; GECIKME = pd.Timedelta(minutes=20); CEKILME = .382      # Yahoo gecikmesi
 TAZE = {"1W": 1, "1D": 2, "4h": 2, "1h": 3}                                                                                    # kaç bar öncesine kadar "yeni giriş"
 AD = {"1W": "Haftalık", "1D": "Günlük", "4h": "4 saat", "1h": "1 saat"}; UADI = {"1W": "aylık", "1D": "haftalık", "4h": "4 saatlik", "1h": "1 saatlik"}
 PUAN = {"1W": [("52h zirveye yakın", lambda r: r["zirve"] > .866), ("güçlü ilk yükseliş (≥3 ATR)", lambda r: r["ralli"] > 2.957)],     # PLAN5: geliştirmede t>=2, doğrulamada aynı yön
@@ -54,7 +54,7 @@ def seriler(a):
 def durumlar(Z):
     L = []; sonbar = Z.gun[-1]
     for i, s in enumerate(Z.P):
-        O = dt.bul(s.h, s.l, s.c, s.atr, 50, 2, 2.0, 0.0); n = s.n - 1
+        O = dt.bul(s.h, s.l, s.c, s.atr, 50, 2, 2.0, 0.0, CEKILME); n = s.n - 1
         if not O or (sonbar - s.gun[-1]) > np.timedelta64({"1W": 8, "1D": 4}.get(s.tf, 4), "D"): continue                       # verisi eski kalmış hisse
         d, q, p, fz, e, S, ei, si, dur = O[-1]; D, P1 = s.l[d], s.h[p] if p >= 0 else np.nan; f = s.c[n]
         if dur == 0 and fz >= 0: dr, g, S = "Kırılım bekliyor", n, s.l[p + 1:].min(); giris = P1

@@ -24,7 +24,7 @@ BIST listeleri 22.12.2026 tarihlidir, kendiliğinden güncellenmez (kaynak: `cas
 Tarayıcı yaklaşık son 500 barı hesaplar; çok eski açık planlar grafiktekinden farklı görünebilir.
 
 ## Kurallar
-1. **Dip:** son 50 barın dibi, ardından en az 2 ATR yükseliş ve en az %23,6 geri çekilme.
+1. **Dip:** son 50 barın dibi, ardından en az 2 ATR yükseliş ve en az %38,2 geri çekilme (23.12.2026'ya kadar %23,6; Rıdvan'ın kararı).
 2. **Giriş:** ilk tepenin (P1) üstünde kapanış. Stop, geri çekilmenin dibi.
 3. **1.00:** 1 porsiyon sat.
 4. **Kalan 3 porsiyon:** net yükselen dip stopu, kapanışla. Önceki tepenin aşılması aranmaz (Rıdvan'ın kararı, 23.12.2026).
@@ -54,7 +54,15 @@ Tarayıcı yaklaşık son 500 barı hesaplar; çok eski açık planlar grafiktek
 | 1 saat | 0,02 | 0,03 | +0,01 / +0,02 | 0,6 | %35 → %33 | 53 → 65 |
 
 R'ler 20'de kesildi. Artış daha seyrek yükselen, yani daha geniş stoptan ve uzun taşımadan geliyor; giriş sinyalinin avantajını kanıtlamaz. Eşikler 33 birleşimin en iyisi değil, bütün periyotlarda tek kural olsun diye seçildi; veri daha önce görülmüştü.
-Aşağıdaki ve yukarıdaki diğer testler eski stopla yapıldı.
+Aşağıdaki ve yukarıdaki diğer testler eski stopla ve %23,6 geri çekilmeyle yapıldı.
+
+Girişte en az geri çekilme, yeni stopla (R · kazanan işlem):
+| Periyot | %23,6 | %38,2 (seçilen) | %50 |
+|---|---|---|---|
+| Haftalık | 1,94 · %44 | 1,88 · %46 | 1,96 · %48 |
+| Günlük | 0,82 · %35 | 0,81 · %37 | 0,82 · %38 |
+| 4 saat | 0,11 · %35 | 0,16 · %37 | 0,18 · %38 |
+| 1 saat | 0,03 · %33 | 0,02 · %34 | 0,01 · %34 |
 
 ## Sinyalin gücü (görülmemiş dönem, masraf dahil)
 | Periyot | Sinyal | Casper R | Aynı anda rastgele hisse R | Fark | t | Kazanan işlem |

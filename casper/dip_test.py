@@ -84,7 +84,7 @@ def wilder(h, l, c, n):
     return a
 
 @njit(cache=True)
-def bul(h, l, c, atr, N, tip, k, X):
+def bul(h, l, c, atr, N, tip, k, X, PULL=PULL):
     """Tek geçişli durum makinesi. tip: 0 onay yok, 1 kapanış D+k*ATR, 2 yapısal (P1+L1, k*ATR ralli).
     Çıktı satırı: D, onay, P1, donma(P1/L1 oluştu), giriş_kapanış, L1_kapanış, giriş_içi, L1_içi, durum
     durum: 0 açık, 1 giriş, 2 D kırıldı, 3 yeni N-dip yerini aldı."""
