@@ -41,3 +41,7 @@ def test_indirme_yaz_saatini_borsa_saatine_cevirir(tmp_path, monkeypatch):
         def json(self): return dict(chart=dict(result=[dict(timestamp=t, meta=dict(gmtoffset=-18000, exchangeTimezoneName="America/New_York"), indicators=dict(quote=[q]))]))
     monkeypatch.setattr(gv.requests, "get", lambda *a, **k: Y()); gv.indir(("ABD", "X", str(tmp_path)), "60m")
     assert list(pd.read_csv(tmp_path / "ABD_X.csv").t) == ["2026-07-14 09:30", "2026-12-14 09:30"]
+
+def test_yakin_donem_gostergesi_yalniz_dip_penceresi_ve_adla_ayrilir():
+    a, b = (open(os.path.join(os.path.dirname(os.path.abspath(__file__)), f)).read().split("\n") for f in ("casper.pine", "casper_yakin.pine")); F = [(x, y) for x, y in zip(a, b) if x != y]
+    assert len(a) == len(b) and [y.replace("Casper Yakın", "Casper").replace("Casper - Yakın Dönem", "Casper").replace("input.int(20,", "input.int(50,").replace("bottom_right", "top_right") for _, y in F] == [x for x, _ in F]

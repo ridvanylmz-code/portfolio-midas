@@ -73,6 +73,18 @@ Girişte en az geri çekilme, yeni stopla (R · kazanan işlem):
 | 4 saat | 0,11 · %35 | 0,16 · %37 | 0,18 · %38 |
 | 1 saat | 0,03 · %33 | 0,02 · %34 | 0,01 · %34 |
 
+## Yakın dönem göstergesi (23.12.2026)
+TradingView › My scripts › **Casper - Yakın Dönem** (kaynak: `casper/casper_yakin.pine`). Tek kural farkı: dip son 50 yerine **son 20 barın** dibi. Tablosu sağ altta. Python taraması 50 barda kalır.
+
+| Periyot | 50 bar: sinyal · ort. R · kazanan | 20 bar: sinyal · ort. R · kazanan |
+|---|---|---|
+| Haftalık | 2.842 · 1,68 · %48 | 5.266 · 1,77 · %46 |
+| Günlük | 16.417 · 0,73 · %40 | 27.218 · 0,69 · %39 |
+| 4 saat | 6.706 · 0,15 · %38 | 10.240 · 0,11 · %37 |
+| 1 saat | 22.940 · 0,02 · %35 | 34.408 · 0,00 · %35 |
+
+Kademeli stopla, asıl göstergedeki hesapla (`sn.kademe`), işlem başına +20R'de kırpılmış, piyasa payı ayrılmamış. Sinyal %50–85 artıyor, haftalık dışında işlem başına sonuç düşüyor.
+
 ## Sinyalin gücü (görülmemiş dönem, masraf dahil)
 | Periyot | Sinyal | Casper R | Aynı anda rastgele hisse R | Fark | t | Kazanan işlem |
 |---|---|---|---|---|---|---|
