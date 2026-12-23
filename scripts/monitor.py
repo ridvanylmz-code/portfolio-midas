@@ -521,7 +521,8 @@ def main(argv=None):
         import bist_data
         pf = common.load_portfolio()
         tk = list(dict.fromkeys(list(pf["portfolio"]) + list(pf["watchlist"])))
-        return run(report=args.report, force=args.force, key=None, fetch=bist_data.make_fetch(tk),
+        closes = common.load_json(f"{common.DATA_DIR}/prices.json", {}) or {}
+        return run(report=args.report, force=args.force, key=None, fetch=bist_data.make_fetch(tk, closes=closes),
                    status_fn=bist_data.market_status, dashboard_url=os.environ.get("DASHBOARD_URL"))
     key = os.environ.get("FINNHUB_API_KEY")
     if not key:

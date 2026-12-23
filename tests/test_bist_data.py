@@ -112,3 +112,45 @@ def test_unchanged_close_is_fresh_when_other_tickers_show_new_session(monkeypatc
         t: bist_data._quote(10, 9, 10, 10, 10, ts) for t in ("AAA", "BBB", "CCC")})
     f = bist_data.make_fetch(["AAA", "BBB", "CCC"], now=now)
     assert all(f(t).get("stale") and f(t)["t"] == int(old_t) for t in ("AAA", "BBB", "CCC"))
+
+
+def test_prev_close_is_last_session_not_yahoo_previous_bar(load, monkeypatch):
+    """23.12.2026 10:16: GMSTR'de Yahoo'nun önceki mumu bozuk (47,85 -> %+788), EMPAE'de dünkü mum eksik (%-7,29)."""
+    bd = load("bist").bist_data
+    now = at(2026, 12, 23, 10, 16, tz=IST)
+    fake_yf(monkeypatch, {"GMSTR": [("2026-12-21", 47.85), ("2026-12-23", 425.3)],
+                          "EMPAE": [("2026-12-21", 31.26), ("2026-12-23", 28.98)]})
+    closes = {"GMSTR": {"2026-12-21": 434.1, "2026-12-22": 427.7, "2026-12-23": 427.7},
+              "EMPAE": {"2026-12-21": 31.26, "2026-12-22": 29.08}}
+    today = [("GMSTR", 425.3, (425.3 / 427.7 - 1) * 100), ("EMPAE", 28.98, (28.98 / 29.08 - 1) * 100)]
+    lagging = [("GMSTR", 427.7, -1.4743), ("EMPAE", 29.08, -6.9738)]  # tarayıcı hâlâ dünkü seansta
+    for rows, cl in ((today, closes), (today, None), (lagging, closes), ([], closes)):
+        fake_tv(monkeypatch, bd, rows)
+        f = bd.make_fetch(["GMSTR", "EMPAE"], now=now, closes=cl)
+        assert round(f("GMSTR")["pc"], 2) == 427.7 and round(f("GMSTR")["dp"], 2) == -0.56
+        assert round(f("EMPAE")["pc"], 2) == 29.08 and round(f("EMPAE")["dp"], 2) == -0.34
+        assert "_pd" not in f("GMSTR")
+    fake_tv(monkeypatch, bd, [])  # hiçbir güvenilir referans yok: uydurma yüzde yerine 0
+    assert bd.make_fetch(["GMSTR"], now=now)("GMSTR")["dp"] == 0
+
+
+def test_opening_tv_fallback_does_not_repeat_yesterdays_move(load, monkeypatch):
+    """10:01: Yahoo'da bugünün mumu yok, tarayıcı dünkü seansı veriyor -> dünkü %-9,9 bugünkü hareket sayılmaz."""
+    bd = load("bist").bist_data
+    fake_yf(monkeypatch, {"SMRTG": [("2026-12-18", 3.6), ("2026-12-21", 3.65)]})
+    fake_tv(monkeypatch, bd, [("SMRTG", 3.29, -9.863)])
+    f = bd.make_fetch(["SMRTG"], now=at(2026, 12, 23, 10, 1, tz=IST),
+                      closes={"SMRTG": {"2026-12-21": 3.65, "2026-12-22": 3.29}})
+    assert f("SMRTG")["dp"] == 0
+    # açılış öncesi rapor (09:50): kotasyon dünkü seansa ait, dünkü değişim korunur
+    f = bd.make_fetch(["SMRTG"], now=at(2026, 12, 23, 9, 50, tz=IST),
+                      closes={"SMRTG": {"2026-12-21": 3.65, "2026-12-22": 3.29}})
+    assert round(f("SMRTG")["dp"], 2) == -9.86
+
+
+def test_split_adjusted_tv_reference_wins_over_recorded_close(load, monkeypatch):
+    bd = load("bist").bist_data
+    fake_yf(monkeypatch, {"AAA": [("2026-12-22", 50.0), ("2026-12-23", 51.0)]})
+    fake_tv(monkeypatch, bd, [("AAA", 51.0, 2.0)])
+    f = bd.make_fetch(["AAA"], now=at(2026, 12, 23, 12, 0, tz=IST), closes={"AAA": {"2026-12-22": 100.0}})
+    assert round(f("AAA")["dp"], 2) == 2.0

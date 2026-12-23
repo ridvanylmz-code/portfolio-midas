@@ -10,6 +10,7 @@ import requests
 
 IST = ZoneInfo("Europe/Istanbul")
 TV_URL = "https://scanner.tradingview.com/turkey/scan"
+MAX_MOVE = 0.25  # BIST günlük fiyat marjının çok üstü: bundan büyük "günlük değişim" bozuk referans demektir
 
 
 def session_open(now=None):
@@ -73,6 +74,7 @@ def yahoo_batch(tickers, now=None, stale_out=None):
             last, prev = d.iloc[-1], d.iloc[-2]
             q = _quote(last["Close"], prev["Close"], last["Open"], last["High"], last["Low"],
                        d.index[-1].to_pydatetime().replace(tzinfo=timezone.utc).timestamp())
+            q["_pd"] = d.index[-2].date().isoformat()  # önceki mumun günü; fix_prev_close kullanır ve siler
             if d.index[-1].date() < expected:
                 if stale_out is not None:
                     stale_out[t] = {**q, "stale": True}
@@ -105,12 +107,45 @@ def tradingview_batch(tickers, now=None):
         return {}
 
 
-def make_fetch(tickers, now=None):
+def fix_prev_close(t, q, tv=None, hist=None):
+    """Günlük değişimin referansını (pc) doğrular; d ve dp'yi yeniden hesaplar.
+
+    Yahoo'nun önceki mumuna tek başına güvenilmez: açılıştan sonraki ilk 1-1,5 saatte dünkü mum eksik olabiliyor
+    (pc iki seans öncesine kayar), GMSTR'de ise sürekli bozuk (47,85). Sıra:
+      1) TradingView'in önceki kapanışı (bedelsiz/bölünme düzeltmeli). Tarayıcı gecikmeli olduğundan açılışta hâlâ dünkü
+         seansı gösterebilir: son fiyatı bizim son kapanışımıza eşitse referans o kapanıştır.
+      2) prices.json'da kotasyonun işlem gününden önceki son kapanış (Yahoo'nun önceki mumu daha yeni değilse)
+      3) Yahoo'nun önceki mumu
+    MAX_MOVE'u aşan aday atlanır; hiç aday kalmazsa değişim 0 yazılır (yanlış alarm yerine)."""
+    q = dict(q)
+    c, yahoo_day = q["c"], q.pop("_pd", None)
+    day = datetime.fromtimestamp(q["t"], IST).date().isoformat()
+    days = [d for d in sorted(hist or {}) if d < day]
+    rec = float(hist[days[-1]]) if days else None
+    cands = []
+    if tv:
+        lagging = rec and abs(tv["c"] - rec) < 1e-6
+        cands.append(rec if lagging else tv["pc"])
+    if rec and (yahoo_day is None or days[-1] >= yahoo_day):
+        cands += [rec, q["pc"]]
+    else:
+        cands += [q["pc"], rec]
+    pc = next((x for x in cands if x and abs(c / x - 1) <= MAX_MOVE), None)
+    if pc is None:
+        print(f"[WARN] {t}: güvenilir önceki kapanış yok, günlük değişim 0 yazıldı")
+        pc = c
+    q.update(pc=round(pc, 4), d=round(c - pc, 4), dp=round((c / pc - 1) * 100, 4))
+    return q
+
+
+def make_fetch(tickers, now=None, closes=None):
+    """closes: prices.json içeriği {hisse: {tarih: kapanış}}; önceki kapanışı doğrulamak için (fix_prev_close)."""
     stale_y = {}
     got = yahoo_batch(tickers, now=now, stale_out=stale_y)
+    tv_all = tradingview_batch(tickers, now)  # eksiklere fiyat, hepsine önceki kapanış (tek istek)
     missing = [t for t in tickers if t not in got]
     if missing:
-        tv = tradingview_batch(missing, now)
+        tv = {t: tv_all[t] for t in missing if t in tv_all}
         # Yeni seans verisi var mı? Bayat Yahoo mumlarıyla karşılaştırılan hisselerin en az %10'unda (en az 1) TradingView
         # kapanışı farklıysa yeni seans vardır: TradingView yetkilidir, kapanışı değişmeyen hisse de günceldir.
         # Hiçbiri (ya da neredeyse hiçbiri) farklı değilse tatil / veri henüz yok demektir: kotasyonlar bayattır ve
@@ -122,6 +157,7 @@ def make_fetch(tickers, now=None):
             got[t] = q if (new_session or t not in stale_y) else stale_y[t]
         for t, q in stale_y.items():
             got.setdefault(t, q)  # TradingView'de hiç yoksa bayat Yahoo kotasyonu (stale=True) kalır
+    got = {t: fix_prev_close(t, q, tv_all.get(t), (closes or {}).get(t)) for t, q in got.items()}
     print(f"BIST fiyat: {len(got)}/{len(tickers)}" + (f" (eksik: {', '.join(t for t in tickers if t not in got)})"
                                                          if len(got) < len(tickers) else ""))
     return lambda t, key=None: got.get(t)
