@@ -29,7 +29,7 @@ def test_tarama_seviyeleri_ve_bayat_giris():
     for i in range(200): b = gunluk(i); s = v3.seri(f"H{i}", "ABD", "1D", b, b); s.son = b.t.iloc[-1]; P.append(s)
     e = gunluk(999)[["t", "o", "h", "l", "c", "v"]]; R = pd.DataFrame(ta.durumlar(v3.pazar_kur(P, e))); assert len(R) >= 5 and set(R.durum) <= {"Yeni giriş", "Kırılım bekliyor"}
     for r in R.to_dict("records"):
-        s = next(x for x in P if x.sym == r["hisse"]); assert (r["ilk_tepe"] - r["stop"]) / (r["ilk_tepe"] - r["dip"]) >= .382 - 1e-9 and r["dip"] < r["stop"] < r["giris"] and r["h618"] < r["h786"] < r["h100"] < r["h1618"]
+        s = next(x for x in P if x.sym == r["hisse"]); assert (r["ilk_tepe"] - r["stop"]) / (r["ilk_tepe"] - r["dip"]) >= .382 - 1e-9 and r["dip"] < r["stop"] < r["giris"] and r["h618"] < r["h786"] < r["h100"] < r["h1618"] and r["giris"] == r["ilk_tepe"]
         assert r["h100"] == pytest.approx(r["dip"] + (r["ilk_tepe"] - r["dip"]) / .382) and r["risk_yuzde"] == pytest.approx(100 * (r["giris"] - r["stop"]) / r["giris"])
         assert (s.c[-1] <= r["ilk_tepe"]) if r["durum"] == "Kırılım bekliyor" else (s.c[-ta.TAZE["1D"]:] > r["ilk_tepe"]).any()
 

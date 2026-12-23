@@ -1,7 +1,7 @@
 //@version=6
 // Casper: dip -> ilk tepe (P1) -> geri çekilme -> P1 üstünde kapanış -> 1.00'de 1 porsiyon -> net yükselen dip stopu.
 // casper/tarama.py ile aynı kurallar. Yalnız alış, spot, izleme amaçlı. Kapanmış barla çalışır, geriye dönük değişmez.
-indicator("Casper - Yakın Dönem", "Casper Yakın v12", overlay = true, max_lines_count = 100, max_labels_count = 300, max_bars_back = 1000)
+indicator("Casper - Yakın Dönem", "Casper Yakın v13", overlay = true, max_lines_count = 100, max_labels_count = 300, max_bars_back = 1000)
 
 string gK  = "Kural"
 int    N    = input.int(20, "Dip: son kaç bar", minval = 10, group = gK)
@@ -38,7 +38,8 @@ var bool  bitti = false
 // --- açık plan
 var bool  acik = false
 var bool  hed = false
-var float gE = na
+var float gE = na // giriş = kırılan tepe (P1); kırılım barının kapanışı onu kaydırmaz
+var float gC = na // kırılım barının kapanışı
 var float gS = na
 var float gD = na
 var float gP = na
@@ -111,7 +112,7 @@ if acik and hed and HFT and yeniUst and HH > 0
 // 2) Kapanan bar
 if barstate.isconfirmed
     if acik and bar_index > gb
-        if not hed and gT > gE and high >= gT
+        if not hed and gT > gC and high >= gT
             hed := true
             sHed := true
             if HFT
@@ -191,7 +192,8 @@ if barstate.isconfirmed
                         sGir := true
                         acik := true
                         hed := false
-                        gE := close
+                        gE := H
+                        gC := close
                         gS := pl
                         gD := D
                         gP := H
@@ -228,7 +230,7 @@ int  kalan = 4 - (hed ? 1 : 0) - (hs ? 1 : 0)
 if GEC and sGir
     label.new(bar_index, low, "AL", style = label.style_label_up, color = color.teal, textcolor = color.white, size = size.small, tooltip = "Giriş " + f_yaz(gE) + "\nStop " + f_yaz(gS) + "\n1.00 " + f_yaz(gT))
 if GEC and sEk
-    label.new(bar_index, low, "yeni giriş", style = label.style_label_up, color = color.new(color.teal, 60), textcolor = chart.fg_color, size = size.tiny, tooltip = "Eski plan açıkken yeni kırılım\nGiriş " + f_yaz(close) + "\nStop " + f_yaz(pl) + "\n1.00 " + f_yaz(D + (H - D) / 0.382))
+    label.new(bar_index, low, "yeni giriş", style = label.style_label_up, color = color.new(color.teal, 60), textcolor = chart.fg_color, size = size.tiny, tooltip = "Eski plan açıkken yeni kırılım\nGiriş " + f_yaz(H) + "\nStop " + f_yaz(pl) + "\n1.00 " + f_yaz(D + (H - D) / 0.382))
 if GEC and sHed
     label.new(bar_index, high, "1 porsiyon sat", style = label.style_label_down, color = color.orange, textcolor = color.white, size = size.small)
 if GEC and sHas
@@ -296,7 +298,7 @@ if barstate.islast
 // --- uyarılar: tek alarm yeter, koşul "Any alert() function call"
 string bas = "Casper Yakın " + syminfo.ticker + " " + timeframe.period + ": "
 if sGir
-    alert(bas + "GİRİŞ " + f_yaz(gE) + " | stop " + f_yaz(gS) + " | 1.00 " + f_yaz(gT), alert.freq_once_per_bar)
+    alert(bas + "GİRİŞ " + f_yaz(gE) + " üstünde kapandı (" + f_yaz(gC) + ") | stop " + f_yaz(gS) + " | 1.00 " + f_yaz(gT), alert.freq_once_per_bar)
 if sHed
     alert(bas + "1.00 görüldü, 1 porsiyon sat " + f_yaz(gT), alert.freq_once_per_bar)
 if sYuk and not sSat

@@ -25,7 +25,7 @@ Tarayıcı yaklaşık son 500 barı hesaplar; çok eski açık planlar grafiktek
 
 ## Kurallar
 1. **Dip:** son 50 barın dibi, ardından en az 2 ATR yükseliş ve en az %38,2 geri çekilme (23.12.2026'ya kadar %23,6; Rıdvan'ın kararı).
-2. **Giriş:** ilk tepenin (P1) üstünde kapanış. Stop, geri çekilmenin dibi.
+2. **Giriş:** ilk tepe (P1); tetik, onun üstünde kapanış. Giriş çizgisi hep P1'de kalır, kırılım barının kapanışı onu kaydırmaz (alarm kapanışı ayrıca yazar; geçmiş testler kapanış fiyatından alımla ölçüldü). Stop, geri çekilmenin dibi.
    **Aynı dip yeniden kullanılır** (Rıdvan'ın kararı, 23.12.2026): kırılım başarısız olur (ilk stop altında kapanış) ama dip kırılmazsa, dipten sonraki en yüksek tepe yeni giriş, o tepeden sonraki en düşük dip yeni stop olur. Tekrar girişlerin ortalama R'si (ilk giriş / tekrar, 50 bar): haftalık 1,68 / 1,41 · günlük 0,73 / 0,69 · 4 saat 0,15 / 0,11 · 1 saat 0,02 / 0,10. Belirgin üstünlük yok; sinyali %2–8 artırır. Test gece barları olmadan yapıldı.
 3. **1.00:** 1 porsiyon sat.
 4. **Kalan porsiyonlar:** net yükselen dip stopu, kapanışla. Önceki tepenin aşılması aranmaz (Rıdvan'ın kararı, 23.12.2026).

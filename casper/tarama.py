@@ -85,13 +85,13 @@ def durumlar(Z):
             dur = 1 if e >= 0 else 0
         D, P1 = s.l[d], s.h[p] if p >= 0 else np.nan; f = s.c[n]
         if dur == 0 and fz >= 0: dr, g, S = "Kırılım bekliyor", n, s.l[p + 1:].min(); giris = P1
-        elif dur == 1 and n - e < TAZE[s.tf] and s.c[e:].min() >= S: dr, g = "Yeni giriş", e; giris = s.c[e]
+        elif dur == 1 and n - e < TAZE[s.tf] and s.c[e:].min() >= S: dr, g = "Yeni giriş", e; giris = P1          # giriş kırılan tepedir, kapanış onu kaydırmaz
         else: continue
         F = v3.ozellikler(Z, i, d, p, g, S); B = lambda x: D + (P1 - D) * x / .382
         if dr != "Yeni giriş": F["ko"] = (B(1) - P1) / (P1 - S); F["guc"] = np.nan; F["zirve"] = P1 / s.zir[n] if s.zir[n] > 0 else np.nan
         elif s.h[e + 1:].max(initial=0) >= B(1): continue
         r = dict(periyot=s.tf, pazar=s.pazar, hisse=s.sym, durum=dr, son_bar=str(s.son)[:16], fiyat=f, giris=giris, stop=S, risk_yuzde=100 * (giris / S - 1) * S / giris, uzaklik_yuzde=100 * (giris / f - 1), uzaklik_atr=(giris - f) / s.atr[n],
-                 h618=B(.618), h786=B(.786), h100=B(1), h1618=D + (P1 - D) / .236, kr=F["ko"], dip=D, dip_zaman=str(s.gun[d])[:16].replace("T", " "), ilk_tepe=P1, guc_sirasi=100 * F["mom"], haftalik_yon={1.0: "yukarı", 0.0: "aşağı"}.get(F["hafta"], "?"))
+                 h618=B(.618), h786=B(.786), h100=B(1), h1618=D + (P1 - D) / .236, kr=(B(1) - P1) / (P1 - S), dip=D, dip_zaman=str(s.gun[d])[:16].replace("T", " "), ilk_tepe=P1, guc_sirasi=100 * F["mom"], haftalik_yon={1.0: "yukarı", 0.0: "aşağı"}.get(F["hafta"], "?"))
         k = [(a, bool(t(F))) for a, t in PUAN.get(s.tf, []) if not (a == "güçlü kapanış" and dr != "Yeni giriş")]; r["puan"] = sum(v for _, v in k) if k else np.nan; r["puan_max"] = len(k); r["artilar"] = ", ".join(a for a, v in k if v)
         r["agirlik_ust"] = min(20., 100 / r["risk_yuzde"]) if r["risk_yuzde"] > 0 else np.nan; L.append(r)
     return L
