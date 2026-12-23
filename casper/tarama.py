@@ -51,12 +51,39 @@ def seriler(a):
         if len(b) >= 60: s = v3.seri(sym, pazar, tf, b, x); s.son = b.t.iloc[-1]; L.append(s)
     return L
 
+def tekrar(h, l, c, atr, N, d, p, e, S, X=2.0, k=2.0):
+    """Kırılım başarısız olur (ilk stop altında kapanış) ama dip kırılmazsa aynı dip yeni tepeyle yeniden kurulum sayılır.
+    e'deki ilk girişten sonrasını yürütür. Çıktı: girişler [(p, e, S)] ve son durum (p, giriş barı ya da -1, S, kurulum hazır mı)."""
+    n = len(c); D = l[d]; G = [(p, e, S)]; H = h[p]; bitti = fz = True
+    if e >= n - 1: return G, (p, e, S, True)
+    y = np.lib.stride_tricks.sliding_window_view; a = e + 1; lo = y(l, N - 1)[a - N + 1:n - N + 1].min(1); hi = y(h, N - 1)[a - N + 1:n - N + 1].max(1); yeni = (l[a:] <= lo) & (hi - l[a:] >= X * atr[a:])
+    mp = d + 1 + int(np.argmax(h[d + 1:a])); ml = l[mp + 1:a].min(initial=np.inf)
+    for j in range(a, n):
+        if l[j] <= D or yeni[j - a]: break
+        if h[j] > h[mp]: mp = j; ml = np.inf
+        else: ml = min(ml, l[j])
+        if bitti:
+            if c[j] < S: p, H, S, bitti, e = mp, h[mp], ml, False, -1; fz = ml <= H - CEKILME * (H - D)
+        elif not fz:
+            if h[j] > H: H = h[j]; p = j; S = np.inf
+            else: S = min(S, l[j]); fz = H - D >= k * atr[d] and S <= H - CEKILME * (H - D)
+        else:
+            S = min(S, l[j])
+            if c[j] > H: bitti = True; e = j; G.append((p, e, S))
+    else: return G, (p, e, S, fz)
+    return G, (p, e, S, fz and e >= 0)
+
 def durumlar(Z):
     L = []; sonbar = Z.gun[-1]
     for i, s in enumerate(Z.P):
         O = dt.bul(s.h, s.l, s.c, s.atr, 50, 2, 2.0, 0.0, CEKILME); n = s.n - 1
         if not O or (sonbar - s.gun[-1]) > np.timedelta64({"1W": 8, "1D": 4}.get(s.tf, 4), "D"): continue                       # verisi eski kalmış hisse
-        d, q, p, fz, e, S, ei, si, dur = O[-1]; D, P1 = s.l[d], s.h[p] if p >= 0 else np.nan; f = s.c[n]
+        d, q, p, fz, e, S, ei, si, dur = O[-1]
+        if dur == 1:
+            p, e, S, hazir = tekrar(s.h, s.l, s.c, s.atr, 50, d, p, e, S)[1]
+            if not hazir: continue
+            dur = 1 if e >= 0 else 0
+        D, P1 = s.l[d], s.h[p] if p >= 0 else np.nan; f = s.c[n]
         if dur == 0 and fz >= 0: dr, g, S = "Kırılım bekliyor", n, s.l[p + 1:].min(); giris = P1
         elif dur == 1 and n - e < TAZE[s.tf] and s.c[e:].min() >= S: dr, g = "Yeni giriş", e; giris = s.c[e]
         else: continue

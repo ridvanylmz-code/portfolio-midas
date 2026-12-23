@@ -26,6 +26,7 @@ Tarayıcı yaklaşık son 500 barı hesaplar; çok eski açık planlar grafiktek
 ## Kurallar
 1. **Dip:** son 50 barın dibi, ardından en az 2 ATR yükseliş ve en az %38,2 geri çekilme (23.12.2026'ya kadar %23,6; Rıdvan'ın kararı).
 2. **Giriş:** ilk tepenin (P1) üstünde kapanış. Stop, geri çekilmenin dibi.
+   **Aynı dip yeniden kullanılır** (Rıdvan'ın kararı, 23.12.2026): kırılım başarısız olur (ilk stop altında kapanış) ama dip kırılmazsa, dipten sonraki en yüksek tepe yeni giriş, o tepeden sonraki en düşük dip yeni stop olur. Tekrar girişlerin ortalama R'si (ilk giriş / tekrar, 50 bar): haftalık 1,68 / 1,41 · günlük 0,73 / 0,69 · 4 saat 0,15 / 0,11 · 1 saat 0,02 / 0,10. Belirgin üstünlük yok; sinyali %2–8 artırır. Test gece barları olmadan yapıldı.
 3. **1.00:** 1 porsiyon sat.
 4. **Kalan porsiyonlar:** net yükselen dip stopu, kapanışla. Önceki tepenin aşılması aranmaz (Rıdvan'ın kararı, 23.12.2026).
    Net dip: düşüş, son stoptan tepeye yükselişin en az %38,2'si ve en az 2 ATR; kapanış düşüşün yarısını geri almış; dip mevcut stopun üstünde.
@@ -85,7 +86,7 @@ TradingView › My scripts › **Casper - Yakın Dönem** (kaynak: `casper/caspe
 
 Kademeli stopla, asıl göstergedeki hesapla (`sn.kademe`), işlem başına +20R'de kırpılmış, piyasa payı ayrılmamış. Sinyal %50–85 artıyor, haftalık dışında işlem başına sonuç düşüyor.
 
-**Açık plan sürerken yeni kurulum (23.12.2026):** iki gösterge de yeni dibi, girişi, stopu ve 1.00'i soluk noktalı çizgiyle ve tabloda gösterir; kırılımda soluk "yeni giriş" etiketi çıkar. Açık planın stopu ve satışları değişmez, yeni kurulum ayrıca takip edilmez ve alarm vermez. Yeni stop altında kapanınca çizgiler kalkar.
+**Açık plan sürerken yeni kurulum (23.12.2026):** iki gösterge de yeni dibi, girişi, stopu ve 1.00'i soluk noktalı çizgiyle ve tabloda gösterir; kırılımda soluk "yeni giriş" etiketi çıkar. Açık planın stopu ve satışları değişmez, yeni kurulum ayrıca takip edilmez ve alarm vermez. Yeni stop altında kapanınca biten seviyeler kalkar; dip kırılmadıysa yerine aynı dibin yeni seviyeleri gelir. Göstergeler grafikte açık olan bütün barları sayar (24 saat görünümünde gece barları dahil).
 
 ## Sinyalin gücü (görülmemiş dönem, masraf dahil)
 | Periyot | Sinyal | Casper R | Aynı anda rastgele hisse R | Fark | t | Kazanan işlem |

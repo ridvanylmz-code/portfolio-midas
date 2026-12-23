@@ -67,7 +67,10 @@ bool sYuk = false
 bool sKur = false
 bool sHas = false
 bool sYuk2 = false
-var bool ekBit = false
+// aynı dibin yeniden kullanımı: dipten sonraki en yüksek tepe, o tepeden sonraki en düşük dip
+var float MH = -1.0
+var float ML = na
+var bool kendi = false
 
 f_yaz(float x) => str.tostring(x, format.mintick)
 
@@ -151,8 +154,23 @@ if barstate.isconfirmed
             pl := na
             fz := false
             bitti := false
-            ekBit := false
-        else if not na(D) and not bitti
+            MH := -1.0
+            ML := BUYUK
+            kendi := false
+        else if not na(D)
+            if high > MH
+                MH := high
+                ML := BUYUK
+            else
+                ML := math.min(ML, low)
+        if not yeni and not na(D) and bitti and close < pl
+            // kırılım başarısız, dip sağlam: aynı dip yeni tepeyle yeniden kurulum
+            H := MH
+            pl := ML
+            fz := ML < 1e17 and ML <= H - PULL * (H - D)
+            bitti := false
+            kendi := false
+        else if not yeni and not na(D) and not bitti
             if not fz
                 if high > H
                     H := high
@@ -180,6 +198,7 @@ if barstate.isconfirmed
                         gT := D + (H - D) / 0.382
                         gb := bar_index
                         gDb := Db
+                        kendi := true
                         HL := pl
                         Pk := high
                         tl := BUYUK
@@ -203,9 +222,7 @@ if barstate.isconfirmed
 // --- işaretler
 bool bekler = not na(D) and fz and not bitti
 // açık plan sürerken oluşan yeni kurulum: yalnız gösterilir, açık planın kuralını değiştirmez
-if barstate.isconfirmed and bitti and not na(pl) and close < pl
-    ekBit := true
-bool ekVar = acik and not na(D) and fz and Db != gDb and not ekBit
+bool ekVar = acik and not na(D) and fz and not kendi
 bool hAcik = acik and HAS and not hs and HL2 > HL
 int  kalan = 4 - (hed ? 1 : 0) - (hs ? 1 : 0)
 if GEC and sGir
