@@ -86,7 +86,7 @@ TradingView › My scripts › **Casper - Yakın Dönem** (kaynak: `casper/caspe
 
 Kademeli stopla, asıl göstergedeki hesapla (`sn.kademe`), işlem başına +20R'de kırpılmış, piyasa payı ayrılmamış. Sinyal %50–85 artıyor, haftalık dışında işlem başına sonuç düşüyor.
 
-**Açık plan sürerken yeni kurulum (23.12.2026):** iki gösterge de yeni dibi, girişi, stopu ve 1.00'i soluk noktalı çizgiyle ve tabloda gösterir; kırılımda soluk "yeni giriş" etiketi çıkar. Açık planın stopu ve satışları değişmez, yeni kurulum ayrıca takip edilmez ve alarm vermez. Yeni stop altında kapanınca biten seviyeler kalkar; dip kırılmadıysa yerine aynı dibin yeni seviyeleri gelir. Göstergeler grafikte açık olan bütün barları sayar (24 saat görünümünde gece barları dahil).
+**Açık plan sürerken yeni kurulum (23.12.2026):** iki gösterge de yeni dibi, girişi, stopu ve 1.00'i ince kesik çizgiyle ve tabloda gösterir; kırılımda soluk "yeni giriş" etiketi çıkar. Açık planın stopu ve satışları değişmez, yeni kurulum ayrıca takip edilmez ve alarm vermez. Yeni stop altında kapanınca biten seviyeler kalkar; dip kırılmadıysa yerine aynı dibin yeni seviyeleri gelir. Göstergeler grafikte açık olan bütün barları sayar (24 saat görünümünde gece barları dahil).
 
 ## Sinyalin gücü (görülmemiş dönem, masraf dahil)
 | Periyot | Sinyal | Casper R | Aynı anda rastgele hisse R | Fark | t | Kazanan işlem |
