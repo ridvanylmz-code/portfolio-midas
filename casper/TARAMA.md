@@ -27,7 +27,9 @@ Tarayıcı yaklaşık son 500 barı hesaplar; çok eski açık planlar grafiktek
 1. **Dip:** son 50 barın dibi, ardından en az 2 ATR yükseliş ve en az %23,6 geri çekilme.
 2. **Giriş:** ilk tepenin (P1) üstünde kapanış. Stop, geri çekilmenin dibi.
 3. **1.00:** 1 porsiyon sat.
-4. **Kalan 3 porsiyon:** yükselen dip stopu, kapanışla. 1.00'den sonra günlükte haftalık, haftalıkta aylık dip kullanılır. 4 saat ve 1 saatte kendi periyodu.
+4. **Kalan 3 porsiyon:** net yükselen dip stopu, kapanışla. Önceki tepenin aşılması aranmaz (Rıdvan'ın kararı, 23.12.2026).
+   Net dip: düşüş, son stoptan tepeye yükselişin en az %38,2'si ve en az 2 ATR; kapanış düşüşün yarısını geri almış; dip mevcut stopun üstünde.
+   1.00'den sonra günlükte haftalık, haftalıkta aylık dip kullanılır. 4 saat ve 1 saatte kendi periyodu.
 
 ## Test: ne eklendi, ne çıkarıldı (PLAN5.md, önceden yazıldı)
 | Öğe | Geliştirme | Görülmemiş dönem | Karar |
@@ -43,6 +45,17 @@ Tarayıcı yaklaşık son 500 barı hesaplar; çok eski açık planlar grafiktek
 
 Üst periyot stopu rastgele girişleri de aynı ölçüde iyileştiriyor. Kazancı birkaç büyük işlem taşır; tipik (medyan) işlemi biraz kötüleştirir. BIST'te R'ler enflasyonla şişkindir.
 
+## Stop kuralı değişikliği (23.12.2026, `stop_net.py`, `stop_net.csv`)
+| Periyot | Eski (tepe aşılınca) R | Yeni (net dip) R | Fark, ilk / son yarı | t | Kazanan işlem | Ortalama taşıma (bar) |
+|---|---|---|---|---|---|---|
+| Haftalık | 1,32 | 1,94 | +0,91 / +0,31 | 5,4 | %46 → %44 | 65 → 99 |
+| Günlük | 0,56 | 0,82 | +0,35 / +0,16 | 5,6 | %40 → %35 | 74 → 123 |
+| 4 saat | 0,07 | 0,11 | +0,08 / +0,01 | 1,4 | %37 → %35 | 42 → 52 |
+| 1 saat | 0,02 | 0,03 | +0,01 / +0,02 | 0,6 | %35 → %33 | 53 → 65 |
+
+R'ler 20'de kesildi. Artış daha seyrek yükselen, yani daha geniş stoptan ve uzun taşımadan geliyor; giriş sinyalinin avantajını kanıtlamaz. Eşikler 33 birleşimin en iyisi değil, bütün periyotlarda tek kural olsun diye seçildi; veri daha önce görülmüştü.
+Aşağıdaki ve yukarıdaki diğer testler eski stopla yapıldı.
+
 ## Sinyalin gücü (görülmemiş dönem, masraf dahil)
 | Periyot | Sinyal | Casper R | Aynı anda rastgele hisse R | Fark | t | Kazanan işlem |
 |---|---|---|---|---|---|---|
@@ -54,7 +67,7 @@ Tarayıcı yaklaşık son 500 barı hesaplar; çok eski açık planlar grafiktek
 **Hiçbir periyotta giriş sinyali rastgele hisseden kanıtlanır biçimde iyi değil.** 1 saatte masraf sonrası kazanç sıfır. Haftalık ve günlük R'lerin çoğu yükselen piyasa ve taşıma süresinden geliyor. Güncel endeks üyeleri kullanıldığı için sayılar iyimser.
 
 ## Gösterge denetimi
-`pine_denet.py`: TradingView çıktısıyla Python 14 planın 12'sinde aynı bar, stop ve çıkışı verdi (RKLB 1D, THYAO 1h, CRWV 4h, BIENY 1W). Kalan 2'si CRWV 4 saatte bir bar farklı; Yahoo'nun saatlik kapanışları TradingView'den sapıyor. Uyuşmazlıkta gösterge esas alınır. Denetim sütunları (`k_…`) tarayıcıyı kalabalıklaştırdığı için kaldırıldı; `pine_denet.py` göstergenin 1.0 sürümünün çıktısını okur, hesaplama o sürümden beri aynıdır.
+`pine_denet.py`: TradingView çıktısıyla Python 14 planın 12'sinde aynı bar, stop ve çıkışı verdi (RKLB 1D, THYAO 1h, CRWV 4h, BIENY 1W). Kalan 2'si CRWV 4 saatte bir bar farklı; Yahoo'nun saatlik kapanışları TradingView'den sapıyor. Uyuşmazlıkta gösterge esas alınır. Denetim sütunları (`k_…`) tarayıcıyı kalabalıklaştırdığı için kaldırıldı; `pine_denet.py` göstergenin 1.0 sürümünün çıktısını ve eski stopu denetler. Yeni stop (sürüm 4.0) RKLB günlükte 7 stop seviyesinin 7'sinde `stop_net.py` ile aynı çıktı.
 
 ## Sınırlar
 - 4 saat ve 1 saat testi yalnız son iki yıl; testte BIST barları Yahoo saatiyle (09:30 başlangıç), taramada TradingView saatiyle.

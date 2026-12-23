@@ -8,7 +8,7 @@ Puan yalnız haftalık ve günlükte var (testte ayırt edici çıkan özellikle
 
 ## Haftalık
 
-Satış planı: 1.00'de 1 porsiyon, kalan 3 porsiyon stopla. 1.00'den sonra stop aylık yükselen dibe taşınır, üst periyodun kapanışıyla çalışır.
+Satış planı: 1.00'de 1 porsiyon, kalan 3 porsiyon stopla. 1.00'den sonra stop aylık net yükselen dibe taşınır, üst periyodun kapanışıyla çalışır.
 
 ### Yeni giriş: 2
 
@@ -38,7 +38,7 @@ _6 hisse daha: `son.csv`_
 
 ## Günlük
 
-Satış planı: 1.00'de 1 porsiyon, kalan 3 porsiyon stopla. 1.00'den sonra stop haftalık yükselen dibe taşınır, üst periyodun kapanışıyla çalışır.
+Satış planı: 1.00'de 1 porsiyon, kalan 3 porsiyon stopla. 1.00'den sonra stop haftalık net yükselen dibe taşınır, üst periyodun kapanışıyla çalışır.
 
 ### Yeni giriş: 7
 
@@ -73,7 +73,7 @@ _11 hisse daha: `son.csv`_
 
 ## 4 saat
 
-Satış planı: 1.00'de 1 porsiyon, kalan 3 porsiyon stopla. 1.00'den sonra stop 4 saatlik yükselen dibe taşınır, aynı periyodun kapanışıyla çalışır.
+Satış planı: 1.00'de 1 porsiyon, kalan 3 porsiyon stopla. 1.00'den sonra stop 4 saatlik net yükselen dibe taşınır, aynı periyodun kapanışıyla çalışır.
 
 ### Yeni giriş: 38
 
@@ -115,7 +115,7 @@ _54 hisse daha: `son.csv`_
 
 ## 1 saat
 
-Satış planı: 1.00'de 1 porsiyon, kalan 3 porsiyon stopla. 1.00'den sonra stop 1 saatlik yükselen dibe taşınır, aynı periyodun kapanışıyla çalışır.
+Satış planı: 1.00'de 1 porsiyon, kalan 3 porsiyon stopla. 1.00'den sonra stop 1 saatlik net yükselen dibe taşınır, aynı periyodun kapanışıyla çalışır.
 
 ### Yeni giriş: 6
 

@@ -100,7 +100,7 @@ def rapor(R, an, sayi):
          "**Uyarı:** testlerde bu sinyaller, aynı anda alınan rastgele hisselerden daha iyi çıkmadı. 4 saat ve 1 saatte masraf sonrası ortalama kazanç sıfıra yakın. Liste bir plan çizer, kazanç vaat etmez.", "",
          "Puan yalnız haftalık ve günlükte var (testte ayırt edici çıkan özellikler). Güç sırası: 12 aylık getiride pazarındaki yüzdelik, 100 en güçlü. ★ izlediğin hisse.", ""]
     for tf in v3.TFS:
-        X = R[R.periyot == tf]; M += [f"## {AD[tf]}", "", f"Satış planı: 1.00'de 1 porsiyon, kalan 3 porsiyon stopla. 1.00'den sonra stop {UADI[tf]} yükselen dibe taşınır, {'üst' if tf in ('1W', '1D') else 'aynı'} periyodun kapanışıyla çalışır.", ""]
+        X = R[R.periyot == tf]; M += [f"## {AD[tf]}", "", f"Satış planı: 1.00'de 1 porsiyon, kalan 3 porsiyon stopla. 1.00'den sonra stop {UADI[tf]} net yükselen dibe taşınır, {'üst' if tf in ('1W', '1D') else 'aynı'} periyodun kapanışıyla çalışır.", ""]
         for dr in ("Yeni giriş", "Kırılım bekliyor"):
             Y = X[X.durum == dr]; Y = Y if dr == "Yeni giriş" else Y[Y.uzaklik_atr <= 1]
             M += [f"### {dr}" + (" (girişe en çok 1 ATR kalmış)" if dr != "Yeni giriş" else "") + f": {len(Y)}", ""] + (tablo(sirala(Y), 12) if len(Y) else ["Yok."]) + [""]
