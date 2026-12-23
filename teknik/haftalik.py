@@ -4,7 +4,7 @@
 Kurulum:  git clone https://github.com/ridvanylmz-code/portfolio-midas.git && cd portfolio-midas
           pip install pandas numpy --break-system-packages   (gerekirse)
 
-Akış (ayrıntı: teknik/OTURUM.md):
+Akış (ayrıntı: .claude/skills/haftalik-analiz/SKILL.md):
   1) python3 teknik/haftalik.py veri --klasor teknik/is/ham
        `teknik-data` dalından açılan mumları (yedek: MCP get-ohlcv çıktıları) okur, sembol/aralığı kendisi tanır → teknik/is/data/
   2) python3 teknik/haftalik.py puan --pazar abd
@@ -862,5 +862,6 @@ if __name__ == '__main__':
     x.add_argument('--yeni', help='varsayılan is/alarmlar_<pazar>.json'); x.add_argument('--min-gun', type=int, default=8, help='süresi bu kadar günden az kalan alarm yenilenir')
     x = sp.add_parser('pine-kontrol', help='Pine değişti mi? değişmediyse update-pine-script atlanır'); x.add_argument('--kaydet', action='store_true', help='update başarılı olduktan sonra')
     a = ap.parse_args(); os.makedirs(IS, exist_ok=True)
+    if not os.environ.get('CI'): subprocess.run(['git', '-C', REPO, 'config', 'core.hooksPath', '.githooks'], check=False)   # push öncesi denetim (gonder_kontrol.py)
     {'veri': cmd_veri, 'puan': cmd_puan, 'analiz': cmd_analiz, 'yayinla': cmd_yayinla, 'kontrol': cmd_kontrol, 'pozisyon': cmd_pozisyon, 'pano': cmd_pano, 'alarm-sil': cmd_alarm_sil,
      'alarm-fark': cmd_alarm_fark, 'pine-kontrol': cmd_pine_kontrol}[a.k](a)

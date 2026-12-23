@@ -1,0 +1,13 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {"hooks": [{"type": "command", "command": "git -C \"$CLAUDE_PROJECT_DIR\" config core.hooksPath .githooks"}]}
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "mcp__.*[Tt]rading[Vv]iew.*__mcp-tv-(delete-alert|stop-alerts)",
+        "hooks": [{"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/teknik/kod/gonder_kontrol.py\" alarm"}]
+      }
+    ]
+  }
+}

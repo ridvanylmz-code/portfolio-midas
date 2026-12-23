@@ -21,7 +21,7 @@ Dil: Türkçe, kısa, uygulanabilir. Basit tablolar. Sade Türkçe terimler ("y�
 - Stop tanımı (takip listesi ve haftalık planda olmayan hisseler): `stop_atr = günlük kapanış − 2×ATR`. Haftalık planda olan hissede (`docs/teknik/data/salinim.json`) stop ve emirler o plandan gelir. Takip eden stop yalnız günlük kapanışla ve yalnız yukarı taşınır. Başka bir stop formülü yazma.
 - Kesin kısıtlar: yalnız spot; short, kaldıraç, opsiyon yok; banka hisseleri ve alkol üreticisi şirketler yok.
 
-## Dil (zorunlu, haftalık teknik analizle ortak: teknik/OTURUM.md)
+## Dil (zorunlu, haftalık teknik analizle ortak: .claude/skills/haftalik-analiz/SKILL.md)
 Kullanıcıyla ortak gibi doğrudan konuş; kaçamak ifade ve "yatırım tavsiyesi değildir" satırı kullanma. Al-sat önerileri **porsiyon dilinde** yazılır: tam pozisyon = 4 porsiyon, 1 porsiyon = 1/4. Kalıplar: "1 porsiyon al", "1 porsiyon sat", "1 porsiyon daha sat", "sattığını geri al", "1 porsiyon çekirdek sat", "kenardaki porsiyonu al", "yarım porsiyon". Adet ve tutar yazılmaz; porsiyon göreli bir birimdir.
 
 ## 0. Repo bağlantısı

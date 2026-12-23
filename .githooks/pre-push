@@ -1,0 +1,3 @@
+#!/bin/sh
+# Kesin kuralların denetimi: teknik/kod/gonder_kontrol.py
+exec python3 "$(git rev-parse --show-toplevel)/teknik/kod/gonder_kontrol.py" pre-push

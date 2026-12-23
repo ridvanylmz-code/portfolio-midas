@@ -1,0 +1,28 @@
+name: Testler ve kural denetimi
+
+# Yalnız elle/Claude ile gönderilen kod ve analizlerde çalışır; botun GITHUB_TOKEN ile attığı commit'ler tetiklemez.
+on:
+  push:
+    branches: [main]
+    paths: ['teknik/**', 'scripts/**', 'tests/**', 'docs/**', '.github/workflows/testler.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  denetim:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 200
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt -r requirements-dev.txt pandas numpy
+      - run: python teknik/kod/gonder_kontrol.py aralik "$ESKI" "$YENI"
+        env:
+          ESKI: ${{ github.event.before }}
+          YENI: ${{ github.sha }}
+      - run: python -m pytest -q

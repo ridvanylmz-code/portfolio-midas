@@ -4,7 +4,7 @@ Bu dosya Gemini CLI'nin her oturumda okuduğu bağlamdır. Asıl kurallar Claude
 
 @./CLAUDE.md
 
-Aşağıdakiler yalnız **Gemini'de farklı** olanlardır. CLAUDE.md / OTURUM.md "Claude" dediği yerde sen (Gemini) anlaşılır.
+Aşağıdakiler yalnız **Gemini'de farklı** olanlardır. Haftalık teknik analizde önce `.claude/skills/haftalik-analiz/SKILL.md` dosyasını oku (oturum kartı; `/haftalik` kendisi yükler). CLAUDE.md / oturum kartı "Claude" dediği yerde sen (Gemini) anlaşılır.
 
 ## Araç eşlemesi (Claude → Gemini)
 

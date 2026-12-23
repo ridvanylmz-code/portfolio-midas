@@ -1,3 +1,8 @@
+---
+name: haftalik-analiz
+description: Haftalık ya da ara teknik analiz akışı ve kuralları (oturum kartı, yöntem v2.4). "haftalık analiz", "ara güncelleme", hisse listesiyle "güncelle" dendiğinde; ayrıca seviye, porsiyon, stop merdiveni, alarm, Pine, artifact pano ya da `teknik/` altındaki bir iş/soru geldiğinde önce bunu aç. Hisseler: RKLB, CRWV, SGML, WYFI, UAMY · BIENY, SASA, SMRTG, MIATK, THYAO.
+---
+
 # Haftalık analiz — oturum kartı (yöntem v2.4)
 
 Normal bir analiz için bu belge yeter; kod yalnız bir şey ters giderse açılır. Tam kural metni (Proje `claude/haftalik-teknik-analiz-yontemi.md`, `claude/salinim_stratejisi.md`) yalnız aşağıdaki özetin cevaplamadığı bir kural sorusunda açılır. Kural dondurma: 08.01.2027'ye kadar kural değişmez (tek istisna: kullanıcı kararıyla 17.12.2026'dan bağlayıcı **stop merdiveni**, aşağıda B).

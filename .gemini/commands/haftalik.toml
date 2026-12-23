@@ -2,7 +2,7 @@ description = "Haftalık / ara teknik analiz (yöntem v2.4). Kullanım: /haftali
 prompt = """
 Haftalık teknik analiz yap. Parametre: {{args}} (pazar: bist ya da abd; "ara" varsa ara güncelleme).
 
-Akış, kurallar ve bitiş ölçütü (tek kaynak): @{teknik/OTURUM.md}
+Akış, kurallar ve bitiş ölçütü (tek kaynak): @{.claude/skills/haftalik-analiz/SKILL.md}
 Gemini farkları GEMINI.md'de.
 
 Karttan ayrılan yerler:

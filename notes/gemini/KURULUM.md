@@ -24,14 +24,14 @@ Akışların hepsi "betik çalıştır → çıktıyı oku → küçük düzeltm
 | 6 | git + GitHub CLI | `gh auth login` (push ve `haftalik.py pozisyon` iş akışı günlüklerini okumak için) |
 | 7 | Repo | `git clone https://github.com/ridvanylmz-code/portfolio-midas.git && cd portfolio-midas` |
 | 8 | TradingView MCP yetkisi | Repo kökünde `gemini` → `/mcp auth tradingview` → tarayıcıda TradingView'e giriş (Essential ve üstü plan gerekir; şu an kullandığın plan yeterli) |
-| 9 | Kontrol | `/mcp` → `tradingview` araçları listelenmeli · `/memory show` → GEMINI.md + CLAUDE.md + OTURUM.md yüklenmiş olmalı · `/help` → `/haftalik`, `/bist-guncelle`, `/abd-guncelle`, `/takip-tarama` görünmeli |
+| 9 | Kontrol | `/mcp` → `tradingview` araçları listelenmeli · `/memory show` → GEMINI.md + CLAUDE.md yüklenmiş olmalı · `/help` → `/haftalik`, `/bist-guncelle`, `/abd-guncelle`, `/takip-tarama` görünmeli |
 | 10 | Porsiyon boyları (isteğe bağlı) | `teknik/is/porsiyon_bist.json` = `{"BIENY": 1462, "SASA": 8750, ...}` (gitignore'da kalır). Yoksa adet/4 alınır |
 
 ## 3. Repoda hazırlananlar
 
 | Dosya | Ne işe yarar |
 |---|---|
-| `GEMINI.md` | Gemini'nin her oturumda okuduğu bağlam; `CLAUDE.md`'yi (ve o da `teknik/OTURUM.md`'yi) içe aktarır, Claude → Gemini araç eşlemesini verir |
+| `GEMINI.md` | Gemini'nin her oturumda okuduğu bağlam; `CLAUDE.md`'yi içe aktarır, Claude → Gemini araç eşlemesini verir |
 | `.gemini/settings.json` | TradingView resmi MCP sunucusu (`https://mcp.tradingview.com/mcp`, OAuth) |
 | `.gemini/commands/haftalik.toml` | `/haftalik bist` · `/haftalik abd` |
 | `.gemini/commands/bist-guncelle.toml` | `/bist-guncelle` ("güncelle bizi") |
@@ -39,7 +39,7 @@ Akışların hepsi "betik çalıştır → çıktıyı oku → küçük düzeltm
 | `.gemini/commands/takip-tarama.toml` | `/takip-tarama` |
 | `teknik/veri_cek.py` | Mumları MCP'siz çeker (aşağıda neden) |
 
-Kurallar **tek yerde** kalır (`CLAUDE.md`, `teknik/OTURUM.md`, `notes/yontem/*/SKILL.md`). Claude ve Gemini aynı dosyaları okur; birinde kural değişirse ikisi de görür.
+Kurallar **tek yerde** kalır (`CLAUDE.md`, `.claude/skills/haftalik-analiz/SKILL.md`, `notes/yontem/*/SKILL.md`). Claude ve Gemini aynı dosyaları okur; birinde kural değişirse ikisi de görür.
 
 ## 4. Kullanım
 

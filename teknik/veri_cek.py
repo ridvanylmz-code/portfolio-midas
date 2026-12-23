@@ -6,7 +6,7 @@ girer, 11 çağrı ≈ 1M token). Bu betik aynı veriyi TradingView websocket'in
 
 Kullanım:
   python3 teknik/veri_cek.py --pazar bist            # 5 hisse 4h 5000 + 6 endeks 1D 1500
-  python3 teknik/veri_cek.py --pazar abd             # OTURUM.md › Veri listesi
+  python3 teknik/veri_cek.py --pazar abd             # haftalik-analiz skill'i › Veri
   python3 teknik/veri_cek.py --pazar bist --ekle BIST:EREGL:4h:5000
   python3 teknik/haftalik.py veri --klasor teknik/is/ham   # sonra her zamanki akış
 

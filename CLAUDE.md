@@ -30,9 +30,9 @@ Bu repo Rıdvan'ın ABD + BIST portföy botu (`scripts/`, `docs/` web/Telegram) 
 
 Tetik: "haftalık analiz", "ara güncelleme", hisse listesiyle "güncelle". Hisseler: ABD NASDAQ:RKLB, CRWV, SGML, WYFI, NYSE:UAMY · BIST BIENY, SASA, SMRTG, MIATK, THYAO.
 
-Akış ve kural özeti (yöntem v2.4, kural dondurma 08.01.2027'ye kadar) aşağıdaki oturum kartındadır. Normal analiz için kart yeter; kodu yalnız bir şey ters giderse aç, var olan betiği yeniden yazma:
+Akış ve kural özeti (yöntem v2.4, kural dondurma 08.01.2027'ye kadar) **`haftalik-analiz` skill'indedir** (oturum kartı). Analize, `teknik/` işine ya da seviye/stop/alarm sorusuna başlamadan önce skill'i aç; listede görünmüyorsa `.claude/skills/haftalik-analiz/SKILL.md` dosyasını oku. Normal analiz için kart yeter; kodu yalnız bir şey ters giderse aç, var olan betiği yeniden yazma:
 
-@teknik/OTURUM.md
+**Otomatik denetim** (`teknik/kod/gonder_kontrol.py`): `git push` öncesinde testler, plan `kontrol`ü, `teknik/is/` ve `.env` sızıntısı, bot verisiyle karışmış analiz commit'i ve `main` geçmişinin ezilmesi denetlenir; `alarm-fark` listesinde olmayan alarm silinmek/durdurulmak istenirse Rıdvan'a sorulur. Denetim durdurursa nedeni düzelt, `--no-verify` ile atlama.
 
 ### Bilgisayarda (Claude Code) çalışırken farklar
 
