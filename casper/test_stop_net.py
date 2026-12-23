@@ -29,3 +29,8 @@ def test_hassas_esik_kucuk_net_dibi_de_alir():
     c = np.array([100, 110, 103, 107, 108.]); iz = [np.empty(5) for _ in range(2)]; f = np.zeros(5, bool); a = np.full(5, 5.)          # düşüş 7: 1,4 ATR, %35
     for z, es in zip(iz, ((), sn.HASSAS["1h"])): sn.cik(c, c, c, c, f, a, a, 0, 90., 1e9, False, z, *es)
     assert (iz[0] == 90).all() and list(iz[1]) == [90, 90, 90, 103, 103]
+
+def test_kademe_hassas_stopta_bir_porsiyon_kalan_normal_stopta():
+    c = np.array([100, 110, 103, 107, 102, 95, 89.]); n = len(c); f = np.zeros(n, bool); a = np.full(n, 5.)
+    R, j2, j = sn.kademe(c, c, c, c, f, a, a, 0, 90., 1e9, False)
+    m = sn.dt.COST / 2; assert (j2, j) == (4, 6) and np.isclose(R, (.25 * 102 * (1 - m) + .75 * 89 * (1 - m) - 100 - 100 * m) / 10)

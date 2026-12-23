@@ -30,6 +30,12 @@ def cik(o, h, l, c, hs, atr, ua, e, S, T3, ust, iz, oran=DUS, kat=KAT, don=DON):
         iz[j - e] = HL
     return (k + kal * (c[n - 1] / E * (1 - m) - 1)) * E / (E - S), n - 1, hed
 
+def kademe(o, h, l, c, hs, atr, ua, e, S, T3, ust, es=HASSAS["1h"]):
+    """İki kademe: hassas stop altında kapanışta 1 porsiyon (bir kez, grafiğin kendi periyodunda), normal stop altında kapanışta kalanlar. Döner: R, hassas çıkış barı, son çıkış barı."""
+    iz = np.empty(len(c) - e); R, j, _ = cik(o, h, l, c, hs, atr, ua, e, S, T3, ust, iz)
+    j2 = min(cik(o, h, l, c, hs, atr, ua, e, S, T3, False, iz, *es)[1], j)
+    return R + .25 * (c[j2] - c[j]) * (1 - dt.COST / 2) / (c[e] - S), j2, j
+
 def ust_atr(s):
     k = np.flatnonzero(s.hs); a = np.full(s.n, np.nan)
     if len(k) > 14:

@@ -29,7 +29,14 @@ Tarayıcı yaklaşık son 500 barı hesaplar; çok eski açık planlar grafiktek
 3. **1.00:** 1 porsiyon sat.
 4. **Kalan 3 porsiyon:** net yükselen dip stopu, kapanışla. Önceki tepenin aşılması aranmaz (Rıdvan'ın kararı, 23.12.2026).
    Net dip: düşüş, son stoptan tepeye yükselişin en az %38,2'si ve en az 2 ATR; kapanış düşüşün yarısını geri almış; dip mevcut stopun üstünde.
-   **1 saat ve altında hassas eşik** (Rıdvan'ın kararı, 23.12.2026): düşüş en az 1,25 ATR ve yükselişin üçte biri; gösterge periyoda göre kendisi seçer. Testte hassas / normal R: haftalık 1,09 / 1,88 · günlük 0,47 / 0,81 · 4 saat 0,09 / 0,16 · 1 saat −0,01 / 0,02. 1 saatte erken korumak için seçildi, kazancı artırdığı için değil. 15 dk test edilmedi.
+   **İki kademeli stop, 1 saat ve altında** (Rıdvan'ın kararı, 23.12.2026): hassas stop altında kapanışta 1 porsiyon (bir kez), normal stop altında kapanışta kalanların hepsi. Hassas dip: düşüş en az 1,25 ATR ve yükselişin üçte biri. Gösterge periyoda göre kendisi açar; 15 dk test edilmedi.
+
+   | R · kazanan işlem | Normal | Kademeli | Hepsi hassas |
+   |---|---|---|---|
+   | Haftalık | 1,88 · %46 | 1,68 · %48 | 1,09 · %45 |
+   | Günlük | 0,81 · %37 | 0,73 · %40 | 0,47 · %40 |
+   | 4 saat | 0,16 · %37 | 0,14 · %38 | 0,09 · %37 |
+   | 1 saat | 0,02 · %34 | 0,02 · %35 | −0,01 · %36 |
    1.00'den sonra günlükte haftalık, haftalıkta aylık dip kullanılır. 4 saat ve 1 saatte kendi periyodu.
 
 ## Test: ne eklendi, ne çıkarıldı (PLAN5.md, önceden yazıldı)
