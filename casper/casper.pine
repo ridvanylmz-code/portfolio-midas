@@ -67,6 +67,7 @@ bool sYuk = false
 bool sKur = false
 bool sHas = false
 bool sYuk2 = false
+var bool ekBit = false
 
 f_yaz(float x) => str.tostring(x, format.mintick)
 
@@ -150,6 +151,7 @@ if barstate.isconfirmed
             pl := na
             fz := false
             bitti := false
+            ekBit := false
         else if not na(D) and not bitti
             if not fz
                 if high > H
@@ -200,10 +202,16 @@ if barstate.isconfirmed
 
 // --- işaretler
 bool bekler = not na(D) and fz and not bitti
+// açık plan sürerken oluşan yeni kurulum: yalnız gösterilir, açık planın kuralını değiştirmez
+if barstate.isconfirmed and bitti and not na(pl) and close < pl
+    ekBit := true
+bool ekVar = acik and not na(D) and fz and Db != gDb and not ekBit
 bool hAcik = acik and HAS and not hs and HL2 > HL
 int  kalan = 4 - (hed ? 1 : 0) - (hs ? 1 : 0)
 if GEC and sGir
     label.new(bar_index, low, "AL", style = label.style_label_up, color = color.teal, textcolor = color.white, size = size.small, tooltip = "Giriş " + f_yaz(gE) + "\nStop " + f_yaz(gS) + "\n1.00 " + f_yaz(gT))
+if GEC and sEk
+    label.new(bar_index, low, "yeni giriş", style = label.style_label_up, color = color.new(color.teal, 60), textcolor = chart.fg_color, size = size.tiny, tooltip = "Eski plan açıkken yeni kırılım\nGiriş " + f_yaz(close) + "\nStop " + f_yaz(pl) + "\n1.00 " + f_yaz(D + (H - D) / 0.382))
 if GEC and sHed
     label.new(bar_index, high, "1 porsiyon sat", style = label.style_label_down, color = color.orange, textcolor = color.white, size = size.small)
 if GEC and sHas
@@ -219,7 +227,10 @@ var array<label> LB = array.new<label>()
 f_sev(float y, int x, string ad, color r) =>
     LN.push(line.new(x, y, bar_index + 12, y, color = r, style = line.style_dashed))
     LB.push(label.new(bar_index + 12, y, ad + "  " + f_yaz(y), style = label.style_none, textcolor = r, size = size.small))
-var table T = table.new(position.top_right, 2, 9, bgcolor = color.new(color.gray, 85), border_width = 1)
+f_soluk(float y, int x, string ad, color r) =>
+    LN.push(line.new(x, y, bar_index + 12, y, color = color.new(r, 55), style = line.style_dotted))
+    LB.push(label.new(bar_index + 12, y, ad + "  " + f_yaz(y), style = label.style_none, textcolor = color.new(r, 35), size = size.small))
+var table T = table.new(position.top_right, 2, 10, bgcolor = color.new(color.gray, 85), border_width = 1)
 f_sat(int i, string a, string b, color r) =>
     table.cell(T, 0, i, a, text_halign = text.align_left, text_size = size.small, text_color = chart.fg_color)
     table.cell(T, 1, i, b, text_halign = text.align_right, text_size = size.small, text_color = r)
@@ -245,6 +256,12 @@ if barstate.islast
         f_sev(d0 + birim * 0.786, x0, "0.786", color.blue)
         f_sev(d0 + birim, x0, "1.00: 1 porsiyon sat", color.orange)
         f_sev(d0 + birim * 1.618, x0, "1.618", color.purple)
+    if ekVar
+        int x1 = math.max(Db, bar_index - 900)
+        f_soluk(D, x1, "Yeni dip", color.gray)
+        f_soluk(H, x1, bitti ? "Yeni giriş: kırıldı" : "Yeni giriş: üstünde kapanış", color.teal)
+        f_soluk(pl, x1, "Yeni girişin stopu", color.red)
+        f_soluk(D + (H - D) / 0.382, x1, "Yeni 1.00", color.orange)
     if TAB
         string du = acik ? ("Pozisyonda, " + str.tostring(kalan) + " porsiyon") : bekler ? "Kırılım bekliyor" : not na(D) and not bitti ? "Dip var, ilk tepe bekleniyor" : "Kurulum yok"
         f_sat(0, "Casper", du, acik ? color.teal : bekler ? color.orange : color.gray)
@@ -257,6 +274,7 @@ if barstate.islast
         f_sat(7, "Son", son == "" ? "–" : son, chart.fg_color)
         if HAS
             f_sat(8, "Hassas stop: 1 porsiyon", hs and acik ? "satıldı" : hAcik ? f_yaz(HL2) : acik ? "henüz stopla aynı" : "–", color.maroon)
+        f_sat(9, "Yeni kurulum: giriş / stop", ekVar ? f_yaz(H) + " / " + f_yaz(pl) + (bitti ? " (kırıldı)" : "") : "–", color.teal)
 
 // --- uyarılar: tek alarm yeter, koşul "Any alert() function call"
 string bas = "Casper " + syminfo.ticker + " " + timeframe.period + ": "
@@ -301,3 +319,5 @@ alertcondition(sHed, "1.00 görüldü: 1 porsiyon sat", "Casper 1.00: {{ticker}}
 // Yeni sütun ve filtre sonda: var olan tarayıcı ayarları kaymasın
 plot(hAcik ? HL2 : na, "Hassas stop: 1 porsiyon", color.maroon, 1, plot.style_linebr, display = display.pane + display.data_window + display.pine_screener)
 alertcondition(sHas, "Hassas stop: 1 porsiyon sat", "Casper hassas stop, 1 porsiyon sat: {{ticker}} {{interval}}")
+plot(ekVar ? H : na, "Yeni kurulum: giriş", display = display.data_window + display.pine_screener)
+plot(ekVar ? pl : na, "Yeni kurulum: stop", display = display.data_window + display.pine_screener)
