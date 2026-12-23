@@ -1,7 +1,7 @@
 //@version=6
 // Casper: dip -> ilk tepe (P1) -> geri çekilme -> P1 üstünde kapanış -> 1.00'de 1 porsiyon -> net yükselen dip stopu.
 // casper/tarama.py ile aynı kurallar. Yalnız alış, spot, izleme amaçlı. Kapanmış barla çalışır, geriye dönük değişmez.
-indicator("Casper - Yakın Dönem", "Casper Yakın v11", overlay = true, max_lines_count = 100, max_labels_count = 300, max_bars_back = 1000)
+indicator("Casper - Yakın Dönem", "Casper Yakın v12", overlay = true, max_lines_count = 100, max_labels_count = 300, max_bars_back = 1000)
 
 string gK  = "Kural"
 int    N    = input.int(20, "Dip: son kaç bar", minval = 10, group = gK)
@@ -245,7 +245,7 @@ f_sev(float y, int x, string ad, color r) =>
     LN.push(line.new(x, y, bar_index + 12, y, color = r, style = line.style_dashed))
     LB.push(label.new(bar_index + 12, y, ad + "  " + f_yaz(y), style = label.style_none, textcolor = r, size = size.small))
 f_soluk(float y, int x, string ad, color r) =>
-    LN.push(line.new(x, y, bar_index + 12, y, color = color.new(r, 25), style = line.style_dashed))
+    LN.push(line.new(x, y, bar_index + 12, y, color = color.new(r, bitti ? 25 : 40), style = bitti ? line.style_dashed : line.style_dotted))
     LB.push(label.new(bar_index + 8, y, ad + "  " + f_yaz(y), style = label.style_label_lower_right, color = color.new(r, 100), textcolor = color.new(r, 10), size = size.small))
 var table T = table.new(position.bottom_right, 2, 10, bgcolor = color.new(color.gray, 85), border_width = 1)
 f_sat(int i, string a, string b, color r) =>
