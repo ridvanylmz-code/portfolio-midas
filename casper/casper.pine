@@ -1,7 +1,7 @@
 //@version=6
 // Casper: dip -> ilk tepe (P1) -> geri çekilme -> P1 üstünde kapanış -> 1.00'de 1 porsiyon -> net yükselen dip stopu.
 // casper/tarama.py ile aynı kurallar. Yalnız alış, spot, izleme amaçlı. Kapanmış barla çalışır, geriye dönük değişmez.
-indicator("Casper", "Casper v13", overlay = true, max_lines_count = 100, max_labels_count = 300, max_bars_back = 1000)
+indicator("Casper", "Casper v14", overlay = true, max_lines_count = 100, max_labels_count = 300, max_bars_back = 1000)
 
 string gK  = "Kural"
 int    N    = input.int(50, "Dip: son kaç bar", minval = 10, group = gK)
@@ -43,6 +43,7 @@ var float gC = na // kırılım barının kapanışı
 var float gS = na
 var float gD = na
 var float gP = na
+var float gM = na // girişten beri en yüksek fiyat
 var float gT = na
 var int   gb = na
 var int   gDb = na
@@ -112,6 +113,7 @@ if acik and hed and HFT and yeniUst and HH > 0
 // 2) Kapanan bar
 if barstate.isconfirmed
     if acik and bar_index > gb
+        gM := math.max(gM, high)
         if not hed and gT > gC and high >= gT
             hed := true
             sHed := true
@@ -197,6 +199,7 @@ if barstate.isconfirmed
                         gS := pl
                         gD := D
                         gP := H
+                        gM := high
                         gT := D + (H - D) / 0.382
                         gb := bar_index
                         gDb := Db
@@ -240,6 +243,10 @@ if GEC and sSat
 plot(acik ? HL : na, "Stop", color.red, 2, plot.style_linebr)
 plot(bekler and not acik ? H : na, "Giriş seviyesi (P1)", color.teal, 1, plot.style_linebr)
 
+// 1.618 geçilince yalnız sıradaki seviye: 2.618, 3.618, 4.236 (sonrası çizilmez)
+float gB = (gP - gD) / 0.382
+float sK = not acik or gM < gD + gB * 1.618 ? na : gM < gD + gB * 2.618 ? 2.618 : gM < gD + gB * 3.618 ? 3.618 : gM < gD + gB * 4.236 ? 4.236 : na
+
 // --- son planın seviyeleri
 var array<line> LN = array.new<line>()
 var array<label> LB = array.new<label>()
@@ -275,6 +282,8 @@ if barstate.islast
         f_sev(d0 + birim * 0.786, x0, "0.786", color.blue)
         f_sev(d0 + birim, x0, "1.00: 1 porsiyon sat", color.orange)
         f_sev(d0 + birim * 1.618, x0, "1.618", color.purple)
+        if not na(sK)
+            f_sev(d0 + birim * sK, x0, str.tostring(sK, "#.000"), color.purple)
     if ekVar
         int x1 = math.max(Db, bar_index - 900)
         f_soluk(D, x1, "Yeni dip", color.gray)
@@ -340,3 +349,4 @@ plot(hAcik ? HL2 : na, "Hassas stop: 1 porsiyon", color.maroon, 1, plot.style_li
 alertcondition(sHas, "Hassas stop: 1 porsiyon sat", "Casper hassas stop, 1 porsiyon sat: {{ticker}} {{interval}}")
 plot(ekVar ? H : na, "Yeni kurulum: giriş", display = display.data_window + display.pine_screener)
 plot(ekVar ? pl : na, "Yeni kurulum: stop", display = display.data_window + display.pine_screener)
+plot(gD + gB * sK, "Sıradaki Fibonacci", display = display.data_window + display.pine_screener)
