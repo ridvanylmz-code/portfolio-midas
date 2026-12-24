@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T02:55:15+00:00",
+  "updated": "2026-12-24T04:41:25+00:00",
   "source_note": "TV = tradingview-ta (gayriresmi), TD = Twelve Data günlük mumlardan hesaplandı",
   "log": [
     "Liste 41 sembol; ilk 40 alındı",
@@ -17,7 +17,7 @@
     "TD  TEAM: RSI 35.0 SMA50 162.18 (250 bar)",
     "TD  MPC: RSI 47.7 SMA50 396.95 (250 bar)",
     "TD  ELF: RSI 33.3 SMA50 113.27 (250 bar)",
-    "TD  ILMN: RSI 57.6 SMA50 228.52 (250 bar)",
+    "TD  ILMN: HATA RuntimeError: You have run out of API credits for the current minute. 9 API credits were used, with the current limit being 8. Wait fo",
     "TD  AVTR: RSI 45.4 SMA50 15.23 (250 bar)",
     "TD  GRAL: RSI 36.2 SMA50 115.97 (250 bar)",
     "TD  ZS: RSI 63.1 SMA50 238.79 (250 bar)",
@@ -44,7 +44,7 @@
     "TD  MRVL: RSI 51.7 SMA50 173.47 (250 bar)",
     "TD  AMD: RSI 53.1 SMA50 487.24 (250 bar)",
     "TD  NVDA: RSI 46.7 SMA50 168.8 (250 bar)",
-    "Özet: 40 hisse, TV başarılı 40, TD başarılı 40"
+    "Özet: 40 hisse, TV başarılı 40, TD başarılı 39"
   ],
   "tickers": {
     "CRWV": {
@@ -618,7 +618,8 @@
         "support20": 192.54,
         "resistance20": 241.14,
         "vol_ratio": 0.52,
-        "bars": 250
+        "bars": 250,
+        "stale": true
       }
     },
     "AVTR": {
