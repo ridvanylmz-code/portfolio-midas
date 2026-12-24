@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T17:56:30+00:00",
+ "updated": "2026-12-24T21:07:31+00:00",
  "source": "SEC EDGAR (data.sec.gov submissions + XBRL companyfacts)",
  "method": "takip-listesi-tarama dilüsyon tablosu; shelf 3 yıl, satışlar (424B) 12 ay geriye; FCF = faaliyet nakit akışı − yatırım harcaması (son 12 ay); nakit ömrü = (nakit + kısa vadeli yatırım) / çeyreklik yakım",
  "errors": [],
@@ -866,38 +866,6 @@
    "checked": "2026-12-24",
    "role": "aday"
   },
-  "ESLT": {
-   "cik": 1027664,
-   "name": "ELBIT SYSTEMS LTD",
-   "risk": "Düşük",
-   "text": "2026-12-24 (SEC EDGAR); nakit $635 mn (2025-12-31), serbest nakit akışı yıllık $553 mn; serbest nakit akışı pozitif; etkin shelf: F-3ASR 2025-05-21 (genel kayıt; 12 ayda hisse satışı yok).",
-   "reasons": [
-    "serbest nakit akışı pozitif",
-    "etkin shelf: F-3ASR 2025-05-21 (genel kayıt; 12 ayda hisse satışı yok)"
-   ],
-   "fin": {
-    "unit": "USD",
-    "cash": 635141000,
-    "cash_date": "2025-12-31",
-    "ocf_ttm": 778378000,
-    "capex_ttm": 225568000,
-    "fcf_ttm": 552810000,
-    "fcf_basis": "yıllık",
-    "fcf_end": "2025-12-31",
-    "runway_q": null
-   },
-   "shelf": [
-    {
-     "form": "F-3ASR",
-     "date": "2025-05-21",
-     "url": "https://www.sec.gov/Archives/edgar/data/1027664/000162828025027067/eslt-formfx3asr.htm"
-    }
-   ],
-   "takedowns": [],
-   "registrations": [],
-   "checked": "2026-12-24",
-   "role": "aday"
-  },
   "FNV": {
    "cik": 1456346,
    "name": "FRANCO NEVADA Corp",
@@ -1023,6 +991,38 @@
      "form": "S-3ASR",
      "date": "2025-02-28",
      "url": "https://www.sec.gov/Archives/edgar/data/1366868/000162828025009111/globalstarincs-3asr.htm"
+    }
+   ],
+   "takedowns": [],
+   "registrations": [],
+   "checked": "2026-12-24",
+   "role": "aday"
+  },
+  "HII": {
+   "cik": 1501585,
+   "name": "HUNTINGTON INGALLS INDUSTRIES, INC.",
+   "risk": "Düşük",
+   "text": "2026-12-24 (SEC EDGAR); nakit $387 mn (2026-09-30), serbest nakit akışı son 12 ay $327 mn; serbest nakit akışı pozitif; etkin shelf: S-3ASR 2024-08-05 (genel kayıt; 12 ayda hisse satışı yok).",
+   "reasons": [
+    "serbest nakit akışı pozitif",
+    "etkin shelf: S-3ASR 2024-08-05 (genel kayıt; 12 ayda hisse satışı yok)"
+   ],
+   "fin": {
+    "unit": "USD",
+    "cash": 387000000,
+    "cash_date": "2026-09-30",
+    "ocf_ttm": 749000000,
+    "capex_ttm": 422000000,
+    "fcf_ttm": 327000000,
+    "fcf_basis": "son 12 ay",
+    "fcf_end": "2026-09-30",
+    "runway_q": null
+   },
+   "shelf": [
+    {
+     "form": "S-3ASR",
+     "date": "2024-08-05",
+     "url": "https://www.sec.gov/Archives/edgar/data/1501585/000119312524193975/d874417dexfilingfees.htm"
     }
    ],
    "takedowns": [],
@@ -1781,6 +1781,31 @@
    "checked": "2026-12-24",
    "role": "aday"
   },
+  "RBLX": {
+   "cik": 1315098,
+   "name": "Roblox Corp",
+   "risk": "Düşük",
+   "text": "2026-12-24 (SEC EDGAR); nakit $3,20 mlr (2026-09-30), serbest nakit akışı son 12 ay $1,57 mlr; serbest nakit akışı pozitif.",
+   "reasons": [
+    "serbest nakit akışı pozitif"
+   ],
+   "fin": {
+    "unit": "USD",
+    "cash": 3196000000,
+    "cash_date": "2026-09-30",
+    "ocf_ttm": 1949358000,
+    "capex_ttm": 380978000,
+    "fcf_ttm": 1568380000,
+    "fcf_basis": "son 12 ay",
+    "fcf_end": "2026-09-30",
+    "runway_q": null
+   },
+   "shelf": [],
+   "takedowns": [],
+   "registrations": [],
+   "checked": "2026-12-24",
+   "role": "aday"
+  },
   "RGLD": {
    "cik": 85535,
    "name": "ROYAL GOLD INC",
@@ -2220,51 +2245,6 @@
    },
    "shelf": [],
    "takedowns": [],
-   "registrations": [],
-   "checked": "2026-12-24",
-   "role": "aday"
-  },
-  "TRGP": {
-   "cik": 1389170,
-   "name": "Targa Resources Corp.",
-   "risk": "Düşük",
-   "text": "2026-12-24 (SEC EDGAR); nakit $143 mn (2026-09-30), serbest nakit akışı son 12 ay $934 mn; serbest nakit akışı pozitif; etkin shelf: S-3ASR 2025-03-21 (genel kayıt; 12 ayda hisse satışı yok).",
-   "reasons": [
-    "serbest nakit akışı pozitif",
-    "etkin shelf: S-3ASR 2025-03-21 (genel kayıt; 12 ayda hisse satışı yok)"
-   ],
-   "fin": {
-    "unit": "USD",
-    "cash": 142600000,
-    "cash_date": "2026-09-30",
-    "ocf_ttm": 5051400000,
-    "capex_ttm": 4117600000,
-    "fcf_ttm": 933800000,
-    "fcf_basis": "son 12 ay",
-    "fcf_end": "2026-09-30",
-    "runway_q": null
-   },
-   "shelf": [
-    {
-     "form": "S-3ASR",
-     "date": "2025-03-21",
-     "url": "https://www.sec.gov/Archives/edgar/data/1389170/000119312525060273/d841941ds3asr.htm"
-    }
-   ],
-   "takedowns": [
-    {
-     "form": "424B5",
-     "date": "2026-02-26",
-     "url": "https://www.sec.gov/Archives/edgar/data/1389170/000119312526076829/d20596d424b5.htm",
-     "kind": "borç"
-    },
-    {
-     "form": "424B5",
-     "date": "2026-02-25",
-     "url": "https://www.sec.gov/Archives/edgar/data/1389170/000119312526068775/d20596d424b5.htm",
-     "kind": "borç"
-    }
-   ],
    "registrations": [],
    "checked": "2026-12-24",
    "role": "aday"
