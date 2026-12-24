@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T11:31:11+00:00",
+ "updated": "2026-12-24T15:37:28+00:00",
  "source": "SEC EDGAR (data.sec.gov submissions + XBRL companyfacts)",
  "method": "takip-listesi-tarama dilüsyon tablosu; shelf 3 yıl, satışlar (424B) 12 ay geriye; FCF = faaliyet nakit akışı − yatırım harcaması (son 12 ay); nakit ömrü = (nakit + kısa vadeli yatırım) / çeyreklik yakım",
  "errors": [],
@@ -200,6 +200,38 @@
     "runway_q": null
    },
    "shelf": [],
+   "takedowns": [],
+   "registrations": [],
+   "checked": "2026-12-24",
+   "role": "aday"
+  },
+  "APG": {
+   "cik": 1796209,
+   "name": "APi Group Corp",
+   "risk": "Düşük",
+   "text": "2026-12-24 (SEC EDGAR); nakit $373 mn (2026-09-30), serbest nakit akışı son 12 ay $673 mn; serbest nakit akışı pozitif; etkin shelf: S-3ASR 2026-04-30 (genel kayıt; 12 ayda hisse satışı yok).",
+   "reasons": [
+    "serbest nakit akışı pozitif",
+    "etkin shelf: S-3ASR 2026-04-30 (genel kayıt; 12 ayda hisse satışı yok)"
+   ],
+   "fin": {
+    "unit": "USD",
+    "cash": 373000000,
+    "cash_date": "2026-09-30",
+    "ocf_ttm": 775000000,
+    "capex_ttm": 102000000,
+    "fcf_ttm": 673000000,
+    "fcf_basis": "son 12 ay",
+    "fcf_end": "2026-09-30",
+    "runway_q": null
+   },
+   "shelf": [
+    {
+     "form": "S-3ASR",
+     "date": "2026-04-30",
+     "url": "https://www.sec.gov/Archives/edgar/data/1796209/000119312526195918/d119477ds3asr.htm"
+    }
+   ],
    "takedowns": [],
    "registrations": [],
    "checked": "2026-12-24",
@@ -456,6 +488,51 @@
     }
    ],
    "takedowns": [],
+   "registrations": [],
+   "checked": "2026-12-24",
+   "role": "aday"
+  },
+  "CEG": {
+   "cik": 1868275,
+   "name": "Constellation Energy Corp",
+   "risk": "Düşük",
+   "text": "2026-12-24 (SEC EDGAR); nakit $697 mn (2026-06-30), serbest nakit akışı son 12 ay $309 mn; serbest nakit akışı pozitif; ortak satışı (sulandırmaz): son 424B4 2026-06-02; etkin shelf: S-3ASR 2026-02-18 (genel kayıt; 12 ayda hisse satışı yok).",
+   "reasons": [
+    "serbest nakit akışı pozitif",
+    "ortak satışı (sulandırmaz): son 424B4 2026-06-02",
+    "etkin shelf: S-3ASR 2026-02-18 (genel kayıt; 12 ayda hisse satışı yok)"
+   ],
+   "fin": {
+    "unit": "USD",
+    "cash": 697000000,
+    "cash_date": "2026-06-30",
+    "ocf_ttm": 4206000000,
+    "capex_ttm": 3897000000,
+    "fcf_ttm": 309000000,
+    "fcf_basis": "son 12 ay",
+    "fcf_end": "2026-06-30",
+    "runway_q": null
+   },
+   "shelf": [
+    {
+     "form": "S-3ASR",
+     "date": "2026-02-18",
+     "url": "https://www.sec.gov/Archives/edgar/data/1868275/000110465926017083/tm266214-1_s3asr.htm"
+    },
+    {
+     "form": "S-3ASR",
+     "date": "2026-01-08",
+     "url": "https://www.sec.gov/Archives/edgar/data/1868275/000110465926001893/tm2531947-1_s3asr.htm"
+    }
+   ],
+   "takedowns": [
+    {
+     "form": "424B4",
+     "date": "2026-06-02",
+     "url": "https://www.sec.gov/Archives/edgar/data/1868275/000110465926069201/tm2615509-1_424b4.htm",
+     "kind": "ikincil"
+    }
+   ],
    "registrations": [],
    "checked": "2026-12-24",
    "role": "aday"
@@ -1549,38 +1626,6 @@
    "checked": "2026-12-24",
    "role": "aday"
   },
-  "NUE": {
-   "cik": 73309,
-   "name": "NUCOR CORP",
-   "risk": "Düşük",
-   "text": "2026-12-24 (SEC EDGAR); nakit $3,64 mlr (2026-10-03), serbest nakit akışı son 12 ay $2,66 mlr; serbest nakit akışı pozitif; etkin shelf: S-3ASR 2026-08-21 (genel kayıt; 12 ayda hisse satışı yok).",
-   "reasons": [
-    "serbest nakit akışı pozitif",
-    "etkin shelf: S-3ASR 2026-08-21 (genel kayıt; 12 ayda hisse satışı yok)"
-   ],
-   "fin": {
-    "unit": "USD",
-    "cash": 3640000000,
-    "cash_date": "2026-10-03",
-    "ocf_ttm": 5321000000,
-    "capex_ttm": 2663000000,
-    "fcf_ttm": 2658000000,
-    "fcf_basis": "son 12 ay",
-    "fcf_end": "2026-10-03",
-    "runway_q": null
-   },
-   "shelf": [
-    {
-     "form": "S-3ASR",
-     "date": "2026-08-21",
-     "url": "https://www.sec.gov/Archives/edgar/data/73309/000119312526360088/d142584ds3asr.htm"
-    }
-   ],
-   "takedowns": [],
-   "registrations": [],
-   "checked": "2026-12-24",
-   "role": "aday"
-  },
   "P": {
    "cik": 1474432,
    "name": "Everpure, Inc.",
@@ -2060,31 +2105,6 @@
    "checked": "2026-12-24",
    "role": "aday"
   },
-  "STN": {
-   "cik": 1131383,
-   "name": "STANTEC INC",
-   "risk": "Düşük",
-   "text": "2026-12-24 (SEC EDGAR); nakit CAD 416 mn (2025-12-31), serbest nakit akışı yıllık CAD 794 mn; serbest nakit akışı pozitif.",
-   "reasons": [
-    "serbest nakit akışı pozitif"
-   ],
-   "fin": {
-    "unit": "CAD",
-    "cash": 415700000,
-    "cash_date": "2025-12-31",
-    "ocf_ttm": 862900000,
-    "capex_ttm": 68500000,
-    "fcf_ttm": 794400000,
-    "fcf_basis": "yıllık",
-    "fcf_end": "2025-12-31",
-    "runway_q": null
-   },
-   "shelf": [],
-   "takedowns": [],
-   "registrations": [],
-   "checked": "2026-12-24",
-   "role": "aday"
-  },
   "TENB": {
    "cik": 1660280,
    "name": "Tenable Holdings, Inc.",
@@ -2196,6 +2216,31 @@
     "fcf_ttm": 672504000,
     "fcf_basis": "son 12 ay",
     "fcf_end": "2026-09-30",
+    "runway_q": null
+   },
+   "shelf": [],
+   "takedowns": [],
+   "registrations": [],
+   "checked": "2026-12-24",
+   "role": "aday"
+  },
+  "TS": {
+   "cik": 1190723,
+   "name": "TENARIS SA",
+   "risk": "Düşük",
+   "text": "2026-12-24 (SEC EDGAR); nakit $2,88 mlr (2025-12-31), serbest nakit akışı yıllık $2,60 mlr; serbest nakit akışı pozitif.",
+   "reasons": [
+    "serbest nakit akışı pozitif"
+   ],
+   "fin": {
+    "unit": "USD",
+    "cash": 2879407000,
+    "cash_date": "2025-12-31",
+    "ocf_ttm": 2599580000,
+    "capex_ttm": 0,
+    "fcf_ttm": 2599580000,
+    "fcf_basis": "yıllık",
+    "fcf_end": "2025-12-31",
     "runway_q": null
    },
    "shelf": [],
