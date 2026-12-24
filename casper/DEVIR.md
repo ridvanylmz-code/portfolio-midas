@@ -1,0 +1,70 @@
+# Casper devir belgesi (24.12.2026)
+
+Yeni oturum **önce bunu**, sonra `TARAMA.md`'yi okur. Bu dosyadaki kararları Rıdvan verdi; yeniden sorma, kendiliğinden değiştirme.
+
+## Nerede ne var
+| Şey | Yer |
+|---|---|
+| Kod, testler, sonuçlar | Repo `ridvanylmz-code/portfolio-midas`, dal **`claude/eager-shannon-rgxtef`**, klasör `casper/` (**`main`'de yok**) |
+| Casper (son 50 bar) | TradingView `USER;cdbaf00e88ae427ca439c81d59a43ffc`, adı **Casper v14**, kaynak `casper.pine` |
+| Casper - Yakın Dönem (son 20 bar) | TradingView `USER;63b225182cb945848bf10eeb0b864f3b`, adı **Casper Yakın v14**, kaynak `casper_yakin.pine` |
+| Tarama | `tarama.py` → `tarama/son.md`, `tarama/son.csv` (son: 23.12.2026; elle çalışır) |
+| BIST izleme listeleri | TradingView "Casper BIST100", "Casper BIST Tümü"; kaynak `listeler/` |
+| Kural ayrıntısı ve test tabloları | `TARAMA.md` |
+
+## Sınırlar
+- Yalnız `casper/` klasörü ve yukarıdaki dal. Rıdvan söylemeden `main`'e gönderme, PR açma.
+- Repo herkese açık: adet, maliyet, nakit, pozisyon yazma.
+- 8 Ocak 2027'ye kadar yalnız izleme; haftalık yöntemin kuralları, planı ve alarmları değişmez.
+- Yalnız spot alış. Açığa satış, kaldıraç, opsiyon yok. Banka ve alkol üreticisi elenir. Tam pozisyon 4 porsiyon.
+- Rıdvan'ın TradingView çizimlerine, alarmlarına, kendi listelerine dokunma. TradingView günde en çok 40 çağrı.
+
+## Geçerli kurallar
+1. **Dip:** son N barın dibi (Casper 50, Yakın 20); önceki tepeden en az 2 ATR aşağıda.
+2. **İlk tepe (P1):** dipten en az 2 ATR yükseliş, ardından yükselişin en az %38,2'si kadar geri çekilme. Geri çekilme yetmezse kurulum oluşmaz (örnek: CRWV 24.12.2026, 50,90 → 56,39, geri çekilme %21).
+3. **Giriş = P1.** Tetik, üstünde bar kapanışı. Kapanış girişi kaydırmaz; fitil P1'i değiştirmez. Stop, geri çekilmenin dibi.
+4. **Aynı dip:** kırılım başarısız olur (ilk stop altında kapanış) ama dip kırılmazsa, dipten sonraki en yüksek tepe yeni giriş, ondan sonraki en düşük dip yeni stop olur.
+5. **1.00** = dip + (P1 − dip) / 0,382 → 1 porsiyon sat.
+6. **Hassas stop** (düşüş ≥ 1,25 ATR ve yükselişin ≥ 1/3'ü) altında kapanış → 1 porsiyon, bir kez.
+7. **Normal stop** (net yükselen dip: düşüş ≥ %38,2 ve ≥ 2 ATR, kapanış düşüşün yarısını geri almış) altında kapanış → kalanların hepsi. Önceki tepenin aşılması aranmaz.
+8. Her periyot kendi iki stopunu kullanır. 1.00'den sonra günlükte haftalık, haftalıkta aylık dip.
+9. 1.618 geçilince yalnız sıradaki Fibonacci çizilir: 2.618, 3.618, son 4.236. Satış kuralı değildir.
+10. Açık plan sürerken yeni kurulum noktalı, biraz soluk çizilir; kırılınca kesik çizgi. Açık planı değiştirmez, alarm vermez.
+
+**Rıdvan'ın istemedikleri:** "ilk yükseliş en az 4 ATR" ya da "düşüş en az 2 ATR" giriş şartı · stop için "önceki tepe aşılsın" şartı · bütün periyotlara tek genel stop · göstergede elle stop seçimi.
+
+## Dürüst sonuç
+- **Giriş sinyalinin rastgele girişten iyi olduğu hiçbir periyotta kanıtlanmadı.** 1 saatte masraf sonrası ortalama sıfır, 4 saatte sıfıra yakın. Haftalık ve günlük kazancın çoğu yükselen piyasa ve uzun taşımadan.
+- En çok katkı, 1.00 sonrası üst periyot stopundan; rastgele girişleri de aynı ölçüde iyileştiriyor.
+- Rıdvan bunu bilerek gösterge ve taramanın yine de kurulmasına karar verdi.
+
+| Aşama | Sonuç | Dosya |
+|---|---|---|
+| 1. Dip tanımı | Seçildi (geri çekilme sonradan %38,2 oldu) | `README.md` |
+| 2. 10 hissede sistem | Rastgeleyi geçemedi | `SISTEM.md` |
+| 3. BIST100 + S&P 500 | Geçemedi | `GENIS.md` |
+| v2 (2011–2018) | Geçiş şartı sağlanmadı | `V2.md` |
+| v3 gösterge ve tarama | Kuruldu | `TARAMA.md`, `PLAN5.md` |
+
+**Dokunma:** sınav hisseleri (BIST100 dışı ve S&P 400) hiç açılmadı; yalnız tek seferlik son sınav için.
+**Ders:** girişten önceki barları içeren rastgele taban (±250 bar) dip sistemlerini haksız yere iyi gösterir; tabanı önce avantajsız yapay fiyatta sına.
+
+## Çalışma notları
+- Rıdvan grafiği **24 saat** görünümünde izler. ABD hissesini TradingView aracıyla kontrol ederken `session: "24h"`. Python verisi (Yahoo) gece barı içermez; seviyeler farklı çıkabilir.
+- İki Pine dosyası yalnız dip penceresi, ad ve tablo yerinde ayrılır (`test_tarama.py` denetler). Kural değişince ikisi, `tarama.py` ve `TARAMA.md` birlikte güncellenir; kısa addaki sürüm (v14) artırılır.
+- `dip_test.py` içindeki `bul` bütün eski araştırmanın temeli; davranışını değiştirme.
+- Yeni sürümden sonra Rıdvan göstergeyi kaldırıp yeniden ekler ve adındaki sürüme bakar; telefon eski sürümde kalabiliyor (nedeni bulunamadı, bilgisayar tarayıcısı denenecek yol). Kural değiştiyse Casper alarmı yeniden kurulur.
+- Kural denetimi birkaç bin girişle yapılır (Rıdvan'ın isteği). Küçük görünüm değişiklikleri biriktirilip tek yüklemede gönderilir.
+- Yanıt: Türkçe, kısa, en önemli nokta önce; her adımın sonunda küçük tablo ve onay.
+
+```bash
+python3 -m pytest -q casper                                  # testler
+python3 casper/tarama.py <klasör>                            # veriyi indirir, taramayı yazar
+python3 casper/arastirma/denet.py <aynı klasör> 25           # kural denetimi, birkaç bin giriş
+```
+`arastirma/` altındaki öteki betikler 23.12.2026 stop, kademe, 20 bar ve aynı dip denemeleridir. Kayıt için saklandı; ara veri dosyaları ve yolları bu repoda yoktur, düzenlemeden çalışmaz.
+
+## Açık kalanlar
+- Otomatik tarama ve Casper alarmı yok (Rıdvan: şimdilik elle).
+- Aynı dip kuralı ve 20 bar gece barlarıyla test edilmedi. 15 dakika hiç test edilmedi.
+- Dalın `main`'e alınmasına karar verilmedi.
