@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T15:37:28+00:00",
+ "updated": "2026-12-24T17:56:30+00:00",
  "source": "SEC EDGAR (data.sec.gov submissions + XBRL companyfacts)",
  "method": "takip-listesi-tarama dilüsyon tablosu; shelf 3 yıl, satışlar (424B) 12 ay geriye; FCF = faaliyet nakit akışı − yatırım harcaması (son 12 ay); nakit ömrü = (nakit + kısa vadeli yatırım) / çeyreklik yakım",
  "errors": [],
@@ -2220,6 +2220,51 @@
    },
    "shelf": [],
    "takedowns": [],
+   "registrations": [],
+   "checked": "2026-12-24",
+   "role": "aday"
+  },
+  "TRGP": {
+   "cik": 1389170,
+   "name": "Targa Resources Corp.",
+   "risk": "Düşük",
+   "text": "2026-12-24 (SEC EDGAR); nakit $143 mn (2026-09-30), serbest nakit akışı son 12 ay $934 mn; serbest nakit akışı pozitif; etkin shelf: S-3ASR 2025-03-21 (genel kayıt; 12 ayda hisse satışı yok).",
+   "reasons": [
+    "serbest nakit akışı pozitif",
+    "etkin shelf: S-3ASR 2025-03-21 (genel kayıt; 12 ayda hisse satışı yok)"
+   ],
+   "fin": {
+    "unit": "USD",
+    "cash": 142600000,
+    "cash_date": "2026-09-30",
+    "ocf_ttm": 5051400000,
+    "capex_ttm": 4117600000,
+    "fcf_ttm": 933800000,
+    "fcf_basis": "son 12 ay",
+    "fcf_end": "2026-09-30",
+    "runway_q": null
+   },
+   "shelf": [
+    {
+     "form": "S-3ASR",
+     "date": "2025-03-21",
+     "url": "https://www.sec.gov/Archives/edgar/data/1389170/000119312525060273/d841941ds3asr.htm"
+    }
+   ],
+   "takedowns": [
+    {
+     "form": "424B5",
+     "date": "2026-02-26",
+     "url": "https://www.sec.gov/Archives/edgar/data/1389170/000119312526076829/d20596d424b5.htm",
+     "kind": "borç"
+    },
+    {
+     "form": "424B5",
+     "date": "2026-02-25",
+     "url": "https://www.sec.gov/Archives/edgar/data/1389170/000119312526068775/d20596d424b5.htm",
+     "kind": "borç"
+    }
+   ],
    "registrations": [],
    "checked": "2026-12-24",
    "role": "aday"
