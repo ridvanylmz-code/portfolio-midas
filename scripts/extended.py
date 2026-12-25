@@ -174,7 +174,7 @@ def main():
         f.write("\n")
     print(f"{len(quotes)} hisse yazıldı, seans={data['session']}, stale={stale}")
     if args.telegram:
-        common.send_telegram(telegram_text(data))
+        common.send_telegram(telegram_text(data), konu="rapor", sessiz=True)
     return 0
 
 

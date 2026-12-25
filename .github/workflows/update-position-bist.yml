@@ -112,6 +112,7 @@ jobs:
       - name: Telegram (yalnızca kayıt push edildikten sonra)
         if: always()
         env:
+          MARKET: bist
           TELEGRAM_BOT_TOKEN: ${{ secrets.BIST_TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.BIST_TELEGRAM_CHAT_ID }}
           TELEGRAM_OUTBOX: ${{ runner.temp }}/outbox.jsonl

@@ -444,37 +444,55 @@ def _chunks(text, limit=3900):
     return out or [""]
 
 
-def send_telegram(text):
+F_KONULAR = "telegram_konular.json"   # {"us": {"stop": <konu no>, ...}, "bist": {...}}; scripts/telegram_konular.py yazar
+
+
+def konu_no(konu):
+    """Bot sohbetindeki konunun numarası; konular açılmamışsa None (mesaj sohbetin geneline gider)."""
+    if not konu:
+        return None
+    try:
+        return (json.loads((ROOT / F_KONULAR).read_text(encoding="utf-8")).get(MARKET) or {}).get(konu)
+    except (OSError, ValueError, AttributeError):
+        return None
+
+
+def send_telegram(text, konu=None, sessiz=False):
     """TELEGRAM_OUTBOX tanımlıysa mesaj dosyaya yazılır; iş akışı veriyi push ettikten SONRA
-    scripts/flush_outbox.py ile gönderir (kaydedilmemiş işlem için 'güncellendi' denmesin)."""
+    scripts/flush_outbox.py ile gönderir (kaydedilmemiş işlem için 'güncellendi' denmesin).
+    konu: stop | rapor | tarama | defter; sessiz: telefonda ses çıkarmadan gelir."""
     box = os.environ.get("TELEGRAM_OUTBOX")
     if box:
         with open(box, "a", encoding="utf-8") as f:
-            f.write(json.dumps({"text": text}, ensure_ascii=False) + "\n")
+            f.write(json.dumps({"text": text, "konu": konu, "sessiz": sessiz}, ensure_ascii=False) + "\n")
         return True
-    return send_telegram_now(text)
+    return send_telegram_now(text, konu, sessiz)
 
 
-def send_telegram_now(text):
+def send_telegram_now(text, konu=None, sessiz=False):
     ok = True
     for part in _chunks(text):
-        ok = _send_one(part) and ok
+        ok = _send_one(part, konu_no(konu), sessiz) and ok
     return ok
 
 
-def _send_one(text):
+def _send_one(text, thread=None, sessiz=False):
     token = os.environ.get("TELEGRAM_BOT_TOKEN")
     chat = os.environ.get("TELEGRAM_CHAT_ID")
     if not token or not chat:
         print("[WARN] Telegram bilgileri yok; mesaj gönderilmedi.")
         return False
+    body = {"chat_id": chat, "text": text, "parse_mode": "HTML", "disable_web_page_preview": True}
+    if sessiz:
+        body["disable_notification"] = True
+    if thread:
+        body["message_thread_id"] = thread
     try:
-        r = requests.post(
-            f"https://api.telegram.org/bot{token}/sendMessage",
-            json={"chat_id": chat, "text": text, "parse_mode": "HTML",
-                  "disable_web_page_preview": True},
-            timeout=15,
-        )
+        r = requests.post(f"https://api.telegram.org/bot{token}/sendMessage", json=body, timeout=15)
+        if r.status_code == 400 and thread:   # konu silinmiş ya da kapatılmış: mesaj kaybolmasın, genele gitsin
+            print("[WARN] Telegram konusu bulunamadı; mesaj genele gönderiliyor.")
+            body.pop("message_thread_id")
+            r = requests.post(f"https://api.telegram.org/bot{token}/sendMessage", json=body, timeout=15)
         if r.status_code != 200:
             # URL token içerir; sadece durum kodunu yaz
             print(f"[WARN] Telegram HTTP {r.status_code}")

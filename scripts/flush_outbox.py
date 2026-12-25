@@ -23,13 +23,13 @@ def main(argv=None):
     msgs = []
     if box and os.path.exists(box):
         with open(box, encoding="utf-8") as f:
-            msgs = [json.loads(line)["text"] for line in f if line.strip()]
+            msgs = [json.loads(line) for line in f if line.strip()]
     if not ok_push and args.on_fail:
-        msgs = [args.on_fail]
+        msgs = [{"text": args.on_fail, "konu": "defter"}]
     bad = 0
     for m in msgs:
         for attempt in range(3):
-            if common.send_telegram_now(m):
+            if common.send_telegram_now(m["text"], m.get("konu"), m.get("sessiz", False)):
                 break
             time.sleep(3 * (attempt + 1))
         else:

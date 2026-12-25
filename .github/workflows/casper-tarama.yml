@@ -67,5 +67,5 @@ jobs:
           sys.path.insert(0, "scripts")
           from common import send_telegram_now
           m = open(sys.argv[1], encoding="utf-8").read().strip()
-          sys.exit(0 if not m or send_telegram_now(html.escape(m)) else 1)
+          sys.exit(0 if not m or send_telegram_now(html.escape(m), "tarama", sessiz=True) else 1)
           PY

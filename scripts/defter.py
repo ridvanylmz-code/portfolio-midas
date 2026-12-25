@@ -66,6 +66,10 @@ MARKET_OF = {"midas_tr": "bist", "info_tr": "bist", "midas_usd": "us", "ibkr": "
 
 
 # ------------------------------------------------------------------ veri
+def bildir(text, sessiz=False):
+    return common.send_telegram(text, konu="defter", sessiz=sessiz)
+
+
 def load():
     d = common.load_json(F_DEFTER) or {}
     d.setdefault("v", 1)
@@ -403,7 +407,7 @@ def cmd_import(_):
         recompute(d, acc)
     msgs.append(f"📈 Endeks kapanışı eklendi: {n} hücre.")
     save(d)
-    common.send_telegram("📒 <b>Portföy Defteri</b>\n" + "\n".join(m for m in msgs if m))
+    bildir("📒 <b>Portföy Defteri</b>\n" + "\n".join(m for m in msgs if m))
     return 0
 
 
@@ -548,12 +552,12 @@ def cmd_auto(args, now=None):
     miss_idx = [f"{n} {_tr_date(days[m])}" for k, n, m in (("xu", "XU100", "bist"), ("sp", "SPY", "us"))
                 for xd in [day(d, days[m], create=False)] if xd and xd.get("a") and k not in xd]
     if miss_idx:
-        common.send_telegram(f"⚠️ Defter: {', '.join(miss_idx)} kapanışı alınamadı; "
+        bildir(f"⚠️ Defter: {', '.join(miss_idx)} kapanışı alınamadı; "
                              "sonraki çalışmada tarihli kaynaktan tekrar denenecek.")
     if healed:
-        common.send_telegram("🩹 Defter boşlukları dolduruldu: " + ", ".join(healed))
+        bildir("🩹 Defter boşlukları dolduruldu: " + ", ".join(healed))
     if miss:
-        common.send_telegram(f"⚠️ Defter: {', '.join(miss)} snapshot yok, girilmedi. "
+        bildir(f"⚠️ Defter: {', '.join(miss)} snapshot yok, girilmedi. "
                              "Monitor o gün çalıştı mı? Elle: Defter → otomatik_yenile + tarih.")
     print(f"{', '.join(sorted(set(days.values())))}: otomatik kayıt tamam ({len(got)} hesap).")
     return 0
@@ -728,7 +732,8 @@ def cmd_ibkr(_):
         msg.append("💵 Para hareketi: " + ", ".join(f"{_tr_date(k)} {v:+,.0f}$" for k, v in recent))
     if warns:
         msg.append("⚠️ Şüpheli değer, elle kontrol et: " + "; ".join(warns))
-    common.send_telegram("\n".join(msg))
+    if new or warns or os.environ.get("GITHUB_EVENT_NAME") != "schedule":  # geciken yedek cron aynı günü ikinci kez yazmasın
+        bildir("\n".join(msg), sessiz=not warns)
     return 0
 
 
@@ -805,7 +810,7 @@ def cmd_info_trade(_):
         t = txs.pop()
         pf["cash"], pf["positions"] = t["before"]["cash"], t["before"]["positions"]
         common.save_json(F_INFO, pf)
-        common.send_telegram(f"↩️ Info-TR: son işlem geri alındı ({t['action']} {t.get('symbol', '')}).")
+        bildir(f"↩️ Info-TR: son işlem geri alındı ({t['action']} {t.get('symbol', '')}).")
         return 0
     before = {"cash": pf.get("cash", 0), "positions": json.loads(json.dumps(pos))}
     tx = {"date": ds, "time": now, "action": act, "before": before}
@@ -849,7 +854,7 @@ def cmd_info_trade(_):
     common.save_json(F_INFO, pf)
     if pf["cash"] < 0:
         msg += "\n⚠️ Nakit eksiye düştü; yatırma girmeyi unutma."
-    common.send_telegram(msg)
+    bildir(msg)
     return 0
 
 
@@ -947,7 +952,7 @@ def cmd_enter(_):
             lines.append(_line(d, acc, ds, e))
         else:
             lines.append(f"• {ACCOUNTS[acc]['name']}: ⚠️ girilmedi")
-    common.send_telegram(f"📒 <b>Defter {_tr_date(ds)}</b> kaydedildi ({', '.join(done)})\n" + "\n".join(lines))
+    bildir(f"📒 <b>Defter {_tr_date(ds)}</b> kaydedildi ({', '.join(done)})\n" + "\n".join(lines))
     return 0
 
 
@@ -1195,7 +1200,7 @@ def cmd_open(_):
     if left:
         msg.append("⚠️ Hâlâ fark var, elle kontrol et (girilmemiş işlem olabilir): " + "; ".join(left))
     msg += [f"⚠️ {w}" for w in warns]
-    common.send_telegram("\n".join(msg))
+    bildir("\n".join(msg))
     return 0
 
 
@@ -1524,10 +1529,14 @@ def send_document(path, caption):
     if not token or not chat:
         print("[WARN] Telegram bilgileri yok; dosya gönderilmedi.")
         return False
-    with open(path, "rb") as f:
-        r = requests.post(f"https://api.telegram.org/bot{token}/sendDocument",
-                          data={"chat_id": chat, "caption": caption[:1000], "parse_mode": "HTML"},
-                          files={"document": (Path(path).name, f)}, timeout=60)
+    data = {"chat_id": chat, "caption": caption[:1000], "parse_mode": "HTML"}
+    thread = common.konu_no("defter")
+    for ek in ([{"message_thread_id": thread}] if thread else []) + [{}]:   # konu yoksa/silinmişse genele
+        with open(path, "rb") as f:
+            r = requests.post(f"https://api.telegram.org/bot{token}/sendDocument", data={**data, **ek},
+                              files={"document": (Path(path).name, f)}, timeout=60)
+        if r.status_code != 400:
+            break
     if r.status_code != 200:
         print(f"[WARN] Telegram sendDocument: HTTP {r.status_code}")
     return r.status_code == 200
@@ -1592,7 +1601,7 @@ def main(argv=None):
         common.migrate_legacy()  # eski kök portfolio/history kopyaları varsa docs altına taşı (okumadan önce)
         return args.fn(args)
     except (ValueError, common.VaultError) as ex:
-        common.send_telegram(f"❌ Defter: {ex}")
+        bildir(f"❌ Defter: {ex}")
         print(f"::error::{type(ex).__name__}")
         return 1
 

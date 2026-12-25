@@ -1,0 +1,51 @@
+name: Telegram konularını aç
+
+# Bir kez, @BotFather'da özel sohbet konuları açıldıktan sonra elle çalıştırılır (scripts/telegram_konular.py).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  konular:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: ABD botu
+        id: abd
+        continue-on-error: true
+        env:
+          MARKET: us
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python scripts/telegram_konular.py
+      - name: BIST botu
+        id: bist
+        continue-on-error: true
+        env:
+          MARKET: bist
+          TELEGRAM_BOT_TOKEN: ${{ secrets.BIST_TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.BIST_TELEGRAM_CHAT_ID }}
+        run: python scripts/telegram_konular.py
+      - name: Konu numaralarını kaydet
+        run: |
+          [ -f telegram_konular.json ] || exit 0
+          git config user.name "portfolio-bot"
+          git config user.email "portfolio-bot@users.noreply.github.com"
+          git add telegram_konular.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "telegram: konu numaraları"
+          for i in 1 2 3 4 5; do
+            git pull -q --rebase origin "${{ github.ref_name }}" && git push -q origin "HEAD:${{ github.ref_name }}" && exit 0
+            sleep $((i * 5))
+          done
+          exit 1
+      - name: Sonuç
+        if: steps.abd.outcome == 'failure' || steps.bist.outcome == 'failure'
+        run: exit 1

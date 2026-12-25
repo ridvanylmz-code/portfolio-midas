@@ -419,7 +419,7 @@ def main(argv=None):
                         confirm=args.confirm or os.environ.get("IN_CONFIRM", "").lower() == "true")
     except ValueError as ex:
         print(f"[ERROR] {ex}")
-        common.send_telegram(f"⚠️ Pozisyon güncellemesi reddedildi: {common.e(ex)}")
+        common.send_telegram(f"⚠️ Pozisyon güncellemesi reddedildi: {common.e(ex)}", konu="defter")
         return 1
 
     common.save_json(common.F_PORTFOLIO, portfolio)
@@ -427,7 +427,7 @@ def main(argv=None):
     common.sync_public()
     print(msg)
     head = "<b>✅ BIST portföyü güncellendi</b>" if common.MARKET == "bist" else "<b>✅ Portföy güncellendi</b>"
-    common.send_telegram(head + "\n" + common.e(msg))
+    common.send_telegram(head + "\n" + common.e(msg), konu="defter")
     return 0
 
 

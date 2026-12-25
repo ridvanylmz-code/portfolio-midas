@@ -46,7 +46,8 @@ jobs:
           b = os.environ["PAZAR"] == "bist"
           os.environ["TELEGRAM_BOT_TOKEN"] = os.environ["TG_BIST_TOKEN" if b else "TG_ABD_TOKEN"]
           os.environ["TELEGRAM_CHAT_ID"] = os.environ["TG_BIST_CHAT" if b else "TG_ABD_CHAT"]
+          os.environ["MARKET"] = "bist" if b else "us"
           from common import send_telegram_now
           metin = "🤖 " + html.escape(os.environ["MESAJ"].replace("\\n", "\n"))
-          sys.exit(0 if send_telegram_now(metin) else 1)
+          sys.exit(0 if send_telegram_now(metin, "rapor") else 1)
           PY
