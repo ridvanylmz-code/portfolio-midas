@@ -5,7 +5,7 @@ Yeni oturum **önce bunu**, sonra `TARAMA.md`'yi okur. Bu dosyadaki kararları R
 ## Nerede ne var
 | Şey | Yer |
 |---|---|
-| Kod, testler, sonuçlar | Repo `ridvanylmz-code/portfolio-midas`, dal **`claude/eager-shannon-rgxtef`**, klasör `casper/` (**`main`'de yok**) |
+| Kod, testler, sonuçlar | Repo `ridvanylmz-code/portfolio-midas`, klasör `casper/`, dal **`main`** (Rıdvan'ın kararıyla 25.12.2026'da alındı; geliştirme dalı `claude/eager-shannon-rgxtef`) |
 | Casper (son 50 bar) | TradingView `USER;cdbaf00e88ae427ca439c81d59a43ffc`, adı **Casper v14**, kaynak `casper.pine` |
 | Casper - Yakın Dönem (son 20 bar) | TradingView `USER;63b225182cb945848bf10eeb0b864f3b`, adı **Casper Yakın v14**, kaynak `casper_yakin.pine` |
 | Tarama | `tarama.py` → `tarama/son.md`, `tarama/son.csv` (son: 23.12.2026; elle çalışır) |
@@ -13,7 +13,7 @@ Yeni oturum **önce bunu**, sonra `TARAMA.md`'yi okur. Bu dosyadaki kararları R
 | Kural ayrıntısı ve test tabloları | `TARAMA.md` |
 
 ## Sınırlar
-- Yalnız `casper/` klasörü ve yukarıdaki dal. Rıdvan söylemeden `main`'e gönderme, PR açma.
+- Yalnız `casper/` klasörü. Geliştirme oturumun kendi dalında yapılır; bundan sonraki değişiklikleri de Rıdvan söylemeden `main`'e gönderme, PR açma.
 - Repo herkese açık: adet, maliyet, nakit, pozisyon yazma.
 - 8 Ocak 2027'ye kadar yalnız izleme; haftalık yöntemin kuralları, planı ve alarmları değişmez.
 - Yalnız spot alış. Açığa satış, kaldıraç, opsiyon yok. Banka ve alkol üreticisi elenir. Tam pozisyon 4 porsiyon.
@@ -67,4 +67,3 @@ python3 casper/arastirma/denet.py <aynı klasör> 25           # kural denetimi,
 ## Açık kalanlar
 - Otomatik tarama ve Casper alarmı yok (Rıdvan: şimdilik elle).
 - Aynı dip kuralı ve 20 bar gece barlarıyla test edilmedi. 15 dakika hiç test edilmedi.
-- Dalın `main`'e alınmasına karar verilmedi.
