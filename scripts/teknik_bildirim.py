@@ -46,7 +46,8 @@ def oku(p, varsayilan):
 def fiyat_al(q):
     if not q:
         return None
-    ext = q.get("ext") or {}
+    ext = q.get("ext")
+    ext = ext if isinstance(ext, dict) else {}   # raporda ext="pre"|"post": "c" zaten kapanış sonrası/ön piyasa fiyatı
     p = ext.get("p") if ext.get("sess") in ("pre", "post") else None
     p = p or q.get("c")
     try:

@@ -58,6 +58,8 @@ def test_rapor_satirlari_yakin_ve_hala_gecili(load, tmp_path, outbox):
     s = m.teknik_bildirim.rapor_satirlari("us", {"AAA": {"c": 103}})
     assert len(s) == 1 and s[0].startswith("🔔") and "0,3 ATR" in s[0]
     assert m.teknik_bildirim.rapor_satirlari("us", {"AAA": {"c": 120}}) == []
+    # monitor.apply_extended ön piyasa/kapanış sonrası kotasyonu ext="post" ile işaretler
+    assert m.teknik_bildirim.rapor_satirlari("us", {"AAA": {"c": 103, "ext": "post"}}) == s
     for f in (103, 99):
         kur(tmp_path, f)
         m.teknik_bildirim.main(["us"])
