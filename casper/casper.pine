@@ -238,7 +238,7 @@ if GEC and sEk
 if GEC and sHed
     label.new(bar_index, high, "1 porsiyon sat", style = label.style_label_down, color = color.orange, textcolor = color.white, size = size.small)
 if GEC and sHas
-    label.new(bar_index, high, "1 porsiyon sat (hassas)", style = label.style_label_down, color = color.maroon, textcolor = color.white, size = size.small)
+    label.new(bar_index, high, "1 porsiyon sat (hassas)", style = label.style_label_down, color = color.red, textcolor = color.white, size = size.small)
 if GEC and sSat
     label.new(bar_index, high, "ÇIK", style = label.style_label_down, color = color.red, textcolor = color.white, size = size.small)
 plot(acik ? HL : na, "Stop", color.red, 2, plot.style_linebr)

@@ -65,6 +65,6 @@ python3 casper/arastirma/denet.py <aynı klasör> 25           # kural denetimi,
 `arastirma/` altındaki öteki betikler 23.12.2026 stop, kademe, 20 bar ve aynı dip denemeleridir. Kayıt için saklandı; ara veri dosyaları ve yolları bu repoda yoktur, düzenlemeden çalışmaz.
 
 ## Açık kalanlar
-- **TradingView'e yüklenmeyi bekleyen v15** (Rıdvan, 25.12.2026: büyük bir değişiklikle toplu yüklenecek; TradingView'de hâlâ v14): iki göstergede de bütün stoplar (normal, hassas, yeni kurulumun stopu) kırmızı, öteki bütün seviye çizgileri, yazıları ve tablodaki karşılıkları turkuaz (`TURKUAZ`). AL, sat ve ÇIK etiketleri değişmedi.
+- **TradingView'e yüklenmeyi bekleyen v15** (Rıdvan, 25.12.2026: büyük bir değişiklikle toplu yüklenecek; TradingView'de hâlâ v14): iki göstergede de bütün stoplar (normal, hassas, yeni kurulumun stopu) kırmızı, öteki bütün seviye çizgileri, yazıları ve tablodaki karşılıkları turkuaz (`TURKUAZ`). "1 porsiyon sat (hassas)" etiketi de kırmızı; öteki etiketler değişmedi.
 - Otomatik tarama ve Casper alarmı yok (Rıdvan: şimdilik elle).
 - Aynı dip kuralı ve 20 bar gece barlarıyla test edilmedi. 15 dakika hiç test edilmedi.
