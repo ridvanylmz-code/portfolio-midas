@@ -3,6 +3,10 @@ name: Telegram konularını aç
 # Bir kez, @BotFather'da özel sohbet konuları açıldıktan sonra elle çalıştırılır (scripts/telegram_konular.py).
 on:
   workflow_dispatch:
+    inputs:
+      bot_adi:
+        description: "İsteğe bağlı: ABD botunun görünen adı (doğru bot mu diye karşılaştırılır)"
+        type: string
 
 permissions:
   contents: write
@@ -22,6 +26,7 @@ jobs:
         continue-on-error: true
         env:
           MARKET: us
+          BOT_ADI: ${{ inputs.bot_adi }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python scripts/telegram_konular.py

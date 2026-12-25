@@ -102,6 +102,8 @@ def test_konu_kurulumu(load, tmp_path, monkeypatch):
     def post(url, json, timeout):
         if url.endswith("getMe"):
             return Yanit(200, {"ok": True, "result": {"has_topics_enabled": acik[0]}})
+        if not acik[0]:
+            return Yanit(400, {"ok": False, "description": "chat is not a forum"})
         n.append(json["name"])
         return Yanit(200, {"ok": True, "result": {"message_thread_id": len(n)}})
     monkeypatch.setattr(m.telegram_konular.requests, "post", post)

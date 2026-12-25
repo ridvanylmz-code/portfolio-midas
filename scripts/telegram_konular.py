@@ -3,7 +3,7 @@
 
 Önkoşul: @BotFather'da bot için özel sohbet konuları açık olmalı. Token/sohbet ortam değişkeninden okunur, yazdırılmaz.
 Kullanım: MARKET=us|bist TELEGRAM_BOT_TOKEN=... TELEGRAM_CHAT_ID=... python scripts/telegram_konular.py
-Var olan konu yeniden açılmaz. Konular kapalıysa hiçbir şey yazmaz; mesajlar eskisi gibi genele gider.
+Var olan konu yeniden açılmaz. Konular kapalıysa Telegram reddeder, hiçbir şey yazılmaz; mesajlar eskisi gibi genele gider.
 """
 import json
 import os
@@ -36,10 +36,12 @@ def main():
     if not ben:
         print(f"::error::{pazar}: getMe: {hata}")
         return 1
-    if not ben.get("has_topics_enabled"):
-        print({k: v for k, v in ben.items() if "topic" in k})
-        print(f"::error::{pazar}: bu botta özel sohbet konuları kapalı (@BotFather'dan açılmalı)")
-        return 1
+    print({k: v for k, v in ben.items() if "topic" in k})
+    beklenen = os.environ.get("BOT_ADI", "").strip()
+    if beklenen:   # herkese açık kayda bot adı değil, yalnız eşleşme yazılır
+        print(f"{pazar}: gönderen botun adı beklenenle {'AYNI' if ben.get('first_name', '').strip() == beklenen else 'FARKLI'}")
+    if not ben.get("has_topics_enabled"):   # bayrak gecikebilir: yine de denenir, hatayı Telegram söyler
+        print(f"{pazar}: ayar kapalı görünüyor, yine de deneniyor")
     p = common.ROOT / common.F_KONULAR
     tum = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
     kayit, rc = tum.setdefault(pazar, {}), 0
