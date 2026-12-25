@@ -8,9 +8,12 @@ Yeni oturum **önce bunu**, sonra `TARAMA.md`'yi okur. Bu dosyadaki kararları R
 | Kod, testler, sonuçlar | Repo `ridvanylmz-code/portfolio-midas`, klasör `casper/`, dal **`main`** (Rıdvan'ın kararıyla 25.12.2026'da alındı; geliştirme dalı `claude/eager-shannon-rgxtef`) |
 | Casper (son 50 bar) | TradingView `USER;cdbaf00e88ae427ca439c81d59a43ffc`, adı **Casper v14**, kaynak `casper.pine` |
 | Casper - Yakın Dönem (son 20 bar) | TradingView `USER;63b225182cb945848bf10eeb0b864f3b`, adı **Casper Yakın v14**, kaynak `casper_yakin.pine` |
-| Tarama | `tarama.py` → `tarama/son.md`, `tarama/son.csv` (son: 23.12.2026; elle çalışır) |
+| Tarama | `tarama.py` → `tarama/son.md`, `tarama/son.csv` (23.12.2026, elle); güncel sonuç `casper-tarama` dalında |
 | BIST izleme listeleri | TradingView "Casper BIST100", "Casper BIST Tümü"; kaynak `listeler/` |
 | Kural ayrıntısı ve test tabloları | `TARAMA.md` |
+
+## Otomatik tarama (Rıdvan'ın kararı, 25.12.2026)
+`.github/workflows/casper-tarama.yml` hafta içi her gece çalışır (22:52 UTC; GitHub 2–5 saat geciktiriyor, sonuç sabah). Sonuç `casper-tarama` dalında: `son.md`, `son.csv`, `ozet.txt`. Yeni sinyal varsa ana Telegram botuna günde tek özet gider (`tarama_ozet.py`): izlenen 10 hissede her periyot, bütün listede yalnız haftalık ve günlük yeni girişler. 520'den az hisse taranırsa sonuç yayınlanmaz. Kapatmak için iş akışında `TELEGRAM: "0"`.
 
 ## Sınırlar
 - Yalnız `casper/` klasörü. Geliştirme oturumun kendi dalında yapılır; bundan sonraki değişiklikleri de Rıdvan söylemeden `main`'e gönderme, PR açma.
@@ -65,5 +68,6 @@ python3 casper/arastirma/denet.py <aynı klasör> 25           # kural denetimi,
 `arastirma/` altındaki öteki betikler 23.12.2026 stop, kademe, 20 bar ve aynı dip denemeleridir. Kayıt için saklandı; ara veri dosyaları ve yolları bu repoda yoktur, düzenlemeden çalışmaz.
 
 ## Açık kalanlar
-- Otomatik tarama ve Casper alarmı yok (Rıdvan: şimdilik elle).
+- **TradingView'e yüklenmeyi bekleyen v15** (Rıdvan, 25.12.2026: büyük bir değişiklikle toplu yüklenecek; TradingView'de ve `main`'de hâlâ v14, kod geliştirme dalında): iki göstergede de bütün stoplar (normal, hassas, yeni kurulumun stopu) kırmızı, öteki bütün seviye çizgileri, yazıları ve tablodaki karşılıkları turkuaz (`TURKUAZ`). "1 porsiyon sat (hassas)" etiketi de kırmızı; öteki etiketler değişmedi.
+- Casper alarmı yok.
 - Aynı dip kuralı ve 20 bar gece barlarıyla test edilmedi. 15 dakika hiç test edilmedi.
