@@ -1,7 +1,8 @@
 //@version=6
 // Casper: dip -> ilk tepe (P1) -> geri çekilme -> P1 üstünde kapanış -> 1.00'de 1 porsiyon -> net yükselen dip stopu.
 // casper/tarama.py ile aynı kurallar. Yalnız alış, spot, izleme amaçlı. Kapanmış barla çalışır, geriye dönük değişmez.
-indicator("Casper", "Casper v14", overlay = true, max_lines_count = 100, max_labels_count = 300, max_bars_back = 1000)
+indicator("Casper", "Casper v15", overlay = true, max_lines_count = 100, max_labels_count = 300, max_bars_back = 1000)
+color TURKUAZ = #00CED1  // stoplar dışındaki bütün seviyeler; stoplar kırmızı
 
 string gK  = "Kural"
 int    N    = input.int(50, "Dip: son kaç bar", minval = 10, group = gK)
@@ -241,7 +242,7 @@ if GEC and sHas
 if GEC and sSat
     label.new(bar_index, high, "ÇIK", style = label.style_label_down, color = color.red, textcolor = color.white, size = size.small)
 plot(acik ? HL : na, "Stop", color.red, 2, plot.style_linebr)
-plot(bekler and not acik ? H : na, "Giriş seviyesi (P1)", color.teal, 1, plot.style_linebr)
+plot(bekler and not acik ? H : na, "Giriş seviyesi (P1)", TURKUAZ, 1, plot.style_linebr)
 
 // 1.618 geçilince yalnız sıradaki seviye: 2.618, 3.618, 4.236 (sonrası çizilmez)
 float gB = (gP - gD) / 0.382
@@ -273,36 +274,36 @@ if barstate.islast
     float birim = (p1 - d0) / 0.382
     if var1
         int x0 = math.max(acik ? gDb : Db, bar_index - 900)
-        f_sev(d0, x0, "Dip 0", color.gray)
-        f_sev(e0, x0, acik ? "Giriş" : "Giriş: üstünde kapanış", color.teal)
+        f_sev(d0, x0, "Dip 0", TURKUAZ)
+        f_sev(e0, x0, acik ? "Giriş" : "Giriş: üstünde kapanış", TURKUAZ)
         f_sev(s0, x0, HAS ? "Stop: kalanların hepsi" : "Stop", color.red)
         if hAcik
-            f_sev(HL2, x0, "Hassas stop: 1 porsiyon", color.maroon)
-        f_sev(d0 + birim * 0.618, x0, "0.618", color.blue)
-        f_sev(d0 + birim * 0.786, x0, "0.786", color.blue)
-        f_sev(d0 + birim, x0, "1.00: 1 porsiyon sat", color.orange)
-        f_sev(d0 + birim * 1.618, x0, "1.618", color.purple)
+            f_sev(HL2, x0, "Hassas stop: 1 porsiyon", color.red)
+        f_sev(d0 + birim * 0.618, x0, "0.618", TURKUAZ)
+        f_sev(d0 + birim * 0.786, x0, "0.786", TURKUAZ)
+        f_sev(d0 + birim, x0, "1.00: 1 porsiyon sat", TURKUAZ)
+        f_sev(d0 + birim * 1.618, x0, "1.618", TURKUAZ)
         if not na(sK)
-            f_sev(d0 + birim * sK, x0, str.tostring(sK, "#.000"), color.purple)
+            f_sev(d0 + birim * sK, x0, str.tostring(sK, "#.000"), TURKUAZ)
     if ekVar
         int x1 = math.max(Db, bar_index - 900)
-        f_soluk(D, x1, "Yeni dip", color.gray)
-        f_soluk(H, x1, bitti ? "Yeni giriş (kırıldı)" : "Yeni giriş", color.teal)
+        f_soluk(D, x1, "Yeni dip", TURKUAZ)
+        f_soluk(H, x1, bitti ? "Yeni giriş (kırıldı)" : "Yeni giriş", TURKUAZ)
         f_soluk(pl, x1, "Yeni stop", color.red)
-        f_soluk(D + (H - D) / 0.382, x1, "Yeni 1.00", color.orange)
+        f_soluk(D + (H - D) / 0.382, x1, "Yeni 1.00", TURKUAZ)
     if TAB
         string du = acik ? ("Pozisyonda, " + str.tostring(kalan) + " porsiyon") : bekler ? "Kırılım bekliyor" : not na(D) and not bitti ? "Dip var, ilk tepe bekleniyor" : "Kurulum yok"
         f_sat(0, "Casper", du, acik ? color.teal : bekler ? color.orange : color.gray)
         f_sat(1, "Giriş", var1 ? f_yaz(e0) : "–", chart.fg_color)
         f_sat(2, HAS ? "Stop: kalanların hepsi" : "Stop (kapanışla)", var1 ? f_yaz(s0) : "–", color.red)
         f_sat(3, acik ? "Stopa uzaklık" : "Risk", var1 ? str.tostring(100 * (acik ? close - s0 : e0 - s0) / (acik ? close : e0), "#.0") + "%" : "–", chart.fg_color)
-        f_sat(4, "1.00", var1 ? f_yaz(d0 + birim) : "–", color.orange)
+        f_sat(4, "1.00", var1 ? f_yaz(d0 + birim) : "–", TURKUAZ)
         f_sat(5, "Puan", acik and puanMax > 0 ? str.tostring(puan) + "/" + str.tostring(puanMax) : "–", chart.fg_color)
         f_sat(6, "Haftalık yön", hv ? "yukarı" : "aşağı", hv ? color.teal : color.red)
         f_sat(7, "Son", son == "" ? "–" : son, chart.fg_color)
         if HAS
-            f_sat(8, "Hassas stop: 1 porsiyon", hs and acik ? "satıldı" : hAcik ? f_yaz(HL2) : acik ? "henüz stopla aynı" : "–", color.maroon)
-        f_sat(9, "Yeni kurulum: giriş / stop", ekVar ? f_yaz(H) + " / " + f_yaz(pl) + (bitti ? " (kırıldı)" : "") : "–", color.teal)
+            f_sat(8, "Hassas stop: 1 porsiyon", hs and acik ? "satıldı" : hAcik ? f_yaz(HL2) : acik ? "henüz stopla aynı" : "–", color.red)
+        f_sat(9, "Yeni kurulum: giriş / stop", ekVar ? f_yaz(H) + " / " + f_yaz(pl) + (bitti ? " (kırıldı)" : "") : "–", TURKUAZ)
 
 // --- uyarılar: tek alarm yeter, koşul "Any alert() function call"
 string bas = "Casper " + syminfo.ticker + " " + timeframe.period + ": "
@@ -345,7 +346,7 @@ alertcondition(tBek, "Kırılım bekliyor (hepsi)", "Casper kırılım bekliyor:
 alertcondition(sSat, "ÇIK: stop altında kapanış", "Casper çık: {{ticker}} {{interval}}")
 alertcondition(sHed, "1.00 görüldü: 1 porsiyon sat", "Casper 1.00: {{ticker}} {{interval}}")
 // Yeni sütun ve filtre sonda: var olan tarayıcı ayarları kaymasın
-plot(hAcik ? HL2 : na, "Hassas stop: 1 porsiyon", color.maroon, 1, plot.style_linebr, display = display.pane + display.data_window + display.pine_screener)
+plot(hAcik ? HL2 : na, "Hassas stop: 1 porsiyon", color.red, 1, plot.style_linebr, display = display.pane + display.data_window + display.pine_screener)
 alertcondition(sHas, "Hassas stop: 1 porsiyon sat", "Casper hassas stop, 1 porsiyon sat: {{ticker}} {{interval}}")
 plot(ekVar ? H : na, "Yeni kurulum: giriş", display = display.data_window + display.pine_screener)
 plot(ekVar ? pl : na, "Yeni kurulum: stop", display = display.data_window + display.pine_screener)
