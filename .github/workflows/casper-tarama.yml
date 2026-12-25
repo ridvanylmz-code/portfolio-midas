@@ -1,0 +1,74 @@
+name: Casper - otomatik tarama
+
+# casper/tarama.py'yi hafta içi her gün ABD kapanışından sonra çalıştırır (BIST100 + S&P 500 + izlenen 10 hisse). İzleme amaçlı.
+# Fiyatlar Yahoo'dan, üye listesi TradingView'in herkese açık tarayıcısından ve Wikipedia'dan gelir: TradingView MCP kotası
+# ve Claude kotası harcanmaz. Sonuç `casper-tarama` dalına yazılır (son.md, son.csv, ozet.txt); main'e commit atılmaz.
+# GitHub cron'u bu repoda 2-5 saat gecikiyor: 22:52 UTC (İst. 01:52) için sonuç sabah beklenir. Elle: Actions -> Run workflow.
+on:
+  schedule:
+    - cron: "52 22 * * 1-5"
+  workflow_dispatch:
+  push:                                        # yalnız kurulum denemesi
+    branches: [claude/eager-shannon-rgxtef]
+    paths: [.github/workflows/casper-tarama.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: casper-tarama
+  cancel-in-progress: false
+
+env:
+  TELEGRAM: "0"                                # "1": yeni sinyal varsa günde tek özet mesaj
+
+jobs:
+  tara:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - run: pip install -q numba==0.68.1 numpy==2.5.5 pandas==3.1.2 requests==2.34.2
+
+      - name: Önceki sonucu al
+        run: |
+          mkdir -p "$RUNNER_TEMP/eski" "$RUNNER_TEMP/out"
+          git fetch -q --depth=1 origin casper-tarama 2>/dev/null && git archive FETCH_HEAD | tar -x -C "$RUNNER_TEMP/eski" || echo "önceki sonuç yok"
+
+      - name: Tara
+        run: python casper/tarama.py "$RUNNER_TEMP/veri"
+
+      - name: Özet (eksik taramada durur, eski sonuç kalır)
+        run: |
+          python casper/tarama_ozet.py "$RUNNER_TEMP/eski/son.csv" "$RUNNER_TEMP/out/ozet.txt"
+          cp casper/tarama/son.md casper/tarama/son.csv "$RUNNER_TEMP/out/"
+          { cat "$RUNNER_TEMP/out/ozet.txt"; echo; cat casper/tarama/son.md; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: casper-tarama dalına yaz (tek commit)
+        run: |
+          cd "$RUNNER_TEMP/out"
+          git init -q -b casper-tarama
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "casper-tarama: $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" casper-tarama:refs/heads/casper-tarama
+
+      - name: Telegram (günde en çok bir mesaj)
+        if: env.TELEGRAM == '1'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python - "$RUNNER_TEMP/out/ozet.txt" <<'PY'
+          import html, sys
+          sys.path.insert(0, "scripts")
+          from common import send_telegram_now
+          m = open(sys.argv[1], encoding="utf-8").read().strip()
+          sys.exit(0 if not m or send_telegram_now(html.escape(m)) else 1)
+          PY
