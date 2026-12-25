@@ -66,5 +66,6 @@ python3 casper/arastirma/denet.py <aynı klasör> 25           # kural denetimi,
 
 ## Açık kalanlar
 - **TradingView'e yüklenmeyi bekleyen v15** (Rıdvan, 25.12.2026: büyük bir değişiklikle toplu yüklenecek; TradingView'de hâlâ v14): iki göstergede de bütün stoplar (normal, hassas, yeni kurulumun stopu) kırmızı, öteki bütün seviye çizgileri, yazıları ve tablodaki karşılıkları turkuaz (`TURKUAZ`). "1 porsiyon sat (hassas)" etiketi de kırmızı; öteki etiketler değişmedi.
-- Otomatik tarama ve Casper alarmı yok (Rıdvan: şimdilik elle).
+- **Otomatik tarama** (Rıdvan istedi, 25.12.2026): `.github/workflows/casper-tarama.yml` hazır ve denendi; zamanlama ancak `main`'e alınınca başlar, bunun için onayı bekleniyor. Hafta içi 22:52 UTC (GitHub 2–5 saat geciktiriyor, sonuç sabah), sonuç `casper-tarama` dalında (`son.md`, `son.csv`, `ozet.txt`). Telegram özeti kapalı (`TELEGRAM: "0"`), karar bekliyor.
+- Casper alarmı yok.
 - Aynı dip kuralı ve 20 bar gece barlarıyla test edilmedi. 15 dakika hiç test edilmedi.

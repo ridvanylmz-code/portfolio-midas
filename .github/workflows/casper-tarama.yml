@@ -8,9 +8,6 @@ on:
   schedule:
     - cron: "52 22 * * 1-5"
   workflow_dispatch:
-  push:                                        # yalnız kurulum denemesi
-    branches: [claude/eager-shannon-rgxtef]
-    paths: [.github/workflows/casper-tarama.yml]
 
 permissions:
   contents: write
