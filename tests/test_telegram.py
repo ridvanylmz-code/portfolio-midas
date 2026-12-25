@@ -113,6 +113,6 @@ def test_konu_kurulumu(load, tmp_path, monkeypatch):
     assert m.telegram_konular.main() == 1 and not (tmp_path / "telegram_konular.json").exists()
     acik[0] = True
     assert m.telegram_konular.main() == 0 and len(n) == 3
-    assert ayar == [{"has_topics_enabled": True, "has_topic_sidebar": True}]   # yalnız kapalıyken
+    assert ayar == [{"has_topics_enabled": True, "has_topic_sidebar": False}]   # yalnız kapalıyken
     assert m.common.konu_no("tarama") == 3 and m.common.konu_no("defter") == m.common.konu_no("rapor") == 2
     assert m.telegram_konular.main() == 0 and len(n) == 3    # ikinci çalışma yeni konu açmaz

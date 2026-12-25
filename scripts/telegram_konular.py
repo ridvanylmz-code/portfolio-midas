@@ -40,9 +40,12 @@ def main():
     beklenen = os.environ.get("BOT_ADI", "").strip()
     if beklenen:   # herkese açık kayda bot adı değil, yalnız eşleşme yazılır
         print(f"{pazar}: gönderen botun adı beklenenle {'AYNI' if ben.get('first_name', '').strip() == beklenen else 'FARKLI'}")
-    if not ben.get("has_topics_enabled"):   # BotFather'daki anahtar kaydolmadıysa aynı ayar API'den açılır
-        ok, hata = cagir("setMySettings", has_topics_enabled=True, has_topic_sidebar=True)
-        print(f"{pazar}: konu ayarı API'den {'açıldı' if ok else 'açılamadı: ' + hata}")
+    # Yan panel kapalı: konular sağdaki panelde saklı kalmasın (Rıdvan, 25.12.2026)
+    if not ben.get("has_topics_enabled") or ben.get("has_topic_sidebar"):   # BotFather'daki anahtar kaydolmadıysa aynı ayar API'den açılır
+        ok, hata = cagir("setMySettings", has_topics_enabled=True, has_topic_sidebar=False)
+        print(f"{pazar}: konu ayarı (yan panel kapalı) API'den {'yazıldı' if ok else 'yazılamadı: ' + hata}")
+        yeni, _ = cagir("getMe")
+        print({k: v for k, v in (yeni or {}).items() if "topic" in k})
     p = common.ROOT / common.F_KONULAR
     tum = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
     kayit, rc = tum.setdefault(pazar, {}), 0
