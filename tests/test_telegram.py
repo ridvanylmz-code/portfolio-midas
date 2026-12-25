@@ -107,6 +107,6 @@ def test_konu_kurulumu(load, tmp_path, monkeypatch):
     monkeypatch.setattr(m.telegram_konular.requests, "post", post)
     assert m.telegram_konular.main() == 1 and not (tmp_path / "telegram_konular.json").exists()
     acik[0] = True
-    assert m.telegram_konular.main() == 0 and len(n) == 4
-    assert m.common.konu_no("tarama") == 4
-    assert m.telegram_konular.main() == 0 and len(n) == 4    # ikinci çalışma yeni konu açmaz
+    assert m.telegram_konular.main() == 0 and len(n) == 3
+    assert m.common.konu_no("tarama") == 3 and m.common.konu_no("defter") == m.common.konu_no("rapor") == 2
+    assert m.telegram_konular.main() == 0 and len(n) == 3    # ikinci çalışma yeni konu açmaz

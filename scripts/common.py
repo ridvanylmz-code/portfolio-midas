@@ -451,6 +451,7 @@ def konu_no(konu):
     """Bot sohbetindeki konunun numarası; konular açılmamışsa None (mesaj sohbetin geneline gider)."""
     if not konu:
         return None
+    konu = "rapor" if konu == "defter" else konu   # Rıdvan, 25.12.2026: az mesajlı başlıklar birleşik
     try:
         return (json.loads((ROOT / F_KONULAR).read_text(encoding="utf-8")).get(MARKET) or {}).get(konu)
     except (OSError, ValueError, AttributeError):

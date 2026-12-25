@@ -14,7 +14,7 @@ import requests
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common  # noqa: E402
 
-KONULAR = {"stop": "🛑 Stop ve emirler", "rapor": "📊 Portföy raporu", "defter": "📒 Defter ve işlemler"}
+KONULAR = {"stop": "🛑 Stop ve emirler", "rapor": "📊 Portföy ve defter"}
 YALNIZ_US = {"tarama": "🔎 Tarama"}   # Casper özeti yalnız ana bota gider
 
 
@@ -37,6 +37,7 @@ def main():
         print(f"::error::{pazar}: getMe: {hata}")
         return 1
     if not ben.get("has_topics_enabled"):
+        print({k: v for k, v in ben.items() if "topic" in k})
         print(f"::error::{pazar}: bu botta özel sohbet konuları kapalı (@BotFather'dan açılmalı)")
         return 1
     p = common.ROOT / common.F_KONULAR
