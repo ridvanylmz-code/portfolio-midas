@@ -17,7 +17,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  TELEGRAM: "0"                                # "1": yeni sinyal varsa günde tek özet mesaj
+  TELEGRAM: "1"                                # yeni sinyal varsa ana bota tek özet mesaj; "0": kapalı
 
 jobs:
   tara:
