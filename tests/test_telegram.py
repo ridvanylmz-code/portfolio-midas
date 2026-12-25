@@ -97,11 +97,14 @@ def test_konu_kurulumu(load, tmp_path, monkeypatch):
     m = load()
     monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "t")
     monkeypatch.setenv("TELEGRAM_CHAT_ID", "1")
-    acik, n = [False], []
+    acik, n, ayar = [False], [], []
 
     def post(url, json, timeout):
         if url.endswith("getMe"):
             return Yanit(200, {"ok": True, "result": {"has_topics_enabled": acik[0]}})
+        if url.endswith("setMySettings"):
+            ayar.append(json)
+            return Yanit(200, {"ok": True, "result": True})
         if not acik[0]:
             return Yanit(400, {"ok": False, "description": "chat is not a forum"})
         n.append(json["name"])
@@ -110,5 +113,6 @@ def test_konu_kurulumu(load, tmp_path, monkeypatch):
     assert m.telegram_konular.main() == 1 and not (tmp_path / "telegram_konular.json").exists()
     acik[0] = True
     assert m.telegram_konular.main() == 0 and len(n) == 3
+    assert ayar == [{"has_topics_enabled": True, "has_topic_sidebar": True}]   # yalnız kapalıyken
     assert m.common.konu_no("tarama") == 3 and m.common.konu_no("defter") == m.common.konu_no("rapor") == 2
     assert m.telegram_konular.main() == 0 and len(n) == 3    # ikinci çalışma yeni konu açmaz
