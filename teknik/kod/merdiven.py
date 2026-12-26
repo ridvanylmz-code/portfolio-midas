@@ -29,6 +29,12 @@ SECIM = {   # v27_stop_test: şans testi (p ≤ 0,10) + iki dönem geçenler; di
 KALAN = {'1s': 2, '4s': 1, '1H': 0}
 YURURLUK = '2026-12-17'   # 4s ve haftalık: bu tarihten önce kapanışla kırılmış (ve o günden beri altında kalan) stop emir düşürmez (kullanıcı kararı 17.12.2026);
                           # çizgi üstüne kapanıp yeniden altına kapanırsa (yeni kırılım) geçerli olur          # tetikte elde kalacak en fazla porsiyon
+# Tam gün kapalı hafta içi günler (yarım günler hariç). Haftalık kapanış buna göre belirlenir; her yıl sonunda güncelle.
+TATIL = {
+    'abd': {'2026-12-25', '2027-01-01', '2027-01-18', '2027-02-15', '2027-03-26', '2027-05-31', '2027-06-18', '2027-07-05',
+            '2027-09-06', '2027-11-25', '2027-12-24'},
+    'bist': {'2027-01-01', '2027-04-23', '2027-10-29'},   # yalnız cumaya denk gelen sabit tatiller; dini bayramlar açıklanınca eklenir
+}
 TF_AD = {'15dk': '15 dk', '1s': '1 saat', '4s': '4 saat', '1H': 'haftalık'}
 
 
@@ -62,6 +68,14 @@ def _agg(d, key):
     return d.groupby(key, sort=True).agg(t=('t', 'first'), o=('o', 'first'), h=('h', 'max'), l=('l', 'min'), c=('c', 'last'), t_son=('t', 'last')).reset_index(drop=True)
 
 
+def hafta_kapandi(son, bist):
+    """Son bar haftanın son işlem günü mü? Cuma, ya da cumaya kadar kalan bütün günler borsa tatili.
+    Takvimde olmayan eksik gün tatil sayılmaz: eksik veriyle haftalık stop tetiklenmez."""
+    d = pd.Timestamp(son).date()
+    tatil = TATIL['bist' if bist else 'abd']
+    return all(str(d + pd.Timedelta(days=i)) in tatil for i in range(1, 5 - d.weekday()))
+
+
 def seriler(sym, bist, P=None):
     P = P or os.environ.get('TA_DATA', 'data/')
     V = {}
@@ -74,8 +88,7 @@ def seriler(sym, bist, P=None):
     if g is None and h1 is not None: g = _agg(h1, h1.t.dt.date)
     if g is not None:
         w = _agg(g, g.t.dt.tz_localize(None).dt.to_period('W-FRI') if g.t.dt.tz is not None else g.t.dt.to_period('W-FRI'))
-        son = g.t.iat[-1]
-        if son.weekday() != 4: w = w.iloc[:-1]            # yalnız kapanmış haftalar (cuma kapanışı)
+        if not hafta_kapandi(g.t.iat[-1], bist): w = w.iloc[:-1]            # yalnız kapanmış haftalar (cuma ya da tatil haftasında son işlem günü)
         V['1H'] = w
     return {k: v for k, v in V.items() if v is not None and len(v) > 30}
 
@@ -103,7 +116,7 @@ def emirler(sym, M):
         x = M['1H']; ust = 'SAT — TAMAMEN ÇIK (haftalık stop)'
         ne = 'bu hafta kırıldı' if x['yeni'] else f"{x['kac_bar']} haftadır altında (kırılım {x['kirilim_bar']}, {x['kirilim_fiyat']:.4g})"
         E.append(dict(tip='stop', merdiven=True, kalan=0, emir='SAT — TAMAMEN ÇIK (haftalık stop)', fiyat=x['seviye'],
-                      kaynak=f"Haftalık {x['yontem']} {x['seviye']:.4g}", kosul=f"Cuma kapanışı {x['kapanis']:.4g} çizginin altında; {ne}. Geri giriş yalnız haftalık kapanış çizgi üstüne dönünce"))
+                      kaynak=f"Haftalık {x['yontem']} {x['seviye']:.4g}", kosul=f"Haftalık kapanış {x['kapanis']:.4g} çizginin altında; {ne}. Geri giriş yalnız haftalık kapanış çizgi üstüne dönünce"))
     elif M.get('4s', {}).get('gecerli'):
         x = M['4s']; ust = 'SAT — elde en fazla 1 porsiyon kalsın (4 saatlik stop)'
         E.append(dict(tip='stop', merdiven=True, kalan=1, emir='SAT — elde en fazla 1 porsiyon (4s stop)', fiyat=x['seviye'],
