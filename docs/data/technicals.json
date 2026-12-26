@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T22:35:56+00:00",
+  "updated": "2026-12-26T00:43:00+00:00",
   "source_note": "TV = tradingview-ta (gayriresmi), TD = Twelve Data günlük mumlardan hesaplandı",
   "log": [
     "Liste 41 sembol; ilk 40 alındı",
@@ -12,8 +12,8 @@
     "TD  SGML: RSI 43.2 SMA50 5.32 (250 bar)",
     "TD  TENB: RSI 62.6 SMA50 47.69 (250 bar)",
     "TD  TSLA: RSI 55.3 SMA50 382.97 (250 bar)",
-    "TD  UAMY: RSI 56.7 SMA50 2.64 (250 bar)",
-    "TD  WYFI: RSI 43.1 SMA50 9.45 (250 bar)",
+    "TD  UAMY: HATA RuntimeError: You have run out of API credits for the current minute. 9 API credits were used, with the current limit being 8. Wait fo",
+    "TD  WYFI: HATA RuntimeError: You have run out of API credits for the current minute. 10 API credits were used, with the current limit being 8. Wait f",
     "TD  TEAM: RSI 39.6 SMA50 160.66 (250 bar)",
     "TD  MPC: RSI 48.5 SMA50 394.57 (250 bar)",
     "TD  ELF: RSI 32.4 SMA50 113.03 (250 bar)",
@@ -44,7 +44,7 @@
     "TD  MRVL: RSI 49.5 SMA50 171.78 (250 bar)",
     "TD  AMD: RSI 52.0 SMA50 485.44 (250 bar)",
     "TD  NVDA: RSI 47.4 SMA50 167.21 (250 bar)",
-    "Özet: 40 hisse, TV başarılı 40, TD başarılı 40"
+    "Özet: 40 hisse, TV başarılı 40, TD başarılı 38"
   ],
   "tickers": {
     "CRWV": {
@@ -413,7 +413,8 @@
         "support20": 1.77,
         "resistance20": 3.13,
         "vol_ratio": 1.42,
-        "bars": 250
+        "bars": 250,
+        "stale": true
       }
     },
     "WYFI": {
@@ -454,7 +455,8 @@
         "support20": 6.33,
         "resistance20": 11.52,
         "vol_ratio": 1.61,
-        "bars": 250
+        "bars": 250,
+        "stale": true
       }
     },
     "TEAM": {
