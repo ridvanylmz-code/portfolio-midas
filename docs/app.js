@@ -10,6 +10,7 @@
 
   var mode="all", sub="momentum", cur=null, P=null, Q=null, A=null, INTRA=null, BARS=null, H=null, M=null, NOTES=null, TRENDD=null;
   var FV=null;  /* finviz.json */
+  var KRN=null; /* karne.json (şirket karnesi, yalnız CFG.karne) */
   var PEND={a:true,i:true,m:true,b:true};  /* arka planda yüklenen dosyalar: true = henüz gelmedi */
   if(CFG.urls.trend)PEND.t=true;  /* ayrı trend dosyası yalnız ABD'de */
   function techPending(){return PEND.m||PEND.b||PEND.i||PEND.t}
@@ -379,7 +380,8 @@
     });
     [].forEach.call($("sub").children,function(b){b.classList.toggle("on",b.getAttribute("data-s")===sub)});
     var d=T[cur]||{}, q=((Q&&Q.quotes)||{})[cur]||{}, box=el("div","body");
-    var noText=!T[cur]&&sub!=="teknik";
+    var krn=sub==="temel"&&KRN&&KRN.symbols&&KRN.symbols[cur]&&window.KarneView;
+    var noText=!T[cur]&&sub!=="teknik"&&!krn;
 
     if(sub!=="teknik"&&PEND.a){
       box.appendChild(el("div","empty","Yükleniyor…"));
@@ -418,6 +420,12 @@
       (CFG.plain?GLOSS_PLAIN:GLOSS_US)
       .forEach(function(k){var r=el("div","kv");r.appendChild(el("span","",k[0]));r.appendChild(el("span","",k[1]));r.lastChild.style.fontWeight="400";gl.appendChild(r)});
     }else if(sub==="temel"){
+      var dis=box;
+      if(krn){
+        var ms0=M&&M.stocks&&M.stocks[cur];
+        KarneView.render(box,cur,KRN,{trend:ms0&&ms0.trend});
+        var dt=document.createElement("details"); dt.className="tx-d"; dt.appendChild(el("summary","","Tüm rakamlar, hedef ve dilüsyon")); box.appendChild(dt); box=dt;
+      }
       ((d.fundamental&&d.fundamental.metrics)||[]).forEach(function(kv){
         var k=el("div","kv"); k.appendChild(el("span","",kv[0])); k.appendChild(el("span","",kv[1])); box.appendChild(k)});
       if(d.fundamental&&d.fundamental.fair_value){
@@ -429,12 +437,14 @@
         r.appendChild(el("span",riskCls(d.dilution.risk),d.dilution.risk)); box.appendChild(r);
         var tx=el("div","sub",d.dilution.text||""); tx.style.marginTop="8px"; box.appendChild(tx)}
       finvizRows(box,cur);
+      box=dis;
     }else if(sub==="haber"){
       box.style.padding="0"; box.style.overflow="hidden";
       var items=d.news||[]; if(!items.length)box.appendChild(el("div","empty","Haber yok"));
       items.forEach(function(n){box.appendChild(newsItem(n))});
     }
     body.appendChild(box);
+    if(krn){var kt=KarneView.tablo(KRN,keys,cur,function(t){cur=t;renderAnaliz();window.scrollTo(0,0)}); if(kt)body.appendChild(kt)}
   }
   $("sub").addEventListener("click",function(e){
     var s=e.target.getAttribute&&e.target.getAttribute("data-s"); if(!s)return; sub=s; renderAnaliz();
@@ -519,6 +529,7 @@
     bg(loadRaw(CFG.urls.bars),"b",function(j){BARS=j});
     if(CFG.urls.trend)bg(loadRaw(CFG.urls.trend),"t",function(j){TRENDD=j});
     if(CFG.finviz)bg(load("finviz.json",true),"f",function(j){FV=j});
+    if(CFG.karne)bg(load("karne.json",true),"k",function(j){KRN=j});
     bg(load("sector_notes.json",true),"n",function(j){NOTES=j});
   }).catch(function(e){
     $("pnl").textContent="veri alınamadı";

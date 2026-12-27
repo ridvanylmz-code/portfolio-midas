@@ -5,6 +5,10 @@
   "use strict";
   function f(x, d) { return (+x).toLocaleString("tr-TR", { minimumFractionDigits: d, maximumFractionDigits: d }) }
   var T = {
+    bessoru: "Beş soru SEC bilançosundan kodla cevaplanır. İyi / orta / zayıf eşikleri bilgi amaçlıdır, al-sat kuralı değildir. Verisi olmayan soru boş kalır, tahmin edilmez. 'Ucuz' tek başına alım nedeni değildir: trend zayıfsa ucuz hisse ucuzlamaya devam edebilir.",
+    piotroski: "Dokuz evet/hayır koşulu: kârlılık, nakit, borç ve verimlilik bir yıl öncesine göre iyileşti mi. 7–9 güçlü, 0–3 zayıf. İkinci sayı ölçülebilen koşul sayısıdır. Zarar eden büyüme şirketlerinde doğal olarak düşük çıkar.",
+    altman: "İflas riski ölçüsü (Z'' sürümü, piyasa değerini kullanmaz). 2,6 üstü güvenli, 1,1 altı riskli, arası gri. Yıllarca zarar etmiş genç şirketlerde kasası dolu olsa da düşük çıkabilir.",
+    beneish: "Kâr rakamlarının makyajlanmış olma ihtimalini arar. −1,78'den büyükse (ör. −1,2) kâr kalitesine bakmak gerekir. Çok hızlı büyüyen şirketlerde yanlış alarm sıktır; suçlama değildir.",
     donem: "Seçilen dönemin başından bugüne değişim. Kazanç: para yatırma/çekme hariç kâr-zarar. Getiri: zaman ağırlıklı yüzde (para giriş/çıkışı getiriyi bozmaz). " +
       "Nakit oranı: dönem başı → bugün. '*' = kayıt bu dönemden daha kısa; değer kayıt başlangıcından hesaplanır (bu yüzden 3 ay, yılbaşından ve başlangıçtan aynı çıkabilir).",
     mdd: function (v) { return "Kayıt boyunca portföyün bir zirveden sonraki en derin düşüşü. Riskin 'en kötü ne yaşandı' ölçüsü. " +

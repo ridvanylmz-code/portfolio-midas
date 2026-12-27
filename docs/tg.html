@@ -219,10 +219,11 @@ body{padding:0 14px calc(92px + env(safe-area-inset-bottom));max-width:560px;mar
 </script>
 <script src="motto.js?v=1"></script>
 <script src="vault.js?v=1"></script>
-<script src="info.js?v=1"></script>
+<script src="info.js?v=2"></script>
 <script src="sector.js?v=6"></script>
 <script src="techview.js?v=3"></script>
 <script src="perf.js?v=3"></script>
+<script src="karne.js?v=1"></script>
 
 <div class="bar"><nav id="nav">
   <button data-t="portfoy" class="on"><svg viewBox="0 0 24 24"><path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M16 3.5A9 9 0 0 1 20.5 8H16z"/></svg>Portföy</button>
@@ -235,7 +236,7 @@ body{padding:0 14px calc(92px + env(safe-area-inset-bottom));max-width:560px;mar
 <script>
 /* Sayfa ayarı: tüm mantık app.js'te. */
 window.APP_CFG={
-  market:"us", cur:"$", finviz:true,
+  market:"us", cur:"$", finviz:true, karne:true,
   tabs:["portfoy","takip","analiz","sektor","poz"], poz:true,   /* Pozisyon sekmesi yalnız ABD'de */
   mkt:{tz:"America/New_York",from:570,to:960},                  /* seans 09:30–16:00 New York (dakika) */
   urls:{market:"https://raw.githubusercontent.com/ridvanylmz-code/portfolio-midas/market-data/market.json",
@@ -255,6 +256,6 @@ window.APP_CFG={
        written:"Yazılı analiz", intraTitle:"Gün içi göstergeler (4s, 15dk, Elliott)", emptyPortfolio:null}
 };
 </script>
-<script src="app.js?v=5"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>

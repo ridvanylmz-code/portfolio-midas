@@ -33,6 +33,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 OUT = {"bist": ROOT / "bist" / "fundamentals.json", "us": ROOT / "docs" / "data" / "fundamentals.json"}
 ANALYSIS = {"bist": ROOT / "docs" / "bist" / "data" / "analysis.json", "us": ROOT / "docs" / "data" / "analysis.json"}
 SYMBOLS = {"bist": ROOT / "docs" / "bist" / "data" / "symbols.json", "us": ROOT / "docs" / "data" / "symbols.json"}
+KARNE = ROOT / "docs" / "data" / "karne.json"
 SNAPSHOT = ROOT / "bist" / "tv_snapshot.json"
 AY = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"]
 
@@ -561,6 +562,8 @@ def fetch_us():
     cmap = get_json(s, "https://www.sec.gov/files/company_tickers.json") or {}
     cik = {v["ticker"].upper(): int(v["cik_str"]) for v in cmap.values()}
     prev = (load(OUT["us"], {}) or {}).get("symbols", {})
+    import karne
+    kout = (load(KARNE, {}) or {}).get("symbols", {})
     out, ok, fail = {}, 0, []
     for t in us_symbols():
         try:
@@ -576,6 +579,15 @@ def fetch_us():
         price = (quotes.get(t) or {}).get("c")
         r = us_compute(facts, price, fm) if facts else ({k: v for k, v in fm.items() if k != "market_cap"} | (
             {"market_cap_basic": fm["market_cap"]} if fm.get("market_cap") else {}))
+        try:
+            k = karne.hesapla(facts, (r or {}).get("market_cap_basic"), today()) if facts else None
+        except Exception as e:  # noqa: BLE001 — karne hatası temel veriyi düşürmesin
+            log(f"  {t}: karne hata {type(e).__name__}: {e}")
+            k = None
+        if k:
+            kout[t] = {**k, "asof": today().isoformat()}
+        elif t in kout:
+            kout[t]["stale"] = True
         if r and (facts or fm):
             r["asof"], r["src"] = today().isoformat(), "SEC EDGAR" + (" + FMP" if fm else "")
             out[t], ok = r, ok + 1
@@ -587,6 +599,9 @@ def fetch_us():
     save(OUT["us"], {"updated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                      "source": "SEC EDGAR companyfacts" + (" + FMP" if fkey else "") + (" + Finnhub takvimi" if hkey else ""),
                      "symbols": out})
+    syms = set(us_symbols())
+    save(KARNE, {"updated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "source": "SEC EDGAR companyfacts",
+                 "symbols": {t: x for t, x in kout.items() if t in syms}})
     log(f"ABD temel veri: {ok} hisse yenilendi, {len(fail)} okunamadı {fail}")
     return 0 if ok else 1
 
