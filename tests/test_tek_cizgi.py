@@ -107,7 +107,7 @@ def test_yasakli_sektor_taranmaz_ve_bekleyen_emri_silinir():
 
 def test_helal_listesi_fonlardan_okunur_ve_alinamayinca_son_kopya_kullanilir(tmp_path, monkeypatch):
     csv = 'Date,Account,StockTicker,CUSIP\n12/28/2026,SPUS,AAPL,1\n12/28/2026,SPUS,BRK/B,2\n12/28/2026,SPUS,Cash&Other,3\n'
-    htm = '<table><tr><th>Ticker</th><th>Name</th></tr><tr><td>AAPL</td><td>Apple</td></tr><tr><td> AYI </td><td>Acuity</td></tr></table>'
+    htm = 'Ticker,Name\nAAPL,Apple\n AYI ,Acuity\n'
     assert HE.semboller(csv) == {'AAPL', 'BRK.B'} and HE.semboller(htm) == {'AAPL', 'AYI'} and HE.semboller('<html>hata</html>') == set()
     monkeypatch.setattr(HE, 'FON', {'SPUS': ('a', 2), 'MNZL': ('b', 2)}); yol = str(tmp_path / 'helal.csv')
     L, u = HE.liste(yol, dt.date(2027, 1, 4), dict(a=csv, b=htm).get)
@@ -115,3 +115,6 @@ def test_helal_listesi_fonlardan_okunur_ve_alinamayinca_son_kopya_kullanilir(tmp
     bozuk = dict(a=csv, b='<html>hata</html>').get
     L, u = HE.liste(yol, dt.date(2027, 1, 20), bozuk); assert 'AYI' in L and '2027-01-04' in u[0]
     L, u = HE.liste(yol, dt.date(2027, 3, 20), bozuk); assert 'AYI' not in L and 'kullanılmadı' in u[0]
+    elle = 'gun,hisse\n2027-01-02,AAPL\n2027-01-02,LEN.B\n'
+    L, u = HE.liste(yol, dt.date(2027, 4, 1), dict(a=csv, b=elle).get); assert L['LEN.B'] == 'MNZL' and not u
+    L, u = HE.liste(yol, dt.date(2027, 5, 1), dict(a=csv, b=elle).get); assert 'LEN.B' not in L and 'yenilenmeli' in u[0]

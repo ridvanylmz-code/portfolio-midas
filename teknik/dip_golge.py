@@ -220,8 +220,8 @@ def main(k):
     gun, n, S, T = tara(); L, uyari = helal.liste(os.path.join(k, 'helal.csv'), simdi.date())
     n, S = sum(h in L and bool(x.get('close')) and listede_mi(x) for h, x in T.items()), [x for x in S if x['name'] in L]
     D, sorun = guncelle(ayikla(D, T, L), bar_al)
-    if str(gun) not in set(G.gun):
-        D = ekle(D, gun, S, bar_al, L); G = pd.concat([G, pd.DataFrame([dict(gun=str(gun), liste=n, sinyal=len(S))])], ignore_index=True)
+    D = ekle(D, gun, S, bar_al, L)                 # o günün kaydı varsa değişmez
+    G = pd.concat([G[G.gun != str(gun)], pd.DataFrame([dict(gun=str(gun), liste=n, sinyal=len(S))])], ignore_index=True)
     D[SUTUN].to_csv(f, index=False); G.to_csv(g, index=False); m = ozet(D, G, sorun, uyari); open(os.path.join(k, 'son.md'), 'w').write(m); print(m)
 
 
