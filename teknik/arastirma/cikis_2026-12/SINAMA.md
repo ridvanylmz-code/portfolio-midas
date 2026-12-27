@@ -38,3 +38,10 @@ Hisseler eşit ağırlık, günlük getiri; çizgiler oluştuktan sonra (hisse b
 
 ## Yalnız bilgi
 Sinyal sonrası 4 ve 8 haftalık getiri (evren ortalamasına göre) · 5 hisselik rastgele portföylerde sonuç · Rıdvan'ın 10 hissesinde SECIM ile VARSAYILAN farkı, seçimin yapıldığı dönem dışında · masraf ve faiz duyarlılığı · yapay (karıştırılmış) fiyatta sıfır denetimi.
+
+## Açıklama (veri indikten sonra, hiçbir geçerli sonuç görülmeden eklendi)
+BIST 4 saatlik verisi 2020'de başlıyor; bu yüzden geliştirme dönemi çok kısa kalırdı. Alternatif seçimi (K1, A1–A8) günlük barlarla, 2000–2021 döneminde yapılır. K2 seçime girmez, yalnız merdivenin parçası olarak raporlanır. Sınav bütün kurallarda 4 saatlik barlarla yapılır.
+
+## Dondurma (sınav dönemi açılmadan önce)
+Geliştirme yüzdeliğine göre seçilen alternatif: **ABD A8** (%97,9; Sharpe 1,37, al-tut 1,25) · **BIST A2** (%100; 0,98, al-tut 0,83). Merdivenin geliştirme sonucu: ABD %52 (Sharpe 1,47, al-tut 1,75: şart 1 daha burada kaldı) · BIST %91 (2,02 / 1,58).
+Ölçüm denetimi (`yapay.py`): günleri karıştırılmış ABD fiyatında yüzdelik ortalamaları 51–65 (beklenen 50, hata payı ±8), geleceği bilen pay %100.
