@@ -967,5 +967,5 @@ if __name__ == '__main__':
     x = sp.add_parser('pine-kontrol', help='Pine değişti mi? değişmediyse update-pine-script atlanır'); x.add_argument('--kaydet', action='store_true', help='update başarılı olduktan sonra')
     a = ap.parse_args(); os.makedirs(IS, exist_ok=True)
     if not os.environ.get('CI'): subprocess.run(['git', '-C', REPO, 'config', 'core.hooksPath', '.githooks'], check=False)   # push öncesi denetim (gonder_kontrol.py)
-    {'veri': cmd_veri, 'puan': cmd_puan, 'analiz': cmd_analiz, 'yayinla': cmd_yayinla, 'kontrol': cmd_kontrol, 'pozisyon': cmd_pozisyon, 'pano': cmd_pano, 'alarm-sil': cmd_alarm_sil,
+    {'veri': cmd_veri, 'puan': cmd_puan, 'analiz': cmd_analiz, 'yayinla': cmd_yayinla, 'kontrol': cmd_kontrol, 'pozisyon': cmd_pozisyon, 'hesaplar': cmd_hesaplar, 'pano': cmd_pano, 'alarm-sil': cmd_alarm_sil,
      'alarm-fark': cmd_alarm_fark, 'pine-kontrol': cmd_pine_kontrol}[a.k](a)
