@@ -198,3 +198,13 @@ def test_saat_workflow_shape():
     assert doc["concurrency"] == {"group": "saat", "cancel-in-progress": False}
     assert doc["permissions"]["actions"] == "write"
     assert doc["jobs"]["saat"]["timeout-minutes"] == 350
+
+
+def test_teknik_veri_gece_bir_kez():
+    k = "teknik-veri.yml@01:17"
+    assert k in keys(at(2026, 12, 26, 1, 17, IST))       # Cumartesi: cuma kapanışı
+    assert k in keys(at(2026, 12, 29, 1, 17, IST))       # Salı: pazartesi kapanışı
+    assert k not in keys(at(2026, 12, 26, 1, 16, IST))
+    assert k not in keys(at(2026, 12, 27, 1, 17, IST)) and k not in keys(at(2026, 12, 28, 1, 17, IST))  # Pazar, Pazartesi
+    gun = at(2026, 12, 29, 12, 0, IST)                   # gün içinde yeniden başlayan saat seans ortasında çekmez
+    assert k not in keys(gun, start=gun)

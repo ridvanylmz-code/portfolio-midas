@@ -4,7 +4,8 @@ name: Teknik veri - haftalık analiz mumları
 # Sonuç `teknik-data` dalına ohlcv_*.json olarak yazılır; oturum:
 #   git fetch --depth=1 origin teknik-data && mkdir -p teknik/is/ham && git archive FETCH_HEAD | tar -x -C teknik/is/ham
 #   python3 teknik/haftalik.py veri --klasor teknik/is/ham
-# Otomatik: Pzt-Cum İstanbul 01:17 (ABD kapanışından sonra; BIST o saatte zaten kapalı). Elle: Actions -> Run workflow.
+# Otomatik: Sal-Cmt İstanbul 01:17, scripts/saat.py tetikler (ABD kapanışından sonra; BIST o saatte zaten kapalı).
+# Aşağıdaki schedule yalnız yedek (GitHub saatlerce geciktiriyor; çift çalışma zararsız). Elle: Actions -> Run workflow.
 # Repo herkese açık: Actions ücretsiz, Claude kotası harcanmaz.
 on:
   schedule:
@@ -16,6 +17,11 @@ on:
         type: choice
         options: [ikisi, abd, bist]
         default: ikisi
+      mode:
+        description: "manual: elle çalıştırma | auto: saat.py'den (davranış aynı)"
+        type: choice
+        options: [manual, auto]
+        default: manual
 
 permissions:
   contents: write

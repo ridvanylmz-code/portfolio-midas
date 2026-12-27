@@ -49,6 +49,7 @@ ENTRIES = [
     every("market-bist.yml", IST, "09:15", "18:45", 60),
     every("intraday.yml", ET, "04:00", "20:30", 30),
     every("trend.yml", ET, "08:00", "17:00", 120),
+    once("teknik-veri.yml", IST, "01:17", TUE_SAT),          # haftalık analiz mumları (iki piyasa da kapalı); gün içinde yeniden başlatmada tekrar çekilmez
     once("trend.yml", IST, "03:15", TUE_SAT),
     every("trend-bist.yml", IST, "10:15", "18:30", 120),
     once("technicals.yml", ET, "17:30", idempotent=True),
