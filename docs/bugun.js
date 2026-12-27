@@ -1,4 +1,4 @@
-/* "Bugün" ana ekranı: iki portföy, piyasa durumu, defter ve seçim kaydı tek sayfada. ES5; DOM textContent ile kurulur,
+/* "Bugün" ana ekranı: tek karar sayfası (gunluk.js) + hesap toplamları. ES5; DOM textContent ile kurulur,
    veriyle innerHTML kullanılmaz. Her dosya bağımsız yüklenir: gelmeyen dosya yalnız kendi bölümünü düşürür.
    Şifreli dosyalar yalnız window.Vault.open ile açılır (düz JSON olduğu gibi geçer). */
 (function(){
@@ -10,7 +10,7 @@
     {k:"bist",name:"BIST",cur:"₺",dir:"bist/",tz:"Europe/Istanbul",from:600,to:1090,market:RAW+"market-bist-data/market-bist.json"}
   ];
   var S={us:{},bist:{}};   /* S[k].P/Q/M: undefined = bekliyor, null = alınamadı */
-  var DEFTER, PICKS, ISL;       /* aynı: undefined bekliyor, null alınamadı */
+  var DEFTER, PLAN, ISL;       /* aynı: undefined bekliyor, null alınamadı */
   var ACC=[["midas_tr","Midas-TR","TRY"],["info_tr","Info-TR","TRY"],["midas_usd","Midas-USD","USD"],["ibkr","IBKR","USD"]];
   var GRP={tl:{name:"TL TOPLAM",accs:["midas_tr","info_tr"],cur:"TRY"},usd:{name:"USD TOPLAM",accs:["midas_usd","ibkr"],cur:"USD"}};
 
@@ -55,52 +55,18 @@
   function ageTxt(ms){var mn=Math.floor(ms/6e4);return mn<60?mn+" dk":Math.floor(mn/60)+" sa "+(mn%60)+" dk"}
   function today(m){return new Date().toLocaleDateString("en-CA",{timeZone:m.tz})}
 
-  /* ---------- seviyeler (scripts/common.py levels_for / zone_of ile aynı kural) ---------- */
-  function levels(P,t){
-    var pos=P.portfolio[t], c=(P.position_levels||{})[t]||{}, a=P.alerts||{}, s=c.stop_loss, g=c.target;
-    if(s==null&&a.stop_loss_pct!=null)s=pos.cost_basis*(1+a.stop_loss_pct/100);
-    if(g==null&&a.target_pct!=null)g=pos.cost_basis*(1+a.target_pct/100);
-    return {stop:s==null?null:+s,target:g==null?null:+g};
-  }
-  function zone(P,t){
-    var z=(P.buy_zones||{})[t], o={};
-    if(z==null)return o;
-    if(typeof z==="number")return {below:z};
-    if(z.below!=null)o.below=+z.below;
-    if(z.above!=null)o.above=+z.above;
-    return o;
-  }
-  function price(m,t){var x=S[m.k].Q&&S[m.k].Q.quotes&&S[m.k].Q.quotes[t];return x&&+x.c>0?+x.c:null}
-
-  /* ---------- yapılacaklar ---------- */
-  var KINDS=[["stop","Stop kırıldı","dn"],["near","Stopa yakın","warn"],["target","Hedefte","up"],["buy","Alım bölgesinde","up"],["break","Kırılım","up"],["earn","Bilanço","warn"]];
-  function actions(){
-    var by={}, any=false;
-    KINDS.forEach(function(k){by[k[0]]=[]});
-    MK.forEach(function(m){
-      var P=S[m.k].P, M=S[m.k].M; if(!P||!S[m.k].Q)return; any=true;
-      var pf=P.portfolio||{}, held=Object.keys(pf).filter(function(t){return +pf[t].shares>0});
-      var watch=[]; (P.watchlist||[]).concat(Object.keys(P.buy_zones||{})).forEach(function(t){if(watch.indexOf(t)<0)watch.push(t)});
-      function add(kind,t,px,lvl,lab){by[kind].push({m:m,t:t,px:px,lvl:lvl,lab:lab})}
-      held.forEach(function(t){
-        var px=price(m,t), lv=levels(P,t); if(px===null)return;
-        if(lv.stop!==null&&px<=lv.stop)add("stop",t,px,lv.stop,"Stop");
-        else if(lv.stop!==null&&px<=lv.stop*1.03)add("near",t,px,lv.stop,"Stop");
-        if(lv.target!==null&&px>=lv.target)add("target",t,px,lv.target,"Hedef");
-      });
-      watch.forEach(function(t){
-        var px=price(m,t), z=zone(P,t); if(px===null)return;
-        if(z.below!==undefined&&px<=z.below)add("buy",t,px,z.below,"Bölge");
-        if(z.above!==undefined&&px>=z.above)add("break",t,px,z.above,"Kırılım");
-      });
-      var st=(M&&M.stocks)||{};
-      held.concat(watch.filter(function(t){return held.indexOf(t)<0})).forEach(function(t){
-        var d=st[t]&&st[t].earn_next; if(!d)return;
-        var days=Math.round((Date.parse(d+"T12:00:00Z")-Date.parse(today(m)+"T12:00:00Z"))/864e5);
-        if(days>=0&&days<=3)add("earn",t,price(m,t),null,days===0?"bugün":days+" gün sonra");
-      });
-    });
-    return any?by:null;
+  /* ---------- günün kararı (gunluk.js) ---------- */
+  /* Anlık fiyatı olmayan hissede rejim dosyasındaki son fiyat kullanılır */
+  function fiyatlar(s){var o={}, q=s.Q.quotes||{}, st=(s.M&&s.M.stocks)||{}; Object.keys(st).forEach(function(t){if(+st[t].close>0)o[t]={c:+st[t].close}}); Object.keys(q).forEach(function(t){if(q[t]&&+q[t].c>0)o[t]=q[t]}); return {quotes:o}}
+  function hesap(m){
+    var s=S[m.k]; if(!s.P||!s.Q||!window.Gunluk)return null; var Q=fiyatlar(s);
+    var K=[{acc:"",ad:"",P:s.P,H:s.H}], acik=[], b=window.SectorView&&s.M&&s.M.regime?SectorView.book(s.P,s.Q,s.M):null;
+    if(window.KararView&&s.H&&ISL!==undefined){K=KararView.kitaplar(ISL,m.k,s.H,s.P); if(s.SL)acik=KararView.topla(s.SL,K,Q).acik}
+    /* Midas defteri formdan işlenir; islem.json gece gelir. Gündüz yapılan işlem kaçmasın diye portföy dosyası da eklenir. */
+    K=K.concat([{acc:"",ad:"",P:s.P}]);
+    var sonra=b&&b.eq?acik.reduce(function(t,o){return (!o.acc||o.acc.indexOf("midas")===0)&&o.px?t+Math.max(0,o.hedef-o.satilan)*o.px:t},b.cash)/b.eq*100:null;
+    var r=Gunluk.hesapla({k:m.k,ad:m.name,cur:m.cur,P:s.P,Q:Q,M:s.M,SL:s.SL,PLAN:PLAN,acik:acik,kitaplar:K,bugun:today(m),nakit:b?b.cashPct:null,nakitSonra:sonra,kapali:b&&window.RiskView?RiskView.kapali(b,s.M):null});
+    r.b=b; r.sonra=sonra; r.kapali=b&&window.RiskView?RiskView.kapali(b,s.M):null; r.m=m; r.sinyalYok=s.SL===null; return r;
   }
 
   /* ---------- bölümler ---------- */
@@ -112,70 +78,56 @@
   function box(h){var b=el("div","box"); if(h)b.appendChild(el("h3","",h)); return b}
   function kv(b,k,v,c){var r=el("div","kv"); r.appendChild(el("span","",k)); r.appendChild(el("span",c||"",v)); b.appendChild(r); return r}
 
-  function renderStatus(){
-    var rows=MK.filter(function(m){return S[m.k].Q!==undefined}); if(!rows.length)return;
-    section("Veri durumu","s-durum");
-    var cols=el("div","cols");
-    rows.forEach(function(m){
-      var Q=S[m.k].Q, b=box(m.name), open=marketOpen(m);
-      if(!Q){kv(b,"Fiyatlar","alınamadı","stale"); cols.appendChild(b); return}
-      var upd=Q.updated?new Date(Q.updated):null, age=upd&&!isNaN(upd.getTime())?Date.now()-upd.getTime():null;
-      var stale=age!==null&&(open?age>45*6e4:age>24*36e5);
-      kv(b,"Piyasa",open?"Açık":"Kapalı");
-      kv(b,"Son güncelleme",upd&&age!==null?fmtT(upd.getTime())+" · "+ageTxt(age)+" önce":"–",stale?"stale":"");
-      cols.appendChild(b);
-    });
-    $("app").appendChild(cols);
+  /* Veri sorunu yalnız varsa görünür */
+  function eksikler(R){
+    var L=[];
+    MK.forEach(function(m){var s=S[m.k], Q=s.Q;
+      if(Q===null)L.push(m.name+" fiyatları alınamadı");
+      else if(Q){var u=Q.updated?Date.parse(Q.updated):NaN, a=Date.now()-u, ac=marketOpen(m); if(isNaN(u)||(ac?a>45*6e4:a>96*36e5))L.push(m.name+" fiyatları eski"+(isNaN(u)?"":": "+ageTxt(a)))}
+      if(s.P===null)L.push(m.name+" portföyü açılamadı"); if(s.M===null)L.push(m.name+" rejim verisi alınamadı"); if(s.SL===null)L.push(m.name+" stop sinyali kaydı alınamadı")});
+    if(PLAN===null)L.push("Haftalık plan okunamadı");
+    if(ISL===null)L.push("İşlem kaydı açılamadı; yalnız Midas portföyü gösteriliyor");
+    R.forEach(function(r){if(r.planEski)L.push(r.m.name+" haftalık planı eski: "+trDate(r.planTarih))});
+    if(L.length)$("app").appendChild(el("div","err","⚠ Eksik veri: "+L.join(" · ")+". Karar vermeden önce kontrol et."));
   }
-
-  /* Stop kuralının istediği, henüz uygulanmamış satışlar (karar.js; işlem kaydıyla telefonda eşlenir) */
-  function renderKarar(){
-    if(!window.KararView)return; var L=[];
-    MK.forEach(function(m){var s=S[m.k]; if(s.P&&s.H&&s.SL&&ISL!==undefined)KararView.topla(s.SL,KararView.kitaplar(ISL,m.k,s.H,s.P),s.Q).acik.forEach(function(o){L.push([m,o])})});
-    if(!L.length)return;
-    section("Bekleyen satış sinyali","s-karar",String(L.length));
-    L.forEach(function(x){var m=x[0],o=x[1], row=el("div","act"+(o.s.kalan===0?" dn":"")), l=el("div","l"), rr=el("div","r");
-      l.appendChild(el("div","tk",o.s.hisse)); var tl=el("div","sub"); tl.appendChild(el("span","chipx "+(o.s.kalan===0?"dn":"warn"),(KararView.TF[o.s.tf]||[o.s.tf])[0])); tl.appendChild(el("span","chipx",o.ad||m.name)); l.appendChild(tl);
-      rr.appendChild(el("div","tk",o.s.kalan===0?"Tamamen çık":o.s.kalan===null?"1 porsiyon sat":"En fazla "+o.s.kalan+" porsiyon"));
-      rr.appendChild(el("div","sub "+(o.etki<0?"dn":o.etki>0?"up":""),o.s.tarih.slice(8,10)+"."+o.s.tarih.slice(5,7)+(o.yeni?" kapanışı · ilk seansta":" kapanışından beri"+(o.etki===null?"":" "+pc(o.etki)))));
-      row.appendChild(l); row.appendChild(rr); $("app").appendChild(row)});
+  function piyasa(R){
+    var b=el("div","box ozet");
+    MK.forEach(function(m){
+      var s=S[m.k], r=R.filter(function(x){return x.m===m})[0]; if(!r||!r.b)return;
+      var g=s.M.regime, lo=g.cash_target[0], hi=g.cash_target[1], c=r.b.cashPct, y=c<lo?["az","dn"]:c>hi?["fazla","warn"]:["uygun","up"], w=el("div","pz");
+      var u=el("div","pzu"); u.appendChild(el("span","tk",m.name)); u.appendChild(el("span","sub",marketOpen(m)?"açık":"kapalı"));
+      u.appendChild(el("span","r "+(r.kapali?"dn":"up"),r.kapali?"Yeni alım kapalı":"Alım kurala uygun")); w.appendChild(u);
+      var d=el("div","sub"); d.appendChild(el("span","",g.label+(g.borderline?" (sınırda)":"")+" · nakit %"+num(c,0)+" ")); d.appendChild(el("span",y[1],y[0])); d.appendChild(el("span",""," (hedef %"+(g.cash_hedef!=null?g.cash_hedef+", ":"")+lo+"–"+hi+")"+(r.sonra!==null&&r.sonra-c>=1?" · stop satışlarından sonra %"+num(r.sonra,0):""))); w.appendChild(d);
+      b.appendChild(w)});
+    if(b.children.length)$("app").appendChild(b);
   }
-
-  function renderActions(){
-    var by=actions(); if(!by)return;
-    var n=0; KINDS.forEach(function(k){n+=by[k[0]].length});
-    section("Yapılacaklar","s-yap",String(n));
-    if(!n){$("app").appendChild(el("div","mut","Bugün yapılacak bir şey yok")); return}
-    KINDS.forEach(function(k){by[k[0]].forEach(function(r){
-      var row=el("div","act"+(k[0]==="stop"?" dn":"")), l=el("div","l"), rr=el("div","r");
-      var tk=el("div","tk",r.t); l.appendChild(tk);
-      var tl=el("div","sub"); tl.appendChild(el("span","chipx "+k[2],k[1])); tl.appendChild(el("span","chipx",r.m.name)); l.appendChild(tl);
-      if(r.lvl===null){
-        rr.appendChild(el("div","tk",r.px===null?"–":r.m.cur+num(r.px,2)));
-        rr.appendChild(el("div","sub","Bilanço "+r.lab));
-      }else{
-        rr.appendChild(el("div","tk",r.m.cur+num(r.px,2)));
-        rr.appendChild(el("div","sub "+k[2],r.lab+" "+r.m.cur+num(r.lvl,2)+" · "+pc((r.px/r.lvl-1)*100)));
-      }
-      row.appendChild(l); row.appendChild(rr); $("app").appendChild(row);
-    })});
+  function yonu(u){return u>0?"%"+num(u,1)+" aşağıda":u<0?"%"+num(-u,1)+" yukarıda":"tam seviyede"}
+  function kart(h,yer){
+    var a=h[yer][0], row=el("div","act"+(yer==="yap"&&a.cls==="dn"?" dn":"")), l=el("div","l"), t=el("div","tk",h.t); t.appendChild(el("small","",h.ad+(h.elde?"":" · izlemede")+(h.px===null?"":" · "+h.cur+num(h.px,2)))); l.appendChild(t);
+    h[yer].forEach(function(x,i){
+      var d=el("div",i?"ln":"ln ilk"); d.appendChild(el("span","ne "+x.cls,x.tur==="sinyal"&&x.o?KararView.emir(x.o,hide):x.ne));
+      if(x.f)d.appendChild(el("span","sv",h.cur+num(x.f,2)+(x.u===undefined?"":" · "+yonu(x.u)))); l.appendChild(d);
+      var n=x.o?(KararView.TF[x.tf]||[x.tf])[0]+(x.hesap?" · "+x.hesap:"")+" · "+(x.o.yeni?"yeni, ilk seansta":trDate(x.o.s.tarih).slice(0,5)+"'ten beri açık"+(x.o.etki===null?"":", bu arada fiyat "+pc(x.o.etki))):x.not;
+      if(n&&(yer==="yap"||i===0))l.appendChild(el("div","sub",n))});
+    row.appendChild(l); return row;
   }
-
-  function renderRegime(){
-    var ms=MK.filter(function(m){var s=S[m.k];return s.P&&s.M&&s.M.regime&&window.SectorView}); if(!ms.length)return;
-    section("Rejim ve nakit","s-rejim");
-    var cols=el("div","cols");
-    ms.forEach(function(m){
-      var s=S[m.k], r=s.M.regime, lo=r.cash_target[0], hi=r.cash_target[1], b=SectorView.book(s.P,s.Q,s.M);
-      var bx=box(m.name), pos=b.cashPct<lo?["bandın altında","dn"]:b.cashPct>hi?["bandın üstünde","warn"]:["bandın içinde","up"];
-      kv(bx,"Rejim",r.label+(r.borderline?" (sınırda)":""));
-      kv(bx,"Hedef nakit",(r.cash_hedef!=null?"%"+r.cash_hedef+" ":"")+"(%"+lo+"–"+hi+")");
-      kv(bx,"Bot puanı",r.score+"/"+r.max+" (bilgi)");
-      kv(bx,"Nakit","%"+num(b.cashPct,1)+" · "+mk(m.cur+num(b.cash,0)));
-      kv(bx,"Durum",pos[0],pos[1]);
-      cols.appendChild(bx);
-    });
-    $("app").appendChild(cols);
+  function renderGun(R){
+    var Y=[], K=[]; R.forEach(function(r){Y=Y.concat(r.yap);K=K.concat(r.yakin)});
+    function s(y){return function(a,b){return a[y][0].on-b[y][0].on||Math.abs(a[y][0].u||0)-Math.abs(b[y][0].u||0)}} Y.sort(s("yap"));K.sort(s("yakin"));
+    var bekle=MK.some(function(m){var x=S[m.k];return x.P===undefined||x.Q===undefined||x.SL===undefined||x.H===undefined||x.M===undefined})||ISL===undefined||PLAN===undefined;
+    var sat=Y.filter(function(h){return h.yap[0].cls==="dn"}).length, bas=el("div","bas "+(sat?"dn":Y.length?"warn":"up"),bekle?"Hesaplanıyor…":sat?sat+" hissede satış kararı var":Y.length?Y.length+" hissede bakılacak iş var":"Bugün yapılacak bir şey yok");
+    if(bekle)bas.className="bas"; $("app").appendChild(bas); if(bekle)return;
+    eksikler(R); piyasa(R);
+    if(Y.length){section("Şimdi","s-yap",String(Y.length)); Y.forEach(function(h){$("app").appendChild(kart(h,"yap"))})}
+    if(K.length){section("Yaklaşan","s-yakin",String(K.length)); var kap=el("div"); K.slice(0,5).forEach(function(h){$("app").appendChild(kart(h,"yakin"))});
+      if(K.length>5){var d=el("details","kat"); d.appendChild(el("summary","","Diğer "+(K.length-5)+" hisse")); K.slice(5).forEach(function(h){d.appendChild(kart(h,"yakin"))}); $("app").appendChild(d)}}
+    var not=[]; R.forEach(function(r){
+      if(r.satisGizli)not.push(r.m.name+": nakit bandın üstünde kalacağı için "+r.satisGizli+" kâr satışı gösterilmedi");
+      if(r.alimGizli)not.push(r.m.name+": "+r.alimGizli+" alım işareti gösterilmedi ("+r.kapali.replace(/\.$/,"")+")");
+      if(r.fiyatsiz.length)not.push(r.m.name+" fiyatı izlenmeyen: "+r.fiyatsiz.join(", "));
+      if(r.plansiz.length)not.push(r.m.name+" haftalık planı olmayan: "+r.plansiz.join(", "))});
+    var p=el("div","lnk"); [["Haftalık plan","teknik/index.html"],["ABD alım boyu","tg.html#sektor"],["BIST alım boyu","bist/tg.html#sektor"]].forEach(function(x){var a=el("a","",x[0]+" →");a.href=x[1];p.appendChild(a)}); $("app").appendChild(p);
+    if(not.length){var e=el("details","kat"); e.appendChild(el("summary","","Neden gösterilmedi / neye bakılmadı")); not.forEach(function(x){e.appendChild(el("div","sub",x))}); $("app").appendChild(e)}
   }
 
   /* Defter: son gün değerleri. Grup toplamı için taşıma kuralı docs/defter/index.html build() ile BİREBİR AYNI kalmalı
@@ -236,34 +188,12 @@
     var a=el("a","sub","Ayrıntı: Defter →"); a.href="defter/index.html"; a.style.display="inline-block"; a.style.margin="6px 4px 0"; $("app").appendChild(a);
   }
 
-  function renderPicks(){
-    if(!PICKS)return;
-    var list=PICKS.picks||[];
-    section("Seçim başarısı","s-secim");
-    if(!list.length){$("app").appendChild(el("div","mut","Henüz kayıt yok")); return}
-    var Q=S.us.Q&&S.us.Q.quotes||{}, closed=[], open=[];
-    list.forEach(function(p){
-      if(!(+p.in_price>0))return;
-      if(p.out_date&&+p.out_price>0)closed.push({t:p.ticker,r:(+p.out_price/+p.in_price-1)*100});
-      else if(!p.out_date)open.push({t:p.ticker,r:Q[p.ticker]&&+Q[p.ticker].c>0?(+Q[p.ticker].c/+p.in_price-1)*100:null});
-    });
-    var b=box();
-    if(closed.length){
-      var wins=closed.filter(function(x){return x.r>0}).length, avg=closed.reduce(function(s,x){return s+x.r},0)/closed.length;
-      kv(b,"Kapanan seçim",String(closed.length));
-      kv(b,"İsabet oranı","%"+num(wins/closed.length*100,0)+" ("+wins+"/"+closed.length+")");
-      kv(b,"Ortalama getiri",pc(avg),cls(avg));
-    }else kv(b,"Kapanan seçim","0");
-    open.forEach(function(x){kv(b,x.t+" (açık)",x.r===null?"–":pc(x.r),x.r===null?"":cls(x.r))});
-    $("app").appendChild(b);
-  }
-
   var rainDone=window.Rain?Rain.intro({minMs:1200,z:-1}):null;
   function render(){
     var app=$("app"); app.textContent="";
     var d=new Date(); $("today").textContent=d.toLocaleDateString("tr-TR",{timeZone:"Europe/Istanbul",weekday:"long",day:"numeric",month:"long"});
-    renderStatus(); renderKarar(); renderActions(); renderRegime(); renderLedger(); renderPicks();
-    var pend=DEFTER===undefined||PICKS===undefined||MK.some(function(m){var s=S[m.k];return s.P===undefined||s.Q===undefined||s.M===undefined});
+    renderGun(MK.map(hesap).filter(Boolean)); renderLedger();
+    var pend=DEFTER===undefined||PLAN===undefined||MK.some(function(m){var s=S[m.k];return s.P===undefined||s.Q===undefined||s.M===undefined});
     var msg=$("msg"); msg.textContent=pend?"Yükleniyor…":(app.children.length?"":"Hiçbir veri alınamadı.");
     msg.style.display=msg.textContent?"":"none";
     if(rainDone){rainDone();rainDone=null}
@@ -279,7 +209,7 @@
   });
   load("defter/data/defter.json",true).then(function(j){DEFTER=j;render()});
   load("defter/data/islem.json",true).then(function(j){ISL=j;render()});
-  load("data/picks_log.json").then(function(j){PICKS=j;render()});
+  load("teknik/data/salinim.json").then(function(j){PLAN=j;render()});
   render();
   setInterval(render,60000);
 })();

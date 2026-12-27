@@ -24,6 +24,11 @@
       ISL.rows.forEach(function(r){if(r.acc!==a[0]||!r.sym||!(+r.qty>0)||["open","buy","sell"].indexOf(r.act)<0)return;
         net[r.sym]=(net[r.sym]||0)+(r.act==="sell"?-r.qty:+r.qty); if(r.act!=="open")tx.push({action:r.act,ticker:r.sym,date:r.d,shares:+r.qty,price:+r.px})});
       (ISL.recon||[]).forEach(function(r){if(r.acc===a[0])net[r.sym]=+r.held});
+      /* islem.json gece yazılır; o günden sonra formdan girilen Midas işlemleri history.json'dan eklenir (aynı işlem iki kez sayılmaz) */
+      if(a[0].indexOf("midas")===0){var var_=tx.slice(), son=ISL.rows.reduce(function(m,y){return y.acc===a[0]&&y.d>m?y.d:m},""), ac={}; ISL.rows.forEach(function(y){if(y.acc===a[0]&&y.act==="open"&&!(ac[y.sym]>y.d))ac[y.sym]=y.d});
+        islemler(H).forEach(function(y){if(!y.date||y.date<son||y.date<=ac[y.ticker])return;   /* açılış satırı o güne kadarki alımları içerir */
+          for(var i=0;i<var_.length;i++){var z=var_[i]; if(z.ticker===y.ticker&&z.action===y.action&&Math.abs(z.shares-y.shares)<1e-6&&Math.abs(z.price-y.price)<1e-6&&Math.abs(fark(z.date,y.date))<=1){var_.splice(i,1);return}}
+          tx.push(y); net[y.ticker]=(net[y.ticker]||0)+(y.action==="sell"?-y.shares:+y.shares)})}
       Object.keys(net).forEach(function(t){if(net[t]>1e-6)pf[t]={shares:net[t]}});
       return {acc:a[0],ad:a[1],boy:a[0].indexOf("midas")===0?boy:{},H:{transactions:tx},P:{portfolio:pf}}});
   }
