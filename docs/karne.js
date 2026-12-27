@@ -55,7 +55,7 @@
   function zaman(k,tr){
     if(!tr)return null;
     var iyi=sayi(k,"iyi"), kotu=sayi(k,"zayif"), p=tr.points, c="Şirket: "+iyi+" iyi, "+kotu+" zayıf · Trend "+p+"/7. ";
-    if(p<=2)return [c+(iyi>=3?"Şirket iyi görünüyor ama fiyat düşüşte; zamanı değil.":"Ne şirket ne fiyat güç veriyor."),"dn"];
+    if(p<=2)return [c+(iyi>=3?"Şirket iyi görünüyor ama fiyat düşüşte; zamanı değil.":kotu>=3?"Ne şirket ne fiyat güç veriyor.":"Şirket karışık, fiyat düşüşte."),"dn"];
     if(p>=5)return [c+(iyi>=3?"Şirket de fiyat da güçlü.":kotu>=3?"Fiyat güçlü, bilanço zayıf: yükselişi beklenti taşıyor.":"Fiyat güçlü, bilanço karışık."),iyi>=3?"up":"warn"];
     return [c+"Fiyat kararsız.","warn"];
   }
