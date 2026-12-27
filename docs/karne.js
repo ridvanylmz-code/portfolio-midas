@@ -43,7 +43,7 @@
       q.setAttribute("fill",x<0?"#ff5c6c":"#5aa9ff"); q.setAttribute("opacity",i===d.length-1?"1":".55"); s.appendChild(q)});
     return s;
   }
-  function para(x,p){var a=Math.abs(x),b=p==="USD"?"$":"",e=p==="USD"?"":" "+p; return (x<0?"−":"")+b+(a>=1000?n(a/1000,1)+" mlr":n(a,a<10?1:0)+" mn")+e}
+  function para(x,p){var a=Math.abs(x),b=p==="USD"?"$":p==="TRY"?"₺":"",e=b?"":" "+p; return (x<0?"−":"")+b+(a>=1000?n(a/1000,1)+" mlr":n(a,a<10?1:0)+" mn")+e}
   function sonu(d){for(var i=d.length-1;i>=0;i--)if(d[i]!==null)return d[i];return null}
   function kart(g,ad,d,f,don){
     if(d.filter(function(x){return x!==null}).length<4)return;
@@ -63,7 +63,7 @@
     css(); o=o||{};
     var k=KD&&KD.symbols&&KD.symbols[t]; if(!k)return false;
     var h=el("div","krn-h"); var b=el("b","","Şirket karnesi"), pop=el("div"); h.appendChild(b);
-    h.appendChild(el("span","sub",gun(k.donem)+" · "+k.dayanak+(k.stale?" · ESKİ":""))); box.appendChild(h);
+    h.appendChild(el("span","sub",gun(k.donem)+" · "+k.dayanak+(k.para==="TRY"?", enflasyondan arındırılmış":"")+(k.stale?" · ESKİ":""))); box.appendChild(h);
     if(window.Info)Info.tip(b,"bessoru",null,pop); box.appendChild(pop);
     var z=zaman(k,o.trend); if(z)box.appendChild(el("div","krn-z "+z[1],z[0]));
     k.sorular.forEach(function(q){var s=S[q.sonuc]||S.yok, r=el("div","krn-q"), x=el("div","t");

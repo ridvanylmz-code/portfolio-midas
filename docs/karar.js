@@ -19,24 +19,25 @@
   var HESAP={us:[["midas_usd","Midas-USD"],["ibkr","IBKR"]],bist:[["midas_tr","Midas-TR"],["info_tr","Info-TR"]]};
   function kitaplar(ISL,pazar,H,P){
     if(!ISL||!ISL.rows)return [{acc:"",ad:"",H:H,P:P}];
+    var boy=(ISL.porsiyon||{})[pazar==="us"?"abd":"bist"]||{};   /* haftalık analizin porsiyon boyu: Midas hesapları içindir */
     return HESAP[pazar].map(function(a){var tx=[],net={},pf={};
       ISL.rows.forEach(function(r){if(r.acc!==a[0]||!r.sym||!(+r.qty>0)||["open","buy","sell"].indexOf(r.act)<0)return;
         net[r.sym]=(net[r.sym]||0)+(r.act==="sell"?-r.qty:+r.qty); if(r.act!=="open")tx.push({action:r.act,ticker:r.sym,date:r.d,shares:+r.qty,price:+r.px})});
       (ISL.recon||[]).forEach(function(r){if(r.acc===a[0])net[r.sym]=+r.held});
       Object.keys(net).forEach(function(t){if(net[t]>1e-6)pf[t]={shares:net[t]}});
-      return {acc:a[0],ad:a[1],H:{transactions:tx},P:{portfolio:pf}}});
+      return {acc:a[0],ad:a[1],boy:a[0].indexOf("midas")===0?boy:{},H:{transactions:tx},P:{portfolio:pf}}});
   }
   function sonFiyat(Q,BARS,t){var q=((Q&&Q.quotes)||{})[t], b=((BARS&&BARS.bars)||{})[t]; return +(q&&q.c)||(b&&b.length?+b[b.length-1][4]:0)||null}
 
   /* Tek sinyalin durumu. Haftalık ve çekirdek stop kapanışta oluşur: aynı günün satışı sinyalden öncedir. */
-  function durum(s,H,P,Q,pors,acc,BARS){
+  function durum(s,H,P,Q,pors,acc,BARS,boy){
     var gece=s.tf==="1H"||s.tf==="cekirdek", T=islemler(H,s.hisse).filter(function(x){return gece?x.date>s.tarih:x.date>=s.tarih});
     var cur=+((P&&P.portfolio&&P.portfolio[s.hisse])||{}).shares||0, al=0, sat=0;
     T.forEach(function(x){if(x.action==="buy")al+=+x.shares; else sat+=+x.shares});
     var s0=cur-al+sat; if(!(s0>1e-6))return null;                       /* sinyal günü elde değildi */
-    var p=+pors[(acc?acc+":":"")+s.hisse]||0, tahmin=!p&&s.kalan!==0; if(!p)p=s0/4;      /* porsiyon girilmediyse 4 porsiyon varsayılır */
+    var p=+pors[(acc?acc+":":"")+s.hisse]||+(boy||{})[s.hisse]||0, tahmin=!p&&s.kalan!==0; if(!p)p=s0/4;      /* boy: kutu → haftalık analiz → eldekinin dörtte biri */
     var kal=s.kalan===null||s.kalan===undefined?Math.max(0,s0-p):Math.min(s0,s.kalan*p), hedef=s0-kal;
-    var px=sonFiyat(Q,BARS,s.hisse), o={s:s,acc:acc||"",s0:s0,hedef:hedef,tahmin:tahmin,px:px,satilan:Math.min(sat,hedef)};
+    var px=sonFiyat(Q,BARS,s.hisse), o={s:s,acc:acc||"",s0:s0,hedef:hedef,tahmin:tahmin,px:px,p:p,satilan:Math.min(sat,hedef)};
     if(!(hedef>1e-6)){o.d="uygun";return o}
     var k=0,tut=0,son=null; T.filter(function(x){return x.action==="sell"}).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0}).forEach(function(x){
       if(k>=hedef-1e-9)return; var q=Math.min(+x.shares,hedef-k); k+=q; tut+=q*+x.price; son=x.date});
@@ -50,7 +51,7 @@
   function hesap(SL,H,P,Q,pors){return topla(SL,[{acc:"",ad:"",H:H,P:P}],Q,null,pors)}
   function topla(SL,K,Q,BARS,pors){
     pors=pors||porsOku(); var D=[], by={}, acik, sonBar=(SL&&SL.son_bar)||"";
-    K.forEach(function(k){((SL&&SL.sinyaller)||[]).forEach(function(s){var o=durum(s,k.H,k.P,Q,pors,k.acc,BARS); if(o){o.ad=k.ad;o.yeni=s.tarih>=sonBar;D.push(o)}})});
+    K.forEach(function(k){((SL&&SL.sinyaller)||[]).forEach(function(s){var o=durum(s,k.H,k.P,Q,pors,k.acc,BARS,k.boy); if(o){o.ad=k.ad;o.yeni=s.tarih>=sonBar;D.push(o)}})});
     D.forEach(function(o){if(o.d!=="bekliyor"&&o.d!=="kismen")return; var t=o.acc+":"+o.s.hisse, e=by[t];   /* hisse başına en ağır, eşitse en eski sinyal */
       if(!e||o.hedef>e.hedef+1e-6||(Math.abs(o.hedef-e.hedef)<=1e-6&&o.s.bar<e.s.bar))by[t]=o});
     acik=Object.keys(by).map(function(t){return by[t]}).sort(function(a,b){return (a.s.kalan===0?0:1)-(b.s.kalan===0?0:1)||(a.s.bar<b.s.bar?-1:1)});
@@ -98,8 +99,8 @@
     var bekl=o.yeni?"ilk seansta uygulanacak":o.gun+" gündür açık";
     d.appendChild(el("div","m krr-m",gun(s.tarih)+" kapanışı "+ctx.cur+n(s.fiyat,2)+", çizgi "+ctx.cur+n(s.seviye,2)+" · "+(o.d==="kismen"?"bir kısmı satıldı, ":"")+bekl));
     if(o.alim)d.appendChild(el("div","m warn","⚠ Bu sinyal açıkken alım yapıldı"));
-    if(s.kalan!==0&&!ctx.hide){var p=el("label","krr-p","1\u00a0porsiyon\u00a0="), i=document.createElement("input"); i.type="number"; i.inputMode="decimal"; i.min="0"; i.step="any"; i.placeholder="adet";
-      var pk=(o.acc?o.acc+":":"")+s.hisse, v=porsOku()[pk]; if(v)i.value=v; i.addEventListener("change",function(){porsYaz(pk,+i.value);yenile()}); p.appendChild(i); p.appendChild(document.createTextNode(o.tahmin?"girilmezse dört eşit parça sayılır":"adet")); d.appendChild(p)}
+    if(s.kalan!==0&&!ctx.hide){var p=el("label","krr-p","1\u00a0porsiyon\u00a0="), i=document.createElement("input"); i.type="number"; i.inputMode="decimal"; i.min="0"; i.step="any"; i.placeholder=n(o.p,o.p%1?1:0);
+      var pk=(o.acc?o.acc+":":"")+s.hisse, v=porsOku()[pk]; if(v)i.value=v; i.addEventListener("change",function(){porsYaz(pk,+i.value);yenile()}); p.appendChild(i); p.appendChild(document.createTextNode(v?"adet (senin girdiğin)":"adet (otomatik, istersen değiştir)")); d.appendChild(p)}
     return d;
   }
   /* ctx: {SL,H,P,Q,BARS,cur,hide} */

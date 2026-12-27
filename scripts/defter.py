@@ -368,8 +368,22 @@ def box_open(env):
     return json.loads(AESGCM(k).decrypt(base64.b64decode(env["iv"]), base64.b64decode(env["data"]), None))
 
 
+def porsiyon_al(d):
+    """Kutudaki porsiyon boylarını (haftalik.py porsiyon_kutu) deftere alır; gece kaydı da çağırır. Dönüş: işlenen kutu sayısı."""
+    n = 0
+    for p in sorted(common.path(INBOX).glob("porsiyon_*.box.json")) if common.path(INBOX).exists() else []:
+        item = box_open(json.loads(p.read_text()))
+        d.setdefault("porsiyon", {})[item["pazar"]] = {k: v for k, v in item["boy"].items() if v}
+        p.unlink()
+        n += 1
+    return n
+
+
 def cmd_import(_):
     d = load()
+    if porsiyon_al(d):
+        save(d)
+        print("Porsiyon boyları işlendi.")
     files = sorted(common.path(INBOX).glob("*.box.json")) if common.path(INBOX).exists() else []
     if not files:
         print("Gelen kutusu boş.")
@@ -519,6 +533,10 @@ def info_fill(d, x, ds, now=None):
 def cmd_auto(args, now=None):
     now = now or datetime.now(timezone.utc)
     d = load()
+    try:
+        porsiyon_al(d)
+    except Exception as ex:  # noqa: BLE001 — porsiyon kutusu günlük kaydı engellemesin
+        DIAG.append(f"porsiyon: {type(ex).__name__}")
     # Her piyasa için son tamamlanmış seans günü (--date: geçmişi doldurmak için her ikisini de zorlar)
     days = {m: args.date or target_day(m, now) for m in MARKETS}
     xs = {ds: day(d, ds) for ds in set(days.values())}
@@ -1164,7 +1182,7 @@ def trade_snapshot(d):
             r["ts"] = t.strftime("%Y-%m-%d %H:%M") if t else None
     return {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "rows": rows,
             "recon": [{"acc": a, "sym": s, "held": h, "net": n, "diff": f} for a, s, h, n, f in recon_rows(rows, held)],
-            "miss": missing_days(d), "warns": warns}
+            "miss": missing_days(d), "warns": warns, "porsiyon": d.get("porsiyon") or {}}
 
 
 def cmd_trades(_):

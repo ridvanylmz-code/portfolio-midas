@@ -172,7 +172,7 @@ def fundamental(t, tv, no_div=()):
     add("Piyasa değeri", big(tv.get("market_cap_basic")))
     if tv.get("total_revenue_ttm"):
         g = tv.get("total_revenue_yoy_growth_ttm")
-        add("Gelir (TTM)", big(tv["total_revenue_ttm"]) + (f" ({pn(g, 0)} y/y)" if g is not None else ""))
+        add("Gelir (TTM)", big(tv["total_revenue_ttm"]) + (f" ({pn(g, 0)} y/y{', reel' if (tv.get('_fund') or {}).get('growth_basis') == 'reel' else ''})" if g is not None else ""))
     add("Net sonuç (TTM)", big(tv.get("net_income_ttm")) if tv.get("net_income_ttm") is not None else None)
     add("Serbest nakit akışı", big(tv.get("free_cash_flow_ttm")) if tv.get("free_cash_flow_ttm") is not None else None)
     if tv.get("net_margin") is not None:

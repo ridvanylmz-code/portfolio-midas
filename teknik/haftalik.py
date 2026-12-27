@@ -287,6 +287,16 @@ def porsiyon_yukle(pazar, dosya):
     return {k: float(v) for k, v in j.items() if k in PAZAR[pazar]['hisseler'] and v}
 
 
+def porsiyon_kutu(pz, boy):
+    """Porsiyon boylarını şifreli kutuya koyar (defter/inbox); gece defter işi açıp telefondaki karar takibine taşır. Düz sayı commit edilmez."""
+    try:
+        sys.path.insert(0, os.path.join(os.path.dirname(KOK), 'scripts')); import defter
+        with open(os.path.join(os.path.dirname(KOK), 'defter', 'box_pub.pem'), 'rb') as f: k = defter.box_seal(dict(type='porsiyon', pazar=pz, boy=boy), f.read())
+        os.makedirs(os.path.join(os.path.dirname(KOK), 'defter', 'inbox'), exist_ok=True)
+        json.dump(k, open(os.path.join(os.path.dirname(KOK), 'defter', 'inbox', f'porsiyon_{pz}.box.json'), 'w'))
+    except Exception as e: print(f'porsiyon kutusu yazılamadı ({type(e).__name__}); karar takibi önceki boyu kullanır')
+
+
 def porsiyon_doldur(o, adet, p):
     """Salınım emirlerine adet yazar. Tam yemek = 4 porsiyon (2 çekirdek + 2 ticaret); 4p üstü 'fazla' ilk dirençte satılır."""
     if adet is None: return
@@ -607,7 +617,7 @@ def cmd_yayinla(a):
     PS = eski + rows; PS.sort(key=lambda r: (r['hisse'] in BIST, r['hisse'], r['sira']))
     json.dump(PS, open(ps, 'w'), ensure_ascii=False, indent=1); cikti.append('is/pano_salinim.json (adetli, pano)')
     pors = {h: p['hisseler'][h]['pozisyon']['porsiyon'] for h in H if p['hisseler'][h].get('pozisyon')}
-    if pors: json.dump(pors, open(os.path.join(IS, f'porsiyon_{pz}.json'), 'w'), indent=1)
+    if pors: json.dump(pors, open(os.path.join(IS, f'porsiyon_{pz}.json'), 'w'), indent=1); porsiyon_kutu(pz, pors)
     # 5) alarm listesi
     AL, gecti = [], []
     for h in H:

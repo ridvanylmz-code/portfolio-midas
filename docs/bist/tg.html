@@ -200,11 +200,12 @@ body{padding:0 14px calc(92px + env(safe-area-inset-bottom));max-width:560px;mar
 </script>
 <script src="../motto.js?v=1"></script>
 <script src="../vault.js?v=1"></script>
-<script src="../info.js?v=3"></script>
+<script src="../info.js?v=4"></script>
 <script src="../sector.js?v=6"></script>
 <script src="../techview.js?v=4"></script>
 <script src="../perf.js?v=3"></script>
-<script src="../karar.js?v=1"></script>
+<script src="../karne.js?v=2"></script>
+<script src="../karar.js?v=2"></script>
 
 <div class="bar"><nav id="nav">
   <button data-t="portfoy" class="on"><svg viewBox="0 0 24 24"><path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M16 3.5A9 9 0 0 1 20.5 8H16z"/></svg>Portföy</button>
@@ -216,7 +217,7 @@ body{padding:0 14px calc(92px + env(safe-area-inset-bottom));max-width:560px;mar
 <script>
 /* Sayfa ayarı: tüm mantık ../app.js'te. */
 window.APP_CFG={
-  market:"bist", cur:"₺",
+  market:"bist", cur:"₺", karne:true,
   tabs:["portfoy","takip","analiz","sektor"], poz:false,
   mkt:{tz:"Europe/Istanbul",from:600,to:1090},                  /* seans 10:00–18:10 İstanbul (dakika) */
   urls:{market:"https://raw.githubusercontent.com/ridvanylmz-code/portfolio-midas/market-bist-data/market-bist.json",
@@ -237,6 +238,6 @@ window.APP_CFG={
        emptyPortfolio:"Henüz pozisyon girilmedi (adet ve maliyet sonra eklenecek). Takip sekmesinde izleme listesi var."}
 };
 </script>
-<script src="../app.js?v=7"></script>
+<script src="../app.js?v=8"></script>
 </body>
 </html>

@@ -388,9 +388,18 @@ def fetch_bist():
     save(OUT["bist"], {"updated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                        "source": "İş Yatırım (borsapy): şirket kartı + mali tablolar", "symbols": out,
                        "diag": diags})
+    import karne_bist
     syms = set(bist_symbols())
-    save(MALI, {"updated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "source": "İş Yatırım MaliTablo",
-                "symbols": {t: x for t, x in ham.items() if t in syms}})
+    ham = {t: {c: [x[0], {k: round(v) for k, v in x[1].items()}] for c, x in y.items() if c in karne_bist.KODLAR} for t, y in sorted(ham.items()) if t in syms}
+    if (load(MALI, {}) or {}).get("symbols") != ham:   # yalnız bilanço değişince yazılır (her gün büyük diff olmasın)
+        with open(MALI, "w", encoding="utf-8") as f:
+            json.dump({"updated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "source": "İş Yatırım MaliTablo", "symbols": ham}, f, ensure_ascii=False)
+            f.write("\n")
+    tufe = karne_bist.tufe_guncelle(log)
+    for t in out:                                      # son 12 ay ve büyüme aynı ayın parasıyla (TMS 29)
+        if t in ham and not out[t].get("stale"):
+            out[t].update(karne_bist.ozet(t, ham[t], tufe))
+    karne_bist.uret(ag=True, log=log)
     log(f"BIST temel veri: {ok} hisse yenilendi, {len(fail)} okunamadı {fail}")
     return 0 if ok else 1
 

@@ -118,3 +118,13 @@ def test_dort_hesap_ayri_izlenir():
     assert [(x["ad"], x["hedef"]) for x in r["acik"]] == [("IBKR", 8)] and abs(r["acik"][0]["etki"] + 20) < 1e-9   # kotasyon yoksa son günlük kapanış
     y = node("K.topla(V.SL,K.kitaplar(V.I,'us'),{},null,{})", dict(I=I, SL=dict(son_bar="2026-12-18", sinyaller=[sig("AAA", "1H", "2026-12-18", 100, 0)])))
     assert y["acik"][0]["yeni"] and y["toplam"] == 1                                        # yeni sinyal henüz gecikme sayılmaz
+
+
+@js
+def test_porsiyon_boyu_otomatik_gelir():
+    """Kutu boşken haftalık analizin boyu kullanılır (yalnız Midas); kutudaki sayı önceliklidir."""
+    I = dict(rows=[dict(acc=a, act="buy", sym="AAA", qty=40, px=9, d="2026-11-02") for a in ("midas_usd", "ibkr")], recon=[], porsiyon=dict(abd=dict(AAA=15)))
+    v = dict(I=I, SL=dict(son_bar="2026-12-24", sinyaller=[sig("AAA", "4s", "2026-12-22", 100, 1)]))
+    f = "K.topla(V.SL,K.kitaplar(V.I,'us'),{},null,%s).acik.map(function(o){return [o.ad,o.hedef,o.tahmin]})"
+    assert node(f % "{}", v) == [["Midas-USD", 25, False], ["IBKR", 30, True]]
+    assert node(f % "{'midas_usd:AAA':20}", v)[0] == ["Midas-USD", 20, False]
