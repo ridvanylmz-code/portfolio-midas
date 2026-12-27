@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-27T19:50:23+00:00",
+ "updated": "2026-12-27T20:52:12+00:00",
  "source": "İş Yatırım mali tabloları; TÜFE ile son bilanço ayının parasına çevrildi",
  "tufe_son": "2026-11",
  "medyan": {
   "SAVUNMA": {
-   "fk": 23.18,
-   "pd": 1.32
+   "fk": 30.65,
+   "pd": 1.77
   },
   "BANKA": {
    "fk": 5.04,
@@ -16,8 +16,8 @@
    "pd": null
   },
   "PERAKENDE": {
-   "fk": 12.2,
-   "pd": 0.9
+   "fk": 13.01,
+   "pd": 0.91
   },
   "ULASTIRMA": {
    "fk": 10.12,
@@ -33,7 +33,7 @@
   },
   "GIDA": {
    "fk": 9.99,
-   "pd": 0.8
+   "pd": 0.79
   },
   "OTOMOTIV": {
    "fk": 11.27,
@@ -52,12 +52,12 @@
    "pd": 0.61
   },
   "HOLDING": {
-   "fk": 4.51,
-   "pd": 1.04
+   "fk": 4.54,
+   "pd": 0.99
   },
   "SANAYI": {
-   "fk": 15.94,
-   "pd": 1.22
+   "fk": 14.97,
+   "pd": 1.23
   },
   "GYO": {
    "fk": 4.98,
@@ -69,7 +69,7 @@
   },
   "SAGLIK": {
    "fk": 18.14,
-   "pd": 0.92
+   "pd": 0.96
   },
   "TEKNOLOJI": {
    "fk": 8.92,
@@ -79,9 +79,16 @@
  "grup": {
   "AHGAZ": "ELEKTRIK",
   "AKSGY": "GYO",
+  "ALARK": "GYO",
   "ALTNY": "SAVUNMA",
+  "BAHKM": "KIMYA",
   "BASGZ": "ELEKTRIK",
   "BIENY": "INSAAT",
+  "BIMAS": "PERAKENDE",
+  "BRSAN": "METAL",
+  "CELHA": "METAL",
+  "DEVA": "SAGLIK",
+  "DMRGD": "GIDA",
   "DOHOL": "HOLDING",
   "EMPAE": "SAVUNMA",
   "ENERY": "ELEKTRIK",
@@ -92,6 +99,9 @@
   "KBORU": "SANAYI",
   "KLSER": "SANAYI",
   "MIATK": "TEKNOLOJI",
+  "MPARK": "SAGLIK",
+  "PGSUS": "ULASTIRMA",
+  "POLHO": "KIMYA",
   "RYGYO": "GYO",
   "RYSAS": "ULASTIRMA",
   "SASA": "KIMYA",
@@ -119,8 +129,8 @@
     },
     {
      "soru": "Büyüyor mu?",
-     "sonuc": "yok",
-     "metin": "Önceki dönem kurulamadı"
+     "sonuc": "orta",
+     "metin": "son 12 ay satış, reel +%10"
     },
     {
      "soru": "Sağlam mı?",
@@ -129,8 +139,8 @@
     },
     {
      "soru": "İyileşiyor mu?",
-     "sonuc": "yok",
-     "metin": "Geçen yıl verisi yok"
+     "sonuc": "orta",
+     "metin": "faaliyet marjı +9,7 puan · serbest nakit marjı −6,3 puan"
     },
     {
      "soru": "Ucuz mu?",
@@ -140,11 +150,11 @@
    ],
    "puan": {
     "piotroski": [
-     5,
-     6
+     6,
+     9
     ],
     "altman": 0.75,
-    "beneish": null
+    "beneish": -2.78
    },
    "kosullar": [
     [
@@ -157,7 +167,7 @@
     ],
     [
      "Varlık kârlılığı arttı",
-     null
+     false
     ],
     [
      "Nakit akışı kârdan yüksek",
@@ -177,19 +187,24 @@
     ],
     [
      "Brüt marj arttı",
-     null
+     true
     ],
     [
      "Varlık devir hızı arttı",
-     null
+     false
     ]
    ],
    "arti": [
-    "Serbest nakdin satışa oranı yüksek: %22"
+    "Serbest nakdin satışa oranı yüksek: %22",
+    "Brüt marj bir yılda +12,6 puan"
    ],
    "eksi": [],
    "seri": {
     "donem": [
+     "2024-03-31",
+     "2024-06-30",
+     "2024-09-30",
+     "2024-12-31",
      "2025-03-31",
      "2025-06-30",
      "2025-09-30",
@@ -199,6 +214,10 @@
      "2026-09-30"
     ],
     "satis": [
+     15231.4,
+     5398.9,
+     5470.8,
+     16499.4,
      19451.3,
      9194.0,
      5713.0,
@@ -208,6 +227,10 @@
      6512.8
     ],
     "marj": [
+     7.0,
+     0.7,
+     -4.3,
+     11.2,
      14.0,
      14.1,
      13.8,
@@ -217,6 +240,10 @@
      23.3
     ],
     "sna": [
+     1076.9,
+     -14958.9,
+     3191.9,
+     6014.5,
      9369.1,
      -5808.7,
      5065.2,
@@ -226,6 +253,10 @@
      -667.5
     ],
     "hisse": [
+     null,
+     null,
+     null,
+     null,
      null,
      null,
      null,
@@ -389,6 +420,159 @@
    },
    "asof": "2026-12-27"
   },
+  "ALARK": {
+   "donem": "2026-09-30",
+   "para": "TRY",
+   "dayanak": "son 12 ay",
+   "sorular": [
+    {
+     "soru": "Kârlı mı?",
+     "sonuc": "iyi",
+     "metin": "net marj %14,2 · faaliyet marjı %3,3 · brüt marj %18"
+    },
+    {
+     "soru": "Büyüyor mu?",
+     "sonuc": "iyi",
+     "metin": "son 12 ay satış, reel +%319"
+    },
+    {
+     "soru": "Sağlam mı?",
+     "sonuc": "orta",
+     "metin": "net borç / FAVÖK 4,3 · cari oran 1,1 · Altman 3,1"
+    },
+    {
+     "soru": "İyileşiyor mu?",
+     "sonuc": "iyi",
+     "metin": "faaliyet marjı +44,4 puan · serbest nakit marjı +93,5 puan"
+    },
+    {
+     "soru": "Ucuz mu?",
+     "sonuc": "orta",
+     "metin": "F/K 7,6 · PD/DD 0,40 · sektör PD/DD medyanı 0,41"
+    }
+   ],
+   "puan": {
+    "piotroski": [
+     8,
+     9
+    ],
+    "altman": 3.07,
+    "beneish": null
+   },
+   "kosullar": [
+    [
+     "Net kâr artıda",
+     true
+    ],
+    [
+     "Faaliyet nakdi artıda",
+     true
+    ],
+    [
+     "Varlık kârlılığı arttı",
+     true
+    ],
+    [
+     "Nakit akışı kârdan yüksek",
+     true
+    ],
+    [
+     "Yükümlülük oranı azaldı",
+     false
+    ],
+    [
+     "Cari oran arttı",
+     true
+    ],
+    [
+     "Bedelli sermaye artırımı yok",
+     true
+    ],
+    [
+     "Brüt marj arttı",
+     true
+    ],
+    [
+     "Varlık devir hızı arttı",
+     true
+    ]
+   ],
+   "arti": [
+    "Brüt marj bir yılda +27,2 puan"
+   ],
+   "eksi": [
+    "Net kâr faaliyet kârının çok üstünde: tek seferlik gelir olabilir",
+    "GYO: net kâr gayrimenkul değerlemesini içerir; PD/DD daha anlamlıdır"
+   ],
+   "seri": {
+    "donem": [
+     "2024-03-31",
+     "2024-06-30",
+     "2024-09-30",
+     "2024-12-31",
+     "2025-03-31",
+     "2025-06-30",
+     "2025-09-30",
+     "2025-12-31",
+     "2026-03-31",
+     "2026-06-30",
+     "2026-09-30"
+    ],
+    "satis": [
+     3357.7,
+     4359.9,
+     3952.1,
+     694.3,
+     1854.2,
+     3203.2,
+     3984.5,
+     1735.2,
+     2341.6,
+     3548.9,
+     33178.3
+    ],
+    "marj": [
+     -21.2,
+     0.9,
+     8.2,
+     -364.1,
+     -36.5,
+     -34.5,
+     7.7,
+     -100.7,
+     -34.6,
+     -19.8,
+     13.9
+    ],
+    "sna": [
+     47.3,
+     -6181.9,
+     -312.0,
+     -190.6,
+     -4619.6,
+     -2320.9,
+     -3650.1,
+     -7717.8,
+     -2715.2,
+     244.6,
+     3136.9
+    ],
+    "hisse": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "asof": "2026-12-27"
+  },
   "ALTNY": {
    "donem": "2026-09-30",
    "para": "TRY",
@@ -416,8 +600,8 @@
     },
     {
      "soru": "Ucuz mu?",
-     "sonuc": "zayif",
-     "metin": "F/K yok (zarar) · PD/DD 2,00 · sektör PD/DD medyanı 1,32"
+     "sonuc": "orta",
+     "metin": "F/K yok (zarar) · PD/DD 2,00 · sektör PD/DD medyanı 1,77"
     }
    ],
    "puan": {
@@ -523,6 +707,157 @@
      -96.8,
      -172.7,
      -558.0
+    ],
+    "hisse": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "asof": "2026-12-27"
+  },
+  "BAHKM": {
+   "donem": "2026-09-30",
+   "para": "TRY",
+   "dayanak": "son 12 ay",
+   "sorular": [
+    {
+     "soru": "Kârlı mı?",
+     "sonuc": "zayif",
+     "metin": "net marj −%35,9 · faaliyet marjı −%16,0 · brüt marj %19"
+    },
+    {
+     "soru": "Büyüyor mu?",
+     "sonuc": "zayif",
+     "metin": "son 12 ay satış, reel −%27"
+    },
+    {
+     "soru": "Sağlam mı?",
+     "sonuc": "iyi",
+     "metin": "net nakitte · cari oran 5,0 · Altman 6,5"
+    },
+    {
+     "soru": "İyileşiyor mu?",
+     "sonuc": "orta",
+     "metin": "faaliyet marjı −23,9 puan · serbest nakit marjı +75,5 puan"
+    },
+    {
+     "soru": "Ucuz mu?",
+     "sonuc": "zayif",
+     "metin": "F/K yok (zarar) · PD/DD 6,90 · sektör PD/DD medyanı 0,82"
+    }
+   ],
+   "puan": {
+    "piotroski": [
+     4,
+     9
+    ],
+    "altman": 6.54,
+    "beneish": -4.33
+   },
+   "kosullar": [
+    [
+     "Net kâr artıda",
+     false
+    ],
+    [
+     "Faaliyet nakdi artıda",
+     true
+    ],
+    [
+     "Varlık kârlılığı arttı",
+     false
+    ],
+    [
+     "Nakit akışı kârdan yüksek",
+     true
+    ],
+    [
+     "Yükümlülük oranı azaldı",
+     false
+    ],
+    [
+     "Cari oran arttı",
+     false
+    ],
+    [
+     "Bedelli sermaye artırımı yok",
+     true
+    ],
+    [
+     "Brüt marj arttı",
+     true
+    ],
+    [
+     "Varlık devir hızı arttı",
+     false
+    ]
+   ],
+   "arti": [
+    "Serbest nakdin satışa oranı yüksek: %24",
+    "Brüt marj bir yılda +5,6 puan"
+   ],
+   "eksi": [],
+   "seri": {
+    "donem": [
+     "2024-03-31",
+     "2024-06-30",
+     "2024-09-30",
+     "2024-12-31",
+     "2025-03-31",
+     "2025-06-30",
+     "2025-09-30",
+     "2025-12-31",
+     "2026-03-31",
+     "2026-06-30",
+     "2026-09-30"
+    ],
+    "satis": [
+     190.5,
+     232.2,
+     251.9,
+     360.5,
+     268.1,
+     311.1,
+     321.3,
+     317.6,
+     163.1,
+     251.6,
+     185.6
+    ],
+    "marj": [
+     18.5,
+     23.5,
+     9.1,
+     -2.6,
+     9.4,
+     14.2,
+     12.4,
+     -78.9,
+     11.2,
+     24.6,
+     13.0
+    ],
+    "sna": [
+     12.9,
+     13.2,
+     -809.4,
+     -27.5,
+     2.0,
+     -513.6,
+     -110.0,
+     454.2,
+     -4.9,
+     -129.6,
+     -99.1
     ],
     "hisse": [
      null,
@@ -823,6 +1158,757 @@
      -592.5,
      -1903.6,
      286.4
+    ],
+    "hisse": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "asof": "2026-12-27"
+  },
+  "BIMAS": {
+   "donem": "2026-09-30",
+   "para": "TRY",
+   "dayanak": "son 12 ay",
+   "sorular": [
+    {
+     "soru": "Kârlı mı?",
+     "sonuc": "iyi",
+     "metin": "net marj %3,6 · faaliyet marjı %3,0 · brüt marj %19"
+    },
+    {
+     "soru": "Büyüyor mu?",
+     "sonuc": "orta",
+     "metin": "son 12 ay satış, reel +%9"
+    },
+    {
+     "soru": "Sağlam mı?",
+     "sonuc": "orta",
+     "metin": "net borç / FAVÖK 0,4 · cari oran 1,1 · Altman 2,5"
+    },
+    {
+     "soru": "İyileşiyor mu?",
+     "sonuc": "iyi",
+     "metin": "faaliyet marjı +1,1 puan · serbest nakit marjı +1,9 puan"
+    },
+    {
+     "soru": "Ucuz mu?",
+     "sonuc": "orta",
+     "metin": "F/K 13,6 · PD/DD 2,10 · sektör F/K medyanı 13,0"
+    }
+   ],
+   "puan": {
+    "piotroski": [
+     8,
+     9
+    ],
+    "altman": 2.46,
+    "beneish": -2.42
+   },
+   "kosullar": [
+    [
+     "Net kâr artıda",
+     true
+    ],
+    [
+     "Faaliyet nakdi artıda",
+     true
+    ],
+    [
+     "Varlık kârlılığı arttı",
+     true
+    ],
+    [
+     "Nakit akışı kârdan yüksek",
+     true
+    ],
+    [
+     "Yükümlülük oranı azaldı",
+     true
+    ],
+    [
+     "Cari oran arttı",
+     true
+    ],
+    [
+     "Bedelli sermaye artırımı yok",
+     true
+    ],
+    [
+     "Brüt marj arttı",
+     true
+    ],
+    [
+     "Varlık devir hızı arttı",
+     false
+    ]
+   ],
+   "arti": [],
+   "eksi": [],
+   "seri": {
+    "donem": [
+     "2024-03-31",
+     "2024-06-30",
+     "2024-09-30",
+     "2024-12-31",
+     "2025-03-31",
+     "2025-06-30",
+     "2025-09-30",
+     "2025-12-31",
+     "2026-03-31",
+     "2026-06-30",
+     "2026-09-30"
+    ],
+    "satis": [
+     211873.4,
+     205776.2,
+     217778.0,
+     210021.0,
+     218396.0,
+     213679.4,
+     233145.2,
+     231184.3,
+     240475.7,
+     234238.9,
+     245763.1
+    ],
+    "marj": [
+     1.1,
+     -0.0,
+     1.1,
+     1.9,
+     -0.6,
+     2.4,
+     3.6,
+     3.8,
+     1.3,
+     2.8,
+     4.0
+    ],
+    "sna": [
+     7112.9,
+     1768.7,
+     20798.0,
+     -7719.2,
+     26783.5,
+     -10138.1,
+     13308.2,
+     -4951.7,
+     21965.2,
+     6127.6,
+     18885.7
+    ],
+    "hisse": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "asof": "2026-12-27"
+  },
+  "BRSAN": {
+   "donem": "2026-09-30",
+   "para": "TRY",
+   "dayanak": "son 12 ay",
+   "sorular": [
+    {
+     "soru": "Kârlı mı?",
+     "sonuc": "iyi",
+     "metin": "net marj %3,5 · faaliyet marjı %5,8 · brüt marj %10"
+    },
+    {
+     "soru": "Büyüyor mu?",
+     "sonuc": "iyi",
+     "metin": "son 12 ay satış, reel +%31"
+    },
+    {
+     "soru": "Sağlam mı?",
+     "sonuc": "orta",
+     "metin": "net borç / FAVÖK 0,7 · cari oran 1,1 · Altman 1,9"
+    },
+    {
+     "soru": "İyileşiyor mu?",
+     "sonuc": "iyi",
+     "metin": "faaliyet marjı +3,3 puan · serbest nakit marjı +2,4 puan"
+    },
+    {
+     "soru": "Ucuz mu?",
+     "sonuc": "zayif",
+     "metin": "F/K 24,2 · PD/DD 2,00 · sektör F/K medyanı 15,2"
+    }
+   ],
+   "puan": {
+    "piotroski": [
+     6,
+     9
+    ],
+    "altman": 1.88,
+    "beneish": -2.89
+   },
+   "kosullar": [
+    [
+     "Net kâr artıda",
+     true
+    ],
+    [
+     "Faaliyet nakdi artıda",
+     true
+    ],
+    [
+     "Varlık kârlılığı arttı",
+     true
+    ],
+    [
+     "Nakit akışı kârdan yüksek",
+     true
+    ],
+    [
+     "Yükümlülük oranı azaldı",
+     false
+    ],
+    [
+     "Cari oran arttı",
+     false
+    ],
+    [
+     "Bedelli sermaye artırımı yok",
+     true
+    ],
+    [
+     "Brüt marj arttı",
+     true
+    ],
+    [
+     "Varlık devir hızı arttı",
+     false
+    ]
+   ],
+   "arti": [
+    "Brüt marj bir yılda +2,9 puan"
+   ],
+   "eksi": [],
+   "seri": {
+    "donem": [
+     "2024-03-31",
+     "2024-06-30",
+     "2024-09-30",
+     "2024-12-31",
+     "2025-03-31",
+     "2025-06-30",
+     "2025-09-30",
+     "2025-12-31",
+     "2026-03-31",
+     "2026-06-30",
+     "2026-09-30"
+    ],
+    "satis": [
+     24182.1,
+     17164.5,
+     14416.9,
+     33840.3,
+     13048.5,
+     17748.5,
+     20456.7,
+     37575.3,
+     20767.3,
+     25250.6,
+     28038.7
+    ],
+    "marj": [
+     4.6,
+     5.9,
+     -2.4,
+     -0.8,
+     -1.0,
+     6.4,
+     6.6,
+     3.0,
+     1.5,
+     9.5,
+     9.3
+    ],
+    "sna": [
+     1268.7,
+     -6548.3,
+     779.7,
+     2637.1,
+     2004.2,
+     2053.2,
+     -516.6,
+     4858.1,
+     2613.8,
+     2343.2,
+     989.5
+    ],
+    "hisse": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "asof": "2026-12-27"
+  },
+  "CELHA": {
+   "donem": "2026-09-30",
+   "para": "TRY",
+   "dayanak": "son 12 ay",
+   "sorular": [
+    {
+     "soru": "Kârlı mı?",
+     "sonuc": "zayif",
+     "metin": "net marj −%25,5 · faaliyet marjı −%6,9 · brüt marj %9"
+    },
+    {
+     "soru": "Büyüyor mu?",
+     "sonuc": "zayif",
+     "metin": "son 12 ay satış, reel −%7"
+    },
+    {
+     "soru": "Sağlam mı?",
+     "sonuc": "orta",
+     "metin": "net borç / FAVÖK 1,7 · cari oran 0,9 · Altman 1,6"
+    },
+    {
+     "soru": "İyileşiyor mu?",
+     "sonuc": "iyi",
+     "metin": "faaliyet marjı +4,2 puan · serbest nakit marjı +2,2 puan"
+    },
+    {
+     "soru": "Ucuz mu?",
+     "sonuc": "zayif",
+     "metin": "F/K yok (zarar) · PD/DD 2,60 · sektör PD/DD medyanı 0,53"
+    }
+   ],
+   "puan": {
+    "piotroski": [
+     2,
+     9
+    ],
+    "altman": 1.55,
+    "beneish": -1.88
+   },
+   "kosullar": [
+    [
+     "Net kâr artıda",
+     false
+    ],
+    [
+     "Faaliyet nakdi artıda",
+     false
+    ],
+    [
+     "Varlık kârlılığı arttı",
+     true
+    ],
+    [
+     "Nakit akışı kârdan yüksek",
+     false
+    ],
+    [
+     "Yükümlülük oranı azaldı",
+     false
+    ],
+    [
+     "Cari oran arttı",
+     false
+    ],
+    [
+     "Bedelli sermaye artırımı yok",
+     true
+    ],
+    [
+     "Brüt marj arttı",
+     false
+    ],
+    [
+     "Varlık devir hızı arttı",
+     false
+    ]
+   ],
+   "arti": [],
+   "eksi": [],
+   "seri": {
+    "donem": [
+     "2024-03-31",
+     "2024-06-30",
+     "2024-09-30",
+     "2024-12-31",
+     "2025-03-31",
+     "2025-06-30",
+     "2025-09-30",
+     "2025-12-31",
+     "2026-03-31",
+     "2026-06-30",
+     "2026-09-30"
+    ],
+    "satis": [
+     695.6,
+     543.7,
+     687.9,
+     748.5,
+     559.4,
+     711.5,
+     665.6,
+     717.8,
+     563.0,
+     579.6,
+     624.7
+    ],
+    "marj": [
+     -9.9,
+     -28.6,
+     -27.7,
+     11.3,
+     -41.0,
+     -7.7,
+     -14.5,
+     15.0,
+     -17.8,
+     -21.9,
+     -8.2
+    ],
+    "sna": [
+     151.4,
+     -173.4,
+     147.0,
+     -35.7,
+     -55.6,
+     -466.1,
+     -110.6,
+     -3.0,
+     -140.0,
+     -145.1,
+     -274.4
+    ],
+    "hisse": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "asof": "2026-12-27"
+  },
+  "DEVA": {
+   "donem": "2026-09-30",
+   "para": "TRY",
+   "dayanak": "son 12 ay",
+   "sorular": [
+    {
+     "soru": "Kârlı mı?",
+     "sonuc": "orta",
+     "metin": "net marj −%2,6 · faaliyet marjı %7,7 · brüt marj %40"
+    },
+    {
+     "soru": "Büyüyor mu?",
+     "sonuc": "orta",
+     "metin": "son 12 ay satış, reel +%5"
+    },
+    {
+     "soru": "Sağlam mı?",
+     "sonuc": "iyi",
+     "metin": "net borç / FAVÖK 1,0 · cari oran 2,4 · Altman 6,6"
+    },
+    {
+     "soru": "İyileşiyor mu?",
+     "sonuc": "orta",
+     "metin": "faaliyet marjı +6,2 puan · serbest nakit marjı −27,9 puan"
+    },
+    {
+     "soru": "Ucuz mu?",
+     "sonuc": "orta",
+     "metin": "F/K yok (zarar) · PD/DD 0,50 · sektör PD/DD medyanı 0,96"
+    }
+   ],
+   "puan": {
+    "piotroski": [
+     5,
+     9
+    ],
+    "altman": 6.64,
+    "beneish": -2.25
+   },
+   "kosullar": [
+    [
+     "Net kâr artıda",
+     false
+    ],
+    [
+     "Faaliyet nakdi artıda",
+     false
+    ],
+    [
+     "Varlık kârlılığı arttı",
+     false
+    ],
+    [
+     "Nakit akışı kârdan yüksek",
+     true
+    ],
+    [
+     "Yükümlülük oranı azaldı",
+     true
+    ],
+    [
+     "Cari oran arttı",
+     true
+    ],
+    [
+     "Bedelli sermaye artırımı yok",
+     true
+    ],
+    [
+     "Brüt marj arttı",
+     true
+    ],
+    [
+     "Varlık devir hızı arttı",
+     false
+    ]
+   ],
+   "arti": [
+    "Brüt marj bir yılda +5,6 puan"
+   ],
+   "eksi": [
+    "Ana iş kâr ediyor ama net sonuç zarar: finansman gideri, kur ya da enflasyon düzeltmesi kârı yiyor"
+   ],
+   "seri": {
+    "donem": [
+     "2024-03-31",
+     "2024-06-30",
+     "2024-09-30",
+     "2024-12-31",
+     "2025-03-31",
+     "2025-06-30",
+     "2025-09-30",
+     "2025-12-31",
+     "2026-03-31",
+     "2026-06-30",
+     "2026-09-30"
+    ],
+    "satis": [
+     7315.9,
+     5323.1,
+     6327.6,
+     6187.7,
+     6190.3,
+     5848.4,
+     5805.3,
+     6081.6,
+     6679.1,
+     6338.5,
+     6138.2
+    ],
+    "marj": [
+     13.3,
+     0.1,
+     15.7,
+     6.2,
+     4.7,
+     -3.2,
+     -2.5,
+     -2.0,
+     4.1,
+     17.1,
+     11.5
+    ],
+    "sna": [
+     4134.0,
+     1417.6,
+     1109.3,
+     -3410.9,
+     4494.5,
+     1701.1,
+     1443.8,
+     -3932.0,
+     800.8,
+     331.7,
+     202.8
+    ],
+    "hisse": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "asof": "2026-12-27"
+  },
+  "DMRGD": {
+   "donem": "2026-09-30",
+   "para": "TRY",
+   "dayanak": "son 12 ay",
+   "sorular": [
+    {
+     "soru": "Kârlı mı?",
+     "sonuc": "iyi",
+     "metin": "net marj %10,9 · faaliyet marjı %6,5 · brüt marj %46"
+    },
+    {
+     "soru": "Büyüyor mu?",
+     "sonuc": "iyi",
+     "metin": "son 12 ay satış, reel +%17"
+    },
+    {
+     "soru": "Sağlam mı?",
+     "sonuc": "iyi",
+     "metin": "net nakitte · cari oran 2,0 · Altman 5,1"
+    },
+    {
+     "soru": "İyileşiyor mu?",
+     "sonuc": "iyi",
+     "metin": "faaliyet marjı +2,8 puan · serbest nakit marjı +26,6 puan"
+    },
+    {
+     "soru": "Ucuz mu?",
+     "sonuc": "zayif",
+     "metin": "F/K yok (zarar) · PD/DD 6,20 · sektör PD/DD medyanı 0,79"
+    }
+   ],
+   "puan": {
+    "piotroski": [
+     3,
+     9
+    ],
+    "altman": 5.09,
+    "beneish": -1.77
+   },
+   "kosullar": [
+    [
+     "Net kâr artıda",
+     true
+    ],
+    [
+     "Faaliyet nakdi artıda",
+     true
+    ],
+    [
+     "Varlık kârlılığı arttı",
+     false
+    ],
+    [
+     "Nakit akışı kârdan yüksek",
+     false
+    ],
+    [
+     "Yükümlülük oranı azaldı",
+     false
+    ],
+    [
+     "Cari oran arttı",
+     false
+    ],
+    [
+     "Bedelli sermaye artırımı yok",
+     true
+    ],
+    [
+     "Brüt marj arttı",
+     false
+    ],
+    [
+     "Varlık devir hızı arttı",
+     false
+    ]
+   ],
+   "arti": [],
+   "eksi": [
+    "Kâr nakde dönüşmüyor: faaliyet nakdi kârın %70'inden az",
+    "Net kâr faaliyet kârının çok üstünde: tek seferlik gelir olabilir",
+    "Beneish −1,77 (sınır −1,78): kâr kalitesine bak; hızlı büyüyende yanlış alarm olabilir",
+    "Brüt marj bir yılda −3,5 puan"
+   ],
+   "seri": {
+    "donem": [
+     "2024-03-31",
+     "2024-06-30",
+     "2024-09-30",
+     "2024-12-31",
+     "2025-03-31",
+     "2025-06-30",
+     "2025-09-30",
+     "2025-12-31",
+     "2026-03-31",
+     "2026-06-30",
+     "2026-09-30"
+    ],
+    "satis": [
+     271.3,
+     248.0,
+     273.4,
+     531.8,
+     383.1,
+     210.9,
+     365.5,
+     545.9,
+     407.5,
+     386.7,
+     404.1
+    ],
+    "marj": [
+     -14.9,
+     -12.8,
+     -14.4,
+     -2.0,
+     3.1,
+     -13.4,
+     22.8,
+     -3.6,
+     12.7,
+     10.2,
+     10.6
+    ],
+    "sna": [
+     -14.7,
+     -6.1,
+     168.4,
+     -684.6,
+     189.2,
+     -234.8,
+     116.3,
+     -324.4,
+     52.7,
+     310.1,
+     -292.3
     ],
     "hisse": [
      null,
@@ -1317,7 +2403,7 @@
     {
      "soru": "Ucuz mu?",
      "sonuc": "zayif",
-     "metin": "F/K 38,4 · PD/DD 2,40 · sektör F/K medyanı 23,2"
+     "metin": "F/K 38,4 · PD/DD 2,40 · sektör F/K medyanı 30,6"
     }
    ],
    "puan": {
@@ -1750,7 +2836,7 @@
     {
      "soru": "Ucuz mu?",
      "sonuc": "zayif",
-     "metin": "F/K yok (zarar) · PD/DD 2,80 · sektör PD/DD medyanı 0,90"
+     "metin": "F/K yok (zarar) · PD/DD 2,80 · sektör PD/DD medyanı 0,91"
     }
    ],
    "puan": {
@@ -2050,7 +3136,7 @@
     {
      "soru": "Ucuz mu?",
      "sonuc": "orta",
-     "metin": "F/K yok (zarar) · PD/DD 0,10 · sektör PD/DD medyanı 0,80"
+     "metin": "F/K yok (zarar) · PD/DD 0,10 · sektör PD/DD medyanı 0,79"
     }
    ],
    "puan": {
@@ -2194,8 +3280,8 @@
     },
     {
      "soru": "Ucuz mu?",
-     "sonuc": "iyi",
-     "metin": "F/K 11,3 · PD/DD 0,90 · sektör F/K medyanı 15,9"
+     "sonuc": "orta",
+     "metin": "F/K 11,3 · PD/DD 0,90 · sektör F/K medyanı 15,0"
     }
    ],
    "puan": {
@@ -2348,7 +3434,7 @@
     {
      "soru": "Ucuz mu?",
      "sonuc": "orta",
-     "metin": "F/K yok (zarar) · PD/DD 1,10 · sektör PD/DD medyanı 1,22"
+     "metin": "F/K yok (zarar) · PD/DD 1,10 · sektör PD/DD medyanı 1,23"
     }
    ],
    "puan": {
@@ -2606,6 +3692,458 @@
      -676.5,
      -222.1,
      -3608.7
+    ],
+    "hisse": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "asof": "2026-12-27"
+  },
+  "MPARK": {
+   "donem": "2026-09-30",
+   "para": "TRY",
+   "dayanak": "son 12 ay",
+   "sorular": [
+    {
+     "soru": "Kârlı mı?",
+     "sonuc": "iyi",
+     "metin": "net marj %10,0 · faaliyet marjı %18,7 · brüt marj %27"
+    },
+    {
+     "soru": "Büyüyor mu?",
+     "sonuc": "orta",
+     "metin": "son 12 ay satış, reel +%6"
+    },
+    {
+     "soru": "Sağlam mı?",
+     "sonuc": "orta",
+     "metin": "net borç / FAVÖK 0,7 · cari oran 0,9 · Altman 2,2"
+    },
+    {
+     "soru": "İyileşiyor mu?",
+     "sonuc": "iyi",
+     "metin": "faaliyet marjı −0,5 puan · serbest nakit marjı +14,9 puan"
+    },
+    {
+     "soru": "Ucuz mu?",
+     "sonuc": "iyi",
+     "metin": "F/K 12,0 · PD/DD 1,90 · sektör F/K medyanı 18,1"
+    }
+   ],
+   "puan": {
+    "piotroski": [
+     4,
+     9
+    ],
+    "altman": 2.22,
+    "beneish": -2.45
+   },
+   "kosullar": [
+    [
+     "Net kâr artıda",
+     true
+    ],
+    [
+     "Faaliyet nakdi artıda",
+     true
+    ],
+    [
+     "Varlık kârlılığı arttı",
+     false
+    ],
+    [
+     "Nakit akışı kârdan yüksek",
+     true
+    ],
+    [
+     "Yükümlülük oranı azaldı",
+     false
+    ],
+    [
+     "Cari oran arttı",
+     false
+    ],
+    [
+     "Bedelli sermaye artırımı yok",
+     true
+    ],
+    [
+     "Brüt marj arttı",
+     false
+    ],
+    [
+     "Varlık devir hızı arttı",
+     false
+    ]
+   ],
+   "arti": [],
+   "eksi": [],
+   "seri": {
+    "donem": [
+     "2024-03-31",
+     "2024-06-30",
+     "2024-09-30",
+     "2024-12-31",
+     "2025-03-31",
+     "2025-06-30",
+     "2025-09-30",
+     "2025-12-31",
+     "2026-03-31",
+     "2026-06-30",
+     "2026-09-30"
+    ],
+    "satis": [
+     16253.2,
+     14505.2,
+     16916.1,
+     16909.7,
+     17377.7,
+     16554.2,
+     16950.1,
+     17608.0,
+     18359.8,
+     17666.4,
+     18190.9
+    ],
+    "marj": [
+     17.9,
+     16.7,
+     21.4,
+     19.2,
+     18.3,
+     17.0,
+     22.3,
+     20.2,
+     18.5,
+     16.4,
+     19.8
+    ],
+    "sna": [
+     3497.0,
+     159.9,
+     2507.9,
+     559.4,
+     2300.5,
+     -198.2,
+     -2817.6,
+     4971.4,
+     -66.5,
+     4687.2,
+     926.6
+    ],
+    "hisse": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "asof": "2026-12-27"
+  },
+  "PGSUS": {
+   "donem": "2026-09-30",
+   "para": "TRY",
+   "dayanak": "son 12 ay",
+   "sorular": [
+    {
+     "soru": "Kârlı mı?",
+     "sonuc": "orta",
+     "metin": "net marj −%0,8 · faaliyet marjı %4,5 · brüt marj %10"
+    },
+    {
+     "soru": "Büyüyor mu?",
+     "sonuc": "orta",
+     "metin": "son 12 ay satış, enflasyon düşülünce +%5"
+    },
+    {
+     "soru": "Sağlam mı?",
+     "sonuc": "zayif",
+     "metin": "net borç / FAVÖK 5,5 · cari oran 1,0 · Altman 0,9"
+    },
+    {
+     "soru": "İyileşiyor mu?",
+     "sonuc": "zayif",
+     "metin": "faaliyet marjı −9,3 puan · serbest nakit marjı −2,5 puan"
+    },
+    {
+     "soru": "Ucuz mu?",
+     "sonuc": "zayif",
+     "metin": "F/K 33,0 · PD/DD 0,60 · sektör F/K medyanı 10,1"
+    }
+   ],
+   "puan": {
+    "piotroski": [
+     3,
+     9
+    ],
+    "altman": 0.89,
+    "beneish": -2.35
+   },
+   "kosullar": [
+    [
+     "Net kâr artıda",
+     false
+    ],
+    [
+     "Faaliyet nakdi artıda",
+     true
+    ],
+    [
+     "Varlık kârlılığı arttı",
+     false
+    ],
+    [
+     "Nakit akışı kârdan yüksek",
+     true
+    ],
+    [
+     "Yükümlülük oranı azaldı",
+     false
+    ],
+    [
+     "Cari oran arttı",
+     false
+    ],
+    [
+     "Bedelli sermaye artırımı yok",
+     true
+    ],
+    [
+     "Brüt marj arttı",
+     false
+    ],
+    [
+     "Varlık devir hızı arttı",
+     false
+    ]
+   ],
+   "arti": [
+    "Serbest nakdin satışa oranı yüksek: %20"
+   ],
+   "eksi": [
+    "Brüt marj bir yılda −8,9 puan",
+    "Ana iş kâr ediyor ama net sonuç zarar: finansman gideri, kur ya da enflasyon düzeltmesi kârı yiyor",
+    "Şirket dövizle raporluyor: büyümede kur etkisi de var"
+   ],
+   "seri": {
+    "donem": [
+     "2024-03-31",
+     "2024-06-30",
+     "2024-09-30",
+     "2024-12-31",
+     "2025-03-31",
+     "2025-06-30",
+     "2025-09-30",
+     "2025-12-31",
+     "2026-03-31",
+     "2026-06-30",
+     "2026-09-30"
+    ],
+    "satis": [
+     35508.4,
+     47297.1,
+     62531.4,
+     36622.9,
+     34873.0,
+     51614.9,
+     61931.7,
+     43187.5,
+     37010.6,
+     45823.9,
+     67792.4
+    ],
+    "marj": [
+     -9.1,
+     21.5,
+     34.7,
+     9.5,
+     -10.2,
+     17.3,
+     26.9,
+     1.0,
+     -16.8,
+     -3.3,
+     23.8
+    ],
+    "sna": [
+     13622.3,
+     15068.9,
+     21759.1,
+     6209.1,
+     8528.3,
+     13981.7,
+     13334.7,
+     4238.7,
+     5057.4,
+     5451.0,
+     24433.6
+    ],
+    "hisse": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "asof": "2026-12-27"
+  },
+  "POLHO": {
+   "donem": "2026-09-30",
+   "para": "TRY",
+   "dayanak": "son 12 ay",
+   "sorular": [
+    {
+     "soru": "Kârlı mı?",
+     "sonuc": "zayif",
+     "metin": "net marj −%43,1 · faaliyet marjı −%3,7 · brüt marj %13"
+    },
+    {
+     "soru": "Büyüyor mu?",
+     "sonuc": "zayif",
+     "metin": "son 12 ay satış, reel −%26"
+    },
+    {
+     "soru": "Sağlam mı?",
+     "sonuc": "orta",
+     "metin": "net borç / FAVÖK 0,2 · cari oran 0,5 · Altman 2,3"
+    },
+    {
+     "soru": "İyileşiyor mu?",
+     "sonuc": "zayif",
+     "metin": "faaliyet marjı −6,5 puan · serbest nakit marjı −5,0 puan"
+    },
+    {
+     "soru": "Ucuz mu?",
+     "sonuc": "zayif",
+     "metin": "F/K yok (zarar) · PD/DD 1,10 · sektör PD/DD medyanı 0,82"
+    }
+   ],
+   "puan": {
+    "piotroski": [
+     3,
+     9
+    ],
+    "altman": 2.33,
+    "beneish": -3.24
+   },
+   "kosullar": [
+    [
+     "Net kâr artıda",
+     false
+    ],
+    [
+     "Faaliyet nakdi artıda",
+     true
+    ],
+    [
+     "Varlık kârlılığı arttı",
+     false
+    ],
+    [
+     "Nakit akışı kârdan yüksek",
+     true
+    ],
+    [
+     "Yükümlülük oranı azaldı",
+     false
+    ],
+    [
+     "Cari oran arttı",
+     false
+    ],
+    [
+     "Bedelli sermaye artırımı yok",
+     true
+    ],
+    [
+     "Brüt marj arttı",
+     false
+    ],
+    [
+     "Varlık devir hızı arttı",
+     false
+    ]
+   ],
+   "arti": [],
+   "eksi": [
+    "Brüt marj bir yılda −5,3 puan"
+   ],
+   "seri": {
+    "donem": [
+     "2024-03-31",
+     "2024-06-30",
+     "2024-09-30",
+     "2024-12-31",
+     "2025-03-31",
+     "2025-06-30",
+     "2025-09-30",
+     "2025-12-31",
+     "2026-03-31",
+     "2026-06-30",
+     "2026-09-30"
+    ],
+    "satis": [
+     2523.1,
+     2003.2,
+     2347.6,
+     3203.5,
+     1879.0,
+     2058.0,
+     2112.1,
+     1910.1,
+     1564.6,
+     1773.7,
+     1586.1
+    ],
+    "marj": [
+     8.5,
+     21.3,
+     16.9,
+     -4.2,
+     6.2,
+     8.9,
+     4.6,
+     4.2,
+     -8.4,
+     -9.0,
+     -2.7
+    ],
+    "sna": [
+     795.3,
+     -1449.6,
+     -33.9,
+     764.0,
+     -437.1,
+     -193.9,
+     153.4,
+     -19.5,
+     407.7,
+     -173.5,
+     -342.4
     ],
     "hisse": [
      null,
@@ -3106,7 +4644,7 @@
     {
      "soru": "Ucuz mu?",
      "sonuc": "zayif",
-     "metin": "F/K yok (zarar) · PD/DD 2,30 · sektör PD/DD medyanı 1,32"
+     "metin": "F/K yok (zarar) · PD/DD 2,30 · sektör PD/DD medyanı 1,77"
     }
    ],
    "puan": {
@@ -3256,7 +4794,7 @@
     {
      "soru": "Ucuz mu?",
      "sonuc": "iyi",
-     "metin": "F/K 11,0 · PD/DD 0,80 · sektör F/K medyanı 15,9"
+     "metin": "F/K 11,0 · PD/DD 0,80 · sektör F/K medyanı 15,0"
     }
    ],
    "puan": {
@@ -3409,7 +4947,7 @@
     {
      "soru": "Ucuz mu?",
      "sonuc": "orta",
-     "metin": "F/K yok (zarar) · PD/DD 0,50 · sektör PD/DD medyanı 0,90"
+     "metin": "F/K yok (zarar) · PD/DD 0,50 · sektör PD/DD medyanı 0,91"
     }
    ],
    "puan": {
