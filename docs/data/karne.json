@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T18:45:43+00:00",
+ "updated": "2026-12-27T18:58:51+00:00",
  "source": "SEC EDGAR companyfacts",
  "symbols": {
   "CRWV": {
@@ -20,7 +20,7 @@
     {
      "soru": "Sağlam mı?",
      "sonuc": "zayif",
-     "metin": "nakit bu hızla 1 çeyrek yeter · cari oran 0,4 · Altman −1,1"
+     "metin": "nakit bu harcama hızıyla 1 çeyrekten az yeter · cari oran 0,4 · Altman −1,1"
     },
     {
      "soru": "İyileşiyor mu?",
@@ -181,7 +181,7 @@
     {
      "soru": "Ucuz mu?",
      "sonuc": "zayif",
-     "metin": "F/S 23,9 · F/K yok (zarar) · serbest nakit verimi %0,2"
+     "metin": "F/S 23,9 · F/K yok (zarar)"
     }
    ],
    "puan": {
@@ -336,7 +336,7 @@
     {
      "soru": "Ucuz mu?",
      "sonuc": "zayif",
-     "metin": "F/S 8,8 · F/K 76 · serbest nakit verimi %2,4"
+     "metin": "F/S 8,8 · F/K 76 · nakit verimi %1,8 (hisse ödemesi düşülmüş)"
     }
    ],
    "puan": {
@@ -467,7 +467,7 @@
     {
      "soru": "Sağlam mı?",
      "sonuc": "iyi",
-     "metin": "nakit 5 yıldan uzun yeter · cari oran 8,6 · Altman 11,8"
+     "metin": "nakit bu harcama hızıyla 5 yıldan uzun yeter · cari oran 8,6 · Altman 11,8"
     },
     {
      "soru": "İyileşiyor mu?",
@@ -530,6 +530,7 @@
     "Brüt marj bir yılda +4,5 puan"
    ],
    "eksi": [
+    "8 mlr $'lık Iridium alımı 23 Ara'da tamamlandı; bu karnedeki nakit, borç ve hisse sayısı bunu içermiyor",
     "Hisse sayısı bir yılda +%23,4: payın sulanıyor",
     "Beneish −1,77 (sınır −1,78): kâr kalitesine bak; hızlı büyüyende yanlış alarm olabilir"
    ],
@@ -635,7 +636,7 @@
     {
      "soru": "Ucuz mu?",
      "sonuc": "zayif",
-     "metin": "F/S 10,2 · F/K yok (zarar) · serbest nakit verimi %0,6"
+     "metin": "F/S 10,2 · F/K yok (zarar)"
     }
    ],
    "puan": {
@@ -776,12 +777,12 @@
     {
      "soru": "Büyüyor mu?",
      "sonuc": "zayif",
-     "metin": "son 12 ay satış −%27"
+     "metin": "yıllık satış −%27"
     },
     {
      "soru": "Sağlam mı?",
      "sonuc": "zayif",
-     "metin": "nakit bu hızla 3 çeyrek yeter · cari oran 0,2 · Altman −7,2"
+     "metin": "nakit bu harcama hızıyla yaklaşık 3 çeyrek yeter · cari oran 0,2 · Altman −7,2"
     },
     {
      "soru": "İyileşiyor mu?",
@@ -875,8 +876,8 @@
     },
     {
      "soru": "Ucuz mu?",
-     "sonuc": "orta",
-     "metin": "F/S 5,5 · F/K 375 · serbest nakit verimi %4,7"
+     "sonuc": "zayif",
+     "metin": "F/S 5,5 · F/K 375 · nakit verimi %1,6 (hisse ödemesi düşülmüş)"
     }
    ],
    "puan": {
@@ -1034,7 +1035,7 @@
     {
      "soru": "Ucuz mu?",
      "sonuc": "zayif",
-     "metin": "F/S 15,0 · F/K 483 · serbest nakit verimi %0,2"
+     "metin": "F/S 15,0 · F/K 483"
     }
    ],
    "puan": {
@@ -1173,13 +1174,13 @@
     },
     {
      "soru": "Büyüyor mu?",
-     "sonuc": "yok",
-     "metin": "Önceki 12 ay kurulamadı"
+     "sonuc": "iyi",
+     "metin": "son çeyrek satış, yıllık +%16"
     },
     {
      "soru": "Sağlam mı?",
      "sonuc": "zayif",
-     "metin": "nakit bu hızla 2 çeyrek yeter · cari oran 4,7 · Altman 9,8"
+     "metin": "nakit bu harcama hızıyla yaklaşık 2 çeyrek yeter · cari oran 4,7 · Altman 9,8"
     },
     {
      "soru": "İyileşiyor mu?",
@@ -1310,7 +1311,7 @@
     {
      "soru": "Sağlam mı?",
      "sonuc": "zayif",
-     "metin": "nakit bu hızla 1 çeyrek yeter · cari oran 1,2 · Altman 0,0"
+     "metin": "nakit bu harcama hızıyla yaklaşık 1 çeyrek yeter · cari oran 1,2 · Altman 0,0"
     },
     {
      "soru": "İyileşiyor mu?",
