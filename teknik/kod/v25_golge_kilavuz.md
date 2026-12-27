@@ -1,6 +1,6 @@
 # v2.5 Gölge — kısa kullanım kılavuzu (haftalık Camarilla kırılımı)
 
-**Durum:** Deneme. Yalnız bilgi amaçlıdır; haftalık plan bağlayıcı olmaya devam eder (kural dondurma 08.01.2027'ye kadar).
+**Durum:** Deneme. Yalnız bilgi amaçlıdır; haftalık plan bağlayıcı olmaya devam eder (kural dondurma 27.12.2026'da kaldırıldı).
 
 ## 1. Çizgiler (pazartesi kurulur, hafta boyunca sabit kalır)
 

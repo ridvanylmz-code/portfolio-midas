@@ -5,7 +5,7 @@ description: Haftalık ya da ara teknik analiz akışı ve kuralları (oturum ka
 
 # Haftalık analiz — oturum kartı (yöntem v2.4)
 
-Normal bir analiz için bu belge yeter; kod yalnız bir şey ters giderse açılır. Tam kural metni (Proje `claude/haftalik-teknik-analiz-yontemi.md`, `claude/salinim_stratejisi.md`) yalnız aşağıdaki özetin cevaplamadığı bir kural sorusunda açılır. Kural dondurma: 08.01.2027'ye kadar kural değişmez (tek istisna: kullanıcı kararıyla 17.12.2026'dan bağlayıcı **stop merdiveni**, aşağıda B).
+Normal bir analiz için bu belge yeter; kod yalnız bir şey ters giderse açılır. Tam kural metni (Proje `claude/haftalik-teknik-analiz-yontemi.md`, `claude/salinim_stratejisi.md`) yalnız aşağıdaki özetin cevaplamadığı bir kural sorusunda açılır. Kural dondurma 27.12.2026'da kullanıcı kararıyla kaldırıldı; aşağıdaki kurallar yenisi onaylanana kadar geçerlidir. **Stop merdiveni** 17.12.2026'dan beri bağlayıcı (aşağıda B).
 
 ## A. Akış (komutlar)
 
