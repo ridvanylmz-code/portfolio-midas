@@ -45,3 +45,43 @@ BIST 4 saatlik verisi 2020'de başlıyor; bu yüzden geliştirme dönemi çok k�
 ## Dondurma (sınav dönemi açılmadan önce)
 Geliştirme yüzdeliğine göre seçilen alternatif: **ABD A8** (%97,9; Sharpe 1,37, al-tut 1,25) · **BIST A2** (%100; 0,98, al-tut 0,83). Merdivenin geliştirme sonucu: ABD %52 (Sharpe 1,47, al-tut 1,75: şart 1 daha burada kaldı) · BIST %91 (2,02 / 1,58).
 Ölçüm denetimi (`yapay.py`): günleri karıştırılmış ABD fiyatında yüzdelik ortalamaları 51–65 (beklenen 50, hata payı ±8), geleceği bilen pay %100.
+
+---
+
+# Sonuç (28.12.2026): ABD KALDI · BIST merdiven kâğıt üzerinde GEÇTİ, ama kanıt kırılgan
+
+Sınav 2022 → 12/2026, masraf sonrası (yıllık · Sharpe · en büyük düşüş):
+
+| | ABD (243 hisse) | BIST (135 hisse) |
+|---|---|---|
+| Al-tut | %32,1 · 1,01 · −%37 | %59,5 · 1,85 · −%54 |
+| **Merdiven (4s + haftalık)** | %13,6 · 0,91 · −%21 | %51,6 · 2,75 · −%18 |
+| Aynı ortalama pay, hiç satmadan | %16,3 · 1,01 · −%20 | %30,2 · 1,85 · −%34 |
+| Rastgele çıkış yüzdeliği (şart %97,5) | %74 | %98,4 |
+| Seçilen alternatif | A8: %19,0 · 0,81 · −%37 · %27 | A2: %48,5 · 2,47 · −%22 · %99,95 |
+| Hüküm | merdiven ve A8 kaldı | ikisi de ön kayıtlı şartları geçti |
+
+- **ABD:** 12 kuralın hiçbiri rastgele çıkışı geçmedi (en iyisi %84). Merdivenin düşüşü azaltması zamanlamadan değil, ortalama yarı yarıya nakitte durmaktan geliyor. Kırılımdan sonraki 4–8 haftada hisseler evrenden kötü gitmiyor (fark +0,5 / −0,4 puan, t < 1).
+- **BIST:** kırılan hisse sonraki 4 / 8 haftada evrenden 1,0 / 1,9 puan geri kalıyor (t −2,9 / −2,5).
+- **1 saatlik kademe (M1): iki piyasada da KALDI.** İşlem devri merdivenin yaklaşık 3 katı (BIST yılda 37'ye 12,5; ABD 30'a 11); Sharpe eklemiyor (BIST 1,93'e 1,94; ABD 1,20'ye 1,38), getiriyi BIST'te 4,9, ABD'de 6,4 puan düşürüyor.
+- **Hisseye özel çizgiler (SECIM):** seçimde kullanılmayan 2024 öncesinde varsayılandan iyi değil (Sharpe BIST 2,36'ya 2,45; ABD 0,36'ya 0,46; yalnız 4 ve 3 hisse).
+
+## BIST sonucunun zayıf yanları
+| Denetim | Merdiven | A2 |
+|---|---|---|
+| Masraf %0,30 · bir bar gecikme · %25 faiz | yüzdelik 98,4 · 97,6 · 98,4 | 100 · 100 · 99,8 |
+| Tabanda satış yapılamaz (`kilit.py`) | %45,7 · 2,49 · −%24, yüzdelik 97,6, düşüş oranı 0,69 (denetçide 98,0 / 0,747; sınır 0,75) | düşüş oranı 0,86: **kalıyor** |
+| 2026 hariç | yüzdelik 96,6, düşüş oranı 1,19: **kalıyor** | 99,6, oran 1,25: **kalıyor** |
+
+- Üstünlük büyük ölçüde Eylül–Kasım 2026 düşüşünden. 2022–2025'in her yılında getirisi al-tutun altında.
+- Rastgele kıyasta etkin deneme sayısı azdır (denetçi: BIST ~27, ABD ~16); yüzdeliğin ondalığına güvenilmez.
+- Evren bugün yaşayan ve bugün çok işlem gören hisseler; yanlılığın büyüklüğü ölçülemedi. Portföy her barda masrafsız eşitleniyor.
+- Merdivenin geri alımı burada "kapanış çizgi üstüne dönünce" varsayıldı; gerçek düzende salınım teyidi de gerekir, o sınanmadı.
+
+## Denetim
+Bağımsız denetçi ayrı kodla aynı sayıları buldu (BIST 2,75, ABD 0,91), geleceği görme bulmadı. Karıştırılmış fiyatta yüzdelik ortalaması 51–65; BIST'in karıştırma denetimi zaman sınırına takıldı, sonucu yok.
+
+## Öneri (gölge; karar Rıdvan'ın)
+1. 1 saatlik kademe satıştan çıkıp 15 dk gibi yalnız uyarı olsun (iki piyasa).
+2. BIST'te 4s + haftalık kademe kalsın.
+3. ABD'de merdiven getiri aracı değil, düşüş sınırlayıcı olarak görülsün; aynı koruma daha küçük pozisyonla da sağlanıyor. Tek hisse çöküşüne karşı haftalık çıkış korunabilir.
