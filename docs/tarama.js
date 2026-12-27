@@ -1,4 +1,4 @@
-/* Hisse taraması ve bilanço takvimi (Sektör › Tarama). Veri: market.json `tarama` (scripts/hisse_tarama.py), `stocks[].earn_next`, karne.json.
+/* Hisse taraması ve bilanço takvimi (Fırsat › Tarama ve Bilanço). Veri: market.json `tarama` (scripts/hisse_tarama.py), `stocks[].earn_next`, karne.json.
    Elek kodları `engel` sunucuda konur; burada yalnız gizlenir/gösterilir. Bilgi amaçlıdır. ES5; metin textContent ile yazılır. */
 (function(){
   "use strict";
@@ -38,8 +38,9 @@
   function satir(c,sol,kucuk,sag,cls){var r=el("div","sx-row"),h=el("div","sx-r1"),m=el("div","sx-nm",sol);r.style.cursor="default";if(kucuk)m.appendChild(el("small","",kucuk));h.appendChild(m);h.appendChild(el("span","sx-v "+(cls||""),sag));r.appendChild(h);c.appendChild(r);return r}
   function render(box,x){
     var M=x.M||{}, bist=x.bench!=="SPY", pz=bist?"bist":"us", cur=x.cur, bugun=x.bugun||new Date().toLocaleDateString("en-CA",{timeZone:"Europe/Istanbul"});
-    /* 1. takvim */
-    if(!x.P)kart(box,"Bilanço takvimi","Portföy kilitli; kendi hisselerin için parolayla aç.");
+    /* 1. takvim (x.bolum "tarama" değilse) */
+    if(x.bolum==="tarama"){}
+    else if(!x.P)kart(box,"Bilanço takvimi","Portföy kilitli; kendi hisselerin için parolayla aç.");
     else{
       var V=takvim(M,x.P,x.KRN,bist,bugun), c=kart(box,"Bilanço takvimi","Elindeki ve takip listendeki hisseler. Bilançodan 2 işlem günü önce 1 ticaret porsiyonu nakde alınır; yeni alım bilanço sonrasına kalır.");
       V.yakin.forEach(function(o){satir(c,o.t,o.elde?"elinde":"takipte",gunAd(o.d)+" · "+(o.gun===0?"bugün":o.gun+" gün"),o.gun<=3?"dn":o.gun<=10?"warn":"")});
@@ -51,6 +52,7 @@
       if(V.yok.length)c.appendChild(el("div","sx-r2 warn","Tarihi bulunamadı: "+V.yok.join(", ")));
       c.appendChild(el("div","sx-r2","Tarihler TradingView tahminidir, şirket değiştirebilir."));
     }
+    if(x.bolum==="takvim")return;
     /* 2. tarama */
     var Z=M.tarama, k=kart(box,"Hisse taraması","Trendi güçlü ve endeksten iyi giden hisseler. Bir araştırma listesidir, al önerisi değil: bu sıralama henüz sınanmadı, her hafta kaydedilip ölçülecek.");
     if(!Z||!Z.liste){k.appendChild(el("div","sx-s","Tarama verisi bir sonraki sektör güncellemesinde gelir."));return}

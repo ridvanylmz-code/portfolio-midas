@@ -123,10 +123,10 @@ body{padding:0 14px calc(92px + env(safe-area-inset-bottom));max-width:560px;mar
 .hero{padding-top:12px} .hero .lbl,.hero .eye{color:rgba(232,236,244,.8)}
 .total{text-shadow:0 2px 18px rgba(0,0,0,.55)}
 </style>
-<link rel="stylesheet" href="theme.css?v=2">
+<link rel="stylesheet" href="theme.css?v=3">
 </head>
 <body>
-<script src="nav.js?v=1"></script>
+<script src="nav.js?v=2"></script>
 <div class="stage" aria-hidden="true"><i class="aur"></i><i class="aur"></i><i class="aur"></i></div>
 
 <!-- PORTFÖY -->
@@ -147,23 +147,34 @@ body{padding:0 14px calc(92px + env(safe-area-inset-bottom));max-width:560px;mar
       <button data-m="day">Günlük</button>
       <button data-m="all" class="on">Toplam</button>
     </div>
+    <a class="dft" id="defterBtn" href="defter/index.html">Defter →</a>
   </div>
   <div class="motto slim" id="motto" role="button" tabindex="0" aria-label="Günün duvar yazısı, dokununca değişir"><div class="motto-in"><span class="motto-k">DUVAR YAZISI</span><p class="motto-t"></p></div></div>
   <div id="kararBox"></div>
-  <div class="sec">Hisselerim <span class="badge" id="cnt">0</span></div>
-  <div id="list"></div>
-  <div class="row"><span class="lbl">Nakit</span><b id="cash">–</b></div>
-  <div id="riskStrip"></div>
-  <div id="finviz"></div>
-  <div id="perfBox"></div>
+  <div class="alt" data-nav="portfoy"></div>
+  <div class="pane" data-p="portfoy/hisse">
+    <div class="sec">Hisselerim <span class="badge" id="cnt">0</span></div>
+    <div id="list"></div>
+    <div class="row"><span class="lbl">Nakit</span><b id="cash">–</b></div>
+  </div>
+  <div class="pane" data-p="portfoy/hesap">
+    <div id="pozBody"><div class="empty">Yükleniyor…</div></div>
+    <div class="note">Değer = adet × son fiyat. Hesaplar ayrı tutulur, birbirine eklenmez.</div>
+  </div>
+  <div class="pane" data-p="portfoy/risk"><div id="riskStrip"></div><div id="riskBody"><div class="empty">Yükleniyor…</div></div></div>
   <div class="foot" id="foot"></div>
 </section>
 
-<!-- TAKİP -->
-<section class="tab" id="t-takip">
-  <div class="h1">Takip Listesi</div>
-  <div class="box" id="wl"><div class="empty">Yükleniyor…</div></div>
-  <div class="note">Analizi olan hisselere dokununca Analiz sekmesi açılır.</div>
+<!-- FIRSAT -->
+<section class="tab" id="t-firsat">
+  <div class="h1">Fırsat</div>
+  <div class="alt" data-nav="firsat"></div>
+  <div class="pane" data-p="firsat/takip">
+    <div class="box" id="wl"><div class="empty">Yükleniyor…</div></div>
+    <div class="note">Analizi olan hisselere dokununca Analiz sekmesi açılır.</div>
+  </div>
+  <div class="pane" data-p="firsat/tarama"><div id="taramaBody"><div class="empty">Yükleniyor…</div></div></div>
+  <div class="pane" data-p="firsat/bilanco"><div id="takvimBody"><div class="empty">Yükleniyor…</div></div></div>
   <div class="motto" role="button" tabindex="0" aria-label="Günün duvar yazısı, dokununca değişir"><div class="motto-in"><span class="motto-k">DUVAR YAZISI</span><p class="motto-t"></p></div></div>
 </section>
 
@@ -171,28 +182,27 @@ body{padding:0 14px calc(92px + env(safe-area-inset-bottom));max-width:560px;mar
 <section class="tab" id="t-analiz">
   <div class="h1">Analiz</div>
   <div class="chips" id="chips"></div>
-  <div class="seg" id="sub">
-    <button data-s="momentum" class="on">Momentum</button>
-    <button data-s="teknik">Teknik</button>
-    <button data-s="temel">Temel</button>
-    <button data-s="haber">Haber</button>
-  </div>
+  <div class="alt" data-nav="analiz"></div>
   <div id="abody"><div class="empty">Yükleniyor…</div></div>
+  <div id="finviz"></div>
   <div class="note" id="anote"></div>
   <div class="motto" role="button" tabindex="0" aria-label="Günün duvar yazısı, dokununca değişir"><div class="motto-in"><span class="motto-k">DUVAR YAZISI</span><p class="motto-t"></p></div></div>
 </section>
 
-<!-- SEKTÖR -->
-<section class="tab" id="t-sektor">
-  <div class="h1">Sektör &amp; Rejim</div>
+<!-- PİYASA -->
+<section class="tab" id="t-piyasa">
+  <div class="h1">Piyasa</div>
+  <div class="alt" data-nav="piyasa"></div>
   <div id="sbody"><div class="empty">Yükleniyor…</div></div>
 </section>
 
-<!-- POZİSYONLAR -->
-<section class="tab" id="t-poz">
-  <div class="h1">Pozisyonlar</div>
-  <div id="pozBody"><div class="empty">Yükleniyor…</div></div>
-  <div class="note">Değer = adet × son fiyat. Hesaplar ayrı tutulur, birbirine eklenmez.</div>
+<!-- KAYIT -->
+<section class="tab" id="t-kayit">
+  <div class="h1">Kayıt</div>
+  <div class="alt" data-nav="kayit"></div>
+  <div class="pane" data-p="kayit/islem"><div id="islemBody"><div class="empty">Yükleniyor…</div></div></div>
+  <div class="pane" data-p="kayit/karar"><div id="gecmisBox"><div class="empty">Yükleniyor…</div></div></div>
+  <div class="pane" data-p="kayit/performans"><div id="perfBox"><div class="empty">Yükleniyor…</div></div></div>
 </section>
 
 <div id="msg"></div>
@@ -218,30 +228,30 @@ body{padding:0 14px calc(92px + env(safe-area-inset-bottom));max-width:560px;mar
   });
 })();
 </script>
+<script src="menu.js?v=1"></script>
 <script src="motto.js?v=1"></script>
 <script src="vault.js?v=1"></script>
 <script src="info.js?v=4"></script>
-<script src="risk.js?v=1"></script>
-<script src="tarama.js?v=1"></script>
-<script src="sector.js?v=10"></script>
+<script src="risk.js?v=2"></script>
+<script src="tarama.js?v=2"></script>
+<script src="sector.js?v=11"></script>
 <script src="techview.js?v=3"></script>
 <script src="perf.js?v=3"></script>
-<script src="karar.js?v=4"></script>
+<script src="karar.js?v=5"></script>
 <script src="karne.js?v=3"></script>
 
 <div class="bar"><nav id="nav">
   <button data-t="portfoy" class="on"><svg viewBox="0 0 24 24"><path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M16 3.5A9 9 0 0 1 20.5 8H16z"/></svg>Portföy</button>
-  <button data-t="takip"><svg viewBox="0 0 24 24"><path d="M12 5c-6 0-9.5 7-9.5 7s3.5 7 9.5 7 9.5-7 9.5-7S18 5 12 5z"/><circle cx="12" cy="12" r="3"/></svg>Takip</button>
+  <button data-t="firsat"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.2 16.2L21 21"/><path d="M8 11.5l2.2 2.2L14.5 9"/></svg>Fırsat</button>
   <button data-t="analiz"><svg viewBox="0 0 24 24"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 15l3-4 3 2 5-6"/></svg>Analiz</button>
-  <button data-t="sektor"><svg viewBox="0 0 24 24"><rect x="3" y="12" width="4" height="8" rx="1"/><rect x="10" y="7" width="4" height="13" rx="1"/><rect x="17" y="3" width="4" height="17" rx="1"/></svg>Sektör</button>
-  <button data-t="poz"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><path d="M9 4v16"/></svg>Pozisyon</button>
+  <button data-t="piyasa"><svg viewBox="0 0 24 24"><rect x="3" y="12" width="4" height="8" rx="1"/><rect x="10" y="7" width="4" height="13" rx="1"/><rect x="17" y="3" width="4" height="17" rx="1"/></svg>Piyasa</button>
+  <button data-t="kayit"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9z"/><path d="M9 13l2 2 4-4"/></svg>Kayıt</button>
 </nav></div>
 
 <script>
 /* Sayfa ayarı: tüm mantık app.js'te. */
 window.APP_CFG={
   market:"us", cur:"$", finviz:true, karne:true,
-  tabs:["portfoy","takip","analiz","sektor","poz"], poz:true,   /* Pozisyon sekmesi yalnız ABD'de */
   mkt:{tz:"America/New_York",from:570,to:960},                  /* seans 09:30–16:00 New York (dakika) */
   urls:{market:"https://raw.githubusercontent.com/ridvanylmz-code/portfolio-midas/market-data/market.json",
         intra:"https://raw.githubusercontent.com/ridvanylmz-code/portfolio-midas/data/intraday.json",
@@ -260,6 +270,6 @@ window.APP_CFG={
        written:"Yazılı analiz", intraTitle:"Gün içi göstergeler (4s, 15dk, Elliott)", emptyPortfolio:null}
 };
 </script>
-<script src="app.js?v=9"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>

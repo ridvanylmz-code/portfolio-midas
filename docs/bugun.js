@@ -126,7 +126,7 @@
       if(r.alimGizli)not.push(r.m.name+": "+r.alimGizli+" alım işareti gösterilmedi ("+r.kapali.replace(/\.$/,"")+")");
       if(r.fiyatsiz.length)not.push(r.m.name+" fiyatı izlenmeyen: "+r.fiyatsiz.join(", "));
       if(r.plansiz.length)not.push(r.m.name+" haftalık planı olmayan: "+r.plansiz.join(", "))});
-    var p=el("div","lnk"); [["Haftalık plan","teknik/index.html"],["ABD alım boyu","tg.html#sektor"],["BIST alım boyu","bist/tg.html#sektor"]].forEach(function(x){var a=el("a","",x[0]+" →");a.href=x[1];p.appendChild(a)}); $("app").appendChild(p);
+    var p=el("div","lnk"); [["Haftalık plan","teknik/index.html"],["ABD alım boyu","tg.html#portfoy/risk"],["BIST alım boyu","bist/tg.html#portfoy/risk"]].forEach(function(x){var a=el("a","",x[0]+" →");a.href=x[1];p.appendChild(a)}); $("app").appendChild(p);
     if(not.length){var e=el("details","kat"); e.appendChild(el("summary","","Neden gösterilmedi / neye bakılmadı")); not.forEach(function(x){e.appendChild(el("div","sub",x))}); $("app").appendChild(e)}
   }
 

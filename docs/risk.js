@@ -105,10 +105,13 @@
     /* 3. alım boyu */
     var rk=RISK, kp=kapali(b,M), c3=kart(box,"Alırsam en çok kaç adet?","Bir porsiyon, son fiyattan. Sınırlar: riski portföyün %"+RISK+"'i, tek hisse %"+HISSE_MAX+", tema %"+TEMA_MAX+", nakit alt sınırı. Al önerisi değildir; alım yeri haftalık plandadır.");
     if(kp){var k=el("div","sx-note",kp);c3.appendChild(k)}
-    else liste(P,Q,M,B,b,rk).sort(function(p,q){return (p.elde?1:0)-(q.elde?1:0)}).forEach(function(o){
-      var ad=o.t+(o.elde?" · elinde":""); if(o.hata){satir(c3,ad,"hesaplanamadı","",[[o.hata]]);return}
-      var y=o.boy; satir(c3,ad,y.adet>0?adetTxt(y.adet)+" adet":"alım yok",y.adet>0?(o.uyari.length?"warn":"up"):"dn",
+    else{var LS=liste(P,Q,M,B,b,rk), yeni=LS.filter(function(o){return !o.elde}), eld=LS.filter(function(o){return o.elde}), det=null;
+      if(yeni.length&&eld.length){det=el("details"); var su=el("summary","","Elindekilere ekleme ("+eld.length+")"); su.style.cssText="cursor:pointer;color:#5aa9ff;font-weight:600;font-size:14px;padding:12px 0"; det.appendChild(su)}
+      yeni.concat(eld).forEach(function(o){ var c3_=c3; if(o.elde&&det)c3_=det;
+      var ad=o.t+(o.elde?" · elinde":""); if(o.hata){satir(c3_,ad,"hesaplanamadı","",[[o.hata]]);return}
+      var y=o.boy; satir(c3_,ad,y.adet>0?adetTxt(y.adet)+" adet":"alım yok",y.adet>0?(o.uyari.length?"warn":"up"):"dn",
         [[(y.adet>0?para(y.tutar)+" · stop "+n(o.stop,2)+" ("+o.stopAd+", %"+n(y.uzak,1)+" aşağıda) · stopta kayıp "+para(y.kayip):"Sınır dolu")+" · belirleyen: "+y.nedenAd],o.uyari.length?["Dikkat: "+o.uyari.join(" · "),"warn"]:null])});
+      if(det)c3.appendChild(det)}
     /* 4. pozisyonlar */
     var c4=kart(box,"Pozisyonların stopa uzaklığı");
     b.rows.slice().sort(function(p,q){return (q.risk||0)-(p.risk||0)}).forEach(function(r){

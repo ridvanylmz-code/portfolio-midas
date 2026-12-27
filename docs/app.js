@@ -96,18 +96,41 @@
   function riskCls(s){s=(s||"").toLowerCase();
     if(s.indexOf("yüksek")===0)return "dn"; if(s.indexOf("düşük")===0)return "up"; return "warn"}
 
-  /* ---------- sekmeler ---------- */
-  function showTab(t){
-    if(CFG.tabs.indexOf(t)<0)t="portfoy";
-    if(t==="poz"&&CFG.poz)loadPoz();
+  /* ---------- sekmeler (tanım: menu.js) ---------- */
+  var ALT={}, acikTab="portfoy"; Menu.TABS.forEach(function(t){ALT[t.k]=t.alt[0][0]});
+  function altCiz(){
+    [].forEach.call(document.querySelectorAll(".alt"),function(n){
+      var t=Menu.bul(n.getAttribute("data-nav")); if(!n.firstChild){
+        var so=el("div","soru",t.soru), h=n.parentNode.querySelector(".h1"); if(h)h.parentNode.insertBefore(so,h.nextSibling); else{so.style.marginTop="14px";n.parentNode.insertBefore(so,n)}
+        t.alt.forEach(function(a){var b=el("button","",a[1]); b.type="button"; b.setAttribute("data-a",a[0]); b.addEventListener("click",function(){showTab(t.k,a[0])}); n.appendChild(b)})}
+      [].forEach.call(n.children,function(b){var on=b.getAttribute("data-a")===ALT[t.k]; b.classList.toggle("on",on); b.setAttribute("aria-pressed",on?"true":"false")})});
+    [].forEach.call(document.querySelectorAll(".pane"),function(p){var x=p.getAttribute("data-p").split("/"); p.classList.toggle("on",ALT[x[0]]===x[1])});
+  }
+  function showTab(t,a){
+    var ayni=t===acikTab, d=Menu.bul(t)||Menu.TABS[0]; t=d.k; acikTab=t;
+    if(a)ALT[t]=a;
+    if(t==="portfoy"&&ALT.portfoy==="hesap")loadPoz();
+    if(t==="analiz"&&a){sub=a;if(P)renderAnaliz()}
+    if(t==="piyasa"&&a)renderSector();
+    altCiz();
     [].forEach.call(document.querySelectorAll(".tab"),function(s){s.classList.toggle("on",s.id==="t-"+t)});
     [].forEach.call($("nav").children,function(b){b.classList.toggle("on",b.getAttribute("data-t")===t)});
-    try{history.replaceState(null,"","#"+t)}catch(e){}
-    window.scrollTo(0,0);
+    try{history.replaceState(null,"","#"+t+"/"+ALT[t])}catch(e){}
+    /* Aynı sayfada düğme değişince başa değil, düğme şeridine dön */
+    var n=document.querySelector('.alt[data-nav="'+t+'"]'), ust=0;
+    if(ayni&&a&&n){n.style.position="static"; ust=n.getBoundingClientRect().top+window.pageYOffset-(parseFloat(getComputedStyle(document.body).paddingTop)||0); n.style.position=""; ust=Math.min(window.pageYOffset,Math.max(0,ust))}
+    window.scrollTo(0,ust);
   }
+  /* Düğme şeridi üste yapışınca zemin alır */
+  window.addEventListener("scroll",function(){var n=document.querySelector('.alt[data-nav="'+acikTab+'"]'); if(n)n.classList.toggle("yap",window.pageYOffset>0&&n.getBoundingClientRect().top<=(parseFloat(getComputedStyle(n).top)||0)+1)},{passive:true});
+  function git(h){var x=Menu.coz(h); if(!x)return false; showTab(x[0],x[1]||undefined); return true}
+  window.__menuGit=git;
+  window.addEventListener("hashchange",function(){git(location.hash)});
   $("nav").addEventListener("click",function(e){
     var b=e.target.closest("button"); if(b)showTab(b.getAttribute("data-t"));
   });
+  /* Portföy simgesinde bekleyen satış sayısı (hisse başına bir) */
+  function rozet(n){var b=$("nav").querySelector('[data-t="portfoy"]'), s=b.querySelector(".say"); if(s)s.remove(); if(n){s=el("span","say",String(n)); b.appendChild(s)} b.setAttribute("aria-label","Portföy"+(n?", "+n+" hissede bekleyen satış":""))}
 
   /* ---------- portföy ---------- */
   /* tutar gizleme: tutarlar, adet ve maliyet *****; yüzdeler ve fiyatlar açık kalır */
@@ -127,7 +150,7 @@
   $("eye").addEventListener("click",function(){
     hide=!hide; document.body.classList.toggle("hide",hide);
     try{localStorage.setItem("pm_hide",hide?"1":"0")}catch(e){}
-    if(P){renderPortfolio();renderAnaliz();renderSector();renderKarar();if(!CFG.perfFromRows)renderPerf();if(POZ)renderPoz()}
+    if(P){renderPortfolio();renderAnaliz();renderSector();renderKarar();renderIslem();if(!CFG.perfFromRows)renderPerf();if(POZ)renderPoz()}
   });
 
   function trendChip(t){
@@ -220,15 +243,6 @@
     $("cash").textContent=mk(usd(cash))+(total?"  ·  %"+num(cash/total*100,1):"");
     renderStatus();
     if(CFG.perfFromRows)renderPerf(rows,total,cost);
-    if(CFG.islemHref&&!$("islemBtn")){var ib=el("a","","✍️ İşlem Gir (al / sat / nakit) →");ib.id="islemBtn";ib.href=CFG.islemHref;
-      ib.style.cssText="display:block;margin:10px 0 4px;padding:10px 12px;border:1px solid rgba(90,169,255,.4);border-radius:10px;color:#5aa9ff;text-decoration:none;font-weight:600;text-align:center";
-      $("foot").parentNode.insertBefore(ib,$("foot"))}
-    if(!$("defterBtn")){var db=el("a","","📒 Portföy Defteri (4 hesap) →");db.id="defterBtn";db.href=CFG.defterHref;
-      db.style.cssText="display:block;margin:10px 0 4px;padding:10px 12px;border:1px solid rgba(62,224,143,.35);border-radius:10px;color:#3ee08f;text-decoration:none;font-weight:600;text-align:center";
-      $("foot").parentNode.insertBefore(db,$("foot"))}
-    if(CFG.teknikHref&&!$("teknikBtn")){var tb=el("a","","📐 Teknik Plan (haftalık emirler) →");tb.id="teknikBtn";tb.href=CFG.teknikHref;
-      tb.style.cssText="display:block;margin:6px 0 4px;padding:10px 12px;border:1px solid rgba(255,159,67,.35);border-radius:10px;color:#ff9f43;text-decoration:none;font-weight:600;text-align:center";
-      $("foot").parentNode.insertBefore(tb,$("foot"))}
     if(window.Vault&&Vault.unlocked()&&!$("lockBtn")){var lb=el("a","","🔒 Kilitle");lb.id="lockBtn";lb.href="#";
       lb.style.cssText="display:block;margin-top:6px;color:inherit;opacity:.7;text-decoration:underline";
       lb.onclick=function(e){e.preventDefault();Vault.forget()};$("foot").parentNode.insertBefore(lb,$("foot").nextSibling)}
@@ -252,23 +266,23 @@
     return out.sort(function(a,b){return (b.v||0)-(a.v||0)});
   }
   /* IBKR: Flex 'Open Positions' (defter.json → ibkr_pos_detail; eski kayıtta yalnız adet: ibkr_positions) */
-  function ibkrRows(d){
+  function ibkrRows(d,quotes){
     if(!d)return null; var det=d.ibkr_pos_detail, q=d.ibkr_positions, pos={};
     if(det)Object.keys(det).forEach(function(t){pos[t]={shares:det[t].shares,cost:det[t].cost,last:det[t].mark}});
     else if(q)Object.keys(q).forEach(function(t){pos[t]={shares:q[t],cost:null}});
     else return null;
-    return pozRows(pos,(Q&&Q.quotes)||{},"cost");
+    return pozRows(pos,quotes,"cost");
   }
   function loadPoz(){
     if(POZ||pozLoading||!P)return;
     var j=function(u){return fetch(u+"?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null})
       .catch(function(){return null}).then(function(o){return o&&window.Vault?Vault.open(o):o})};
-    pozLoading=Promise.all([j("bist/data/portfolio.json"),j("bist/data/quotes.json"),j(RAW+"defter/info_portfolio.json"),j("defter/data/defter.json")]).then(function(r){
-      var bq=(r[1]&&r[1].quotes)||{};
-      POZ=[{n:"Midas-USD",rows:pozRows(P.portfolio,(Q&&Q.quotes)||{},"cost_basis")},
-           {n:"IBKR",rows:ibkrRows(r[3])},
-           {n:"Midas-TR",rows:r[0]?pozRows(r[0].portfolio,bq,"cost_basis"):null},
-           {n:"Info-TR",rows:r[2]?pozRows(r[2].positions,bq,"cost"):null}];
+    var us=CFG.market==="us", kok=us?"":"../";      /* öteki piyasanın dosyaları kök dizine göre okunur */
+    pozLoading=Promise.all([us?P:j(kok+"data/portfolio.json"),us?Q:j(kok+"data/quotes.json"),us?j("bist/data/portfolio.json"):P,us?j("bist/data/quotes.json"):Q,j(RAW+"defter/info_portfolio.json"),j(kok+"defter/data/defter.json")]).then(function(r){
+      var uq=(r[1]&&r[1].quotes)||{}, bq=(r[3]&&r[3].quotes)||{};
+      var A1=[{n:"Midas-USD",rows:r[0]?pozRows(r[0].portfolio,uq,"cost_basis"):null},{n:"IBKR",rows:ibkrRows(r[5],uq)}],
+          A2=[{n:"Midas-TR",rows:r[2]?pozRows(r[2].portfolio,bq,"cost_basis"):null},{n:"Info-TR",rows:r[4]?pozRows(r[4].positions,bq,"cost"):null}];
+      POZ=us?A1.concat(A2):A2.concat(A1);
       pozLoading=null; renderPoz();
     });
   }
@@ -335,6 +349,8 @@
 
   /* ---------- haber satırı (Analiz → Haber) ---------- */
   function newsItem(n){
+    if(typeof n==="string"){var m=n.match(/^([^:]{3,16}):\s*([\s\S]+)$/); n=m?{date:m[1],title:m[2]}:{title:n}}   /* ABD haberleri "23 Ara: ..." düz metindir */
+    n.title=n.title?String(n.title).replace(/^./,function(c){return c.toLocaleUpperCase("tr-TR")}):"";
     var a=el("a","news"); a.textContent="";
     var url=(n.url||""); if(url.indexOf("https://")===0){a.href=url;a.target="_blank";a.rel="noopener noreferrer"}
     a.appendChild(el("div","",n.title||""));
@@ -361,7 +377,7 @@
        ["Elliott","Fiyatın 5 itki + 3 düzeltme dalgası yaptığı varsayımı. Kural tabanlı tahmindir, kesin sayım değildir; tek başına al/sat sinyali değildir."],
        ["Zaman dilimi uyumu","Haftalık ve günlük yön trendi, 4S ve 15dk giriş zamanlamasını gösterir. Hepsi aynı yöndeyse sinyal güçlüdür."]
   ];
-  function openAnaliz(t){cur=t;renderAnaliz();showTab("analiz")}
+  function openAnaliz(t){cur=t;showTab("analiz",sub)}
   function renderAnaliz(){
     var T=(A&&A.tickers)||{}, chips=$("chips"), body=$("abody");
     var hl=Object.keys((P&&P.portfolio)||{}), wl=((P&&P.watchlist)||[]).filter(function(t){return hl.indexOf(t)<0});
@@ -380,7 +396,7 @@
       });
       chips.appendChild(grp);
     });
-    [].forEach.call($("sub").children,function(b){b.classList.toggle("on",b.getAttribute("data-s")===sub)});
+    $("finviz").style.display=sub==="haber"?"":"none";
     var d=T[cur]||{}, q=((Q&&Q.quotes)||{})[cur]||{}, box=el("div","body");
     var krn=sub==="temel"&&KRN&&KRN.symbols&&KRN.symbols[cur]&&window.KarneView;
     var noText=!T[cur]&&sub!=="teknik"&&!krn;
@@ -448,9 +464,6 @@
     body.appendChild(box);
     if(krn){var kt=KarneView.tablo(KRN,keys,cur,function(t){cur=t;renderAnaliz();window.scrollTo(0,0)}); if(kt)body.appendChild(kt)}
   }
-  $("sub").addEventListener("click",function(e){
-    var s=e.target.getAttribute&&e.target.getAttribute("data-s"); if(!s)return; sub=s; renderAnaliz();
-  });
 
   /* ---------- short, içeriden işlem, analist notu (docs/data/finviz.json; yalnız CFG.finviz olan sayfada) ---------- */
   function fvMoney(v){return v>=999500?num(v/1e6,1)+" mn $":num(v/1e3,0)+" bin $"}
@@ -507,17 +520,35 @@
   }
   function renderKarar(){
     if(!window.KararView||!SLOG||!H||!P||!$("kararBox"))return;
-    try{KararView.render($("kararBox"),{SL:SLOG,ISL:ISL,pazar:CFG.market,H:H,P:P,Q:Q,BARS:BARS,cur:CFG.cur,hide:hide})}
+    function c(b){return {SL:SLOG,ISL:ISL,pazar:CFG.market,H:H,P:P,Q:Q,BARS:BARS,cur:CFG.cur,hide:hide,bolum:b}}
+    try{KararView.render($("kararBox"),c("acik"));KararView.render($("gecmisBox"),c("gecmis"));
+      var g={}; KararView.topla(SLOG,KararView.kitaplar(ISL,CFG.market,H,P),Q,BARS).acik.forEach(function(o){g[o.s.hisse]=1}); rozet(Object.keys(g).length)}
     catch(e){$("kararBox").textContent="Karar takibi hatası: "+e.message}
   }
   function renderSector(){
     if(PEND.m)return;
     if(!window.SectorView)return;
     var ctx={M:M,N:NOTES,A:A,P:P,Q:Q,BARS:BARS,KRN:KRN,hide:hide,bench:CFG.sector.bench,cur:CFG.cur,picksNote:CFG.sector.picksNote};
-    try{SectorView.render($("sbody"),ctx);SectorView.strip($("riskStrip"),P,Q,M,hide,ctx)}
-    catch(e){$("sbody").textContent="Sektör görünümü hatası: "+e.message}
+    ctx.view=ALT.piyasa; ctx.yenile=renderSector; var GP=SectorView.paylas()?null:P;   /* paylaşım modunda portföye özel her şey gizli */
+    try{SectorView.render($("sbody"),ctx)}catch(e){$("sbody").textContent="Piyasa görünümü hatası: "+e.message}
+    try{SectorView.strip($("riskStrip"),GP,Q,M,hide,ctx);SectorView.risk($("riskBody"),ctx)}catch(e){$("riskBody").textContent="Risk hesabı hatası: "+e.message}
+    [["taramaBody","tarama"],["takvimBody","takvim"]].forEach(function(x){var b=$(x[0]); b.textContent="";
+      try{TaramaView.render(b,{M:M,P:GP,KRN:KRN,bench:CFG.sector.bench,cur:CFG.cur,bolum:x[1]})}catch(e){b.textContent="Tarama hatası: "+e.message}});
   }
-  function renderAll(){renderFinviz();renderPortfolio();renderWatch();renderAnaliz();renderSector();renderKarar();if(!CFG.perfFromRows)renderPerf()}
+  /* Kayıt › İşlem gir: form bağlantısı, defter, haftalık plan ve son işlemler */
+  function renderIslem(){
+    var b=$("islemBody"); if(!b)return; b.textContent="";
+    [[CFG.islemHref,"✍️ İşlem gir","Al, sat, para yatır ya da çek; toplu giriş de var","#5aa9ff"],[CFG.defterHref,"📒 Portföy defteri","Dört hesabın günlük kaydı","#3ee08f"],[CFG.teknikHref,"📐 Haftalık plan","Bütün seviyeler ve emirler","#ff9f43"]].forEach(function(x){
+      if(!x[0])return; var a=el("a","btnl",x[1]); a.href=x[0]; a.style.color=x[3]; a.appendChild(el("small","",x[2])); b.appendChild(a)});
+    var T=((H&&H.transactions)||[]).filter(function(x){return !x.undone&&(x.action==="buy"||x.action==="sell")&&x.date}).slice().sort(function(p,q){return p.date<q.date?1:-1}).slice(0,10);
+    if(!T.length)return;
+    b.appendChild(el("div","sec","Son işlemler")); var w=el("div","box");
+    T.forEach(function(x){var r=el("div","wl"), l=el("div"); l.appendChild(el("b","",x.ticker)); l.appendChild(el("div","sub",dayTxt(x.date.slice(0,10))+" · "+usd(+x.price))); r.appendChild(l);
+      r.appendChild(el("span",x.action==="buy"?"up":"dn",(x.action==="buy"?"Alış ":"Satış ")+mk(num(+x.shares,x.shares%1?2:0)+" adet"))); w.appendChild(r)}); b.appendChild(w);
+    b.appendChild(el("div","note","Midas hesabının formdan girilen işlemleri."));
+  }
+  altCiz();
+  function renderAll(){renderIslem();renderFinviz();renderPortfolio();renderWatch();renderAnaliz();renderSector();renderKarar();if(!CFG.perfFromRows)renderPerf()}
   /* İsteğe bağlı dosyalar arka planda yüklenir: gelmeyen dosya sayfayı bozmaz, gelen dosya ilgili görünümü yeniler. */
   function bg(p,key,set){
     p.then(set,function(){}).catch(function(){}).then(function(){PEND[key]=false;try{renderAll()}catch(e){}});
@@ -527,7 +558,7 @@
     if(Q&&Q.quotes)Object.keys(Q.quotes).forEach(function(t){Q.quotes[t]=eff(Q.quotes[t])});
     renderAll();
     if(window.Rain&&window.__rainDone){window.__rainDone();window.__rainDone=null}
-    showTab((location.hash||"").replace("#",""));
+    if(!git(location.hash))showTab("portfoy");
     setInterval(renderStatus,60000);
     bg(load("history.json",true),"h",function(j){H=j});
     bg(loadRaw(CFG.urls.market),"m",function(j){M=j});

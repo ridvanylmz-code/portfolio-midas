@@ -11,6 +11,7 @@
     "border-bottom:1px solid var(--line,#1d2330);font:600 13px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}" +
     ".gnav::-webkit-scrollbar{display:none}" +
     ".gnav a{flex:0 0 auto;padding:7px 12px;border-radius:999px;color:var(--mut,var(--mute,#7d8798));text-decoration:none}" +
+    ".gnav button{flex:0 0 auto;margin-left:auto;width:30px;height:30px;border-radius:50%;border:1px solid var(--line,#2c3850);background:transparent;color:var(--acc,#5aa9ff);font:700 15px/1 inherit;cursor:pointer;padding:0}" +
     ".gnav a[aria-current]{background:var(--on,rgba(255,255,255,.08));color:var(--txt,var(--ink,#e8ecf4))}";
   document.head.appendChild(s);
   var nav = document.createElement("nav"); nav.className = "gnav"; nav.setAttribute("aria-label", "Sayfalar");
@@ -19,5 +20,13 @@
     if (x[0] === cur) a.setAttribute("aria-current", "page");
     nav.appendChild(a);
   });
+  /* "?" : nerede ne var ekranı (menu.js) */
+  var q = document.createElement("button"); q.type = "button"; q.textContent = "?"; q.setAttribute("aria-label", "Nerede ne var?");
+  q.onclick = function () {
+    var o = { sayfa: up + (cur === "bist" ? "bist/tg.html" : "tg.html"), bugun: up + "bugun.html", ad: cur === "bist" ? "BIST" : "ABD" };
+    if (window.Menu) return Menu.yardim(o);
+    var j = document.createElement("script"); j.src = up + "menu.js?v=1"; j.onload = function () { Menu.yardim(o) }; document.head.appendChild(j);
+  };
+  nav.appendChild(q);
   document.body.insertBefore(nav, document.body.firstChild);
 })();

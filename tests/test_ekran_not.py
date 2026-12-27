@@ -17,7 +17,7 @@ var g={sym:'XLK',name:'Teknoloji',kind:'sektör',rs:{score:1,w:1,m1:1,m3:1,m6:1}
 var M={updated:'2026-12-27T00:00:00Z',groups:[g,Object.assign({},g,{sym:'SMH',kind:'tema'})],stocks:{},picks:{},benchmarks:{SPY:{name:'S',close:1,perf:{},trend:g.trend},XU100:{name:'X',close:1,perf:{},trend:g.trend}},
  regime:{label:'Nötr',cash_target:[20,40],cash_hedef:30,score:4,max:7,checks:[],kural:{kod:'nötr',ad:'Nötr',hedef:30}}};
 function txt(e){return (e.textContent||'')+' '+(e.children||[]).map(txt).join(' ')}
-['SPY','XU100'].forEach(function(b){var x=new E();SectorView.render(x,{M:M,N:{},P:{portfolio:{},cash:1,watchlist:[]},Q:{quotes:{}},A:null,hide:false,bench:b,cur:'$'});console.log(txt(x).indexOf(b==='SPY'?'1999–2026':'2008–2026')>0)});
+['SPY','XU100'].forEach(function(b){['rejim','sira'].forEach(function(v){SectorView.render(new E(),{M:M,N:{},P:null,Q:{quotes:{}},A:null,hide:false,bench:b,cur:'$',view:v})});var x=new E();SectorView.render(x,{M:M,N:{},P:{portfolio:{},cash:1,watchlist:[]},Q:{quotes:{}},A:null,hide:false,bench:b,cur:'$',view:'sektor'});console.log(txt(x).indexOf(b==='SPY'?'1999–2026':'2008–2026')>0)});
 """
 
 

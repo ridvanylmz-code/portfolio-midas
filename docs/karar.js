@@ -113,13 +113,15 @@
       var pk=(o.acc?o.acc+":":"")+s.hisse, v=porsOku()[pk]; if(v)i.value=v; i.addEventListener("change",function(){porsYaz(pk,+i.value);yenile()}); p.appendChild(i); p.appendChild(document.createTextNode(v?"adet (senin girdiğin)":"adet (otomatik, istersen değiştir)")); d.appendChild(p)}
     return d;
   }
-  /* ctx: {SL,H,P,Q,BARS,cur,hide} */
+  /* ctx: {SL,H,P,Q,BARS,cur,hide,bolum}: bolum "acik" → yalnız bekleyen satışlar (yoksa kutu boş), "gecmis" → oranlar ve geçmiş, boş → hepsi */
   function render(box,ctx){
     if(!box)return; box.textContent=""; if(!ctx.SL||!ctx.H||!ctx.P)return; css();
     var r=topla(ctx.SL,kitaplar(ctx.ISL,ctx.pazar,ctx.H,ctx.P),ctx.Q,ctx.BARS), c=el("div","krr"), h=el("div","krr-h"), pop=el("div"), b=el("span","","Karar takibi"); h.appendChild(b);
     h.appendChild(el("span","krr-m",r.baslangic?gun(r.baslangic)+"’tan beri":"")); c.appendChild(h); if(window.Info)Info.tip(b,"karar",null,pop); c.appendChild(pop);
     var yenile=function(){render(box,ctx)};
-    if(r.acik.length)r.acik.forEach(function(o){c.appendChild(satir(o,r,ctx,yenile))}); else c.appendChild(el("div","krr-m","Bekleyen satış sinyali yok."));
+    if(ctx.bolum==="acik"){if(!r.acik.length)return; b.textContent="Bekleyen satış"; if(b.parentNode.querySelector&&window.Info)Info.tip(b,"karar",null,pop); r.acik.forEach(function(o){c.appendChild(satir(o,r,ctx,yenile))}); box.appendChild(c); return}
+    if(ctx.bolum==="gecmis"){if(r.acik.length)c.appendChild(el("div","krr-m warn",r.acik.length+" satış bekliyor; Portföy sekmesinde."))}
+    else if(r.acik.length)r.acik.forEach(function(o){c.appendChild(satir(o,r,ctx,yenile))}); else c.appendChild(el("div","krr-m","Bekleyen satış sinyali yok."));
     var k=el("div","krr-k"), top=r.toplam;
     function kv(a,v,cl){var x=el("div","",a); x.appendChild(el("b",cl||"",v)); k.appendChild(x)}
     kv("Uygulanan sinyal",r.uygulanan.length+" / "+top); kv("Ortalama uygulama süresi",r.gun===null?"–":n(r.gun,1)+" gün");
