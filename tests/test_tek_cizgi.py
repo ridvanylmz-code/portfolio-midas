@@ -10,8 +10,10 @@ K = os.path.join(os.path.dirname(__file__), '..', 'teknik')
 sys.path[:0] = [K, os.path.join(K, 'kod')]
 import cizgi as CZ  # noqa: E402
 import dip_golge as DG  # noqa: E402
+import helal as HE  # noqa: E402
 import karne_net as KR  # noqa: E402
 
+HL = {**{f'S{i:02d}': 'SPUS' for i in range(25)}, 'YENI': 'MNZL', 'X': 'HLAL'}
 Z = [dict(alt=103, ust=105, guc='ÖNEMLİ'), dict(alt=110, ust=112, guc='KRİTİK'), dict(alt=98.6, ust=99.6, guc='KRİTİK'),
      dict(alt=94, ust=96, guc='ÖNEMLİ'), dict(alt=88, ust=90, guc='KRİTİK')]
 
@@ -76,13 +78,13 @@ def test_dip_limiti_dolum_gunu_kapanisi_cikis_saymaz_ve_azami_gun():
 
 def test_golge_yer_siniri_ve_acik_hisse_tekrar_alinmaz():
     D = pd.DataFrame(columns=DG.SUTUN, dtype=object); s = lambda n: dict(name=n, close=50.0, ATR=3.0)
-    D = DG.ekle(D, dt.date(2027, 1, 4), [s(f'S{i:02d}') for i in range(25)], lambda x: None)
+    D = DG.ekle(D, dt.date(2027, 1, 4), [s(f'S{i:02d}') for i in range(25)], lambda x: None, HL)
     assert len(D) == 25 and D.yer.sum() == DG.YER
     D.loc[D.yer == 1, 'durum'] = 'acik'; D.loc[D.yer == 0, 'durum'] = 'dolmadi'; ac = D[D.yer == 1].hisse.iloc[0]
-    D = DG.ekle(D, dt.date(2027, 1, 5), [s(ac), s('YENI')], lambda x: None)
+    D = DG.ekle(D, dt.date(2027, 1, 5), [s(ac), s('YENI')], lambda x: None, HL)
     y = D[D.sinyal == '2027-01-05']
     assert list(y.hisse) == ['YENI'] and y.yer.sum() == 0
-    assert len(DG.ekle(D, dt.date(2027, 1, 5), [s('X')], lambda x: None)) == len(D)
+    assert len(DG.ekle(D, dt.date(2027, 1, 5), [s('X')], lambda x: None, HL)) == len(D)
 
 
 def test_sinyal_kurali():
@@ -98,6 +100,18 @@ def test_yasakli_sektor_taranmaz_ve_bekleyen_emri_silinir():
     assert not any(DG.listede_mi(dict(x, name=n)) for n in ('XYZ', 'PYPL', 'F', 'NLY', 'HHH')) and not any(DG.listede_mi(dict(x, industry=i)) for i in ('Finance/Rental/Leasing', 'Investment Managers'))
     assert DG.listede_mi(dict(x, name='URI', industry='Finance/Rental/Leasing')) and not DG.HARIC_HISSE & (DG.SERBEST | set(DG.IZLENEN))
     assert DG.kimlik(x) == dict(sirket='Abc Corp.', sektor='Yazılım')
-    D = pd.DataFrame([dict(sinyal='2027-01-04', hisse=h, durum=d) for h, d in (('FRHC', 'bekliyor'), ('FRHC', 'acik'), ('ABC', 'bekliyor'))], columns=DG.SUTUN, dtype=object)
-    D = DG.ayikla(D, {'ABC': x})
-    assert list(D.hisse) == ['FRHC', 'ABC'] and D.durum[0] == 'acik' and D.sektor[1] == 'Yazılım'
+    D = pd.DataFrame([dict(sinyal='2027-01-04', hisse=h, durum=d) for h, d in (('FRHC', 'bekliyor'), ('FRHC', 'acik'), ('ABC', 'bekliyor'), ('YOK', 'bekliyor'))], columns=DG.SUTUN, dtype=object)
+    D = DG.ayikla(D, {'ABC': x}, {'ABC': 'SPUS', 'FRHC': 'SPUS'})
+    assert list(D.hisse) == ['FRHC', 'ABC'] and D.durum[0] == 'acik' and D.sektor[1] == 'Yazılım' and D.helal[1] == 'SPUS'      # helal listesinde olmayan (YOK) silinir
+
+
+def test_helal_listesi_fonlardan_okunur_ve_alinamayinca_son_kopya_kullanilir(tmp_path, monkeypatch):
+    csv = 'Date,Account,StockTicker,CUSIP\n12/28/2026,SPUS,AAPL,1\n12/28/2026,SPUS,BRK/B,2\n12/28/2026,SPUS,Cash&Other,3\n'
+    htm = '<table><tr><th>Ticker</th><th>Name</th></tr><tr><td>AAPL</td><td>Apple</td></tr><tr><td> AYI </td><td>Acuity</td></tr></table>'
+    assert HE.semboller(csv) == {'AAPL', 'BRK.B'} and HE.semboller(htm) == {'AAPL', 'AYI'} and HE.semboller('<html>hata</html>') == set()
+    monkeypatch.setattr(HE, 'FON', {'SPUS': ('a', 2), 'MNZL': ('b', 2)}); yol = str(tmp_path / 'helal.csv')
+    L, u = HE.liste(yol, dt.date(2027, 1, 4), dict(a=csv, b=htm).get)
+    assert L == {'AAPL': 'MNZL+SPUS', 'AYI': 'MNZL', 'BRK.B': 'SPUS'} and not u
+    bozuk = dict(a=csv, b='<html>hata</html>').get
+    L, u = HE.liste(yol, dt.date(2027, 1, 20), bozuk); assert 'AYI' in L and '2027-01-04' in u[0]
+    L, u = HE.liste(yol, dt.date(2027, 3, 20), bozuk); assert 'AYI' not in L and 'kullanılmadı' in u[0]

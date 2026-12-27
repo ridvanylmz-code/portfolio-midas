@@ -6,6 +6,7 @@
 Kural (teknik/arastirma/swing_2026-12): kapanış > SMA200, EMA50 > SMA200, ATR14 ≥ kapanışın %4,5'i, kapanış günün alt %20'sinde.
   Ertesi gün tek fiyat limit = kapanış − 1 ATR14; dolmazsa iptal. İlk yükselen kapanışın ertesi açılışında sat, en geç 10 gün.
 Liste: NASDAQ + NYSE adi hisse, fiyat ≥ 2 $, piyasa değeri ≥ 300 mn $, 30 günlük ortalama ciro ≥ 20 mn $ (yasaklı sektörler yok: HARIC, HARIC_HISSE).
+  Yalnız helal listesindeki hisseler (kod/helal.py: SPUS, HLAL, MNZL fonlarının içerikleri); listede olmayan taranmaz. Son liste <klasör>/helal.csv.
   İzlenen 5 ABD hissesi ciro şartsız dahildir. Sinyal TradingView'in herkese açık tarayıcısından, sonuç Yahoo günlük barından.
 Portföy (`yer`=1): 20 eşit yer; her akşam yalnız boş yer kadar emir, fazlaysa güne bağlı kurayla. Diğer sinyaller de izlenir (`yer`=0).
 Ek sütunlar, kuralı etkilemez: `fib` limit bir Fibonacci uzatma çizgisine ≤ 0,15 ATR; `net_siki` limitin %0,3 altına inmeyen dolum sayılmazsa; `net_stop3` 3 ATR stopla.
@@ -16,6 +17,7 @@ import numpy as np, pandas as pd, requests
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'kod'))
 from sektor_tr import tr as sektor_tr
+import helal
 
 H = {'User-Agent': 'Mozilla/5.0'}; NY = ZoneInfo('America/New_York')
 IZLENEN = ['RKLB', 'CRWV', 'SGML', 'WYFI', 'UAMY']
@@ -40,7 +42,7 @@ HARIC_HISSE = {k for t in (
 SERBEST = set('FWONA FWONK PRVA CAR MGRC WSC AER HRI SUNB URI WLFC TPL VNOM BSM KRP SBR PBT DMLP SJT VMET WHK KYIV'.split())  # etiketi yanıltıcı: Formula 1, hekim ağı, araç/makine/uçak kiralama, arazi ve maden payı, telekom
 MALIYET, YER, AZAMI, CIRO, HEDEF_ISLEM = 0.30, 20, 10, 2e7, 300
 KOLON = ['name', 'description', 'typespecs', 'industry', 'close', 'high', 'low', 'SMA200', 'EMA50', 'ATR', 'average_volume_30d_calc', 'market_cap_basic', 'time']
-SUTUN = ['sinyal', 'hisse', 'sirket', 'sektor', 'kapanis', 'atr', 'limit', 'yer', 'fib', 'durum', 'dolum', 'giris', 'cikis', 'cikis_fiyat', 'net', 'net_siki', 'net_stop3', 'gordu']
+SUTUN = ['sinyal', 'hisse', 'sirket', 'sektor', 'helal', 'kapanis', 'atr', 'limit', 'yer', 'fib', 'durum', 'dolum', 'giris', 'cikis', 'cikis_fiyat', 'net', 'net_siki', 'net_stop3', 'gordu']
 
 
 def sinyal_mi(x):
@@ -96,9 +98,10 @@ def kimlik(x):
     return dict(sirket=ad or '—', sektor=sektor_tr(x.get('industry')))
 
 
-def ayikla(D, T):
-    """Yasaklı hissenin henüz dolmamış emri silinir (dolmuş işlem kayıtta kalır); adı/sektörü boş kayıtlar tamamlanır."""
-    D = D[~((D.durum == 'bekliyor') & D.hisse.map(lambda h: yasak(T.get(h, dict(name=h)))))].reset_index(drop=True)
+def ayikla(D, T, L):
+    """Yasaklı ya da helal listesinde (L: {hisse: kaynak}) olmayan hissenin dolmamış emri silinir (dolmuş işlem kayıtta kalır); boş ad/sektör/kaynak tamamlanır."""
+    D = D[~((D.durum == 'bekliyor') & D.hisse.map(lambda h: h not in L or yasak(T.get(h, dict(name=h)))).astype(bool))].reset_index(drop=True)
+    D['helal'] = D.helal.where(D.helal.notna(), D.hisse.map(L))
     for i, z in D[D.sirket.isna()].iterrows():
         if z.hisse in T:
             for k, v in kimlik(T[z.hisse]).items(): D.at[i, k] = v
@@ -150,7 +153,7 @@ def guncelle(D, bar_al):
     return D, sorun
 
 
-def ekle(D, gun, S, bar_al):
+def ekle(D, gun, S, bar_al, L):
     """O günün sinyalleri. Aynı hissede açık işlem varken yeni sinyal alınmaz (testteki gibi)."""
     if (D.sinyal == str(gun)).any(): return D
     acik = set(D[D.durum == 'acik'].hisse); S = sorted((x for x in S if x['name'] not in acik), key=lambda x: x['name'])
@@ -161,7 +164,7 @@ def ekle(D, gun, S, bar_al):
     for x in S:
         lim = x['close'] - x['ATR']; b = bar_al(x['name']); r = None if b is None else next(iter(b.index[b.t == gun]), None)
         u = None if r is None else fib_uzaklik(b, r, lim, x['ATR'])
-        Y.append(dict(sinyal=str(gun), hisse=x['name'], **kimlik(x), kapanis=x['close'], atr=round(x['ATR'], 5), limit=round(lim, 4), yer=int(x['name'] in secim), fib=int(u is not None and u <= .15),
+        Y.append(dict(sinyal=str(gun), hisse=x['name'], **kimlik(x), helal=L[x['name']], kapanis=x['close'], atr=round(x['ATR'], 5), limit=round(lim, 4), yer=int(x['name'] in secim), fib=int(u is not None and u <= .15),
                       durum='bekliyor', gordu=dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ')))
     return pd.concat([D, pd.DataFrame(Y, columns=SUTUN).astype(object)], ignore_index=True) if Y else D
 
@@ -176,9 +179,10 @@ def satir(x, ad):
     return f"| {ad} | {len(x)} | {len(d)} (%{100 * len(d) / max(1, len(k)):.0f}) | {len(b)} | %{100 * (n > 0).mean():.0f} | %{yz(n.mean())} | %{yz(n.groupby(b.dolum).mean().mean())} |"
 
 
-def ozet(D, gunler, sorun=()):
+def ozet(D, gunler, sorun=(), uyari=()):
     b = D[D.durum == 'bitti']; m = [f'# Dip limiti — parasız izleme ({gunler.gun.max()} kapanışı)\n',
         f'Başlangıç {gunler.gun.min()}, taranan gün {len(gunler)}. Süre sınırı yok. Net, gidiş-dönüş %0,30 masraf sonrası. Gerçek emir verilmez.\n',
+        f'Yalnız helal listesindeki hisseler taranır: son taramada {gunler.liste.iloc[-1]} hisse.\n',
         '| | Sinyal | Dolan | Biten | Kazanan | İşlem başı net | Gün ağırlıklı |', '|---|---|---|---|---|---|---|', satir(D, 'Bütün sinyaller'), satir(D[D.yer == 1], f'{YER} yerlik portföy'),
         satir(D[D.fib == 1], 'Fibonacci uzatmaya denk gelen'), satir(D[D.hisse.isin(IZLENEN)], 'Senin 5 ABD hissen')]
     if len(b):
@@ -187,14 +191,16 @@ def ozet(D, gunler, sorun=()):
     m += ['', f'Karar için en az {HEDEF_ISLEM} biten işlem gerekir: {len(b)}/{HEDEF_ISLEM}.' + ('' if len(b) < HEDEF_ISLEM else ' **Eşik doldu: sonucu birlikte değerlendirme zamanı.**')]
     y = D[D.durum == 'bekliyor'].sort_values(['yer', 'hisse'], ascending=[False, True]); evet = lambda v: 'evet' if v == 1 else '—'
     if len(y):
-        m += ['', '## Sıradaki seansın kâğıt emirleri\n', '| Hisse | Şirket | Sektör | Kapanış | Alış limiti | Deneme portföyünde | Fibonacci |', '|---|---|---|---|---|---|---|']
-        m += [f'| {z.hisse} | {z.sirket} | {z.sektor} | {z.kapanis:.2f} | {z.limit:.2f} | {evet(z.yer)} | {evet(z.fib)} |' for z in y.itertuples()]
+        m += ['', '## Sıradaki seansın kâğıt emirleri\n', '| Hisse | Şirket | Sektör | Helal kaynağı | Kapanış | Alış limiti | Deneme portföyünde | Fibonacci |', '|---|---|---|---|---|---|---|---|']
+        m += [f'| {z.hisse} | {z.sirket} | {z.sektor} | {z.helal} | {z.kapanis:.2f} | {z.limit:.2f} | {evet(z.yer)} | {evet(z.fib)} |' for z in y.itertuples()]
         m += ['', '**Alış limiti:** yalnız sıradaki seansta geçerli kâğıt alış fiyatı (kapanış − 1 günlük ortalama oynaklık); fiyat inmezse emir iptal. **Deneme portföyünde:** 20 yerlik kâğıt portföye kurayla girdi mi; senin portföyün değil. '
-              '**Fibonacci:** limit bir Fibonacci uzatma çizgisine denk geliyor mu; yalnız bilgi. Banka, kredi, ödeme, varlık yönetimi, alkol, sigorta, aracı kurum, kumar, tütün ve kripto şirketleri taranmaz.']
+              '**Helal kaynağı:** hisseyi tutan İslami endeks fonları (SPUS, HLAL, MNZL). Ölçütleri birbirinden ve Musaffa uygulamasından biraz farklıdır; gerçek alımdan önce Musaffa ile kontrol et. Hiçbir fonda olmayan hisse haram demek değildir, bilinmiyor demektir ve taranmaz. '
+              '**Fibonacci:** limit bir Fibonacci uzatma çizgisine denk geliyor mu; yalnız bilgi. Banka, kredi, ödeme, varlık yönetimi, alkol, sigorta, aracı kurum, kumar, tütün ve kripto şirketleri ayrıca elenir.']
     else: m += ['', 'Sıradaki seans için kâğıt emir yok.']
     a = D[D.durum.isin(['acik', 'satilacak'])]
     if len(a): m += ['', '## Açık kâğıt işlemler\n', '| Hisse | Sektör | Giriş | Dolum | Durum |', '|---|---|---|---|---|'] + [f"| {z.hisse} | {z.sektor} | {z.giris:.2f} | {z.dolum} | {'sonraki açılışta satılır' if z.durum == 'satilacak' else 'açık'} |" for z in a.itertuples()]
     if sorun: m += ['', 'Fiyatı alınamayan (sonraki çalışmada yeniden denenir): ' + ', '.join(sorted(set(sorun)))]
+    if uyari: m += ['', 'Helal listesi: ' + '; '.join(uyari)]
     return '\n'.join(m) + '\n'
 
 
@@ -202,7 +208,7 @@ def main(k):
     os.makedirs(k, exist_ok=True); simdi = dt.datetime.now(NY); f, g = os.path.join(k, 'dip_golge.csv'), os.path.join(k, 'gunler.csv')
     if not seans_kapali(simdi): sys.exit('Seans açık: tarama kapanıştan sonra yapılır.')
     D = pd.read_csv(f, dtype=object) if os.path.exists(f) else pd.DataFrame(columns=SUTUN, dtype=object)
-    for c in ('sirket', 'sektor'):
+    for c in ('sirket', 'sektor', 'helal'):
         if c not in D: D[c] = None                # 27.12.2026 öncesi kayıt
     for c in ('kapanis', 'atr', 'limit', 'giris', 'net', 'net_siki', 'net_stop3', 'cikis_fiyat'): D[c] = D[c].astype(float).astype(object)
     for c in ('yer', 'fib'): D[c] = D[c].astype(int).astype(object)
@@ -211,10 +217,12 @@ def main(k):
     def bar_al(s):
         if s not in onb: onb[s] = barlar(s, simdi); time.sleep(.2)
         return onb[s]
-    gun, n, S, T = tara(); D, sorun = guncelle(ayikla(D, T), bar_al)
+    gun, n, S, T = tara(); L, uyari = helal.liste(os.path.join(k, 'helal.csv'), simdi.date())
+    n, S = sum(h in L and bool(x.get('close')) and listede_mi(x) for h, x in T.items()), [x for x in S if x['name'] in L]
+    D, sorun = guncelle(ayikla(D, T, L), bar_al)
     if str(gun) not in set(G.gun):
-        D = ekle(D, gun, S, bar_al); G = pd.concat([G, pd.DataFrame([dict(gun=str(gun), liste=n, sinyal=len(S))])], ignore_index=True)
-    D[SUTUN].to_csv(f, index=False); G.to_csv(g, index=False); m = ozet(D, G, sorun); open(os.path.join(k, 'son.md'), 'w').write(m); print(m)
+        D = ekle(D, gun, S, bar_al, L); G = pd.concat([G, pd.DataFrame([dict(gun=str(gun), liste=n, sinyal=len(S))])], ignore_index=True)
+    D[SUTUN].to_csv(f, index=False); G.to_csv(g, index=False); m = ozet(D, G, sorun, uyari); open(os.path.join(k, 'son.md'), 'w').write(m); print(m)
 
 
 if __name__ == '__main__':
