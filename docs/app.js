@@ -10,6 +10,8 @@
 
   var mode="all", sub="momentum", cur=null, P=null, Q=null, A=null, INTRA=null, BARS=null, H=null, M=null, NOTES=null, TRENDD=null;
   var FV=null;  /* finviz.json */
+  var ISL=null;  /* defter/data/islem.json: 4 hesabın işlemleri (karar takibi) */
+  var SLOG=null; /* sinyal_log.json (karar takibi) */
   var KRN=null; /* karne.json (şirket karnesi, yalnız CFG.karne) */
   var PEND={a:true,i:true,m:true,b:true};  /* arka planda yüklenen dosyalar: true = henüz gelmedi */
   if(CFG.urls.trend)PEND.t=true;  /* ayrı trend dosyası yalnız ABD'de */
@@ -84,8 +86,8 @@
     if(!iso)return null;
     return {iso:iso,txt:dayTxt(iso),days:Math.floor((Date.parse(today+"T12:00:00Z")-Date.parse(iso+"T12:00:00Z"))/864e5)};
   }
-  function load(name,optional){
-    return fetch("data/"+name+"?t="+Date.now(),{cache:"no-store"}).then(function(r){
+  function load(name,optional,tamYol){
+    return fetch((tamYol?"":"data/")+name+"?t="+Date.now(),{cache:"no-store"}).then(function(r){
       if(!r.ok)throw new Error(name+" "+r.status);return r.json()}).catch(function(e){
       if(optional)return null;throw e}).then(function(j){return window.Vault?Vault.open(j):j});
   }
@@ -125,7 +127,7 @@
   $("eye").addEventListener("click",function(){
     hide=!hide; document.body.classList.toggle("hide",hide);
     try{localStorage.setItem("pm_hide",hide?"1":"0")}catch(e){}
-    if(P){renderPortfolio();renderAnaliz();renderSector();if(!CFG.perfFromRows)renderPerf();if(POZ)renderPoz()}
+    if(P){renderPortfolio();renderAnaliz();renderSector();renderKarar();if(!CFG.perfFromRows)renderPerf();if(POZ)renderPoz()}
   });
 
   function trendChip(t){
@@ -503,6 +505,11 @@
       today:new Date().toLocaleDateString("en-CA",{timeZone:MKT.tz})})}
     catch(e){$("perfBox").textContent="Performans hatası: "+e.message}
   }
+  function renderKarar(){
+    if(!window.KararView||!SLOG||!H||!P||!$("kararBox"))return;
+    try{KararView.render($("kararBox"),{SL:SLOG,ISL:ISL,pazar:CFG.market,H:H,P:P,Q:Q,BARS:BARS,cur:CFG.cur,hide:hide})}
+    catch(e){$("kararBox").textContent="Karar takibi hatası: "+e.message}
+  }
   function renderSector(){
     if(PEND.m)return;
     if(!window.SectorView)return;
@@ -510,7 +517,7 @@
     try{SectorView.render($("sbody"),ctx);SectorView.strip($("riskStrip"),P,Q,M,hide,ctx)}
     catch(e){$("sbody").textContent="Sektör görünümü hatası: "+e.message}
   }
-  function renderAll(){renderFinviz();renderPortfolio();renderWatch();renderAnaliz();renderSector();if(!CFG.perfFromRows)renderPerf()}
+  function renderAll(){renderFinviz();renderPortfolio();renderWatch();renderAnaliz();renderSector();renderKarar();if(!CFG.perfFromRows)renderPerf()}
   /* İsteğe bağlı dosyalar arka planda yüklenir: gelmeyen dosya sayfayı bozmaz, gelen dosya ilgili görünümü yeniler. */
   function bg(p,key,set){
     p.then(set,function(){}).catch(function(){}).then(function(){PEND[key]=false;try{renderAll()}catch(e){}});
@@ -530,6 +537,8 @@
     if(CFG.urls.trend)bg(loadRaw(CFG.urls.trend),"t",function(j){TRENDD=j});
     if(CFG.finviz)bg(load("finviz.json",true),"f",function(j){FV=j});
     if(CFG.karne)bg(load("karne.json",true),"k",function(j){KRN=j});
+    bg(load((CFG.defterHref||"defter/index.html").replace("index.html","")+"data/islem.json",true,1),"is",function(j){ISL=j});
+    bg(load("sinyal_log.json",true),"sl",function(j){SLOG=j});
     bg(load("sector_notes.json",true),"n",function(j){NOTES=j});
   }).catch(function(e){
     $("pnl").textContent="veri alınamadı";

@@ -61,6 +61,26 @@ jobs:
           date -u +%Y-%m-%dT%H:%MZ > out/guncelleme.txt
           [ "$hata" = 0 ] || echo "eksik" >> out/guncelleme.txt
 
+      - name: Satış sinyali kaydı (karar takibi)
+        continue-on-error: true
+        run: |
+          pip install -q pandas numpy
+          python teknik/haftalik.py veri --klasor out > /dev/null
+          for p in abd bist; do python teknik/kod/sinyal_log.py --pazar "$p"; done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          D="docs/data/sinyal_log.json docs/bist/data/sinyal_log.json"
+          for i in 1 2 3 4; do
+            git add $D; git diff --cached --quiet && { echo "Değişiklik yok"; exit 0; }
+            mkdir -p /tmp/s && cp docs/data/sinyal_log.json /tmp/s/a.json && cp docs/bist/data/sinyal_log.json /tmp/s/b.json
+            git reset -q --hard && git fetch -q --depth=1 origin main && git checkout -q -B main origin/main
+            cp /tmp/s/a.json docs/data/sinyal_log.json && cp /tmp/s/b.json docs/bist/data/sinyal_log.json
+            git add $D; git diff --cached --quiet && exit 0
+            git commit -q -m "data: satış sinyali kaydı" && git push -q origin main && exit 0
+            sleep $((i * 5))
+          done
+          echo "push başarısız"; exit 1
+
       - name: teknik-data dalına yaz (tek commit)
         run: |
           cd out

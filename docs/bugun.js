@@ -10,7 +10,7 @@
     {k:"bist",name:"BIST",cur:"₺",dir:"bist/",tz:"Europe/Istanbul",from:600,to:1090,market:RAW+"market-bist-data/market-bist.json"}
   ];
   var S={us:{},bist:{}};   /* S[k].P/Q/M: undefined = bekliyor, null = alınamadı */
-  var DEFTER, PICKS;       /* aynı: undefined bekliyor, null alınamadı */
+  var DEFTER, PICKS, ISL;       /* aynı: undefined bekliyor, null alınamadı */
   var ACC=[["midas_tr","Midas-TR","TRY"],["info_tr","Info-TR","TRY"],["midas_usd","Midas-USD","USD"],["ibkr","IBKR","USD"]];
   var GRP={tl:{name:"TL TOPLAM",accs:["midas_tr","info_tr"],cur:"TRY"},usd:{name:"USD TOPLAM",accs:["midas_usd","ibkr"],cur:"USD"}};
 
@@ -126,6 +126,19 @@
       cols.appendChild(b);
     });
     $("app").appendChild(cols);
+  }
+
+  /* Stop kuralının istediği, henüz uygulanmamış satışlar (karar.js; işlem kaydıyla telefonda eşlenir) */
+  function renderKarar(){
+    if(!window.KararView)return; var L=[];
+    MK.forEach(function(m){var s=S[m.k]; if(s.P&&s.H&&s.SL&&ISL!==undefined)KararView.topla(s.SL,KararView.kitaplar(ISL,m.k,s.H,s.P),s.Q).acik.forEach(function(o){L.push([m,o])})});
+    if(!L.length)return;
+    section("Bekleyen satış sinyali","s-karar",String(L.length));
+    L.forEach(function(x){var m=x[0],o=x[1], row=el("div","act"+(o.s.kalan===0?" dn":"")), l=el("div","l"), rr=el("div","r");
+      l.appendChild(el("div","tk",o.s.hisse)); var tl=el("div","sub"); tl.appendChild(el("span","chipx "+(o.s.kalan===0?"dn":"warn"),(KararView.TF[o.s.tf]||[o.s.tf])[0])); tl.appendChild(el("span","chipx",o.ad||m.name)); l.appendChild(tl);
+      rr.appendChild(el("div","tk",o.s.kalan===0?"Tamamen çık":o.s.kalan===null?"1 porsiyon sat":"En fazla "+o.s.kalan+" porsiyon"));
+      rr.appendChild(el("div","sub "+(o.etki<0?"dn":o.etki>0?"up":""),o.s.tarih.slice(8,10)+"."+o.s.tarih.slice(5,7)+(o.yeni?" kapanışı · ilk seansta":" kapanışından beri"+(o.etki===null?"":" "+pc(o.etki)))));
+      row.appendChild(l); row.appendChild(rr); $("app").appendChild(row)});
   }
 
   function renderActions(){
@@ -249,7 +262,7 @@
   function render(){
     var app=$("app"); app.textContent="";
     var d=new Date(); $("today").textContent=d.toLocaleDateString("tr-TR",{timeZone:"Europe/Istanbul",weekday:"long",day:"numeric",month:"long"});
-    renderStatus(); renderActions(); renderRegime(); renderLedger(); renderPicks();
+    renderStatus(); renderKarar(); renderActions(); renderRegime(); renderLedger(); renderPicks();
     var pend=DEFTER===undefined||PICKS===undefined||MK.some(function(m){var s=S[m.k];return s.P===undefined||s.Q===undefined||s.M===undefined});
     var msg=$("msg"); msg.textContent=pend?"Yükleniyor…":(app.children.length?"":"Hiçbir veri alınamadı.");
     msg.style.display=msg.textContent?"":"none";
@@ -259,10 +272,13 @@
   MK.forEach(function(m){
     var s=S[m.k];
     load(m.dir+"data/portfolio.json",true).then(function(j){s.P=j;render()});
+    load(m.dir+"data/history.json",true).then(function(j){s.H=j;render()});
+    load(m.dir+"data/sinyal_log.json").then(function(j){s.SL=j;render()});
     load(m.dir+"data/quotes.json").then(function(j){s.Q=j;render()});
     load(m.market).then(function(j){s.M=j;render()});
   });
   load("defter/data/defter.json",true).then(function(j){DEFTER=j;render()});
+  load("defter/data/islem.json",true).then(function(j){ISL=j;render()});
   load("data/picks_log.json").then(function(j){PICKS=j;render()});
   render();
   setInterval(render,60000);

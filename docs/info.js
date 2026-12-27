@@ -5,6 +5,7 @@
   "use strict";
   function f(x, d) { return (+x).toLocaleString("tr-TR", { minimumFractionDigits: d, maximumFractionDigits: d }) }
   var T = {
+    karar: "Stop kuralı bir satış istediğinde (kapanış çizginin altında) kayıt açılır ve işlem kaydınla eşlenir. 'Beklemek −%5' = sinyal fiyatından bu yana fiyat %5 düştü, beklemek o kadar kaybettirdi; artı ise beklemek kazandırdı. Aynı gün çizgi üstüne dönen sinyaller sayılmaz. Bütün hesapların işlem kaydına bakılır; hesap yalnız bu telefonda yapılır.",
     bessoru: "Beş soru SEC bilançosundan kodla cevaplanır. İyi / orta / zayıf eşikleri bilgi amaçlıdır, al-sat kuralı değildir. Verisi olmayan soru boş kalır, tahmin edilmez. 'Ucuz' tek başına alım nedeni değildir: trend zayıfsa ucuz hisse ucuzlamaya devam edebilir.",
     piotroski: "Dokuz evet/hayır koşulu: kârlılık, nakit, borç ve verimlilik bir yıl öncesine göre iyileşti mi. 7–9 güçlü, 0–3 zayıf. İkinci sayı ölçülebilen koşul sayısıdır. Zarar eden büyüme şirketlerinde doğal olarak düşük çıkar.",
     altman: "İflas riski ölçüsü (Z'' sürümü, piyasa değerini kullanmaz). 2,6 üstü güvenli, 1,1 altı riskli, arası gri. Yıllarca zarar etmiş genç şirketlerde kasası dolu olsa da düşük çıkabilir.",

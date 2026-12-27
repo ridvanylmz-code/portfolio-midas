@@ -22,6 +22,7 @@ Bu repo Rıdvan'ın ABD + BIST portföy botu (`scripts/`, `docs/` web/Telegram) 
 
 - Yanıtlar **Türkçe**, kısa, uygulanabilir; takip için basit tablolar. Önce en önemli nokta, detay istenirse sonra. Bilmediğini uydurma, açıkça söyle.
 - "Yatırım tavsiyesi değildir" satırı **ekleme**; riskleri analizin içinde yaz.
+- **Karar takibi:** satış sinyalleri `teknik/kod/sinyal_log.py` ile her gece yazılır (`docs/data/sinyal_log.json`, BIST: `docs/bist/data/`); uygulanıp uygulanmadığını `docs/karar.js` telefonda eşler. Şirket karnesi: `scripts/karne.py` → `docs/data/karne.json`. İkisi de kodla üretilir, elle yazılmaz.
 - Repo herkese açık olabilir: **adet, pozisyon, ortalama maliyet, nakit** gibi kişisel veriler `teknik/is/` (gitignore) dışında hiçbir dosyaya ve commit'e girmez.
 - Bot dosyalarına (`scripts/`, `docs/data/`, `state.json`) teknik analiz işi sırasında dokunma; bot kendi commit'lerini atar (`data: ...`). Push'tan önce `git pull --rebase`.
 - Commit/push için kullanıcının izni var (GitHub ve TradingView işleri peşinen onaylı). **Teknik analiz çıktıları doğrudan `main`'e gönderilir** (kullanıcının kalıcı izni; Claude Code bulut oturumunda oturum dalına ek olarak `git push origin HEAD:main`). Ayrıca sorma.
