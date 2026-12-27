@@ -817,6 +817,23 @@ def cmd_pozisyon(a):
 
 
 PANO = '5a31454e-0a09-4261-a2f4-20a40799b522'
+ANAHTAR = os.path.join(IS, 'claude_anahtar.txt')
+
+
+def cmd_hesaplar(a):
+    """Dört hesabın adet ve nakdi: özel kutudan (docs/defter/data/claude_kutu.json, yalnız okuma). Sonuç teknik/is/hesaplar.json; commit edilmez."""
+    if not os.path.exists(ANAHTAR):
+        sys.exit(f'Anahtar yok. Önce özel panodan oku: db_get slug {PANO} path ozel/claude_anahtar → data.anahtar değerini {ANAHTAR} dosyasına yaz (commit etme, sohbete yazma).')
+    sys.path.insert(0, os.path.join(os.path.dirname(KOK), 'scripts')); import claude_kutu
+    k = claude_kutu.ac(json.load(open(os.path.join(os.path.dirname(KOK), 'docs', 'defter', 'data', 'claude_kutu.json'))), open(ANAHTAR).read())
+    json.dump(k, open(os.path.join(IS, 'hesaplar.json'), 'w'), ensure_ascii=False, indent=1)
+    print(f"Kutu: {k['at']} (UTC)")
+    for ad, h in k['hesaplar'].items():
+        if a.pazar and (h['para'] == 'USD') != (a.pazar == 'abd'): continue
+        print(f"\n{ad} · nakit {h['nakit'] if h['nakit'] is not None else '?'} {h['para']}" + (f" · {h['tarih']} raporu" if h.get('tarih') else ''))
+        for t, x in sorted(h['adet'].items()): print(f"  {t:6} {num(x['adet'])} adet · maliyet {x['maliyet']}")
+    print('→ teknik/is/hesaplar.json')
+
 
 
 def pano_dosyalar(T, pz):
@@ -942,6 +959,7 @@ if __name__ == '__main__':
     x = sp.add_parser('yayinla'); x.add_argument('--plan', required=True)
     x = sp.add_parser('kontrol', help='bağlayıcı kuralların denetimi'); x.add_argument('--plan', required=True); x.add_argument('--duzelt', action='store_true', help='gevşeyen stopu eskisine çek (stop + emir + alarm + not), risk-off alım emirlerini kaldır')
     x = sp.add_parser('pozisyon'); x.add_argument('--pazar', required=True, choices=PAZAR); x.add_argument('--since', default='0000'); x.add_argument('--limit', type=int, default=300)
+    x = sp.add_parser('hesaplar', help='dört hesabın adet ve nakdi (özel kutu)'); x.add_argument('--pazar', choices=PAZAR)
     x = sp.add_parser('pano'); x.add_argument('--plan', required=True); x.add_argument('--yukleme'); x.add_argument('--surumler'); x.add_argument('--porsiyon-surum', type=int)
     x = sp.add_parser('alarm-sil'); x.add_argument('--liste', required=True); x.add_argument('--pazar', required=True, choices=PAZAR)
     x = sp.add_parser('alarm-fark', help='yalnız değişen alarmları sil/kur'); x.add_argument('--liste', required=True); x.add_argument('--pazar', required=True, choices=PAZAR)

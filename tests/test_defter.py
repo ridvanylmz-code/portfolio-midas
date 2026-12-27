@@ -350,3 +350,30 @@ def test_fx_falls_back_to_twelvedata_when_yahoo_fails(load, monkeypatch):
     d_mod.fill_indices(d, today="2026-11-12")
     assert [x.get("fx") for x in d["days"]] == [42.1234, 42.2345, 42.3456]
     assert ("USD/TRY", 4) in calls
+
+
+# ------------------------------------------------------------------ Claude kutusu (dört hesabın adet ve nakdi)
+def test_claude_kutusu(load, tmp_path):
+    import claude_kutu as K
+    m = defter(load)
+    ozel, acik = K.uret()
+    (tmp_path / "defter").mkdir(exist_ok=True)
+    (tmp_path / m.F_KUTU_PUB).write_text(acik)
+    m.common.save_json(m.F_INFO, {"positions": {"MIA": {"shares": 7, "cost": 3.5}, "BOS": {"shares": 0, "cost": 1}}, "cash": 40})
+    d = m.load()
+    d["days"] = [acc_day("2026-11-11", ibkr={"v": 1000, "s": "a"})]
+    d["ibkr_positions"], d["ibkr_pos_detail"] = {"AAA": 9.0}, {"AAA": {"shares": 9.0, "cost": 80, "mark": 100, "d": "2026-11-11"}}
+    m.save(d)
+    f = tmp_path / m.F_KUTU
+    ham = f.read_text()
+    assert "MIA" not in ham and "AAA" not in ham                     # açık repoda okunamaz
+    h = K.ac(json.loads(ham), ozel)["hesaplar"]
+    assert h["info_tr"] == {"para": "TRY", "nakit": 40, "adet": {"MIA": {"adet": 7.0, "maliyet": 3.5}}}
+    assert h["ibkr"]["nakit"] == 100 and h["ibkr"]["adet"]["AAA"]["adet"] == 9.0
+    with pytest.raises(Exception):
+        K.ac(json.loads(ham), K.uret()[0])
+    m.save(m.load())
+    assert f.read_text() == ham                                      # değişmediyse yeniden yazılmaz
+    f.unlink()
+    m.cmd_trades(None)
+    assert f.exists()

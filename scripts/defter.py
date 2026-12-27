@@ -43,6 +43,7 @@ F_BOX_PUB = "defter/box_pub.pem"
 INBOX = "defter/inbox"
 F_INFO = "defter/info_portfolio.json"
 F_ISLEM = "docs/defter/data/islem.json"
+F_KUTU, F_KUTU_PUB = "docs/defter/data/claude_kutu.json", "defter/claude_pub.txt"   # Claude'un okuduğu özel kutu (claude_kutu.py)
 common.SECRET_FILES.update({F_DEFTER, F_BOX_PRIV, F_INFO, F_ISLEM})
 
 ACCOUNTS = {
@@ -102,10 +103,45 @@ def save_islem(d):
         old = common.load_json(F_ISLEM)
     except Exception:
         old = None
-    if isinstance(old, dict) and _strip(old, ("at",)) == _strip(isl, ("at",)):
+    ayni = isinstance(old, dict) and _strip(old, ("at",)) == _strip(isl, ("at",))
+    if not ayni or not common.path(F_KUTU).exists():
+        kutu_yaz(isl)
+    if ayni:
         return False
     common.save_json(F_ISLEM, isl)
     return True
+
+
+def kutu_yaz(isl):
+    """Dört hesabın adet/nakit özetini Claude kutusuna koyar; hata defter işini durdurmaz."""
+    try:
+        import claude_kutu
+        pub = common.path(F_KUTU_PUB)
+        if pub.exists():
+            common.path(F_KUTU).parent.mkdir(parents=True, exist_ok=True)
+            common.path(F_KUTU).write_text(json.dumps(claude_kutu.kapat({"at": isl["at"], "hesaplar": isl.get("hesaplar") or {}}, pub.read_text().strip())) + "\n")
+    except Exception as ex:
+        DIAG.append(f"claude kutusu: {type(ex).__name__}")
+        print(f"::warning::claude kutusu yazılamadı ({type(ex).__name__})")
+
+
+def hesap_ozeti(d):
+    """{hesap: {para, adet: {hisse: {adet, maliyet, (son)}}, nakit, tarih}}. IBKR nakdi = net değer − pozisyon değeri (Flex, aynı gün)."""
+    out = {}
+    for acc, (_, f, key) in TX_SRC.items():
+        pf = common.load_json(f, {}) or {}
+        nk = pf.get("cash", pf.get("cash_reserve"))
+        out[acc] = {"para": ACCOUNTS[acc]["cur"], "nakit": nk,
+                    "adet": {t: {"adet": float(p.get("shares") or 0), "maliyet": p.get("cost_basis", p.get("cost"))} for t, p in (pf.get(key) or {}).items() if float(p.get("shares") or 0)}}
+    det = d.get("ibkr_pos_detail")
+    if det is not None:
+        gun = max([v.get("d") or "" for v in det.values()] or [""]) or None
+        ib = {"para": "USD", "nakit": None, "tarih": gun, "adet": {t: {"adet": v.get("shares"), "maliyet": v.get("cost"), "son": v.get("mark")} for t, v in det.items() if v.get("shares")}}
+        net = next((x["a"]["ibkr"]["v"] for x in d.get("days", []) if x["d"] == gun and (x.get("a") or {}).get("ibkr")), None)
+        if net is not None and all(v.get("mark") is not None for v in det.values()):
+            ib["nakit"] = round(net - sum((v.get("shares") or 0) * v["mark"] for v in det.values()), 2)
+        out["ibkr"] = ib
+    return out
 
 
 def save(d):
@@ -1182,7 +1218,7 @@ def trade_snapshot(d):
             r["ts"] = t.strftime("%Y-%m-%d %H:%M") if t else None
     return {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "rows": rows,
             "recon": [{"acc": a, "sym": s, "held": h, "net": n, "diff": f} for a, s, h, n, f in recon_rows(rows, held)],
-            "miss": missing_days(d), "warns": warns, "porsiyon": d.get("porsiyon") or {}}
+            "miss": missing_days(d), "warns": warns, "porsiyon": d.get("porsiyon") or {}, "hesaplar": hesap_ozeti(d)}
 
 
 def cmd_trades(_):
