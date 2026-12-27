@@ -38,7 +38,7 @@ concurrency:
 jobs:
   fundamentals:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     env:
       MARKET: ${{ inputs.market || 'both' }}
     steps:
