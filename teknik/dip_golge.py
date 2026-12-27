@@ -19,17 +19,25 @@ from sektor_tr import tr as sektor_tr
 
 H = {'User-Agent': 'Mozilla/5.0'}; NY = ZoneInfo('America/New_York')
 IZLENEN = ['RKLB', 'CRWV', 'SGML', 'WYFI', 'UAMY']
-# Rıdvan'ın yasaklı sektörleri (27.12.2026): banka, alkol, sigorta, aracı kurum, kumar, tütün, kripto. Önce sektör etiketi, sonra etiketin kaçırdığı hisseler.
+# Rıdvan'ın yasaklı sektörleri (27.12.2026): banka (yan işi banka olan dahil), kredi, ödeme, varlık yönetimi, alkol, sigorta, aracı kurum, kumar, tütün, kripto.
+# Önce sektör etiketi, sonra etiketin kaçırdığı hisseler.
 HARIC = {'Major Banks', 'Regional Banks', 'Savings Banks', 'Beverages: Alcoholic', 'Investment Banks/Brokers', 'Casinos/Gaming', 'Tobacco', 'Life/Health Insurance',
-         'Multi-Line Insurance', 'Property/Casualty Insurance', 'Specialty Insurance', 'Insurance Brokers/Services', 'Managed Health Care'}
+         'Multi-Line Insurance', 'Property/Casualty Insurance', 'Specialty Insurance', 'Insurance Brokers/Services', 'Managed Health Care',
+         'Finance/Rental/Leasing', 'Investment Managers', 'Investment Trusts/Mutual Funds', 'Financial Conglomerates'}
 HARIC_HISSE = {k for t in (
     'FRHC MS UBS NTRS RJF SF AMP SOFI ALLY AXP SYF BFH SLM XP PAGS',          # banka işleten finans şirketleri (CFPB listesi 30.06.2026, şirket raporları)
+    'XYZ WEX PBI FISV MELI GRAB CASS PAYC ADP',                              # yan işi banka ya da güven bankası
+    'GM F STLA HOG DE CAT PCAR CNH',                                         # araç ve makine üreticisi, kredi için kendi bankası var (Ford, GM, Stellantis: FDIC onayı 2026)
+    'PYPL PAYO FLYW RELY STNE WSE CPAY FOUR KLAR PAY EEFT DLO GPN FIS ACIW MQ EVTC RPAY PAYS PRTH TOST BILL SHOP',  # ödeme (son üçünde gelirin çoğu ödemeden)
+    'CHYM PGY RHLD',                                                         # tüketici finansı, kredi altyapısı, varlık yönetimi
+    'AGNC ARR BXMT DX EFC IVR MFA NLY ORC PMT RITM STWD ADAM ACRE AOMR ARI ABR BRSP CIM CMTG FBRT KREF LADR LFT LOAN MITT NREF NYMT RC REFI RWT SUNS TRTX TWO',  # ipotek kredisi ortaklıkları
+    'LIFE EVER HHH CVS',                                                     # sigorta satan ya da sigorta şirketi sahibi
     'MRX ETOR',                                                              # aracı kurum
     'DKNG CHDN RRR GLPI VICI SRAD GENI',                                     # bahis, kumarhane, kumarhane mülkü, bahis verisi
     'MSTR ASST BMNR PURR SBET CRCL BLSH FIGR GEMI ABTC',                     # kripto hazinesi, borsası, altyapısı
     'MARA RIOT CLSK HUT IREN CIFR WULF BTDR CORZ IOND KEEL HIVE CANG',       # kripto madenciliği yapan (yapay zekâya dönenler dahil)
 ) for k in t.split()}
-SERBEST = {'FWONA', 'FWONK', 'PRVA'}                                         # etiketi yanıltıcı: Formula 1, hekim ağı
+SERBEST = set('FWONA FWONK PRVA CAR MGRC WSC AER HRI SUNB URI WLFC TPL VNOM BSM KRP SBR PBT DMLP SJT VMET WHK KYIV'.split())  # etiketi yanıltıcı: Formula 1, hekim ağı, araç/makine/uçak kiralama, arazi ve maden payı, telekom
 MALIYET, YER, AZAMI, CIRO, HEDEF_ISLEM = 0.30, 20, 10, 2e7, 300
 KOLON = ['name', 'description', 'typespecs', 'industry', 'close', 'high', 'low', 'SMA200', 'EMA50', 'ATR', 'average_volume_30d_calc', 'market_cap_basic', 'time']
 SUTUN = ['sinyal', 'hisse', 'sirket', 'sektor', 'kapanis', 'atr', 'limit', 'yer', 'fib', 'durum', 'dolum', 'giris', 'cikis', 'cikis_fiyat', 'net', 'net_siki', 'net_stop3', 'gordu']
@@ -182,7 +190,7 @@ def ozet(D, gunler, sorun=()):
         m += ['', '## Sıradaki seansın kâğıt emirleri\n', '| Hisse | Şirket | Sektör | Kapanış | Alış limiti | Deneme portföyünde | Fibonacci |', '|---|---|---|---|---|---|---|']
         m += [f'| {z.hisse} | {z.sirket} | {z.sektor} | {z.kapanis:.2f} | {z.limit:.2f} | {evet(z.yer)} | {evet(z.fib)} |' for z in y.itertuples()]
         m += ['', '**Alış limiti:** yalnız sıradaki seansta geçerli kâğıt alış fiyatı (kapanış − 1 günlük ortalama oynaklık); fiyat inmezse emir iptal. **Deneme portföyünde:** 20 yerlik kâğıt portföye kurayla girdi mi; senin portföyün değil. '
-              '**Fibonacci:** limit bir Fibonacci uzatma çizgisine denk geliyor mu; yalnız bilgi. Banka, alkol, sigorta, aracı kurum, kumar, tütün ve kripto şirketleri taranmaz.']
+              '**Fibonacci:** limit bir Fibonacci uzatma çizgisine denk geliyor mu; yalnız bilgi. Banka, kredi, ödeme, varlık yönetimi, alkol, sigorta, aracı kurum, kumar, tütün ve kripto şirketleri taranmaz.']
     else: m += ['', 'Sıradaki seans için kâğıt emir yok.']
     a = D[D.durum.isin(['acik', 'satilacak'])]
     if len(a): m += ['', '## Açık kâğıt işlemler\n', '| Hisse | Sektör | Giriş | Dolum | Durum |', '|---|---|---|---|---|'] + [f"| {z.hisse} | {z.sektor} | {z.giris:.2f} | {z.dolum} | {'sonraki açılışta satılır' if z.durum == 'satilacak' else 'açık'} |" for z in a.itertuples()]

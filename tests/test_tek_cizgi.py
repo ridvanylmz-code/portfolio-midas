@@ -95,6 +95,8 @@ def test_yasakli_sektor_taranmaz_ve_bekleyen_emri_silinir():
     assert DG.listede_mi(x) and not DG.listede_mi(dict(x, industry='Regional Banks')) and not DG.listede_mi(dict(x, industry='Beverages: Alcoholic'))
     assert not DG.listede_mi(dict(x, name='FRHC')) and not DG.listede_mi(dict(x, name='PURR', industry='Financial Conglomerates'))
     assert not any(DG.listede_mi(dict(x, industry=i)) for i in ('Multi-Line Insurance', 'Investment Banks/Brokers', 'Casinos/Gaming', 'Tobacco')) and DG.listede_mi(dict(x, name='FWONK', industry='Casinos/Gaming'))
+    assert not any(DG.listede_mi(dict(x, name=n)) for n in ('XYZ', 'PYPL', 'F', 'NLY', 'HHH')) and not any(DG.listede_mi(dict(x, industry=i)) for i in ('Finance/Rental/Leasing', 'Investment Managers'))
+    assert DG.listede_mi(dict(x, name='URI', industry='Finance/Rental/Leasing')) and not DG.HARIC_HISSE & (DG.SERBEST | set(DG.IZLENEN))
     assert DG.kimlik(x) == dict(sirket='Abc Corp.', sektor='Yazılım')
     D = pd.DataFrame([dict(sinyal='2027-01-04', hisse=h, durum=d) for h, d in (('FRHC', 'bekliyor'), ('FRHC', 'acik'), ('ABC', 'bekliyor'))], columns=DG.SUTUN, dtype=object)
     D = DG.ayikla(D, {'ABC': x})
