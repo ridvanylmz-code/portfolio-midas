@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T19:39:58+00:00",
+ "updated": "2026-12-27T19:41:31+00:00",
  "source": "İş Yatırım mali tabloları; TÜFE ile son bilanço ayının parasına çevrildi",
  "tufe_son": "2026-11",
  "medyan": {
@@ -82,13 +82,13 @@
   "ALTNY": "SAVUNMA",
   "BASGZ": "ELEKTRIK",
   "BIENY": "INSAAT",
-  "DOHOL": "PERAKENDE",
+  "DOHOL": "HOLDING",
   "EMPAE": "SAVUNMA",
   "ENERY": "ELEKTRIK",
   "FROTO": "OTOMOTIV",
   "GMTAS": "PERAKENDE",
   "HRKET": "ULASTIRMA",
-  "KAYSE": "SAGLIK",
+  "KAYSE": "GIDA",
   "KBORU": "SANAYI",
   "KLSER": "SANAYI",
   "MIATK": "TEKNOLOJI",
@@ -96,7 +96,7 @@
   "RYSAS": "ULASTIRMA",
   "SASA": "KIMYA",
   "SDTTR": "SAVUNMA",
-  "SMRTG": "SAVUNMA",
+  "SMRTG": "SANAYI",
   "SOKM": "PERAKENDE",
   "TCELL": "TELEKOM",
   "THYAO": "ULASTIRMA",
@@ -1038,8 +1038,8 @@
     },
     {
      "soru": "Ucuz mu?",
-     "sonuc": "iyi",
-     "metin": "F/K 5,8 · PD/DD 0,50 · sektör F/K medyanı 12,2"
+     "sonuc": "zayif",
+     "metin": "F/K 5,8 · PD/DD 0,50 · sektör F/K medyanı 4,5"
     }
    ],
    "puan": {
@@ -1091,7 +1091,9 @@
    "arti": [
     "Brüt marj bir yılda +14,2 puan"
    ],
-   "eksi": [],
+   "eksi": [
+    "Holding: tablo farklı işlerin toplamıdır; sorular tek şirketteki kadar net değil"
+   ],
    "seri": {
     "donem": [
      "2024-03-31",
@@ -2069,7 +2071,7 @@
     {
      "soru": "Ucuz mu?",
      "sonuc": "orta",
-     "metin": "F/K yok (zarar) · PD/DD 0,10 · sektör PD/DD medyanı 0,92"
+     "metin": "F/K yok (zarar) · PD/DD 0,10 · sektör PD/DD medyanı 0,80"
     }
    ],
    "puan": {
@@ -3275,7 +3277,7 @@
     {
      "soru": "Ucuz mu?",
      "sonuc": "iyi",
-     "metin": "F/K 11,0 · PD/DD 0,80 · sektör F/K medyanı 23,2"
+     "metin": "F/K 11,0 · PD/DD 0,80 · sektör F/K medyanı 15,9"
     }
    ],
    "puan": {

@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 MALI, OUT = ROOT / "bist" / "mali.json", ROOT / "docs" / "bist" / "data" / "karne.json"
 TUFE, FUND, EVREN = ROOT / "market" / "tufe.json", ROOT / "bist" / "fundamentals.json", ROOT / "market" / "universe_bist.json"
 DOVIZ = {"THYAO", "PGSUS", "TAVHL", "ENKAI"}      # işlevsel para birimi TL değil: enflasyon düzeltmesi yok
+GRUP_DUZ = {"DOHOL": "HOLDING", "SMRTG": "SANAYI", "KAYSE": "GIDA"}   # TradingView sektörü işe uymuyor; yalnız "Ucuz mu?" kıyası için
 AKIS = {"gelir": "3C", "net": "3Z", "faaliyet": "3H", "brut": "3D", "nakit_akis": "4C", "yatirim": "4CAI", "amortisman": "4B",
         "satis_gideri": "3DA", "yonetim_gideri": "3DB", "artirim": "4CBC"}
 STOK = {"varlik": "1BL", "donen": "1A", "kvyuk": "2A", "uvyuk": "2B", "ozkaynak": "2O", "gecmis_kar": "2OCE", "alacak": "1AC", "duran": "1BG",
@@ -284,6 +285,7 @@ def uret(ag=False, log=print):
                 grup, med = medyanlar(rows, U)
         except Exception as e:  # noqa: BLE001
             log(f"sektör medyanı alınamadı: {type(e).__name__}")
+    grup = {**grup, **GRUP_DUZ}
     out = {}
     for s, h in (ham.get("symbols") or {}).items():
         try:
