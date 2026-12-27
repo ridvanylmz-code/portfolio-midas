@@ -154,13 +154,6 @@
   "sembol": "NASDAQ:CRWV"
  },
  {
-  "fiyat": 55.81,
-  "yon": "cross_down",
-  "ad": "CRWV 55,81 — Sattığını geri al (yarım) (v2.4 24.12)",
-  "mesaj": "KRİTİK 53,92–55,81. Limit yok; bölgede 1s RSI 30 üstüne → yarım; 4s ST yeşilse tamamla. Yalnız satılmış porsiyon",
-  "sembol": "NASDAQ:CRWV"
- },
- {
   "fiyat": 50.37,
   "yon": "cross_down",
   "ad": "CRWV 50,37 — B hedefi 1 (uyarı) (v2.4 24.12)",
@@ -172,6 +165,13 @@
   "yon": "cross_down",
   "ad": "CRWV 48,68 — 1 porsiyon çekirdek sat (kapanış) (v2.4 24.12)",
   "mesaj": "Eski stop korundu (22.12). Günlük kapanış altındaysa ertesi gün; RSI ≤ 25 / z ≤ −2,5 ise bir kez ertele, 5 işlem günü son sınır",
+  "sembol": "NASDAQ:CRWV"
+ },
+ {
+  "fiyat": 52.18,
+  "yon": "cross_down",
+  "ad": "CRWV 52,18 — 4s merdiven: 4s kapanış altındaysa elde 1 porsiyon (v2.4 24.12)",
+  "mesaj": "4s Chandelier 22·2 (çizgi hareketli). Kapanışla geçerli, fitil sayılmaz. Haftalık çizgi 54,24: haftanın son kapanışı altındaysa tamamen çık",
   "sembol": "NASDAQ:CRWV"
  },
  {
@@ -200,6 +200,13 @@
   "yon": "cross_down",
   "ad": "SGML 3,80 — 1 porsiyon çekirdek sat (kapanış) (v2.4 24.12)",
   "mesaj": "Eski stop korundu (22.12). Günlük kapanış altındaysa ertesi gün; RSI ≤ 25 / z ≤ −2,5 ise bir kez ertele, 5 işlem günü son sınır",
+  "sembol": "NASDAQ:SGML"
+ },
+ {
+  "fiyat": 4.0,
+  "yon": "cross_down",
+  "ad": "SGML 4,00 — 4s merdiven: 4s kapanış altındaysa elde 1 porsiyon (v2.4 24.12)",
+  "mesaj": "4s Chandelier 22·2 (çizgi hareketli). Kapanışla geçerli, fitil sayılmaz",
   "sembol": "NASDAQ:SGML"
  },
  {
