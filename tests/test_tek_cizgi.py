@@ -88,3 +88,14 @@ def test_golge_yer_siniri_ve_acik_hisse_tekrar_alinmaz():
 def test_sinyal_kurali():
     x = dict(close=100.0, high=110.0, low=99.0, SMA200=90.0, EMA50=95.0, ATR=5.0)
     assert DG.sinyal_mi(x) and not DG.sinyal_mi(dict(x, SMA200=101)) and not DG.sinyal_mi(dict(x, ATR=4)) and not DG.sinyal_mi(dict(x, low=90)) and not DG.sinyal_mi(dict(x, SMA200=None))
+
+
+def test_yasakli_sektor_taranmaz_ve_bekleyen_emri_silinir():
+    x = dict(name='ABC', typespecs=['common'], industry='Packaged Software', close=50.0, market_cap_basic=1e9, average_volume_30d_calc=1e6, description='Abc Corp. Class A')
+    assert DG.listede_mi(x) and not DG.listede_mi(dict(x, industry='Regional Banks')) and not DG.listede_mi(dict(x, industry='Beverages: Alcoholic'))
+    assert not DG.listede_mi(dict(x, name='FRHC')) and not DG.listede_mi(dict(x, name='PURR', industry='Financial Conglomerates'))
+    assert not any(DG.listede_mi(dict(x, industry=i)) for i in ('Multi-Line Insurance', 'Investment Banks/Brokers', 'Casinos/Gaming', 'Tobacco')) and DG.listede_mi(dict(x, name='FWONK', industry='Casinos/Gaming'))
+    assert DG.kimlik(x) == dict(sirket='Abc Corp.', sektor='Yazılım')
+    D = pd.DataFrame([dict(sinyal='2027-01-04', hisse=h, durum=d) for h, d in (('FRHC', 'bekliyor'), ('FRHC', 'acik'), ('ABC', 'bekliyor'))], columns=DG.SUTUN, dtype=object)
+    D = DG.ayikla(D, {'ABC': x})
+    assert list(D.hisse) == ['FRHC', 'ABC'] and D.durum[0] == 'acik' and D.sektor[1] == 'Yazılım'
