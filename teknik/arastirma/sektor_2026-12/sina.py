@@ -10,7 +10,7 @@ RNG = np.random.default_rng(20261227)
 
 def oku(yol, pazar):
     d = json.load(gzip.open(yol, 'rt')); b = BENCH[pazar]
-    S = {s: pd.Series(x['c'], index=pd.to_datetime(x['d'])) for s, x in d.items() if (x['src'][0] == 'y') == (pazar == 'abd')}
+    S = {s: pd.Series(x['c'], index=pd.to_datetime(x['d'])) for s, x in d.items() if s != 'FRENCH12' and (x['src'][0] == 'y') == (pazar == 'abd')}
     S = {s: x[~x.index.duplicated(keep='last')] for s, x in S.items()}
     P = pd.DataFrame(S).reindex(S[b].index).sort_index()
     return P.ffill(limit=5).drop(columns=b), P[b]
