@@ -1,9 +1,111 @@
 {
- "updated": "2026-12-27T19:29:08+00:00",
+ "updated": "2026-12-27T19:39:58+00:00",
  "source": "İş Yatırım mali tabloları; TÜFE ile son bilanço ayının parasına çevrildi",
  "tufe_son": "2026-11",
- "medyan": {},
- "grup": {},
+ "medyan": {
+  "SAVUNMA": {
+   "fk": 23.18,
+   "pd": 1.32
+  },
+  "BANKA": {
+   "fk": 5.04,
+   "pd": 1.04
+  },
+  "ENERJI": {
+   "fk": null,
+   "pd": null
+  },
+  "PERAKENDE": {
+   "fk": 12.2,
+   "pd": 0.9
+  },
+  "ULASTIRMA": {
+   "fk": 10.12,
+   "pd": 0.7
+  },
+  "INSAAT": {
+   "fk": 14.15,
+   "pd": 1.14
+  },
+  "METAL": {
+   "fk": 15.16,
+   "pd": 0.53
+  },
+  "GIDA": {
+   "fk": 9.99,
+   "pd": 0.8
+  },
+  "OTOMOTIV": {
+   "fk": 11.27,
+   "pd": 1.18
+  },
+  "TELEKOM": {
+   "fk": null,
+   "pd": null
+  },
+  "HIZMET": {
+   "fk": 17.7,
+   "pd": 1.12
+  },
+  "ELEKTRIK": {
+   "fk": 7.64,
+   "pd": 0.61
+  },
+  "HOLDING": {
+   "fk": 4.51,
+   "pd": 1.04
+  },
+  "SANAYI": {
+   "fk": 15.94,
+   "pd": 1.22
+  },
+  "GYO": {
+   "fk": 4.98,
+   "pd": 0.41
+  },
+  "KIMYA": {
+   "fk": 9.88,
+   "pd": 0.82
+  },
+  "SAGLIK": {
+   "fk": 18.14,
+   "pd": 0.92
+  },
+  "TEKNOLOJI": {
+   "fk": 8.92,
+   "pd": 1.98
+  }
+ },
+ "grup": {
+  "AHGAZ": "ELEKTRIK",
+  "AKSGY": "GYO",
+  "ALTNY": "SAVUNMA",
+  "BASGZ": "ELEKTRIK",
+  "BIENY": "INSAAT",
+  "DOHOL": "PERAKENDE",
+  "EMPAE": "SAVUNMA",
+  "ENERY": "ELEKTRIK",
+  "FROTO": "OTOMOTIV",
+  "GMTAS": "PERAKENDE",
+  "HRKET": "ULASTIRMA",
+  "KAYSE": "SAGLIK",
+  "KBORU": "SANAYI",
+  "KLSER": "SANAYI",
+  "MIATK": "TEKNOLOJI",
+  "RYGYO": "GYO",
+  "RYSAS": "ULASTIRMA",
+  "SASA": "KIMYA",
+  "SDTTR": "SAVUNMA",
+  "SMRTG": "SAVUNMA",
+  "SOKM": "PERAKENDE",
+  "TCELL": "TELEKOM",
+  "THYAO": "ULASTIRMA",
+  "TKFEN": "INSAAT",
+  "TOASO": "OTOMOTIV",
+  "TRENJ": "ENERJI",
+  "TRGYO": "GYO",
+  "TUPRS": "ENERJI"
+ },
  "symbols": {
   "AHGAZ": {
    "donem": "2026-09-30",
@@ -32,8 +134,8 @@
     },
     {
      "soru": "Ucuz mu?",
-     "sonuc": "yok",
-     "metin": "F/K 22,5 · PD/DD 2,10 · sektör kıyası yok"
+     "sonuc": "zayif",
+     "metin": "F/K 22,5 · PD/DD 2,10 · sektör F/K medyanı 7,6"
     }
    ],
    "puan": {
@@ -183,8 +285,8 @@
     },
     {
      "soru": "Ucuz mu?",
-     "sonuc": "yok",
-     "metin": "F/K 4,5 · PD/DD 0,30 · sektör kıyası yok"
+     "sonuc": "iyi",
+     "metin": "F/K 4,5 · PD/DD 0,30 · sektör PD/DD medyanı 0,41"
     }
    ],
    "puan": {
@@ -236,7 +338,9 @@
    "arti": [
     "Serbest nakdin satışa oranı yüksek: %56"
    ],
-   "eksi": [],
+   "eksi": [
+    "GYO: net kâr gayrimenkul değerlemesini içerir; PD/DD daha anlamlıdır"
+   ],
    "seri": {
     "donem": [
      "2024-03-31",
@@ -333,8 +437,8 @@
     },
     {
      "soru": "Ucuz mu?",
-     "sonuc": "yok",
-     "metin": "F/K yok (zarar) · PD/DD 2,00 · sektör kıyası yok"
+     "sonuc": "zayif",
+     "metin": "F/K yok (zarar) · PD/DD 2,00 · sektör PD/DD medyanı 1,32"
     }
    ],
    "puan": {
@@ -484,8 +588,8 @@
     },
     {
      "soru": "Ucuz mu?",
-     "sonuc": "yok",
-     "metin": "F/K 7,0 · PD/DD 0,60 · sektör kıyası yok"
+     "sonuc": "orta",
+     "metin": "F/K 7,0 · PD/DD 0,60 · sektör F/K medyanı 7,6"
     }
    ],
    "puan": {
@@ -634,8 +738,8 @@
     },
     {
      "soru": "Ucuz mu?",
-     "sonuc": "yok",
-     "metin": "F/K yok (zarar) · PD/DD 0,30 · sektör kıyası yok"
+     "sonuc": "orta",
+     "metin": "F/K yok (zarar) · PD/DD 0,30 · sektör PD/DD medyanı 1,14"
     }
    ],
    "puan": {
@@ -934,8 +1038,8 @@
     },
     {
      "soru": "Ucuz mu?",
-     "sonuc": "yok",
-     "metin": "F/K 5,8 · PD/DD 0,50 · sektör kıyası yok"
+     "sonuc": "iyi",
+     "metin": "F/K 5,8 · PD/DD 0,50 · sektör F/K medyanı 12,2"
     }
    ],
    "puan": {
@@ -1231,8 +1335,8 @@
     },
     {
      "soru": "Ucuz mu?",
-     "sonuc": "yok",
-     "metin": "F/K 38,4 · PD/DD 2,40 · sektör kıyası yok"
+     "sonuc": "zayif",
+     "metin": "F/K 38,4 · PD/DD 2,40 · sektör F/K medyanı 23,2"
     }
    ],
    "puan": {
@@ -1368,8 +1472,8 @@
     },
     {
      "soru": "Ucuz mu?",
-     "sonuc": "yok",
-     "metin": "F/K 24,5 · PD/DD 2,20 · sektör kıyası yok"
+     "sonuc": "zayif",
+     "metin": "F/K 24,5 · PD/DD 2,20 · sektör F/K medyanı 7,6"
     }
    ],
    "puan": {
@@ -1516,8 +1620,8 @@
     },
     {
      "soru": "Ucuz mu?",
-     "sonuc": "yok",
-     "metin": "F/K 6,5 · PD/DD 1,10 · sektör kıyası yok"
+     "sonuc": "iyi",
+     "metin": "F/K 6,5 · PD/DD 1,10 · sektör F/K medyanı 11,3"
     }
    ],
    "puan": {
@@ -1664,8 +1768,8 @@
     },
     {
      "soru": "Ucuz mu?",
-     "sonuc": "yok",
-     "metin": "F/K yok (zarar) · PD/DD 2,80 · sektör kıyası yok"
+     "sonuc": "zayif",
+     "metin": "F/K yok (zarar) · PD/DD 2,80 · sektör PD/DD medyanı 0,90"
     }
    ],
    "puan": {
@@ -1814,8 +1918,8 @@
     },
     {
      "soru": "Ucuz mu?",
-     "sonuc": "yok",
-     "metin": "F/K yok (zarar) · PD/DD 1,30 · sektör kıyası yok"
+     "sonuc": "zayif",
+     "metin": "F/K yok (zarar) · PD/DD 1,30 · sektör PD/DD medyanı 0,70"
     }
    ],
    "puan": {
@@ -1964,8 +2068,8 @@
     },
     {
      "soru": "Ucuz mu?",
-     "sonuc": "yok",
-     "metin": "F/K yok (zarar) · PD/DD 0,10 · sektör kıyası yok"
+     "sonuc": "orta",
+     "metin": "F/K yok (zarar) · PD/DD 0,10 · sektör PD/DD medyanı 0,92"
     }
    ],
    "puan": {
@@ -2109,8 +2213,8 @@
     },
     {
      "soru": "Ucuz mu?",
-     "sonuc": "yok",
-     "metin": "F/K 11,3 · PD/DD 0,90 · sektör kıyası yok"
+     "sonuc": "iyi",
+     "metin": "F/K 11,3 · PD/DD 0,90 · sektör F/K medyanı 15,9"
     }
    ],
    "puan": {
@@ -2262,8 +2366,8 @@
     },
     {
      "soru": "Ucuz mu?",
-     "sonuc": "yok",
-     "metin": "F/K yok (zarar) · PD/DD 1,10 · sektör kıyası yok"
+     "sonuc": "orta",
+     "metin": "F/K yok (zarar) · PD/DD 1,10 · sektör PD/DD medyanı 1,22"
     }
    ],
    "puan": {
@@ -2412,8 +2516,8 @@
     },
     {
      "soru": "Ucuz mu?",
-     "sonuc": "yok",
-     "metin": "F/K yok (zarar) · PD/DD 2,20 · sektör kıyası yok"
+     "sonuc": "orta",
+     "metin": "F/K yok (zarar) · PD/DD 2,20 · sektör PD/DD medyanı 1,98"
     }
    ],
    "puan": {
@@ -2565,8 +2669,8 @@
     },
     {
      "soru": "Ucuz mu?",
-     "sonuc": "yok",
-     "metin": "F/K 3,5 · PD/DD 0,70 · sektör kıyası yok"
+     "sonuc": "zayif",
+     "metin": "F/K 3,5 · PD/DD 0,70 · sektör PD/DD medyanı 0,41"
     }
    ],
    "puan": {
@@ -2620,7 +2724,8 @@
    ],
    "eksi": [
     "Kâr nakde dönüşmüyor: faaliyet nakdi kârın %70'inden az",
-    "Net kâr faaliyet kârının çok üstünde: tek seferlik gelir olabilir"
+    "Net kâr faaliyet kârının çok üstünde: tek seferlik gelir olabilir",
+    "GYO: net kâr gayrimenkul değerlemesini içerir; PD/DD daha anlamlıdır"
    ],
    "seri": {
     "donem": [
@@ -2718,8 +2823,8 @@
     },
     {
      "soru": "Ucuz mu?",
-     "sonuc": "yok",
-     "metin": "F/K 11,8 · PD/DD 1,40 · sektör kıyası yok"
+     "sonuc": "orta",
+     "metin": "F/K 11,8 · PD/DD 1,40 · sektör F/K medyanı 10,1"
     }
    ],
    "puan": {
@@ -2869,8 +2974,8 @@
     },
     {
      "soru": "Ucuz mu?",
-     "sonuc": "yok",
-     "metin": "F/K yok (zarar) · PD/DD 0,30 · sektör kıyası yok"
+     "sonuc": "orta",
+     "metin": "F/K yok (zarar) · PD/DD 0,30 · sektör PD/DD medyanı 0,82"
     }
    ],
    "puan": {
@@ -3019,8 +3124,8 @@
     },
     {
      "soru": "Ucuz mu?",
-     "sonuc": "yok",
-     "metin": "F/K yok (zarar) · PD/DD 2,30 · sektör kıyası yok"
+     "sonuc": "zayif",
+     "metin": "F/K yok (zarar) · PD/DD 2,30 · sektör PD/DD medyanı 1,32"
     }
    ],
    "puan": {
@@ -3169,8 +3274,8 @@
     },
     {
      "soru": "Ucuz mu?",
-     "sonuc": "yok",
-     "metin": "F/K 11,0 · PD/DD 0,80 · sektör kıyası yok"
+     "sonuc": "iyi",
+     "metin": "F/K 11,0 · PD/DD 0,80 · sektör F/K medyanı 23,2"
     }
    ],
    "puan": {
@@ -3322,8 +3427,8 @@
     },
     {
      "soru": "Ucuz mu?",
-     "sonuc": "yok",
-     "metin": "F/K yok (zarar) · PD/DD 0,50 · sektör kıyası yok"
+     "sonuc": "orta",
+     "metin": "F/K yok (zarar) · PD/DD 0,50 · sektör PD/DD medyanı 0,90"
     }
    ],
    "puan": {
@@ -3618,8 +3723,8 @@
     },
     {
      "soru": "Ucuz mu?",
-     "sonuc": "yok",
-     "metin": "F/K 3,2 · PD/DD 0,40 · sektör kıyası yok"
+     "sonuc": "iyi",
+     "metin": "F/K 3,2 · PD/DD 0,40 · sektör F/K medyanı 10,1"
     }
    ],
    "puan": {
@@ -3770,8 +3875,8 @@
     },
     {
      "soru": "Ucuz mu?",
-     "sonuc": "yok",
-     "metin": "F/K yok (zarar) · PD/DD 1,70 · sektör kıyası yok"
+     "sonuc": "zayif",
+     "metin": "F/K yok (zarar) · PD/DD 1,70 · sektör PD/DD medyanı 1,14"
     }
    ],
    "puan": {
@@ -3920,8 +4025,8 @@
     },
     {
      "soru": "Ucuz mu?",
-     "sonuc": "yok",
-     "metin": "F/K 8,2 · PD/DD 2,00 · sektör kıyası yok"
+     "sonuc": "iyi",
+     "metin": "F/K 8,2 · PD/DD 2,00 · sektör F/K medyanı 11,3"
     }
    ],
    "puan": {
@@ -4222,8 +4327,8 @@
     },
     {
      "soru": "Ucuz mu?",
-     "sonuc": "yok",
-     "metin": "F/K 11,4 · PD/DD 0,50 · sektör kıyası yok"
+     "sonuc": "orta",
+     "metin": "F/K 11,4 · PD/DD 0,50 · sektör PD/DD medyanı 0,41"
     }
    ],
    "puan": {
@@ -4276,7 +4381,9 @@
     "Serbest nakdin satışa oranı yüksek: %70",
     "Brüt marj bir yılda +15,8 puan"
    ],
-   "eksi": [],
+   "eksi": [
+    "GYO: net kâr gayrimenkul değerlemesini içerir; PD/DD daha anlamlıdır"
+   ],
    "seri": {
     "donem": [
      "2024-03-31",
