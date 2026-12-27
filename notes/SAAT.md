@@ -22,3 +22,8 @@ Dalı main'e birleştirdikten sonra bir kez: GitHub -> Actions -> "Saat - zamanl
 
 ## Alternatif: dış zamanlayıcı
 Aynı tetikleme dışarıdan da yapılabilir (ör. Cloudflare Workers Cron): `POST https://api.github.com/repos/<sahip>/<depo>/actions/workflows/<dosya>/dispatches` gövde `{"ref":"main","inputs":{"mode":"auto"}}`, başlıkta `Authorization: Bearer <actions:write yetkili token>`. İş akışı kodu aynı kalır; zaman tablosu zamanlayıcıya taşınır ve `saat.yml` kapatılır.
+
+## 27.12.2026 değişiklikleri
+
+- **Hafıza:** saat başlarken her iş akışının son çalışmalarını `gh run list` ile okur; o gün yapılmış iş yeniden başlatmada tekrar edilmez (öncesinde dilüsyon taraması günde 4–6 kez çalışıyordu). Başarısız çalışma sayılmaz, yeniden denenir.
+- **Tatil:** `scripts/takvim.py` tek takvimdir; borsa tatilinde yalnız o piyasanın işleri durur. Her yıl sonunda güncelle.

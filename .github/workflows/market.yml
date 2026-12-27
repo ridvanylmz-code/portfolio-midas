@@ -49,12 +49,18 @@ jobs:
             git show FETCH_HEAD:bars.json > market-out/bars.json || rm -f market-out/bars.json
           fi
 
+      - name: Günlük mumlar (bağlayıcı rejim için; teknik-data dalı)
+        run: |
+          mkdir -p teknik-mum
+          git fetch -q --depth=1 origin teknik-data && for f in ohlcv_AMEX_SPY_1D.json ohlcv_CBOE_VIX_1D.json ohlcv_BIST_XU100_1D.json; do
+            git show "FETCH_HEAD:$f" > "teknik-mum/$f" 2>/dev/null || rm -f "teknik-mum/$f"; done || true
+
       - name: Hesapla
         env:
           TWELVEDATA_API_KEY: ${{ secrets.TWELVEDATA_API_KEY }}
           ALPACA_KEY_ID: ${{ secrets.ALPACA_KEY_ID }}
           ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
-        run: python scripts/market.py --out market-out/market.json --bars-out market-out/bars.json
+        run: python scripts/market.py --teknik-dir teknik-mum --out market-out/market.json --bars-out market-out/bars.json
 
       - name: market-data dalına yaz (tek commit)
         if: always()
@@ -67,3 +73,17 @@ jobs:
           git add market.json $( [ -f bars.json ] && echo bars.json )
           git commit -q -m "market: $(date -u +%Y-%m-%dT%H:%MZ)"
           git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" market-data:refs/heads/market-data
+
+      - name: Haftalık sektör sinyali kaydı (haftanın son kapanışında bir kez, main)
+        run: |
+          python scripts/sektor_log.py --pazar abd --market market-out/market.json --kontrol || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp market-out/market.json /tmp/m.json
+          for i in 1 2 3 4; do
+            git fetch -q origin main && git checkout -q -B main origin/main
+            python scripts/sektor_log.py --pazar abd --market /tmp/m.json || exit 0
+            git add docs/data/sektor_log.json docs/bist/data/sektor_log.json 2>/dev/null || git add docs
+            git commit -q -m "sektör kaydı: abd" && git push -q origin main && exit 0
+            sleep $((i * 5))
+          done

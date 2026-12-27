@@ -51,10 +51,11 @@ jobs:
           # Önceki dosyalar korunur: bir sembol alınamazsa eskisi kalır (rapor satırında görünür)
           git fetch -q --depth=1 origin teknik-data 2>/dev/null && git archive FETCH_HEAD | tar -x -C out || echo "önceki veri yok"
           [ -z "$PAZAR" ] && PAZAR=ikisi
+          git fetch -q --depth=1 origin market-data 2>/dev/null && git show FETCH_HEAD:market.json > market.json || echo "market.json yok"   # ABD analiz listesi (eldekiler + 2 aday)
           hata=0
           for p in abd bist; do
             if [ "$PAZAR" = "ikisi" ] || [ "$PAZAR" = "$p" ]; then
-              python teknik/veri_cek.py --pazar "$p" --klasor out || hata=1
+              python teknik/veri_cek.py --pazar "$p" --klasor out --market market.json || hata=1
             fi
           done
           date -u +%Y-%m-%dT%H:%MZ > out/guncelleme.txt

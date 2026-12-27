@@ -38,7 +38,7 @@ def stop_koru(p, tahminler, kapanislar, tr=str):
     """Gevşeyen stopları eskisine çeker: stop + emir + alarm + not birlikte. Değişenlerin listesini döndürür."""
     out = []
     for h, o in p['hisseler'].items():
-        k = korunacak_stop(tahminler, h, p['tarih'], o['stop'], kapanislar.get(h, []))
+        k = None if o.get('rol') == 'aday' else korunacak_stop(tahminler, h, p['tarih'], o['stop'], kapanislar.get(h, []))
         if not k: continue
         hafta, s = k; eski = o['stop']; o['stop'] = s; kay = f'Eski stop korundu ({hafta[8:]}.{hafta[5:7]})'
         haftalik = (o.get('merdiven') or {}).get('1H', {}).get('gecerli')
@@ -92,7 +92,7 @@ def plan_kontrol(p, tahminler, kapanislar, bantlar):
     T = p['tarih']; H = p['hisseler']; kod = p.get('rejim_kod')
     # 1) stop gevşemez; stop = emir = alarm
     for h, o in H.items():
-        k = korunacak_stop(tahminler, h, T, o['stop'], kapanislar.get(h, []))
+        k = None if o.get('rol') == 'aday' else korunacak_stop(tahminler, h, T, o['stop'], kapanislar.get(h, []))
         if k: hata.append(f"{h}: stop gevşedi {k[1]} ({k[0]}) → {o['stop']}; eski stop kapanışla kırılmadı (kontrol --duzelt eskisine çeker)")
         e, a = _cekirdek(o), _stop_alarmi(o)
         for ad, x in (('emir', e), ('alarm', a)):
@@ -102,7 +102,7 @@ def plan_kontrol(p, tahminler, kapanislar, bantlar):
             if len({e['fiyat'] for e in o['emirler'] if e['tip'] == t and e.get('fiyat')}) > 1: hata.append(f'{h}: birden fazla {t} fiyatı (tek çizgi kuralı)')
     # 2) 4s / haftalık tetik → SAT en üstte, haftalıkta alım/satış emri kalmaz
     for h, o in H.items():
-        M = o.get('merdiven') or {}
+        M = {} if o.get('rol') == 'aday' else o.get('merdiven') or {}
         hft, s4 = M.get('1H', {}).get('gecerli'), M.get('4s', {}).get('gecerli')
         if not (hft or s4): continue
         if not o.get('merdiven_ust') or not o['emirler'] or not o['emirler'][0]['emir'].startswith('SAT'):
@@ -118,7 +118,7 @@ def plan_kontrol(p, tahminler, kapanislar, bantlar):
     # 4) alarm sayısı
     for h, o in H.items():
         if len(o['alarmlar']) > 5: hata.append(f"{h}: {len(o['alarmlar'])} alarm (sınır 5)")
-        if o['B'].get('tetik') and not (o.get('merdiven') or {}).get('1H', {}).get('gecerli') and not any('B hedefi' in x['ad'] for x in o['alarmlar']):
+        if o.get('rol') != 'aday' and o['B'].get('tetik') and not (o.get('merdiven') or {}).get('1H', {}).get('gecerli') and not any('B hedefi' in x['ad'] for x in o['alarmlar']):
             uyari.append(f"{h}: B hedefi 1 alarmı yok (altta bölge çıkmadı; {o['B']['tetik']} altı için önceki dip gibi bir seviye yaz)")
     # 5) rejim kararı ve risk-off alım yasağı
     if kod not in bantlar: hata.append(f'rejim_kod geçersiz: {kod}')

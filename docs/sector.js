@@ -4,7 +4,7 @@
   "use strict";
   var VCLS = { "Ol": "up", "Erken giriş adayı": "up", "Tut, yeni alım yok": "warn", "İzle": "warn",
     "İzle (trend zayıfladı)": "warn", "Azalt / kâr al": "dn", "Uzak dur": "dn", "Veri yetersiz": "" };
-  var QCLS = { "Lider": "up", "Toparlanan": "acc", "Zayıflayan": "warn", "Geride": "dn" };
+  var QCLS = { "Lider": "up", "Toparlanan": "acc", "Dip arıyor": "warn", "Zayıflayan": "warn", "Geride": "dn" };
   var RISK_PCT_KEY = "pm_risk_pct";
   /* Piyasa bağlamı: varsayılan ABD (SPY, $). BIST sayfası ctx.bench="XU100", ctx.cur="₺" geçer. */
   var cfg = { bench: "SPY", cur: "$", picksNote: null };
@@ -109,6 +109,16 @@
     return { rows: rows, cash: cash, eq: eq, cashPct: eq ? cash / eq * 100 : 0, heat: heat, heatPct: eq ? heat / eq * 100 : 0 };
   }
 
+  var THEME_MAX = 30;
+  function cashTxt(r) { var b = "%" + (r.cash_target || []).join("–"); return r.cash_hedef != null ? "%" + r.cash_hedef + " (" + b + ")" : b }
+  function regCls(r) { var k = r.kural && r.kural.kod; return k ? (k === "risk-on" ? "up" : k === "nötr" ? "warn" : "dn") : (r.score / r.max >= .8 ? "up" : r.score / r.max >= .45 ? "warn" : "dn") }
+  function ruleTxt(r) {
+    var k = r.kural; if (!k) return "Bağlayıcı kural hesaplanamadı; etiket bot puanından.";
+    var s = k.endeks + " " + n(k.kapanis, 2) + " · EMA89 " + n(k.ema89, 2) + " · EMA233 " + n(k.ema233, 2) + (k.vix != null ? " · VIX " + n(k.vix, 1) : "") + (k.adx != null ? " · ADX " + n(k.adx, 0) : "") + " (" + dlabel(k.tarih) + " kapanışı)";
+    if (k.ham !== k.kod && !k.elle) s += ". Ham sonuç " + k.ham_gun + " gündür " + k.ham + "; " + k.teyit + " kapanışla teyit edilirse rejim değişir";
+    return s + (k.uyari ? ". Uyarı: " + k.uyari : "") + ".";
+  }
+
   /* Portföy sekmesine kısa şerit: nakit hedefi + ısı + yoğunlaşma */
   function strip(box, P, Q, M, hide, ctx) {
     if (!box) return; box.textContent = ""; setCtx(ctx);
@@ -118,10 +128,10 @@
     var c = el("div", "sx-card");
     var h = el("div", "sx-h"), ht = el("div", "sx-t"); ht.appendChild(el("span", "", "Nakit %" + n(b.cashPct, 1))); h.appendChild(ht);
     var npop = el("div"); if (window.Info) Info.tip(ht, "nband", null, npop);
-    h.appendChild(el("div", "sx-s", "Rejim: " + r.label + " → hedef %" + lo + "–" + hi)); c.appendChild(h); c.appendChild(npop);
+    h.appendChild(el("div", "sx-s", "Rejim: " + r.label + " → hedef " + cashTxt(r))); c.appendChild(h); c.appendChild(npop);
     var bar = el("div", "sx-bar"), band = el("i"), mk = el("b");
-    band.style.left = Math.min(lo, 60) / 60 * 100 + "%"; band.style.width = (Math.min(hi, 60) - Math.min(lo, 60)) / 60 * 100 + "%";
-    mk.style.left = "calc(" + Math.min(b.cashPct, 60) / 60 * 100 + "% - 1px)";
+    band.style.left = Math.min(lo, 80) / 80 * 100 + "%"; band.style.width = (Math.min(hi, 80) - Math.min(lo, 80)) / 80 * 100 + "%";
+    mk.style.left = "calc(" + Math.min(b.cashPct, 80) / 80 * 100 + "% - 1px)";
     bar.appendChild(band); bar.appendChild(mk); c.appendChild(bar);
     var gap = (lo - b.cashPct) / 100 * b.eq, msg;
     if (b.cashPct < lo) msg = "Nakit hedefin altında: hedefe ulaşmak için " + (hide ? "*****" : cfg.cur + n(gap, 0)) + " nakde geçmek gerekir (en zayıf pozisyondan başlanır).";
@@ -137,6 +147,10 @@
     if (nost.length) { var nw = el("div", "sx-s warn", "Stopu olmayan: " + nost.map(function (x) { return x.t }).join(", ")); nw.style.marginTop = "4px"; nw.style.color = "var(--warn)"; c.appendChild(nw) }
     var big = b.rows.filter(function (x) { return x.w > 25 }).map(function (x) { return x.t + " %" + n(x.w, 0) });
     if (big.length) { var w = el("div", "sx-s warn", "Yoğunlaşma: " + big.join(", ") + " (tek hisse için öneri ≤ %25)"); w.style.marginTop = "4px"; c.appendChild(w) }
+    var th = {};   // aynı temadaki hisseler tek risk sayılır (Rıdvan kararı 27.12.2026: tema başına en çok %30)
+    b.rows.forEach(function (x) { var s = (M.stocks || {})[x.t] || {}, g = s.group_name || s.group; if (g) { (th[g] = th[g] || { w: 0, t: [] }).w += x.w; th[g].t.push(x.t) } });
+    var thb = Object.keys(th).filter(function (g) { return th[g].w > THEME_MAX }).map(function (g) { return g + " %" + n(th[g].w, 0) + " (" + th[g].t.join(", ") + ")" });
+    if (thb.length) { var tw = el("div", "sx-s warn", "Tema sınırı aşıldı: " + thb.join(" · ") + " — sınır %" + THEME_MAX + ", bu temada yeni alım yok"); tw.style.marginTop = "4px"; tw.style.color = "var(--warn)"; c.appendChild(tw) }
     var ph = el("div", "sx-pt", "💼 Portföy durumu"); c.insertBefore(ph, c.firstChild); foldCard(c, ph, "strip");
     box.appendChild(c);
   }
@@ -190,10 +204,12 @@
     if (shr && view === "risk") view = "sektor";
     // rejim kartı
     var c = el("div", "sx-card");
-    var h = el("div", "sx-h"); h.appendChild(el("div", "sx-t " + (r.score / r.max >= .8 ? "up" : r.score / r.max >= .45 ? "warn" : "dn"), r.label || "–"));
-    h.appendChild(el("div", "sx-s", "puan " + r.score + "/" + r.max)); c.appendChild(h);
-    var rs = el("div", "sx-s"); rs.appendChild(el("span", "", "Önerilen nakit: %" + (r.cash_target || []).join("–") + " · Genişlik (SMA50 üstü): %" + (r.breadth50 == null ? "–" : r.breadth50)));
+    var h = el("div", "sx-h"); h.appendChild(el("div", "sx-t " + regCls(r), (r.label || "–") + (r.borderline ? " (sınırda)" : "")));
+    h.appendChild(el("div", "sx-s", "bot puanı " + r.score + "/" + r.max)); c.appendChild(h);
+    var rs = el("div", "sx-s"); rs.appendChild(el("span", "", "Nakit hedefi: " + cashTxt(r) + " · Genişlik (SMA50 üstü): %" + (r.breadth50 == null ? "–" : r.breadth50)));
     var rpop = el("div"); if (window.Info) Info.tip(rs, "rejim", null, rpop); rs.appendChild(rpop); c.appendChild(rs);
+    c.appendChild(el("div", "sx-s", ruleTxt(r)));
+    c.appendChild(el("div", "sx-nh", "Bot puanı koşulları (bilgi)"));
     (r.checks || []).forEach(function (k) { var row = el("div", "sx-ck"); row.appendChild(el("span", k[1] ? "up" : "dn", k[1] ? "✓" : "✗")); row.appendChild(el("span", "", k[0])); c.appendChild(row) });
     var nb = noteBox(N, M); if (nb) c.appendChild(nb);
     box.appendChild(c);
@@ -224,7 +240,7 @@
     box.appendChild(seg);
     window.__MK = M;
     if (view === "sektor") sectors(box, G, gn);
-    else if (view === "hisse") stocks(box, M, N, shr ? null : P);
+    else if (view === "hisse") stocks(box, M, N, shr ? null : P, ctx.A);
     else risk(box, P, Q, M, hide);
     var ft = el("div", "note", "Veri: " + new Date(M.updated).toLocaleString("tr-TR", { timeZone: "Europe/Istanbul", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) +
       " (İstanbul) · kaynak " + Object.keys(M.sources || {}).map(function (k) { return k + " " + M.sources[k] }).join(", ") +
@@ -258,10 +274,19 @@
   }
 
   function sectors(box, G, gn) {
+    var kinds = ["sektör", "tema"].filter(function (k) { return G.some(function (g) { return g.kind === k }) });
+    if (kinds.length < 2) return sectorList(box, G, gn);
+    kinds.forEach(function (k) {   // sektörler ve temalar örtüştüğü için ayrı sıralanır
+      box.appendChild(el("div", "sx-nh", k === "tema" ? "Temalar" : "Ana sektörler"));
+      sectorList(box, G.filter(function (g) { return g.kind === k }), gn, true);
+    });
+  }
+
+  function sectorList(box, G, gn, kindRank) {
     var PK = (window.__MK && window.__MK.picks) || {};
     var c = el("div", "sx-card");
     G.forEach(function (g) {
-      var row = el("div", "sx-row"), r1 = el("div", "sx-r1"), nm = el("div", "sx-nm", (g.rank ? g.rank + ". " : "") + g.name);
+      var row = el("div", "sx-row"), r1 = el("div", "sx-r1"), nm = el("div", "sx-nm", ((kindRank && g.rank_kind) || g.rank ? ((kindRank && g.rank_kind) || g.rank) + ". " : "") + g.name);
       nm.appendChild(el("small", "", g.sym)); r1.appendChild(nm);
       var v = (gn[g.sym] && gn[g.sym].view) || g.verdict; r1.appendChild(el("span", "sx-v " + vcls(v), v)); row.appendChild(r1);
       var r2 = el("div", "sx-r2"), rs = g.rs || {}, tr = g.trend || {};
@@ -291,11 +316,11 @@
       c.appendChild(row);
     });
     box.appendChild(c);
-    box.appendChild(el("div", "note", "Çeyrek: Lider = 3A ve 1A'da " + cfg.bench + "'den güçlü · Toparlanan = 3A zayıf ama 1A güçlü (erken dönüş) · Zayıflayan = 3A güçlü ama 1A zayıf (kâr al) · Geride = ikisi de zayıf. Noktalar: 7 trend koşulundan (5 günlük + 2 haftalık) kaçı sağlanıyor."));
+    if (!kindRank || G[0].kind === "tema") box.appendChild(el("div", "note", "Çeyrek: Lider = 3A ve 1A'da " + cfg.bench + "'den güçlü · Toparlanan = 3A zayıf ama 1A güçlü ve trend en az 3/7 (erken dönüş) · Dip arıyor = aynısı ama trend 3/7 altında (alım gerekçesi değil) · Zayıflayan = 3A güçlü ama 1A zayıf (kâr al) · Geride = ikisi de zayıf. Noktalar: 7 trend koşulundan (5 günlük + 2 haftalık) kaçı sağlanıyor."));
   }
 
-  function stocks(box, M, N, P) {
-    var S = M.stocks || {}, held = (P && P.portfolio) || {}, sn = N.stocks || {};
+  function stocks(box, M, N, P, A) {
+    var S = M.stocks || {}, held = (P && P.portfolio) || {}, sn = N.stocks || {}, an = (A && A.tickers) || {};
     var list = Object.keys(S).sort(function (a, b) {
       var ha = held[a] ? 1 : 0, hb = held[b] ? 1 : 0; if (ha !== hb) return hb - ha;
       return ((S[b].rs || {}).score || -999) - ((S[a].rs || {}).score || -999);
@@ -318,7 +343,8 @@
       d.appendChild(el("div", "", "RSI " + n(s.rsi, 0) + " (haftalık " + n(s.rsi_w, 0) + ") · ADX " + n(s.adx, 0) + " · ATR " + n(s.atr, 2) + " (%" + n(s.atr_pct, 1) + ")"));
       d.appendChild(el("div", "", "ATR tabanlı stop önerisi: " + n(s.stop_atr, 2) + " (kapanış − 2×ATR)"));
       (tr.checks || []).forEach(function (k) { d.appendChild(el("div", k[1] ? "up" : "dn", (k[1] ? "✓ " : "✗ ") + k[0])) });
-      if (sn[t] && sn[t].note) d.appendChild(el("div", "sx-note", sn[t].note));
+      var nt = (sn[t] && sn[t].note) || (an[t] && an[t].momentum && an[t].momentum.text);   // hisse notu tek yerde: analysis.json
+      if (nt) d.appendChild(el("div", "sx-note", nt));
       row.appendChild(d); row.onclick = function () { row.classList.toggle("open") };
       c.appendChild(row);
     });

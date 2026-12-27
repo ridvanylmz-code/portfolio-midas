@@ -121,7 +121,7 @@ def build_groups(uni, pool, bench_p):
                              [f"Üyelerin %{abovew}'i haftalık EMA20 üstünde (>%50)", abovew is not None and abovew > 50],
                              [f"Üye trend puanı ortalaması {pts}/7 (≥4)", pts >= 4]],
                   "daily_up": above50 is not None and above50 > 50, "weekly_up": abovew is not None and abovew > 50}
-        q = mk.quadrant(rs)
+        q = mk.quadrant(rs, tr)
         atrp = med([num(x.get("ATR")) / num(x.get("close")) * 100 for x in ms if num(x.get("ATR")) and num(x.get("close"))], 2)
         out.append({"sym": g["sym"], "name": g["name"], "kind": g["kind"], "bank": bool(g.get("bank")), "n": len(ms),
                     "members": sorted(x["name"] for x in ms)[:40], "close": None,
@@ -157,6 +157,8 @@ def build_picks(uni, pool, gmap, bench_p, held):
             c = mk.compact(x, "tv")
             dv = (num(x.get("average_volume_10d_calc")) or 0) * (c["close"] or 0)  # adet × fiyat = TL
             if dv < cfg["min_tl_vol"]:
+                continue
+            if mk.durgun(c, t):
                 continue
             tr = mk.trend_points(x)
             rs = mk.rel(perf_of(x), bench_p)
@@ -223,6 +225,7 @@ def regime(bench, fx, pool):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="market-bist.json")
+    ap.add_argument("--teknik-dir", default="", help="teknik-data dalının mumları (XU100): bağlayıcı rejim")
     ap.add_argument("--tickers-file", default=TICKERS_FILE)
     args = ap.parse_args(argv)
 
@@ -287,7 +290,7 @@ def main(argv=None):
         gp = (gmap.get(grp) or {}).get("perf")
         rs = mk.rel(perf_of(x), bench_p)
         tr = mk.trend_points(x)
-        q = mk.quadrant(rs)
+        q = mk.quadrant(rs, tr)
         c = mk.compact(x, src[s])
         sout[s] = {"name": x.get("description") or s, "sector": x.get("sector"), "industry": x.get("industry"),
                    "group": grp, "group_name": (gmap.get(grp) or {}).get("name"), **c, "rs": rs,
@@ -300,6 +303,10 @@ def main(argv=None):
         log(f"Hisse seçimi hatası: {type(ex).__name__}: {tk.scrub(ex)[:100]}")
         picks = prev.get("picks") or {}
     reg, usd = regime(bench, fxd, pool)
+    xu = bench["XU100"]
+    kural = mk.rj.dosyadan(args.teknik_dir, "bist", (num(xu.get("high")), num(xu.get("low")), num(xu.get("close"))),
+                           now=now) if args.teknik_dir else None
+    reg = mk.rj.uygula(reg, kural, (prev.get("regime") or {}).get("kural"))
     out = {
         "market": "BIST", "bench": "XU100", "cur": "₺",
         "updated": now.isoformat(timespec="seconds"), "checked": now.isoformat(timespec="seconds"),
@@ -311,7 +318,7 @@ def main(argv=None):
                 "xu100_usd": usd} if fxd else None),
         "regime": reg, "groups": gout, "stocks": sout, "picks": picks, "picks_pool": len(pool), "log": LOG,
         "method": "RS = performans − XU100 (puan). Sektör = üye hisselerin medyanı. Bileşik: 0.15·1H+0.35·1A+0.35·3A+0.15·6A. "
-                  "Trend 0-7 (5 günlük + 2 haftalık koşul). Çeyrek: 3A RS (uzun) ve 1A RS (kısa). "
+                  "Trend 0-7 (5 günlük + 2 haftalık koşul). Çeyrek: 3A RS (uzun) ve 1A RS (kısa); Toparlanan için trend ≥3/7, altı Dip arıyor. "
                   "Stop önerisi: kapanış − 2×ATR. Banka ve alkol önerilmez.",
     }
     with open(args.out, "w", encoding="utf-8") as f:

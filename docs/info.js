@@ -39,7 +39,7 @@
     best: "En çok kazandıran kapanmış işlem.",
     worst: function (v) { return "En çok kaybettiren kapanmış işlem." + (v.share != null ? " Toplam kayıpların %" + f(v.share, 0) + "'i bu tek işlemden." : "") },
     pozdag: "Elindeki pozisyonlardan kaçı alış maliyetinin üstünde (kârda), kaçı altında (zararda). Çok sayıda zararda pozisyon ve az sayıda kapanmış kazanç, kazananların erken satılıp kaybedenlerin tutulduğuna işaret edebilir.",
-    rejim: "Piyasanın genel yönü, 7 koşulun kaçının sağlandığıyla puanlanır (endeks ortalamaların üstünde mi, yükselen hisse oranı, vb.). Puan düştükçe önerilen nakit oranı artar. " +
+    rejim: "Rejim ve nakit hedefi tek kuraldan gelir: endeks 89 ve 233 günlük ortalamaların üstünde mi, VIX (ABD) ya da ADX (BIST) ne diyor. Değişiklik 3 kapanış üst üste görülünce geçerli olur. Bot puanı 7 koşulluk ayrı bir bilgidir, nakit hedefini belirlemez. " +
       "Genişlik: taranan hisselerin yüzde kaçı 50 günlük ortalamasının üstünde; %50 üstü sağlıklı.",
     nband: "Portföyündeki nakit oranı (beyaz çizgi) ve rejime göre önerilen nakit bandı (mavi alan). Çizgi bandın solundaysa nakit az, sağındaysa fazla.",
     isi: function (v) {

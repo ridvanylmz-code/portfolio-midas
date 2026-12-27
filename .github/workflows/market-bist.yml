@@ -47,8 +47,14 @@ jobs:
             git show FETCH_HEAD:market-bist.json > market-bist-out/market-bist.json || rm -f market-bist-out/market-bist.json
           fi
 
+      - name: Günlük mumlar (bağlayıcı rejim için; teknik-data dalı)
+        run: |
+          mkdir -p teknik-mum
+          git fetch -q --depth=1 origin teknik-data && for f in ohlcv_AMEX_SPY_1D.json ohlcv_CBOE_VIX_1D.json ohlcv_BIST_XU100_1D.json; do
+            git show "FETCH_HEAD:$f" > "teknik-mum/$f" 2>/dev/null || rm -f "teknik-mum/$f"; done || true
+
       - name: Hesapla
-        run: python scripts/market_bist.py --out market-bist-out/market-bist.json
+        run: python scripts/market_bist.py --teknik-dir teknik-mum --out market-bist-out/market-bist.json
 
       - name: market-bist-data dalına yaz (tek commit)
         if: always()
@@ -61,3 +67,17 @@ jobs:
           git add market-bist.json
           git commit -q -m "market-bist: $(date -u +%Y-%m-%dT%H:%MZ)"
           git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" market-bist-data:refs/heads/market-bist-data
+
+      - name: Haftalık sektör sinyali kaydı (haftanın son kapanışında bir kez, main)
+        run: |
+          python scripts/sektor_log.py --pazar bist --market market-bist-out/market-bist.json --kontrol || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp market-bist-out/market-bist.json /tmp/m.json
+          for i in 1 2 3 4; do
+            git fetch -q origin main && git checkout -q -B main origin/main
+            python scripts/sektor_log.py --pazar bist --market /tmp/m.json || exit 0
+            git add docs/data/sektor_log.json docs/bist/data/sektor_log.json 2>/dev/null || git add docs
+            git commit -q -m "sektör kaydı: bist" && git push -q origin main && exit 0
+            sleep $((i * 5))
+          done

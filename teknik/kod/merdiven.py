@@ -29,14 +29,9 @@ SECIM = {   # v27_stop_test: şans testi (p ≤ 0,10) + iki dönem geçenler; di
 KALAN = {'1s': 2, '4s': 1, '1H': 0}
 YURURLUK = '2026-12-17'   # 4s ve haftalık: bu tarihten önce kapanışla kırılmış (ve o günden beri altında kalan) stop emir düşürmez (kullanıcı kararı 17.12.2026);
                           # çizgi üstüne kapanıp yeniden altına kapanırsa (yeni kırılım) geçerli olur          # tetikte elde kalacak en fazla porsiyon
-# Tam gün kapalı hafta içi günler (yarım günler hariç). Haftalık kapanış buna göre belirlenir; her yıl sonunda güncelle.
-TATIL = {
-    'abd': {'2026-12-25', '2027-01-01', '2027-01-18', '2027-02-15', '2027-03-26', '2027-05-31', '2027-06-18', '2027-07-05',
-            '2027-09-06', '2027-11-25', '2027-12-24'},
-    # Yarım günler (işlem var): 08.03 Ramazan arifesi, 28.10. 01.05, 15.05 (Kurban arifesi) ve 16.05 hafta sonu.
-    'bist': {'2027-01-01', '2027-03-09', '2027-03-10', '2027-03-11', '2027-04-23', '2027-05-17', '2027-05-18', '2027-05-19',
-             '2027-07-15', '2027-08-30', '2027-10-29'},
-}
+# Borsa tatilleri tek yerde: scripts/takvim.py (saat, rejim ve haftalık kapanış aynı takvimi okur).
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'scripts'))
+from takvim import TATIL  # noqa: E402
 TF_AD = {'15dk': '15 dk', '1s': '1 saat', '4s': '4 saat', '1H': 'haftalık'}
 
 

@@ -1,7 +1,8 @@
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from lib import *
 import json
-S=['RKLB','CRWV','SGML','WYFI','UAMY']; SEC={'RKLB':['UFO'],'CRWV':['SMH'],'SGML':['LIT'],'WYFI':['WGMI','SMH'],'UAMY':['REMX']}
+import liste as LS
+_L=LS.oku(os.path.join(LS.is_klasoru(),'ham')); S=list(_L); SEC={h:[x.split(':')[1] for x in v['sek'] if os.path.exists(P+x.split(':')[1]+'_1D.pkl')] for h,v in _L.items()}
 spy=load('SPY'); out={}
 # regime
 sc=spy.c; e89=ema(sc,89); e233=ema(sc,233)

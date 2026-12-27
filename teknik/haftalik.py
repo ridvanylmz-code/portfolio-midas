@@ -30,9 +30,11 @@ DATA = os.path.join(IS, 'data') + '/'
 os.environ['TA_DATA'] = DATA
 sys.path[:0] = [IS, KOD]
 import cizgi as CZ
+import liste as LS
+LISTE = LS.oku(os.path.join(IS, 'ham'))   # ABD: eldekiler + 2 aday (kod/liste.py)
 
 PAZAR = {
-    'abd': dict(hisseler=['RKLB', 'CRWV', 'SGML', 'WYFI', 'UAMY'], endeks='SPY', para='USD', exch='NASDAQ',
+    'abd': dict(hisseler=list(LISTE), endeks='SPY', para='USD', exch='NASDAQ',
                 ek=['SPY', 'UFO', 'SMH', 'LIT', 'WGMI', 'REMX'], ind='ind.py', struct='struct_.py', run='run.py',
                 cfg='cfg.py', indjson='ind.json', res='res.pkl'),
     'bist': dict(hisseler=['BIENY', 'SASA', 'SMRTG', 'MIATK', 'THYAO'], endeks='XU100', para='TRY', exch='BIST',
@@ -40,7 +42,7 @@ PAZAR = {
                  cfg='cfgb.py', indjson='indb.json', res='resb.pkl'),
 }
 BIST = set(PAZAR['bist']['hisseler'])
-EXCH = {'UAMY': 'NYSE'}   # pazar varsayılanından farklı borsa
+EXCH = {h: v['borsa'] for h, v in LISTE.items() if v.get('borsa')}   # pazar varsayılanından farklı borsa
 
 
 def tr(x, nd=2):
@@ -101,7 +103,7 @@ def cmd_puan(a):
     """Karne (kod/karne_net.py): tek çizgi emirlerinin masraf sonrası kazancı ve rastgele çizgiyle farkı → veri/karne_<pazar>.txt"""
     if a.eski: return puan_eski(a)
     import pandas as pd, karne_net as KR
-    E = pd.read_csv(os.path.join(VERI, 'emirler.csv')); E = E[E.hisse.isin(PAZAR[a.pazar]['hisseler'])]
+    E = pd.read_csv(os.path.join(VERI, 'emirler.csv')); E = E[[(h in BIST) == (a.pazar == 'bist') and os.path.exists(DATA + h + '.csv') for h in E.hisse]]   # listeden düşen hisse de puanlanır
     an = a.analiz or E.analiz.max(); t, X = KR.rapor(E, DATA)
     out = f'Son puanlanan analiz: {an} ({a.pazar})\n' + '\n'.join('  ' + x for x in KR.son_analiz(X, E, an)) + '\n\n' + t
     os.makedirs(IS, exist_ok=True); open(os.path.join(IS, f'puan_ozet_{a.pazar}.txt'), 'w').write(out + '\n')
@@ -250,6 +252,18 @@ def merdiven_uygula(s, o, pazar):
     o['emirler'] = ME + E
 
 
+def aday_uygula(s, o):
+    """Elde olmayan aday: yalnız alış çizgisi ve alırsan stop; satış, sigorta ve merdiven emri yazılmaz."""
+    o['rol'] = 'aday'; o['merdiven_ust'] = None; o['sigorta'] = None; o['gercek'] = 'Elde yok (aday)'
+    al = next((e for e in o['emirler'] if e['tip'] == 'al' and e.get('fiyat')), None); E = []
+    if al:
+        al.update(emir='1 porsiyon al', kosul='Çizgiye gelince 1s RSI 30 üstüne dönerse; bilançoya 2 iş günü kala ve tema payı %30 üstündeyken alma'); E.append(al)
+    else: E.append(dict(tip='not', emir='1 porsiyon al', fiyat=None, metin='Yok', adet=None, kaynak='', kosul=f"{o['mod']}: uygun alış çizgisi yok, bekle"))
+    if o['stop']: E.append(dict(tip='not', emir='Alırsan stop (kapanış)', fiyat=None, metin=tr(o['stop']), adet=None, kaynak='Çekirdek stop kuralı', kosul='Günlük kapanış altındaysa ertesi gün sat'))
+    o['emirler'] = E
+    o['alarmlar'] = [dict(fiyat=al['fiyat'], yon='cross_down', ad=f"{s} {tr(al['fiyat'])} — 1 porsiyon al", mesaj=f"{al['kaynak']}. {al['kosul']}")] if al else []
+
+
 def porsiyon_yukle(pazar, dosya):
     """Porsiyon boyları: pano veritabanı data/porsiyon/<pazar> (db_get as_file) ya da düz JSON {hisse: adet}."""
     if not dosya or not os.path.exists(dosya): return {}
@@ -316,14 +330,20 @@ def denge_golge(pazar, s, d, o, bant=0.10):
 
 
 # Kullanıcının nakit kuralı (12.12.2026): nakit oranı rejime bağlı. Kişisel oran yalnız teknik/is/ ve özel panoya yazılır.
-NAKIT_BANT = {'risk-on': (10, 0, 20), 'nötr': (30, 20, 40), 'risk-off': (50, 40, 70)}   # hedef, alt, üst (%)
+sys.path.append(os.path.join(REPO, 'scripts'))
+import rejim as RJ  # noqa: E402
+NAKIT_BANT = RJ.NAKIT   # hedef, alt, üst (%); tek kaynak scripts/rejim.py
 
 
-def rejim_oneri(c, e89, e233):
-    """EMA kuralından otomatik öneri; ABD'de VIX, BIST'te ADX/−DI ile Claude `rejim_kod`u düzeltir."""
-    if c < e89 < e233: return 'risk-off'
-    if c > e89 > e233: return 'risk-on'
-    return 'nötr'
+def rejim_hesap(pazar, endeks):
+    """Bağlayıcı rejim (mini uygulamayla aynı kod: scripts/rejim.py): EMA + VIX/ADX, 3 kapanış teyidi."""
+    from lib import load
+    e = load(endeks); v = None
+    if pazar == 'abd':
+        try: v = {str(t.date()): float(x) for t, x in load('VIX').c.items()}
+        except Exception: print('UYARI: VIX verisi yok (teknik-data); rejim yalnız EMA ile')
+    r = RJ.hesapla(pazar, [(str(t.date()), float(x.h), float(x.l), float(x.c)) for t, x in e.iterrows()], v)
+    return RJ.elle(pazar, r)
 
 
 def nakit_durum(p):
@@ -373,17 +393,19 @@ def cmd_analiz(a):
     os.environ['TA_TODAY'] = a.tarih
     kos([os.path.join(KOD, P['ind'])], os.path.join(IS, f"log_ind_{a.pazar}.txt"))
     if a.pazar == 'bist': shutil.copy(os.path.join(IS, 'indb.json'), os.path.join(IS, 'ind.json'))
+    if a.pazar == 'abd':
+        if not os.path.exists(os.path.join(IS, 'ham', 'liste_abd.json')): print('UYARI: is/ham/liste_abd.json yok → varsayılan beş hisse')
+        open(os.path.join(IS, 'cfg.py'), 'a').write(f'\nimport otocfg\nCFG = otocfg.tamamla(CFG, {P["hisseler"]!r})\n')
     if P['struct']: kos([os.path.join(KOD, P['struct'])], os.path.join(IS, f"log_struct_{a.pazar}.txt"))
     kos([os.path.join(KOD, P['run'])], os.path.join(IS, f"log_run_{a.pazar}.txt"))
     IND = json.load(open(os.path.join(IS, P['indjson']))); RES = pickle.load(open(os.path.join(IS, P['res']), 'rb'))
-    from lib import load, ema, adx
-    e = load(P['endeks']); ec = e.c
-    e89, e233 = ema(ec, 89).iloc[-1], ema(ec, 233).iloc[-1]
-    rej = f"{P['endeks']} {tr(ec.iloc[-1])} · EMA89 {tr(e89)} · EMA233 {tr(e233)}"
-    if a.pazar == 'bist':
-        ax, pdi, mdi = adx(e); rej += f" · ADX {tr(ax.iloc[-1],1)} (+DI {tr(pdi.iloc[-1],1)} / −DI {tr(mdi.iloc[-1],1)})"
-    ref = None; plan = dict(pazar=a.pazar, tarih=a.tarih, surum='v2.4', rejim=rej + ' → (Claude: risk-on / nötr / risk-off)',
-                            rejim_kod=rejim_oneri(ec.iloc[-1], e89, e233),
+    from lib import load
+    rk = rejim_hesap(a.pazar, P['endeks'])
+    rej = f"{rk['endeks']} {tr(rk['kapanis'])} · EMA89 {tr(rk['ema89'])} · EMA233 {tr(rk['ema233'])}"
+    if a.pazar == 'bist': rej += f" · ADX {tr(rk['adx'],1)} (+DI {tr(rk['pdi'],1)} / −DI {tr(rk['mdi'],1)})"
+    elif rk.get('vix'): rej += f" · VIX {tr(rk['vix'],1)}"
+    rej += f" → {rk['kod']}" + (f" (ham sonuç {rk['ham_gun']} gündür {rk['ham']}, 3 kapanış teyidi beklenir)" if rk['ham'] != rk['kod'] and not rk.get('elle') else '') + (' (sınırda)' if rk['sinirda'] else '') + (f" · {rk['uyari']}" if rk.get('uyari') else '')
+    ref = None; plan = dict(pazar=a.pazar, tarih=a.tarih, surum='v2.4', rejim=rej, rejim_kod=rk['kod'],
                             hisseler={}, onceki_sonuclar={}, notlar='')
     print(rej)
     st = json.load(open(os.path.join(IS, 'struct.json'))) if P['struct'] else {}
@@ -397,9 +419,11 @@ def cmd_analiz(a):
         I['E'] = {str(k): v for k, v in I['E'].items()}
         o = oneri(s, RES[s], I, d); plan['hisseler'][s] = o
         merdiven_uygula(s, o, a.pazar)
-        if s in POZ: porsiyon_doldur(o, float(POZ[s]), PORS.get(s))
+        aday = a.pazar == 'abd' and LISTE[s]['rol'] == 'aday' and not float(POZ.get(s) or 0)
+        if aday: aday_uygula(s, o)
+        elif s in POZ: porsiyon_doldur(o, float(POZ[s]), PORS.get(s))
         if o.get('merdiven_ust'): print(f"\n⛔ {s}: {o['merdiven_ust']}")
-        print(f"\n## {s} {tr(o['kapanis'])} · ATR {tr(o['atr'])} · {o['mod']} · RS {I['rs']} · son 3 gün {tr(o['A']['tetik'])} / {tr(o['B']['tetik'])}")
+        print(f"\n## {s} {tr(o['kapanis'])} · ATR {tr(o['atr'])} · {o['mod']} · RS {I['rs']}{' · ADAY (elde yok)' if aday else ''} · son 3 gün {tr(o['A']['tetik'])} / {tr(o['B']['tetik'])}")
         for b in o['bolgeler']:
             print(f"  {b['guc']:7} {tr(b['alt'])}–{tr(b['ust'])} {b['rol']:7} {tr(b['puan'],1)}{' (düşürüldü)' if b['dusuruldu'] else ''} | {b['not_'][:110]}")
         if o['uzak']: print('  uzak:', ' · '.join(o['uzak']))
@@ -407,6 +431,7 @@ def cmd_analiz(a):
         print('  emir:', ' | '.join(f"{x['tip']} {x['metin']}" + (f" ×{x['adet']}" if x.get('adet') else '') for x in o['emirler'] if x['fiyat']))
         if o.get('pozisyon'): print('  pozisyon:', o['gercek'])
         print('  merdiven:', ' · '.join(f"{k} {x['yontem']} {tr(x['seviye'])}{(' ALTINDA' if x['gecerli'] else ' altında (eski kırılım)') if x['alti'] else ''}" for k, x in o['merdiven'].items()) or 'veri yok (1h/4h/1D pkl)')
+        if aday: continue
         dg = denge_golge(a.pazar, s, d, o)
         print(f"  denge (gölge): SAT ≥ {tr(dg['sat'])}" + (f" ×{dg['sat_adet']}" if dg['sat_adet'] else '') + f" · AL ≤ {tr(dg['al'])}" +
               (f" ×{dg['al_adet']}" if dg['al_adet'] else '') + f" · çapa {tr(dg['capa'])}" + (' · bu hafta: ' + ', '.join(f"{x['tip']} {tr(x['fiyat'])}" for x in dg['yeni_olay']) if dg['yeni_olay'] else ''))
@@ -415,7 +440,7 @@ def cmd_analiz(a):
     plan['ref'] = ref
     plan['birlikte'] = birlikte_metin(P['hisseler'])
     if plan['birlikte']: print('\n' + plan['birlikte'].replace('**', ''))
-    print('\n' + nakit_metin(nakit_durum(plan)).replace('**', '') + ('  (VIX ile düzelt: >25 risk-off, risk-on için <20)' if a.pazar == 'abd' else '  (ADX>40 ve −DI baskınsa risk-off)'))
+    print('\n' + nakit_metin(nakit_durum(plan)).replace('**', ''))
     yol = os.path.join(IS, f"plan_{a.pazar}_{a.tarih.replace('-', '')}.json")
     json.dump(plan, open(yol, 'w'), ensure_ascii=False, indent=1, default=float)
     print(f'\nPlan taslağı: {yol}  (gercek / adet / bilanco / notlar / onceki_sonuclar alanlarını doldur)')
@@ -472,6 +497,10 @@ def cmd_yayinla(a):
     hata, uyari = KN.plan_kontrol(p, *_kontrol_girdi(p), NAKIT_BANT)
     if hata: kontrol_yaz(hata, uyari); sys.exit('Yayın durdu, hiçbir dosya yazılmadı: planı düzelt.')
     pz = p['pazar']; T = p['tarih']; H = list(p['hisseler']); para = PAZAR[pz]['para']
+    mf0 = os.path.join(DOCS, 'meta.json')
+    DUSEN = {h for h, m in (json.load(open(mf0))['hisseler'] if os.path.exists(mf0) else {}).items() if (m['pazar'] == 'bist') == (pz == 'bist')} - set(H)
+    HD = set(H) | DUSEN          # listeden düşen hisse güncel dosyalardan kalkar; geçmiş kayıtlar (emirler, bölgeler, tahminler) kalır
+    if DUSEN: print('Listeden düşen:', ', '.join(sorted(DUSEN)))
     sym = lambda h: f"{EXCH.get(h, PAZAR[pz]['exch'])}:{h}"
     os.makedirs(IS, exist_ok=True); cikti = []
     # 1) bolgeler.csv + cizgiler.csv
@@ -480,7 +509,7 @@ def cmd_yayinla(a):
     yeni = [dict(analiz=T, ref=p['ref'], hisse=h, alt=b['alt'], ust=b['ust'], guc=b['guc']) for h in H for b in p['hisseler'][h]['bolgeler']]
     pd.concat([B, pd.DataFrame(yeni)]).to_csv(bf, index=False)
     cz = {h: CZ.plan_cizgileri(p['hisseler'][h]) for h in H}          # (satış, alış): planda gerçekten duran emirlerden
-    cf = os.path.join(VERI, 'cizgiler.csv'); C = pd.read_csv(cf); C = C[~C.hisse.isin(H)]
+    cf = os.path.join(VERI, 'cizgiler.csv'); C = pd.read_csv(cf); C = C[~C.hisse.isin(HD)]
     ek = [dict(hisse=h, fiyat=x, tur=t) for h in H for x, t in [(cz[h][0], 'SAT'), (cz[h][1], 'AL'), (p['hisseler'][h]['sigorta'], 'SIG'), (p['hisseler'][h]['stop'], 'STP')] if x]
     pd.concat([pd.DataFrame(ek), C]).to_csv(cf, index=False)
     import karne_net as KR
@@ -517,7 +546,7 @@ def cmd_yayinla(a):
     json.dump(TT, open(tf, 'w'), ensure_ascii=False, indent=1)
     # 3b) yedek fiyat (pano: TradingView bağlantısı yanıt vermezse son analiz fiyatı)
     yf = os.path.join(VERI, 'pano_fiyat_yedek.json')
-    YF = [r for r in (json.load(open(yf)) if os.path.exists(yf) else []) if r['hisse'] not in H]
+    YF = [r for r in (json.load(open(yf)) if os.path.exists(yf) else []) if r['hisse'] not in HD]
     for h in H:
         o = p['hisseler'][h]; deg = None
         try:
@@ -546,11 +575,12 @@ def cmd_yayinla(a):
         rr['tip'] = ns['tip'](r); rr['emir'] = ns['temiz'](r['emir']) or r['emir']; rr['kosul'] = ns['temiz'](r['kosul']); temiz.append(rr)
     os.makedirs(DOCS, exist_ok=True)
     rs = os.path.join(DOCS, 'salinim.json'); mf = os.path.join(DOCS, 'meta.json')
-    rep = [r for r in (json.load(open(rs)) if os.path.exists(rs) else []) if r['hisse'] not in H] + temiz
+    rep = [r for r in (json.load(open(rs)) if os.path.exists(rs) else []) if r['hisse'] not in HD] + temiz
     rep.sort(key=lambda r: (r['hisse'] in BIST, r['hisse'], r['sira']))
     json.dump(rep, open(rs, 'w'), ensure_ascii=False, indent=1)
     meta = json.load(open(mf)) if os.path.exists(mf) else {'hisseler': {}}
     meta['guncelleme'] = dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')
+    for h in DUSEN: meta['hisseler'].pop(h, None)
     for h in H:
         meta['hisseler'][h] = dict(pazar='bist' if h in BIST else 'us', atr=p['hisseler'][h]['atr'], atr_tarih=p['ref'], plan=T, mod=p['hisseler'][h]['mod'],
                                    bilanco=p['hisseler'][h].get('bilanco', ''))
@@ -558,7 +588,7 @@ def cmd_yayinla(a):
     json.dump(meta, open(mf, 'w'), ensure_ascii=False, indent=1); cikti.append('docs/teknik/data/salinim.json + meta.json')
     # 4b) adetli salınım (yalnız artifact pano; repoya girmez): bu pazar adetli + diğer pazar önceki pano dosyasından ya da repodan
     ps = os.path.join(IS, 'pano_salinim.json')
-    eski = [r for r in (json.load(open(ps)) if os.path.exists(ps) else rep) if r['hisse'] not in H]
+    eski = [r for r in (json.load(open(ps)) if os.path.exists(ps) else rep) if r['hisse'] not in HD]
     if not any(r['hisse'] not in H for r in eski): eski = [r for r in rep if r['hisse'] not in H]
     PS = eski + rows; PS.sort(key=lambda r: (r['hisse'] in BIST, r['hisse'], r['sira']))
     json.dump(PS, open(ps, 'w'), ensure_ascii=False, indent=1); cikti.append('is/pano_salinim.json (adetli, pano)')
@@ -574,7 +604,7 @@ def cmd_yayinla(a):
             AL.append(dict(x, sembol=sym(h), ad=x['ad'] + f" ({p['surum']} {T[8:10]}.{T[5:7]})"))
     if gecti: print('Fiyatın zaten ötesinde, alarm kurulmaz:', ', '.join(gecti))
     json.dump(AL, open(os.path.join(IS, f'alarmlar_{pz}.json'), 'w'), ensure_ascii=False, indent=1); cikti.append(f'is/alarmlar_{pz}.json ({len(AL)} alarm)')
-    af = os.path.join(VERI, 'alarmlar.json'); ALL = [x for x in (json.load(open(af)) if os.path.exists(af) else []) if x['sembol'].split(':')[1] not in H] + AL
+    af = os.path.join(VERI, 'alarmlar.json'); ALL = [x for x in (json.load(open(af)) if os.path.exists(af) else []) if x['sembol'].split(':')[1] not in HD] + AL
     json.dump(ALL, open(af, 'w'), ensure_ascii=False, indent=1)
     dz = os.path.join(VERI, 'defter_dizin.json'); DZ = [x for x in (json.load(open(dz)) if os.path.exists(dz) else []) if not (x['tarih'] == T and x['pazar'] == pz)]
     DZ.append(dict(tarih=T, pazar=pz, surum=p['surum'], dosya=f"claude/defter/{T}_{pz}.md")); DZ.sort(key=lambda x: x['tarih'], reverse=True)
@@ -674,7 +704,8 @@ def izleme(meta, ALL):
     md = [f"# İzleme Listesi (otomatik, {meta['guncelleme'][:10]})\n",
           '`teknik/haftalik.py yayinla` her analizde baştan üretir. Pano: repo `docs/teknik/` (Telegram “📐 Teknik Plan”) ve artifact pano.\n',
           '## Hisseler\n', '| Hisse | Borsa | Sektör | Sektör ETF/endeksi | Mod | Plan | Bilanço |', '|---|---|---|---|---|---|---|']
-    for h, b, sek, etf in HISSE_TABLO:
+    T0 = [x for x in HISSE_TABLO if x[1] == 'BIST'] + [(h, v.get('borsa') or '', v['ad'] + (' · aday' if v['rol'] == 'aday' else ''), (v['sek'] or ['—'])[0]) for h, v in LISTE.items()]
+    for h, b, sek, etf in T0:
         m = meta['hisseler'].get(h, {})
         md.append(f"| {h} | {b} | {sek} | {etf} | {m.get('mod','')} | {m.get('plan','')} | {m.get('bilanco','') or '—'} |")
     md += ['', 'Endeksler: ABD `AMEX:SPY` + `CBOE:VIX`; BIST `BIST:XU100`. Sektör korelasyonu ayda bir (`ind.py` çıktısı `cor`).', '',
@@ -850,6 +881,8 @@ def cmd_alarm_fark(a):
     """Yalnız değişen alarmları sil/kur (madde 2). Aynı kalan aktif alarma dokunulmaz → MCP çağrısı harcanmaz."""
     t = json.loads(open(a.liste).read()); t = json.loads(t[0]['text']) if isinstance(t, list) else t
     pz = a.pazar; H = PAZAR[pz]['hisseler']
+    if pz == 'abd':        # listeden düşen hissenin eski Claude alarmı da silinir
+        with open(os.path.join(VERI, 'emirler.csv')) as f: H = sorted(set(H) | {x.split(',')[2] for x in f.read().splitlines()[1:]} - BIST)
     yeni = json.load(open(a.yeni or os.path.join(IS, f'alarmlar_{pz}.json')))
     simdi = dt.datetime.now(dt.timezone.utc)
     mevcut, sil = {}, []

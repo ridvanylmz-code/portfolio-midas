@@ -1,4 +1,5 @@
 name: Portföy Defteri - Tüm hesaplar
+run-name: ${{ inputs.mode == 'auto' && format('Defter · {0}', inputs.komut) || 'Portföy Defteri' }}   # saat.py hafızası komutu başlıktan okur
 
 # 4 hesabın günlük kaydı (docs/defter). Veri PORTFOLIO_KEY ile şifreli; Telegram ana bot.
 # Otomatik: hafta içi 22:20 UTC (İst. 01:20) Midas-TR / Info-TR / Midas-USD değeri + XU100 / S&P 500 / USD-TRY kapanışı.

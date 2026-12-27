@@ -26,6 +26,7 @@ Kurallar:
 - `summary` alanını **yazma, varsa sil**. `sections_date` her zaman `updated` ile aynı gün olmalı (farklıysa uygulama bölümleri eski sayar).
 - Her satır tek bir bilgi; 1–2 kısa cümleyi geçmesin. Satır başında madde işareti yazma (uygulama koyar).
 - Boş bölümü yazma. Bilinmeyen anahtar ekleme; yukarıdaki dokuz anahtar dışındakiler sonda ham adla görünür.
+- `stocks` boş (`{}`), `groups` yalnız haber gerekçesi olan en fazla 6 grup (27.12.2026; test denetler).
 - Rejim, genişlik ve puan gibi sayıları **aynı çalışmadaki market.json'dan** al. Yorum ile rejim tablosu farklı günün verisiyse uygulama uyarı gösterir.
 - Her fiyatın tarihi ve seansı `piyasa` ya da `veri` satırında yazılı olsun.
 - Doğrulama: `python -m pytest tests/test_sector_notes.py -q`

@@ -28,7 +28,7 @@ Bu repo Rıdvan'ın ABD + BIST portföy botu (`scripts/`, `docs/` web/Telegram) 
 
 ## Haftalık / ara teknik analiz
 
-Tetik: "haftalık analiz", "ara güncelleme", hisse listesiyle "güncelle". Hisseler: ABD NASDAQ:RKLB, CRWV, SGML, WYFI, NYSE:UAMY · BIST BIENY, SASA, SMRTG, MIATK, THYAO.
+Tetik: "haftalık analiz", "ara güncelleme", hisse listesiyle "güncelle". Hisseler: ABD = eldekiler + takip listesinin en güçlü 2 adayı (otomatik: `teknik-data` dalı `liste_abd.json`, kural `teknik/kod/liste.py`) · BIST BIENY, SASA, SMRTG, MIATK, THYAO.
 
 Akış ve kural özeti (yöntem v2.4; kural dondurma 27.12.2026'da Rıdvan'ın kararıyla kaldırıldı) **`haftalik-analiz` skill'indedir** (oturum kartı). Analize, `teknik/` işine ya da seviye/stop/alarm sorusuna başlamadan önce skill'i aç; listede görünmüyorsa `.claude/skills/haftalik-analiz/SKILL.md` dosyasını oku. Normal analiz için kart yeter; kodu yalnız bir şey ters giderse aç, var olan betiği yeniden yazma:
 
@@ -55,6 +55,8 @@ Akış ve kural özeti (yöntem v2.4; kural dondurma 27.12.2026'da Rıdvan'ın k
 
 ## Portföy kuralları (kullanıcının)
 
+- **Rejim ve nakit tek yerden:** `scripts/rejim.py` (EMA89/233 + ABD'de VIX, BIST'te ADX; değişiklik **3 kapanış** üst üste görülünce geçerli, Rıdvan 27.12.2026). Sonuç `market.json` / `market-bist.json` → `regime.kural` ve haftalık plandaki `rejim_kod`; ikisi aynı kod. Elle hesaplama ya da düzeltme yapma. `market/rejim_elle.json`'daki taban daha temkinliyse o geçerlidir. Bot puanı (x/7) yalnız bilgidir.
+- **Tema sınırı:** aynı temadaki hisselerin toplamı portföyün en çok **%30**'u (Rıdvan 27.12.2026); aşıldıysa o temada yeni alım yok. Mini uygulama hesaplar.
 - **Nakit oranı rejime bağlı (12.12.2026'dan itibaren; eski "en fazla %40 nakit" kuralının yerine):**
 
 | Rejim | Hedef nakit | Bant |

@@ -2,18 +2,23 @@
 
 Tek uzun çalışma (saat.yml): her dakika hangi işin zamanı geldiğine bakar, `gh workflow run ... -f mode=auto` ile
 `workflow_dispatch` tetikler (dispatch saniyeler içinde başlar). Süre dolunca kendini yeniden başlatıp çıkar.
-Yalnız stdlib + `gh` CLI (Actions çalıştırıcısında hazır; GH_TOKEN ile yetkili). Tatil takvimi yok: borsa tatilinde
-iş akışının kendisi (monitor.py piyasa durumu) sessiz kalır.
+Yalnız stdlib + `gh` CLI (Actions çalıştırıcısında hazır; GH_TOKEN ile yetkili).
+Tatil: `pazar`ı belli işler o borsanın tatilinde tetiklenmez (takvim.py). Hafıza: başlarken her iş akışının son çalışmaları
+GitHub'dan okunur; o gün yapılmış iş yeniden başlatmada tekrar edilmez.
 
 Kullanım: python scripts/saat.py [--minutes 330] [--branch main] [--dry-run] [--now 2026-11-13T15:00:00Z]
 """
 import argparse
+import json
 import os
 import subprocess
 import sys
 import time
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import takvim  # noqa: E402
 
 ET = ZoneInfo("America/New_York")
 IST = ZoneInfo("Europe/Istanbul")
@@ -31,31 +36,31 @@ def hm(s):
     return int(h) * 60 + int(m)
 
 
-def every(wf, tz, start, end, minutes, days=MON_FRI):
+def every(wf, tz, start, end, minutes, days=MON_FRI, pazar=None):
     """Pencere içinde (yerel saat, uçlar dahil) `start`tan başlayarak her `minutes` dakikada bir."""
-    return {"key": wf, "wf": wf, "tz": tz, "days": days, "start": hm(start), "end": hm(end), "every": minutes}
+    return {"key": wf, "wf": wf, "tz": tz, "days": days, "start": hm(start), "end": hm(end), "every": minutes, "pazar": pazar}
 
 
-def once(wf, tz, at, days=MON_FRI, komut=None, idempotent=False):
+def once(wf, tz, at, days=MON_FRI, komut=None, idempotent=False, pazar=None):
     """Yerel günde bir kez, `at` saatinden sonraki ilk turda. idempotent: geç yeniden başlatmada da (aynı gün) çalışır."""
     key = f"{wf}:{komut}@{at}" if komut else f"{wf}@{at}"
-    return {"key": key, "wf": wf, "tz": tz, "days": days, "at": hm(at), "komut": komut, "idempotent": idempotent}
+    return {"key": key, "wf": wf, "tz": tz, "days": days, "at": hm(at), "komut": komut, "idempotent": idempotent, "pazar": pazar}
 
 
 ENTRIES = [
-    every("monitor.yml", ET, "04:00", "20:45", 15),        # seans içi yalnız kotasyon/fiyat yazılır (küçük, düz dosyalar)
-    every("monitor-bist.yml", IST, "09:45", "18:30", 15),
-    every("market.yml", ET, "04:00", "20:00", 60),
-    every("market-bist.yml", IST, "09:15", "18:45", 60),
-    every("intraday.yml", ET, "04:00", "20:30", 30),
-    every("trend.yml", ET, "08:00", "17:00", 120),
+    every("monitor.yml", ET, "04:00", "20:45", 15, pazar="abd"),        # seans içi yalnız kotasyon/fiyat yazılır (küçük, düz dosyalar)
+    every("monitor-bist.yml", IST, "09:45", "18:30", 15, pazar="bist"),
+    every("market.yml", ET, "04:00", "20:00", 60, pazar="abd"),
+    every("market-bist.yml", IST, "09:15", "18:45", 60, pazar="bist"),
+    every("intraday.yml", ET, "04:00", "20:30", 30, pazar="abd"),
+    every("trend.yml", ET, "08:00", "17:00", 120, pazar="abd"),
     once("teknik-veri.yml", IST, "01:17", TUE_SAT),          # haftalık analiz mumları (iki piyasa da kapalı); gün içinde yeniden başlatmada tekrar çekilmez
     once("trend.yml", IST, "03:15", TUE_SAT),
-    every("trend-bist.yml", IST, "10:15", "18:30", 120),
-    once("technicals.yml", ET, "17:30", idempotent=True),
-    once("dilution.yml", ET, "06:30", idempotent=True),        # SEC EDGAR dilüsyon taraması
-    once("finviz.yml", ET, "08:00", idempotent=True),          # short oranı, içeriden işlem, analist notu
-    once("technicals-bist.yml", IST, "18:35", idempotent=True),
+    every("trend-bist.yml", IST, "10:15", "18:30", 120, pazar="bist"),
+    once("technicals.yml", ET, "17:30", idempotent=True, pazar="abd"),
+    once("dilution.yml", ET, "06:30", idempotent=True, pazar="abd"),        # SEC EDGAR dilüsyon taraması
+    once("finviz.yml", ET, "08:00", idempotent=True, pazar="abd"),          # short oranı, içeriden işlem, analist notu
+    once("technicals-bist.yml", IST, "18:35", idempotent=True, pazar="bist"),
     once("defter.yml", ET, "18:30", komut="oto", idempotent=True),   # iki piyasa da kapalı
     once("defter.yml", ET, "23:40", komut="oto", idempotent=True),   # yeniden deneme
     once("defter.yml", IST, "09:15", TUE_SAT, komut="ibkr"),
@@ -79,6 +84,8 @@ def due(entries, state, now):
     last = state.get("last", {})
     for e in entries:
         t = now.astimezone(e["tz"])
+        if e.get("pazar") and t.date().isoformat() in takvim.TATIL[e["pazar"]]:
+            continue
         prev = last.get(e["key"])
         if "every" in e:
             g = _grid_point(e, t)
@@ -114,15 +121,36 @@ def dispatch(e, branch):
     return r.returncode == 0, (r.stderr or r.stdout).strip()
 
 
+def gecmis(entries, branch, now, run_fn=subprocess.run):
+    """{key: son başarılı/süren tetikleme anı}: GitHub'daki çalışmalardan. Okunamayan iş akışı boş kalır (eski davranış).
+    Aynı iş akışının farklı komutları (defter) çalışma başlığından ayrılır (run-name: "... · <komut>")."""
+    out, rows = {}, {}
+    for e in entries:
+        wf = e["wf"]
+        if wf not in rows:
+            try:
+                r = run_fn(["gh", "run", "list", "--workflow", wf, "--branch", branch, "--event", "workflow_dispatch", "--limit", "20",
+                            "--json", "createdAt,status,conclusion,displayTitle"], capture_output=True, text=True, timeout=60)
+                rows[wf] = json.loads(r.stdout) if r.returncode == 0 else []
+            except (OSError, ValueError, subprocess.SubprocessError):
+                rows[wf] = []
+        ok = [x for x in rows[wf] if x.get("status") != "completed" or x.get("conclusion") == "success"]
+        if e.get("komut"):
+            ok = [x for x in ok if (x.get("displayTitle") or "").endswith("· " + e["komut"])]
+        if ok:
+            out[e["key"]] = max(datetime.fromisoformat(x["createdAt"].replace("Z", "+00:00")) for x in ok)
+    return out
+
+
 def log(msg, now):
     print(f"[{now:%Y-%m-%d %H:%M:%S}Z] {msg}", flush=True)
 
 
-def run(entries, branch, minutes, dry_run=False, now_fn=None, sleep_fn=time.sleep, dispatch_fn=dispatch):
+def run(entries, branch, minutes, dry_run=False, now_fn=None, sleep_fn=time.sleep, dispatch_fn=dispatch, last=None):
     now_fn = now_fn or (lambda: datetime.now(timezone.utc))
     start = now_fn()
     deadline = start + timedelta(minutes=minutes)
-    state = {"start": start, "last": {}}
+    state = {"start": start, "last": dict(last or {})}
     next_beat = start
     log(f"saat başladı: dal={branch}, süre={minutes} dk, {len(entries)} girdi" + (" (kuru çalışma)" if dry_run else ""), start)
     while True:
@@ -163,7 +191,10 @@ def main(argv=None):
     if a.now:
         fixed = datetime.fromisoformat(a.now.replace("Z", "+00:00"))
         now_fn = lambda: fixed
-    run(ENTRIES, a.branch, a.minutes, dry_run=a.dry_run, now_fn=now_fn)
+    last = {} if a.dry_run else gecmis(ENTRIES, a.branch, datetime.now(timezone.utc))
+    if last:
+        print("hafıza: " + ", ".join(f"{k} {v:%d.%m %H:%M}Z" for k, v in sorted(last.items())), flush=True)
+    run(ENTRIES, a.branch, a.minutes, dry_run=a.dry_run, now_fn=now_fn, last=last)
     return 0
 
 

@@ -38,6 +38,8 @@ Sonucu `analysis.json` → `dilution` alanına `{"risk", "text"}` olarak, tarih 
 
 ## Seçim
 - Adaylar arasından en fazla 5 hisse; yalnızca önümüzdeki günlerde yükseliş beklenenler. Düşüş rejiminde 5'i doldurmak zorunlu değil.
+- **Tema sınırı %30:** aynı temadan (ör. TENB ve S) en fazla 2 hisse listede olur ve tek fikir sayılır; üçüncüsü yerine başka temanın lideri alınır.
+- Aday satın alma teklifi altındaysa alınmaz (kod ATR'si %1,2 altını eler; haberde "acquire / merger" geçen adayı da ele).
 - Korelasyonu makro sürücüye göre kontrol et (faiz hassasiyeti, risk iştahı), yalnızca sektör etiketine göre değil.
 - En güçlü 1-2 fikre gerçek boyutla girmeyi öncele.
 

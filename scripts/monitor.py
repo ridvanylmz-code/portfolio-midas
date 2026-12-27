@@ -264,7 +264,11 @@ def market_lines(summary):
         lbl = (lambda x: x.get("name") or x["sym"]) if BIST else (lambda x: x["sym"])  # BIST'te grup adı okunur, ABD'de ETF kodu
         lead = [lbl(x) for x in g if str(x.get("verdict", "")).startswith(("Ol", "Erken")) and not x.get("bank")][:5]
         weak = [lbl(x) for x in g if str(x.get("verdict", "")).startswith("Uzak")][-4:]
-        out = [f"🧭 Rejim: {common.e(r.get('label', '–'))}{' (sınırda)' if r.get('borderline') else ''} ({r.get('score')}/{r.get('max')}) · önerilen nakit %{lo}–{hi}, şu an %{cp:.1f}{gap}"]
+        if r.get("kural"):
+            out = [f"🧭 Rejim: {common.e(r['label'])}{' (sınırda)' if r.get('borderline') else ''} · nakit hedefi %{r['cash_hedef']} (%{lo}–{hi}), "
+                   f"şu an %{cp:.1f}{gap} · bot puanı {r.get('score')}/{r.get('max')}"]
+        else:
+            out = [f"🧭 Rejim: {common.e(r.get('label', '–'))}{' (sınırda)' if r.get('borderline') else ''} ({r.get('score')}/{r.get('max')}) · önerilen nakit %{lo}–{hi}, şu an %{cp:.1f}{gap}"]
         if lead:
             out.append("📈 Güçlü: " + ", ".join(common.e(x) for x in lead) + (" · 📉 Zayıf: " + ", ".join(common.e(x) for x in weak) if weak else ""))
         return out

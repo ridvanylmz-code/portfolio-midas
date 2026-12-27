@@ -68,7 +68,7 @@ def hedef(tip):
 def metin(h, p, r, pazar, son):
     t = r["tip"]
     ek = " · karar günlük kapanışta" if t in KAPANIS else ""
-    return f"<b>{h}</b> {CUR[pazar]}{f2(p)} · {AD.get(t, t)} — {common.e(r.get('emir', ''))} {f2(float(r['fiyat']))} {son}{ek}"
+    return f"<b>{h}</b> {CUR[pazar]}{f2(p)} · {'Al' if r.get('emir', '').startswith('1 porsiyon al') else AD.get(t, t)} — {common.e(r.get('emir', ''))} {f2(float(r['fiyat']))} {son}{ek}"
 
 
 def grafik_adi(r):
@@ -113,6 +113,7 @@ def main(argv=None):
     meta = oku(D / "meta.json", {}).get("hisseler", {})
     quotes = oku(QUOTES[a.pazar], {}).get("quotes", {})
     durum = oku(D / f"bildirim_durum_{a.pazar}.json", {})
+    once = json.dumps(durum, sort_keys=True)
     gun = datetime.now(TZ[a.pazar]).date()
     bugun = gun.isoformat()
     satir, eski, sesli, grafik = [], [], False, []
@@ -159,8 +160,8 @@ def main(argv=None):
             print(msg)
         else:
             common.send_telegram(msg, konu="stop", sessiz=not sesli, grafik=grafik)
-    durum["_son"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
-    if not a.dry:
+    if not a.dry and json.dumps(durum, sort_keys=True) != once:   # yalnız durum değişince yaz (boş commit olmasın)
+        durum["_son"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
         with open(D / f"bildirim_durum_{a.pazar}.json", "w", encoding="utf-8") as f:
             json.dump(durum, f, ensure_ascii=False, indent=1, sort_keys=True)
     print(f"teknik_bildirim {a.pazar}: {len(satir)} satır")

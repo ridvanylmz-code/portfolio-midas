@@ -50,7 +50,8 @@ def div(d,k,n,label):
     return res
 if __name__=='__main__':
   out={}
-  for s in ['RKLB','CRWV','SGML','WYFI','UAMY']:
+  import liste as LS
+  for s in LS.oku(os.path.join(LS.is_klasoru(),'ham')):
       d=load(s); w=weekly(d)
       x60=d.iloc[-60:]; hv=x60.v.idxmax()
       o=dict(gaps=gaps(d),vp=vprofile(d),darvas=darvas(d),hv_day=str(hv.date()))

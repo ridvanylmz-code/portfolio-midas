@@ -38,23 +38,25 @@ Kullanıcıyla ortak gibi doğrudan konuş; kaçamak ifade ve "yatırım tavsiye
 5. **Short ve içeriden işlem:** `docs/data/finviz.json` (`finviz.yml`, hafta içi 08:00 ET). Her güncellemede tetikle: `gh api -X POST repos/ridvanylmz-code/portfolio-midas/actions/workflows/finviz.yml/dispatches -f ref=main`, bitince `git pull`. Dosyayı elle yazma; mini uygulama (Portföy › "Short ve içeriden işlem", Analiz › Temel) buradan okur. Çalışma başarısızsa eski veriyle devam et ve raporun veri satırında yaz.
 
 ## İşin parçaları (sırası ve yöntemi sende)
-1. Rejim ve nakit: rejim etiketini ve puanı yaz. Nakit bandı CLAUDE.md › Portföy kurallarındaki rejim tablosundan: risk-on hedef %10 (bant %0–20) · nötr %30 (%20–40) · risk-off %50 (%40–70). Direktifi "nakit hedef %X (bant %Y–Z)" biçiminde ver. Mevcut nakit oranı herkese açık dosyaya yazılmaz.
+1. Rejim ve nakit: `market.json` → `regime.kural` (`ad`, `hedef`, `alt`, `ust`, `kapanis`, `ema89`, `ema233`, `vix`) olduğu gibi yazılır; yeniden hesaplanmaz. Bot puanı ayrı bilgi. Direktif: "nakit hedef %X (bant %Y–Z)". Mevcut nakit oranı herkese açık dosyaya yazılmaz.
 2. Sektör yorumu: `docs/data/sector_notes.json`. Genel yorum **başlıklı bölümlerle** yazılır (`sections` + `sections_date`; `summary` yazılmaz, varsa sil): biçim `notes/yontem/RAPOR-SABLONU.md`.
    - Bölümler: veri, piyasa, teknik, rejim, makro, sektor, takip, takvim (ABD'de `pozisyon` bölümüne sembol dışında bilgi yazma). Her satır tek bilgi, en fazla 1–2 kısa cümle, madde işareti yok.
    - `updated` ve `sections_date` aynı gün (güncellemenin yapıldığı gün). Fiyatların tarihi ve seansı `piyasa` ya da `veri` satırında.
-   - Rejim, puan ve genişlik **aynı çalışmadaki** market.json'dan; nakit bandı market.json'dan değil, CLAUDE.md rejim tablosundan.
-   - `groups` ve `stocks` notları: lider ve zayıf sektörler haber ve momentum gerekçesiyle, her not tarihli.
+   - Rejim, nakit hedefi, puan ve genişlik **aynı çalışmadaki** market.json'dan.
+   - `groups`: yalnız **haber gerekçesi** olan en fazla 6 grup, tarihli tek cümle. Sıra, RS, trend ve getiri yazılmaz (ekranda var). `stocks` boş kalır (`{}`); hisse notu yalnız `analysis.json`'da.
    - Push öncesi: `python -m pytest tests/test_sector_notes.py -q` geçmeli.
 3. Aday seçimi ve takip listesi: `takip-listesi-tarama` skill'ini Skill aracıyla yükle ve uygula.
 4. Hisse yorumu: `docs/data/analysis.json` içinde `docs/data/symbols.json`'daki **her** hisse için adil değer, teknik yorum ve `dilution` alanını yaz. Kurallar:
+   - `momentum.text` hissenin tek notudur (Sektör › Hisseler ekranı da bunu gösterir). Teknik planda olan hissede plan seviyesini metne kopyalama (eskir); "seviyeler Teknik Plan'da" yaz.
    - Her blok kendi tarihini taşır: `technical_date` ve `momentum_date` (YYYY-AA-GG). Teknik bloğu yenileyemediysen eski metni bırakma, bloğu sil.
    - Sayılar ayrı alanda durur: `fundamental.target_price` (analist ortalama hedefi, sayı) ve `fundamental.earn_date` (YYYY-AA-GG). Metne "hedefe %X" yazma; yüzdeyi ekran canlı fiyattan hesaplar.
    - `symbols.json`'da olmayan hissenin kaydını `analysis.json`'dan sil.
-5. Pozisyon kontrolü (`holdings.json` içindeki her sembol):
+5. **Yer değiştirme satırı:** grubu "Geride / Dip arıyor / Zayıflayan" ve kendi trendi ≤2/7 olan pozisyon varsa en zayıfını, takip listesinin en güçlü adayıyla yan yana tek satır yaz ("SGML: grup ve hisse zayıf; en güçlü aday S, 32–33'e çekilirse"). Karar Rıdvan'ındır; plan emrini değiştirmez.
+6. Pozisyon kontrolü (`holdings.json` içindeki her sembol):
    - **Haftalık planda varsa** (`docs/teknik/data/salinim.json`): bağlayıcı olan plandır. Kapanışı planın satış, sigorta, stop ve merdiven seviyeleriyle karşılaştır; görülen emri yaz. EMA kırılması tek başına satış emri değildir, yalnız bilgi satırıdır; planla çelişirse çelişkiyi yaz. Plan emirleri burada değiştirilmez.
    - **Planda yoksa:** günlük kapanışı EMA20/EMA50 ve picks/technicals içindeki stop ile karşılaştır; momentumu kırılanı porsiyon diliyle tek satırda yaz (örn. "XYZ: kapanış EMA50 altında, 1 porsiyon sat; 9,10 üstüne dönerse sattığını geri al").
-6. Değişiklikleri commit edip push et. Commit mesajı Türkçe ve kısa; mesajda hisse adı, alım ya da satım yazma (depo herkese açık).
-7. Yazma başarısızsa bunu raporun başında yaz ve kalan yazma adımlarını atla.
+7. Değişiklikleri commit edip push et. Commit mesajı Türkçe ve kısa; mesajda hisse adı, alım ya da satım yazma (depo herkese açık).
+8. Yazma başarısızsa bunu raporun başında yaz ve kalan yazma adımlarını atla.
 
 ## Çıktı
 Kısa rapor; bir dakikada okunsun. Tetiklenen çıkış (SAT / stop) varsa en üstte. Sonra:

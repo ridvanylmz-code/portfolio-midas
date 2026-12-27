@@ -413,6 +413,23 @@ def shares_out(facts):
     return float(sum(vals))
 
 
+def growth_ttm(facts, keys):
+    """Gelir büyümesi: (%, dayanak). Son 12 ay ile bir yıl önceki 12 ay; önceki 12 ay kurulamıyorsa kümülatif dönem."""
+    from dilution import parse_date, ttm
+    now = ttm(facts, keys)
+    if now:
+        end = parse_date(now["end"])
+        fx = {tax: {k: {**v, "units": {u: [e for e in rows if (end - parse_date(e["end"])).days >= 350]
+                                       for u, rows in v.get("units", {}).items()}}
+                    for k, v in (facts["facts"].get(tax) or {}).items() if (tax, k) in keys}
+              for tax in {t for t, _ in keys}}
+        old = ttm({"facts": fx}, keys)
+        if old and old["unit"] == now["unit"] and old["value"] > 0 and abs((end - parse_date(old["end"])).days - 365) <= 15:
+            return rd((now["value"] / old["value"] - 1) * 100, 1), "son 12 ay"
+    g = growth_yoy(facts, keys)
+    return g, ("kümülatif dönem" if g is not None else None)
+
+
 def growth_yoy(facts, keys):
     """Gelir büyümesi: son kümülatif dönem ile önceki yılın aynı dönemi (yoksa son iki yıllık)."""
     from dilution import _duration_days, _entries, parse_date
@@ -439,7 +456,7 @@ def us_compute(facts, price=None, fmp=None):
     unit = (rev or ni or {}).get("unit")
     if rev:
         out["total_revenue_ttm"], out["period"] = rev["value"], rev["end"]
-        out["total_revenue_yoy_growth_ttm"] = growth_yoy(facts, REV)
+        out["total_revenue_yoy_growth_ttm"], out["growth_basis"] = growth_ttm(facts, REV)
     if ni:
         out["net_income_ttm"] = ni["value"]
         out.setdefault("period", ni["end"])
@@ -600,7 +617,7 @@ def us_block(f, old):
             m.append(om[0])
     if f.get("total_revenue_ttm"):
         g = f.get("total_revenue_yoy_growth_ttm")
-        add("Gelir (TTM)", big(f["total_revenue_ttm"], cur) + (f" ({'+' if g >= 0 else '−'}%{n_tr(abs(g), 0)} y/y)" if g is not None else ""))
+        add("Gelir (TTM)", big(f["total_revenue_ttm"], cur) + (f" ({'+' if g >= 0 else '−'}%{n_tr(abs(g), 0)} y/y{', yıl içi dönem' if f.get('growth_basis') == 'kümülatif dönem' else ''})" if g is not None else ""))
     if f.get("net_income_ttm") is not None:
         add("Net sonuç (TTM)", big(f["net_income_ttm"], cur))
     if f.get("free_cash_flow_ttm") is not None:

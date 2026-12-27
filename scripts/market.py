@@ -13,6 +13,8 @@ Göreli güç (RS) = sembolün performansı − SPY performansı (yüzde puan). 
 Trend puanı (0-7): fiyat>EMA20, EMA20>EMA50, fiyat>SMA50, SMA50>SMA200, fiyat>SMA200 (günlük) +
                    fiyat>EMA20(haftalık), EMA20(haftalık)>SMA50(haftalık).
 Çeyrek (RRG benzeri): uzun vade = 3A RS, kısa vade = 1A RS → Lider / Zayıflayan / Toparlanan / Geride.
+Toparlanan için trend puanı en az 3/7 gerekir; altı "Dip arıyor" (düşen grupta kısa tepki, alım gerekçesi değil).
+Rejim etiketi ve nakit hedefi rejim.py'den gelir; buradaki 0-7 puan yalnız bilgi ("bot puanı").
 """
 import argparse
 import json
@@ -27,6 +29,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common  # noqa: E402
 import tvscan  # noqa: E402
 import technicals as tk  # noqa: E402  (saf Python göstergeler: rsi, atr, ema_series, sma)
+import rejim as rj  # noqa: E402  (bağlayıcı rejim ve nakit hedefi)
 
 UNIVERSE = "market/universe.json"
 TD_MAX = 12
@@ -115,7 +118,7 @@ def rel(p, base):
     return {k: rnd(v, 2) for k, v in out.items()}
 
 
-def quadrant(rs):
+def quadrant(rs, tr=None):
     lo, sh = rs.get("m3"), rs.get("m1")
     if lo is None or sh is None:
         return None
@@ -124,7 +127,7 @@ def quadrant(rs):
     if lo >= 0:
         return "Zayıflayan"
     if sh >= 0:
-        return "Toparlanan"
+        return "Dip arıyor" if tr and tr["points"] < 3 else "Toparlanan"
     return "Geride"
 
 
@@ -158,7 +161,7 @@ def compact(x, src):
             "ema20": rnd(num(x.get("EMA20")), 4), "sma50": rnd(num(x.get("SMA50")), 4), "sma200": rnd(num(x.get("SMA200")), 4),
             "macd": rnd(num(x.get("MACD.macd")), 4), "macd_sig": rnd(num(x.get("MACD.signal")), 4),
             "rec": tvscan.rec_label(x.get("Recommend.All")), "rvol": rnd(num(x.get("relative_volume_10d_calc")), 2),
-            "high3m": rnd(num(x.get("High.3M")), 4),
+            "high3m": rnd(num(x.get("High.3M")), 4), "exch": x.get("exchange"),
             "earn_next": (datetime.fromtimestamp(x["earnings_release_next_date"], timezone.utc).date().isoformat()
                           if isinstance(x.get("earnings_release_next_date"), (int, float)) else None),
             "pre": rnd(num(x.get("premarket_close")), 4), "pre_pct": rnd(num(x.get("premarket_change")), 2),
@@ -171,6 +174,17 @@ def atr_stop(c):
     if not (c.get("atr") and c.get("close")):
         return None
     return rnd(c["close"] - 2 * c["atr"], 2)
+
+
+MIN_ATR_PCT = 1.2  # altı: fiyat sabitlenmiş (genelde nakit satın alma teklifi); göreli güç sahte görünür
+
+
+def durgun(c, t):
+    """Günlük oynaklığı yok denecek kadar düşük aday (ör. nakit teklifle satın alınan şirket) aday listesine girmez."""
+    if c.get("atr_pct") is None or c["atr_pct"] >= MIN_ATR_PCT:
+        return False
+    log(f"Aday elendi: {t} ATR %{c['atr_pct']} (< %{MIN_ATR_PCT}; satın alma teklifi olabilir)")
+    return True
 
 
 def build_picks(uni, gmap, spy_p, held):  # held: izlenen semboller (pozisyon + izleme listesi)
@@ -210,6 +224,8 @@ def build_picks(uni, gmap, spy_p, held):  # held: izlenen semboller (pozisyon + 
             c = compact(x, "tv")
             dv = (num(x.get("average_volume_10d_calc")) or 0) * (c["close"] or 0)
             if dv < cfg.get("min_dollar_vol", 2e7):
+                continue
+            if durgun(c, t):
                 continue
             tr = trend_points(x)
             rs = rel(perf_of(x), spy_p)
@@ -328,6 +344,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="market.json")
     ap.add_argument("--tickers-file", default="trend/tickers.txt")
+    ap.add_argument("--teknik-dir", default="", help="teknik-data dalının mumları (SPY, VIX): bağlayıcı rejim")
     ap.add_argument("--bars-out", default="", help="Grafik için günlük mumlar (Alpaca anahtarı varsa)")
     args = ap.parse_args(argv)
 
@@ -387,7 +404,7 @@ def main(argv=None):
         x = data[s]
         rs = rel(perf_of(x), spy_p)
         tr = trend_points(x)
-        q = quadrant(rs)
+        q = quadrant(rs, tr)
         gout.append({"sym": s, "name": g["name"], "kind": g["kind"], "bank": bool(g.get("bank")),
                      **compact(x, src[s]), "rs": rs, "trend": tr, "quadrant": q,
                      "verdict": verdict(q, tr, g.get("bank"))})
@@ -395,6 +412,7 @@ def main(argv=None):
                     key=lambda x: x["rs"]["score"], reverse=True)
     for i, x in enumerate(ranked, 1):
         x["rank"] = i
+        x["rank_kind"] = sum(1 for y in ranked[:i] if y["kind"] == x["kind"])   # sektörler ve temalar ayrı sıralanır
     gout.sort(key=lambda x: x.get("rank") or 999)
 
     gmap = {x["sym"]: x for x in gout}
@@ -409,7 +427,7 @@ def main(argv=None):
         gp = perf_of(data[grp]) if grp in data else None
         rs = rel(perf_of(x), spy_p)
         tr = trend_points(x)
-        q = quadrant(rs)
+        q = quadrant(rs, tr)
         c = compact(x, src[s])
         stop = atr_stop(c)
         sout[s] = {"name": x.get("description") or s, "sector": x.get("sector"), "industry": x.get("industry"),
@@ -424,6 +442,11 @@ def main(argv=None):
         picks, pool_n, pool_rows = (prev.get("picks") or {}), 0, []
     reg = regime(data, [x for x in gout if not x.get("stale")] + [{"close": num(data[b].get("close")),
                  "sma50": num(data[b].get("SMA50"))} for b in bench if b in data], sout, pool_rows)
+    spy_x = data["SPY"]
+    vix_x = (tvscan.fetch(["CBOE:VIX"], cols=["name", "close"], log=log, market="cfd", exact=True) or {}).get("VIX") or {}
+    kural = rj.dosyadan(args.teknik_dir, "abd", (num(spy_x.get("high")), num(spy_x.get("low")), num(spy_x.get("close"))),
+                        num(vix_x.get("close")), now) if args.teknik_dir else None
+    reg = rj.uygula(reg, kural, (prev.get("regime") or {}).get("kural"))
     out = {
         "updated": now.isoformat(timespec="seconds"), "checked": now.isoformat(timespec="seconds"),
         # TV tarayıcısı (anahtarsız) ~15 dk gecikmeli: seans etiketi verinin ait olduğu ana göre (2026-10-15 ölçüldü)
@@ -436,7 +459,7 @@ def main(argv=None):
                        for b in bench if b in data},
         "regime": reg, "groups": gout, "stocks": sout, "picks": picks, "picks_pool": pool_n, "log": LOG,
         "method": "RS = performans − SPY (puan). Bileşik: 0.15·1H+0.35·1A+0.35·3A+0.15·6A. Trend 0-7 (5 günlük + 2 haftalık koşul). "
-                  "Çeyrek: 3A RS (uzun) ve 1A RS (kısa). Stop önerisi: kapanış − 2×ATR. "
+                  "Çeyrek: 3A RS (uzun) ve 1A RS (kısa); Toparlanan için trend ≥3/7, altı Dip arıyor. Stop önerisi: kapanış − 2×ATR. "
                   "Rejim genişliği: hisse havuzunda (büyük tarama + tema adayları) kapanış > SMA50 payı; havuz yoksa ETF+hisse+gösterge karışık.",
     }
     with open(args.out, "w", encoding="utf-8") as f:

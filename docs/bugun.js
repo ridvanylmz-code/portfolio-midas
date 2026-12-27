@@ -156,8 +156,8 @@
       var s=S[m.k], r=s.M.regime, lo=r.cash_target[0], hi=r.cash_target[1], b=SectorView.book(s.P,s.Q,s.M);
       var bx=box(m.name), pos=b.cashPct<lo?["bandın altında","dn"]:b.cashPct>hi?["bandın üstünde","warn"]:["bandın içinde","up"];
       kv(bx,"Rejim",r.label+(r.borderline?" (sınırda)":""));
-      kv(bx,"Puan",r.score+"/"+r.max);
-      kv(bx,"Hedef nakit","%"+lo+"–"+hi);
+      kv(bx,"Hedef nakit",(r.cash_hedef!=null?"%"+r.cash_hedef+" ":"")+"(%"+lo+"–"+hi+")");
+      kv(bx,"Bot puanı",r.score+"/"+r.max+" (bilgi)");
       kv(bx,"Nakit","%"+num(b.cashPct,1)+" · "+mk(m.cur+num(b.cash,0)));
       kv(bx,"Durum",pos[0],pos[1]);
       cols.appendChild(bx);

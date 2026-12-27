@@ -24,3 +24,13 @@ def test_sections_format(path):
             assert isinstance(line, str) and line.strip(), f"{k}: boş satır"
             assert not line.lstrip().startswith(("•", "-", "*")), f"{k}: madde işaretini uygulama koyar"
             assert len(line) <= 260, f"{k}: satır çok uzun, böl: {line[:60]}…"
+
+
+@pytest.mark.parametrize("path", FILES, ids=lambda p: p.parent.parent.name)
+def test_no_duplicate_notes(path):
+    """Hisse notu yalnız analysis.json'da; grup notu yalnız haber gerekçesi (sıra, puan, getiri ekranda zaten var)."""
+    d = json.loads(path.read_text(encoding="utf-8"))
+    if d["updated"] <= "2026-12-27" and "bist" in str(path):
+        pytest.skip("BIST yorumu yeni düzenle bir sonraki güncellemede yazılacak")
+    assert not d.get("stocks"), "hisse notunu analysis.json → momentum.text'e yaz"
+    assert len(d.get("groups") or {}) <= 6, "yalnız haber gerekçesi olan en fazla 6 grup"
