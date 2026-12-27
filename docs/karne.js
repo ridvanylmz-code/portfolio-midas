@@ -20,7 +20,7 @@
       ".krn-i.up{background:rgba(61,220,132,.14)}.krn-i.warn{background:rgba(245,185,66,.14)}.krn-i.dn{background:rgba(255,92,108,.14)}"+
       ".krn-q .t{flex:1;min-width:0}.krn-q .t b{display:block}.krn-q .s{font-size:12.5px;font-weight:700}"+
       ".krn-p{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.krn-p>.k{background:#151b28;border-radius:12px;padding:9px 10px;font-size:12px;color:var(--mut)}"+
-      ".krn-p .k b{display:block;font-size:17px;color:var(--txt);font-variant-numeric:tabular-nums}.krn-p>.ii-p{grid-column:1/-1}"+
+      ".krn-p .k b{display:block;font-size:17px;color:var(--txt);font-variant-numeric:tabular-nums}.krn-p .k b.up{color:var(--up)}.krn-p .k b.dn{color:var(--dn)}.krn-p .k b.warn{color:var(--warn)}.krn-p>.ii-p{grid-column:1/-1}"+
       ".krn-l{margin:4px 0;padding:0;list-style:none}.krn-l li{padding:5px 0 5px 22px;position:relative;font-size:13.5px}.krn-l li:before{position:absolute;left:2px;font-weight:700}"+
       ".krn-l.a li:before{content:'+';color:var(--up)}.krn-l.e li:before{content:'!';color:var(--dn);left:5px}"+
       ".krn-g{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.krn-g>div{background:#151b28;border-radius:12px;padding:9px 10px;min-width:0}"+
@@ -81,7 +81,9 @@
     var s=k.seri; if(s){
       var gr=el("div","krn-g"), pf=function(v){return para(v,k.para)};
       kart(gr,"Çeyrek satışı",s.satis,pf,s.donem); kart(gr,"Faaliyet marjı",s.marj,function(v){return (v<0?"−":"")+"%"+n(Math.abs(v),0)},s.donem);
-      kart(gr,"Serbest nakit akışı",s.sna,pf,s.donem); kart(gr,"Hisse sayısı",s.hisse,function(v){return n(v,0)+" mn"},s.donem);
+      kart(gr,"Serbest nakit akışı",s.sna,pf,s.donem); /* 4. çeyrek hisse sayısı ayrı yayımlanmaz: o çeyrekler atlanır */
+      var hv=[],hd=[]; s.hisse.forEach(function(x,i){if(x!==null){hv.push(x);hd.push(s.donem[i])}});
+      kart(gr,"Hisse sayısı",hv,function(v){return n(v,0)+" mn"},hd);
       if(gr.childNodes.length)box.appendChild(gr)}
     return true;
   }
