@@ -179,11 +179,12 @@ def atr_stop(c):
 MIN_ATR_PCT = 1.2  # altı: fiyat sabitlenmiş (genelde nakit satın alma teklifi); göreli güç sahte görünür
 
 
-def durgun(c, t):
+def durgun(c, t, sektor=None):
     """Günlük oynaklığı yok denecek kadar düşük aday (ör. nakit teklifle satın alınan şirket) aday listesine girmez."""
-    if c.get("atr_pct") is None or c["atr_pct"] >= MIN_ATR_PCT:
+    esik = 0.8 if sektor == "Utilities" else MIN_ATR_PCT   # elektrik/gaz dağıtım hisseleri doğal olarak sakindir
+    if c.get("atr_pct") is None or c["atr_pct"] >= esik:
         return False
-    log(f"Aday elendi: {t} ATR %{c['atr_pct']} (< %{MIN_ATR_PCT}; satın alma teklifi olabilir)")
+    log(f"Aday elendi: {t} ATR %{c['atr_pct']} (< %{esik}; satın alma teklifi olabilir)")
     return True
 
 
@@ -225,7 +226,7 @@ def build_picks(uni, gmap, spy_p, held):  # held: izlenen semboller (pozisyon + 
             dv = (num(x.get("average_volume_10d_calc")) or 0) * (c["close"] or 0)
             if dv < cfg.get("min_dollar_vol", 2e7):
                 continue
-            if durgun(c, t):
+            if durgun(c, t, x.get("sector")):
                 continue
             tr = trend_points(x)
             rs = rel(perf_of(x), spy_p)

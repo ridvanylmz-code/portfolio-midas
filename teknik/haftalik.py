@@ -252,6 +252,18 @@ def merdiven_uygula(s, o, pazar):
     o['emirler'] = ME + E
 
 
+def ilk_stop(s, o):
+    """Plana ilk kez giren hisse: çekirdek stop fiyata 1 ATR'den yakınsa kapanış − 2×ATR alınır (plan dışı hisselerin stop kuralı).
+    Stop sonradan gevşetilemediği için ilk değer günlük gürültünün içine konmaz."""
+    if not o['stop'] or o['kapanis'] - o['stop'] >= o['atr']: return
+    y = round(o['kapanis'] - 2 * o['atr'], 2); print(f"{s}: ilk stop {tr(o['stop'])} fiyata çok yakın → {tr(y)} (kapanış − 2×ATR)")
+    for e in o['emirler']:
+        if e['tip'] == 'stop': e.update(fiyat=y, metin=tr(y), kaynak='Kapanış − 2×ATR (ilk plan)')
+    for x in o['alarmlar']:
+        if 'çekirdek sat' in x['ad']: x.update(fiyat=y, ad=f"{s} {tr(y)} — 1 porsiyon çekirdek sat (kapanış)", mesaj='Kapanış − 2×ATR (ilk plan)')
+    o['stop'] = y
+
+
 def aday_uygula(s, o):
     """Elde olmayan aday: yalnız alış çizgisi ve alırsan stop; satış, sigorta ve merdiven emri yazılmaz."""
     o['rol'] = 'aday'; o['merdiven_ust'] = None; o['sigorta'] = None; o['gercek'] = 'Elde yok (aday)'
@@ -414,10 +426,12 @@ def cmd_analiz(a):
     PORS = porsiyon_yukle(a.pazar, a.porsiyon or os.path.join(IS, f'porsiyon_{a.pazar}.json'))
     if not POZ: print('UYARI: teknik/is/pozisyon_%s.json yok → adetler boş kalır (önce `pozisyon`)' % a.pazar)
     if POZ and not PORS: print('UYARI: porsiyon boyu yok → adet/4 varsayıldı (pano data/porsiyon/%s okunmadı)' % a.pazar)
+    ESKI_H = {x['hisse'] for x in json.load(open(os.path.join(VERI, 'pano_tahminler.json')))}
     for s in P['hisseler']:
         d = load(s); ref = str(d.index[-1].date()); I = IND[s]
         I['E'] = {str(k): v for k, v in I['E'].items()}
         o = oneri(s, RES[s], I, d); plan['hisseler'][s] = o
+        if s not in ESKI_H: ilk_stop(s, o)
         merdiven_uygula(s, o, a.pazar)
         aday = a.pazar == 'abd' and LISTE[s]['rol'] == 'aday' and not float(POZ.get(s) or 0)
         if aday: aday_uygula(s, o)

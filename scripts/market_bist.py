@@ -158,7 +158,7 @@ def build_picks(uni, pool, gmap, bench_p, held):
             dv = (num(x.get("average_volume_10d_calc")) or 0) * (c["close"] or 0)  # adet × fiyat = TL
             if dv < cfg["min_tl_vol"]:
                 continue
-            if mk.durgun(c, t):
+            if mk.durgun(c, t, x.get("sector")):
                 continue
             tr = mk.trend_points(x)
             rs = mk.rel(perf_of(x), bench_p)
