@@ -43,4 +43,4 @@ Karar için en az 300 biten işlem gerekir: 0/300.
 | STOK | Stoke Therapeutics, Inc. | Biyoteknoloji | 33.12 | 31.59 | — | — |
 | XMTR | Xometry, Inc. | BT hizmetleri | 120.22 | 113.58 | — | — |
 
-**Alış limiti:** yalnız sıradaki seansta geçerli kâğıt alış fiyatı (kapanış − 1 günlük ortalama oynaklık); fiyat inmezse emir iptal. **Deneme portföyünde:** 20 yerlik kâğıt portföye kurayla girdi mi; senin portföyün değil. **Fibonacci:** limit bir Fibonacci uzatma çizgisine denk geliyor mu; yalnız bilgi. Banka, alkol, sigorta, aracı kurum, kumar, tütün ve kripto şirketleri taranmaz.
+**Alış limiti:** yalnız sıradaki seansta geçerli kâğıt alış fiyatı (kapanış − 1 günlük ortalama oynaklık); fiyat inmezse emir iptal. **Deneme portföyünde:** 20 yerlik kâğıt portföye kurayla girdi mi; senin portföyün değil. **Fibonacci:** limit bir Fibonacci uzatma çizgisine denk geliyor mu; yalnız bilgi. Banka, kredi, ödeme, varlık yönetimi, alkol, sigorta, aracı kurum, kumar, tütün ve kripto şirketleri taranmaz.
