@@ -34,6 +34,7 @@ OUT = {"bist": ROOT / "bist" / "fundamentals.json", "us": ROOT / "docs" / "data"
 ANALYSIS = {"bist": ROOT / "docs" / "bist" / "data" / "analysis.json", "us": ROOT / "docs" / "data" / "analysis.json"}
 SYMBOLS = {"bist": ROOT / "docs" / "bist" / "data" / "symbols.json", "us": ROOT / "docs" / "data" / "symbols.json"}
 KARNE = ROOT / "docs" / "data" / "karne.json"
+MALI = ROOT / "bist" / "mali.json"
 SNAPSHOT = ROOT / "bist" / "tv_snapshot.json"
 AY = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"]
 
@@ -277,7 +278,22 @@ def mali_frames(items_by_col):
     return frame(("3",)), frame(("1", "2")), frame(("4",))
 
 
-def mali_direct(sym, ref=None, diag=None):
+def mali_ham(by_col):
+    """{kolon: satırlar} → {itemCode: [ad, {kolon: değer}]}; karne hesabı (karne_bist.py) ağsız bundan çalışır."""
+    out = {}
+    for col, items in by_col.items():
+        for it in items:
+            v = it.get("_v")
+            if v in (None, "") or not it.get("itemCode"):
+                continue
+            try:
+                out.setdefault(str(it["itemCode"]), [it.get("itemDescTr") or "", {}])[1][col] = float(v)
+            except (TypeError, ValueError):
+                pass
+    return out
+
+
+def mali_direct(sym, ref=None, diag=None, ham=None):
     """İş Yatırım MaliTablo uç noktası (borsapy'nin kullandığı aynı kaynak); 4 dönem/çağrı, tüm tablolar birlikte."""
     import requests
     per = quarter_periods(ref or today())
@@ -307,10 +323,12 @@ def mali_direct(sym, ref=None, diag=None):
         time.sleep(0.3)
     if not by_col:
         return None, None, None
+    if ham is not None:
+        ham[sym] = mali_ham(by_col)
     return mali_frames(by_col)
 
 
-def bist_one(p, sym, diag=None):
+def bist_one(p, sym, diag=None, ham=None):
     diag = diag if diag is not None else {}
 
     def safe(name, fn, *a, **k):
@@ -322,7 +340,7 @@ def bist_one(p, sym, diag=None):
     metrics = safe("kart", p.get_company_metrics, sym)
     rec = safe("hedef", p.get_recommendations, sym)
     divs = safe("temettu", p.get_dividends, sym)
-    inc, bal, cf = mali_direct(sym, diag=diag)
+    inc, bal, cf = mali_direct(sym, diag=diag, ham=ham)
     if inc is None or inc.empty:  # yedek: borsapy'nin kendi çağrısı
         inc = safe("gelir_bp", p.get_financial_statements, sym, "income_stmt", quarterly=True, last_n=12)
         bal = safe("bilanco_bp", p.get_financial_statements, sym, "balance_sheet", quarterly=True, last_n=2)
@@ -351,9 +369,10 @@ def fetch_bist():
     p = _bp()
     prev = (load(OUT["bist"], {}) or {}).get("symbols", {})
     out, ok, fail, diags = {}, 0, [], {}
+    ham = (load(MALI, {}) or {}).get("symbols", {})
     for s in bist_symbols():
         dg = {}
-        r = bist_one(p, s, dg)
+        r = bist_one(p, s, dg, ham)
         if dg:
             diags[s] = dg
             log(f"  {s}: tanı {json.dumps(dg, ensure_ascii=False)[:400]}")
@@ -369,6 +388,9 @@ def fetch_bist():
     save(OUT["bist"], {"updated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                        "source": "İş Yatırım (borsapy): şirket kartı + mali tablolar", "symbols": out,
                        "diag": diags})
+    syms = set(bist_symbols())
+    save(MALI, {"updated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "source": "İş Yatırım MaliTablo",
+                "symbols": {t: x for t, x in ham.items() if t in syms}})
     log(f"BIST temel veri: {ok} hisse yenilendi, {len(fail)} okunamadı {fail}")
     return 0 if ok else 1
 
