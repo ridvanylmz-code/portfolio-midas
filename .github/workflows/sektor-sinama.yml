@@ -1,0 +1,29 @@
+name: Sektör sınaması - veri
+
+# Araştırma: sektör kuralının geçmiş sınaması için uzun günlük kapanışlar (teknik/arastirma/sektor_2026-12). Yalnız elle çalışır.
+# Sonuç `sinama-veri` dalına tek commit yazılır; hesap yerelde yapılır.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  veri:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests websocket-client
+      - run: python teknik/arastirma/sektor_2026-12/veri.py
+      - name: sinama-veri dalına yaz
+        run: |
+          cd out
+          git init -q -b sinama-veri
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "sınama verisi"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" sinama-veri:refs/heads/sinama-veri
