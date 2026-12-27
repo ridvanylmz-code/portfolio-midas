@@ -1,0 +1,56 @@
+name: Dip limiti - parasız izleme
+
+# teknik/dip_golge.py'yi hafta içi ABD kapanışından sonra çalıştırır (27.12.2026, kullanıcı kararı; süre sınırı yok). Gerçek emir vermez.
+# TradingView'in herkese açık tarayıcısı + Yahoo: MCP ve Claude kotası harcanmaz. Kayıt `dip-golge` dalında, geçmişi korunarak birikir.
+# GitHub cron'u bu repoda 2-5 saat gecikiyor; seans açılmadan bitmesi için iki kez denenir, ikinci çalışma aynı günü yeniden eklemez.
+on:
+  schedule:
+    - cron: "7 22 * * 1-5"
+    - cron: "37 5 * * 2-6"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dip-golge
+  cancel-in-progress: false
+
+jobs:
+  izle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - run: pip install -q numpy==2.5.5 pandas==3.1.2 requests==2.34.2
+
+      - name: Önceki kaydı al
+        run: |
+          # Dal var ama alınamıyorsa dur: boş kayıtla devam edip geçmişi kaybetme
+          if git ls-remote --exit-code origin refs/heads/dip-golge >/dev/null; then
+            git fetch -q origin dip-golge
+            git worktree add -q -B dip-golge "$RUNNER_TEMP/k" FETCH_HEAD
+          else
+            [ $? -eq 2 ] || exit 1
+            git worktree add -q --orphan -b dip-golge "$RUNNER_TEMP/k"
+          fi
+
+      - name: İzle
+        run: |
+          python teknik/dip_golge.py "$RUNNER_TEMP/k"
+          cat "$RUNNER_TEMP/k/son.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: dip-golge dalına yaz
+        run: |
+          cd "$RUNNER_TEMP/k"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && { echo "değişiklik yok"; exit 0; }
+          git commit -q -m "dip-golge: $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q origin dip-golge:refs/heads/dip-golge

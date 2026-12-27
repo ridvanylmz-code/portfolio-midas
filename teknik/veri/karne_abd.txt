@@ -1,28 +1,16 @@
-# Karne — ABD (puan.py, 2026-12-27)
+# Karne — ABD (2026-12-27)
 
-Son analiz (2026-12-22):
-ÖZET
-Bölge dokunma oranı: gerçek %100 · şans ort. —
-Bölge isabeti (dokunulanlarda): gerçek %75 (n=8) · şans ort. %78 · gerçekten iyi şans oranı %65 (tek yönlü p)
-  KRİTİK: %75 (n=4)
-  ÖNEMLİ: %75 (n=4)
-  İzleme: — (n=0)
-  direnc: %50 (n=2)
-  destek: %80 (n=5)
-  pivot: %100 (n=1)
+Son puanlanan analiz: 2026-12-24 (abd)
+  CRWV al: bekliyor
+  CRWV sat: bekliyor
+  SGML sat: bekliyor
+  UAMY al: bekliyor
+  UAMY sat: bekliyor
 
-Birikimli (2026-11-01 – 2026-12-22, şans 200 tekrar):
-ÖZET
-Bölge dokunma oranı: gerçek %70 · şans ort. %43
-Bölge isabeti (dokunulanlarda): gerçek %49 (n=232) · şans ort. %59 · gerçekten iyi şans oranı %100 (tek yönlü p)
-  KRİTİK: %50 (n=107)
-  ÖNEMLİ: %51 (n=94)
-  İzleme: %39 (n=31)
-  direnc: %42 (n=125)
-  destek: %44 (n=79)
-  pivot: %91 (n=28)
-
-Adil karne (gölge, karne_adil.py): Birikimli: isabet %37 · şans %42 · fark -5 puan [-14, +4] → karar için az veri (n=142, 7 hafta)
-  KRİTİK: isabet %47 · şans %51 · fark -4 puan [-18, +13] → karar için az veri (n=63, 7 hafta)
-  ÖNEMLİ: isabet %33 · şans %40 · fark -8 puan [-23, +7] → karar için az veri (n=49, 6 hafta)
-  İzleme: isabet %23 · şans %27 · fark -3 puan [-25, +22] → karar için az veri (n=30, 7 hafta)
+Masraf sonrası (gidiş-dönüş %0,30), rastgele çizgiyle kıyas
+Canlı emirler: örnek az (emir 0, dolan 0 · bekleyen 5)
+  Alış: örnek az (emir 0, dolan 0 · bekleyen 2)
+  Satış + geri alış: örnek az (emir 0, dolan 0 · bekleyen 3)
+Geriye dönük (eski bölgelerden türetildi): emir 92 · dolan 51 · bekleyen 10 · kazanan %51 · işlem başı net %-2,14 (medyan +0,27, gün ağırlıklı -0,11) · emir başı %-1,19, rastgele %-1,11 → fark -0,08 puan [-1,03; +0,73] → karar için az veri (9 hafta)
+  Alış: emir 24 · dolan 13 · bekleyen 3 · kazanan %54 · işlem başı net %+0,62 (medyan +0,27, gün ağırlıklı +0,44) · emir başı %+0,34, rastgele %-0,12 → fark +0,46 puan [-1,23; +2,54] → karar için az veri (8 hafta)
+  Satış + geri alış: emir 68 · dolan 38 · bekleyen 7 · kazanan %50 · işlem başı net %-3,08 (medyan +0,94, gün ağırlıklı -1,60) · emir başı %-1,72, rastgele %-1,46 → fark -0,26 puan [-1,41; +0,84] → karar için az veri (9 hafta)

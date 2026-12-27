@@ -29,6 +29,7 @@ REPO = os.path.dirname(KOK); DOCS = os.path.join(REPO, 'docs', 'teknik', 'data')
 DATA = os.path.join(IS, 'data') + '/'
 os.environ['TA_DATA'] = DATA
 sys.path[:0] = [IS, KOD]
+import cizgi as CZ
 
 PAZAR = {
     'abd': dict(hisseler=['RKLB', 'CRWV', 'SGML', 'WYFI', 'UAMY'], endeks='SPY', para='USD', exch='NASDAQ',
@@ -97,6 +98,18 @@ def cmd_veri(a):
 
 # ---------------------------------------------------------------- puan
 def cmd_puan(a):
+    """Karne (kod/karne_net.py): tek çizgi emirlerinin masraf sonrası kazancı ve rastgele çizgiyle farkı → veri/karne_<pazar>.txt"""
+    if a.eski: return puan_eski(a)
+    import pandas as pd, karne_net as KR
+    E = pd.read_csv(os.path.join(VERI, 'emirler.csv')); E = E[E.hisse.isin(PAZAR[a.pazar]['hisseler'])]
+    an = a.analiz or E.analiz.max(); t, X = KR.rapor(E, DATA)
+    out = f'Son puanlanan analiz: {an} ({a.pazar})\n' + '\n'.join('  ' + x for x in KR.son_analiz(X, E, an)) + '\n\n' + t
+    os.makedirs(IS, exist_ok=True); open(os.path.join(IS, f'puan_ozet_{a.pazar}.txt'), 'w').write(out + '\n')
+    open(os.path.join(VERI, f'karne_{a.pazar}.txt'), 'w').write(f'# Karne — {a.pazar.upper()} ({dt.date.today()})\n\n{out}\n'); print(out)
+
+
+def puan_eski(a):
+    """27.12.2026 öncesi bölge isabeti karnesi (puan.py); yalnız ekrana. Resmi karne: cmd_puan."""
     import pandas as pd
     H = PAZAR[a.pazar]['hisseler']
     B = pd.read_csv(os.path.join(VERI, 'bolgeler.csv')); B = B[B.hisse.isin(H)]
@@ -112,17 +125,7 @@ def cmd_puan(a):
     ozet = t[t.find('ÖZET'):]
     kisa = [re.sub(r'\s+', ' ', l.strip()) for l in satir]
     out = f'Puanlanan analiz: {an} ({a.pazar})\n' + '\n'.join(kisa) + '\n' + ozet
-    open(os.path.join(IS, f'puan_ozet_{a.pazar}.txt'), 'w').write(out); print(out)
-    if a.analiz != 'hepsi' and not a.yalniz_son:   # birikimli karne (tüm analizler) → teknik/veri/karne_<pazar>.txt
-        Bh = pd.read_csv(os.path.join(VERI, 'bolgeler.csv')); Bh = Bh[Bh.hisse.isin(H)]
-        Bh.to_csv(os.path.join(IS, '_b.csv'), index=False); P.iloc[0:0].to_csv(os.path.join(IS, '_p.csv'), index=False)
-        kos([os.path.join(KOD, 'puan.py'), '_b.csv', '_p.csv', DATA, '--n', str(min(a.n, 200))], log + '.hepsi')
-        t2 = open(log + '.hepsi').read(); oz2 = t2[t2.find('ÖZET'):].split('Zaman penceresi')[0].strip()
-        kar = (f'# Karne — {a.pazar.upper()} (puan.py, {dt.date.today()})\n\nSon analiz ({an}):\n' + ozet.split('Zaman penceresi')[0].strip()
-               + f'\n\nBirikimli ({Bh.analiz.min()} – {Bh.analiz.max()}, şans 200 tekrar):\n' + oz2 + '\n')
-        import karne_adil as KA
-        kar += '\n' + KA.rapor(Bh, DATA, 'Birikimli') + '\n'          # gölge: bağlayıcı puanlamayı değiştirmez
-        open(os.path.join(VERI, f'karne_{a.pazar}.txt'), 'w').write(kar); print('\n' + kar)
+    print(out)
 
 
 # ---------------------------------------------------------------- analiz + öneri
@@ -146,10 +149,8 @@ def oneri(s, R, I, d):
     sig = None
     if dir_:
         z1 = dir_[0]
-        E += [dict(tip='sat', emir='1 porsiyon sat', fiyat=round(z1['lo'], 2), kaynak=f"{g(z1)} {tr(z1['lo'])}–{tr(z1['hi'])} alt",
-                   kosul='1s RSI 70 / CCI +100 aşağı teyidi'),
-              dict(tip='sat', emir='1 porsiyon daha sat', fiyat=round((z1['lo'] + z1['hi']) / 2, 2),
-                   kaynak=f"{g(z1)} {tr(z1['lo'])}–{tr(z1['hi'])} ortası", kosul='Bölge ortası')]
+        E.append(dict(tip='sat', emir='1 porsiyon sat', fiyat=round(z1['lo'], nd), kaynak='Satış çizgisi (en yakın direnç)',
+                      kosul='1s RSI 70 / CCI +100 aşağı teyidi'))
         sig, kay = z1['hi'] + 0.15 * A, f"{tr(z1['hi'])} + 0,15 ATR"
         ust = [z for z in dir_ if z['grade'] == 'KRİTİK' and z['lo'] > z1['hi'] and z['lo'] - sig <= 1.5 * A]
         if ust:   # 1,5 ATR içinde KRİTİK direnç → sigorta onun üstüne (bir kez; yeni sigorta yine bir KRİTİK bölgenin içine düşerse bir kez daha)
@@ -158,7 +159,7 @@ def oneri(s, R, I, d):
             if ic: z1 = ic[0]; sig, kay = z1['hi'] + 0.15 * A, f"{tr(z1['hi'])} + 0,15 ATR (üst üste KRİTİK direnç)"
         E.append(dict(tip='sigorta', emir='Sigorta', fiyat=round(sig, 2), kaynak=kay,
                       kosul='Kapanış üstündeyse satılan ticaret porsiyonlarının yarısını ertesi gün geri al'))
-    # geri alım
+    # çekirdek stopun hangi desteğe dayandığı (v2.4 seçimi; stop değişmesin diye eski geri alım bölgesi korunur)
     geri = None
     if mod == 'Savunma':
         k = [z for z in sup if z['grade_adj'] == 'KRİTİK'] + [z for z in piv if z['grade'] == 'KRİTİK']
@@ -167,12 +168,6 @@ def oneri(s, R, I, d):
     else:
         k = [z for z in sup if z['grade_adj'] in ('KRİTİK', 'ÖNEMLİ')]
         if k: z = k[0]; geri = (z, z['lo'], z['hi'], 'yarım; 4s ST yeşilse tamamla')
-    if geri:
-        z, lo, hi, boy = geri
-        E.append(dict(tip='al', emir=f'Sattığını geri al ({boy.split(";")[0]})', fiyat=round(hi, 2), metin=f'{tr(lo)}–{tr(hi)}',
-                      kaynak=f"{g(z)} {tr(z['lo'])}–{tr(z['hi'])}", kosul=f'Limit yok; bölgede 1s RSI 30 üstüne → {boy}. Yalnız satılmış porsiyon'))
-    else:
-        E.append(dict(tip='not', emir='Sattığını geri al', fiyat=None, metin='Yok', kaynak='', kosul=f'{mod}: KRİTİK destek yok'))
     # çekirdek stop
     kr = [z for z in sup + piv if z['grade'] == 'KRİTİK']
     if geri and geri[0] in kr:
@@ -182,20 +177,28 @@ def oneri(s, R, I, d):
     elif sup: sz = min(sup, key=lambda z: z['lo'])
     else: sz = None
     stop = round(sz['lo'] - 0.15 * A, 2) if sz else None
+    # geri alım: tek fiyat (kod/cizgi.py)
+    sav = mod == 'Savunma'
+    _, _, az_, alis = CZ.sec([dict(alt=z['lo'], ust=z['hi'], guc=z['grade'] if sav and z in piv else z['grade_adj']) for z in Z], c, A, sav, stop)
+    if az_:
+        E.append(dict(tip='al', emir='Sattığını geri al (yarım)', fiyat=round(alis, nd), kaynak='Alış çizgisi (destek ortası)',
+                      kosul='Çizgiye gelince 1s RSI 30 üstüne → yarım' + ('' if sav else '; 4s ST yeşilse tamamla') + '. Yalnız satılmış porsiyon'))
+    else:
+        E.append(dict(tip='not', emir='Sattığını geri al', fiyat=None, metin='Yok', kaynak='', kosul=f'{mod}: satışın en az 0,5 ATR altında uygun destek yok'))
     # B / A
     bz = [z for z in sorted(sup + piv, key=lambda z: -z['hi']) if (z['lo'] + z['hi']) / 2 < a3l]
     az = [z for z in dir_ if z['lo'] > a3h]
-    rng = lambda z: f"{tr(z['lo'])}–{tr(z['hi'])}" if z else '—'
-    B = dict(tetik=round(a3l, 2), h1=rng(bz[0]) if bz else '—', h2=rng(bz[1]) if len(bz) > 1 else '—',
+    hd = lambda L, i, yon: tr(CZ.tek(L[i]['lo'], L[i]['hi'], yon, a3l if yon == 'asagi' else a3h)) if len(L) > i else '—'
+    B = dict(tetik=round(a3l, 2), h1=hd(bz, 0, 'asagi'), h2=hd(bz, 1, 'asagi'),
              alarm=round(bz[0]['hi'], 2) if bz else None)
-    Aa = dict(tetik=round(a3h, 2), h1=rng(az[0]) if az else '—', h2=rng(az[1]) if len(az) > 1 else '—')
+    Aa = dict(tetik=round(a3h, 2), h1=hd(az, 0, 'yukari'), h2=hd(az, 1, 'yukari'))
     if B['alarm']:
         E.append(dict(tip='uyari', emir='B hedefi 1 (uyarı)', fiyat=B['alarm'], metin=B['h1'], kaynak=B['h1'],
                       kosul=f"{tr(B['tetik'])} altı kapanış B tetiği; hedef 2 {B['h2']}"))
     if stop:
         E.append(dict(tip='stop', emir='1 porsiyon çekirdek sat (kapanış)', fiyat=stop, kaynak=f"{tr(sz['lo'])} − 0,15 ATR",
                       kosul='Günlük kapanış altındaysa ertesi gün; RSI ≤ 25 / z ≤ −2,5 ise bir kez ertele, 5 işlem günü son sınır'))
-    E.append(dict(tip='not', emir='Kenardaki porsiyon', fiyat=None, metin='Kullanma' if mod == 'Savunma' else 'Bir alt KRİTİK destekte',
+    E.append(dict(tip='not', emir='Kenardaki porsiyon', fiyat=None, metin='Kullanma' if mod == 'Savunma' else 'Bir alt KRİTİK destekte, yarım',
                   kaynak='', kosul=mod))
     for e in E:
         e.setdefault('metin', tr(e['fiyat']) if e['fiyat'] else '')
@@ -203,7 +206,6 @@ def oneri(s, R, I, d):
     al = []
     for e in E:
         if e['tip'] in ('sat', 'sigorta', 'al', 'uyari', 'stop') and e['fiyat']:
-            if e['tip'] == 'sat' and e is not E[0]: continue          # yalnız ilk satış alarmı
             yon = 'cross_up' if e['tip'] in ('sat', 'sigorta') else 'cross_down'
             al.append(dict(fiyat=e['fiyat'], yon=yon, ad=f"{s} {tr(e['fiyat'])} — {e['emir']}", mesaj=f"{e['kaynak']}. {e['kosul']}"))
     E3 = I['E']
@@ -279,8 +281,8 @@ def porsiyon_doldur(o, adet, p):
             if x <= 0: e['emir'] += ' (zaten en fazla %d porsiyon)' % e['kalan']
     sat = [e for e in o['emirler'] if e['tip'] == 'sat']
     kalan = ticaret
-    if sat and fazla:
-        sat[0]['adet'] = num(fazla); sat[0]['emir'] = 'Fazla porsiyonu sat'; sat = sat[1:]
+    if sat and fazla:                          # fazla porsiyon aynı çizgide, önce ve ayrı satır (nakit hesabında ilk kademe)
+        o['emirler'].insert(o['emirler'].index(sat[0]), dict(sat[0], adet=num(fazla), emir='Fazla porsiyonu sat'))
     for i, e in enumerate(sat):
         x = min(p + (artik if i == 0 else 0), kalan); kalan -= x
         e['adet'] = num(x) if x > 0 else None
@@ -455,6 +457,7 @@ def cmd_kontrol(a):
     p = json.load(open(a.plan)); TH, K = _kontrol_girdi(p)
     if a.duzelt:
         for h, eski, yeni, hafta in KN.stop_koru(p, TH, K, tr): print(f'{h}: stop {tr(eski)} yerine {tr(yeni)} ({hafta}) korundu')
+        for h in KN.alis_uygula(p): print(f'{h}: geri alış çizgisi stopun altında, kaldırıldı')
         for h in KN.riskoff_uygula(p): print(f'{h}: risk-off, geri alım / kenardaki porsiyon kapatıldı')
         json.dump(p, open(a.plan, 'w'), ensure_ascii=False, indent=1)
     hata, uyari = KN.plan_kontrol(p, TH, K, NAKIT_BANT)
@@ -476,9 +479,12 @@ def cmd_yayinla(a):
     B = B[~((B.analiz == T) & B.hisse.isin(H))]
     yeni = [dict(analiz=T, ref=p['ref'], hisse=h, alt=b['alt'], ust=b['ust'], guc=b['guc']) for h in H for b in p['hisseler'][h]['bolgeler']]
     pd.concat([B, pd.DataFrame(yeni)]).to_csv(bf, index=False)
+    cz = {h: CZ.plan_cizgileri(p['hisseler'][h]) for h in H}          # (satış, alış): planda gerçekten duran emirlerden
     cf = os.path.join(VERI, 'cizgiler.csv'); C = pd.read_csv(cf); C = C[~C.hisse.isin(H)]
-    ek = [dict(hisse=h, fiyat=x, tur=t) for h in H for x, t in [(p['hisseler'][h]['sigorta'], 'SIG'), (p['hisseler'][h]['stop'], 'STP')] if x]
+    ek = [dict(hisse=h, fiyat=x, tur=t) for h in H for x, t in [(cz[h][0], 'SAT'), (cz[h][1], 'AL'), (p['hisseler'][h]['sigorta'], 'SIG'), (p['hisseler'][h]['stop'], 'STP')] if x]
     pd.concat([pd.DataFrame(ek), C]).to_csv(cf, index=False)
+    import karne_net as KR
+    KR.yaz(os.path.join(VERI, 'emirler.csv'), [r for h in H for r in KR.emir_satirlari(T, p['ref'], h, *cz[h], p['hisseler'][h]['sigorta'], p['hisseler'][h]['stop'])], T, H)
     # 2) Pine
     import pine
     v, t = pine.veri(bf, cf); kod = pine.SABLON.replace('__VERI__', v).replace('__TARIH__', t)
@@ -487,11 +493,8 @@ def cmd_yayinla(a):
     sf = os.path.join(VERI, 'pano_seviyeler.json'); S = [r for r in json.load(open(sf)) if not (r.get('hafta') == T and r['hisse'] in H)]
     for h in H:
         o = p['hisseler'][h]; rows = []
-        for b in o['bolgeler']:
-            tur = {'direnç': 'hedef', 'pivot': 'donus'}.get(b['rol'], 'destek')
-            for lv, k in [(b['ust'], 'üst'), (b['alt'], 'alt')]:
-                rows.append(dict(seviye=lv, etiket=f"Konfluens ({b['guc']}, {tr(b['puan'],1)}): {tr(b['alt'])}–{tr(b['ust'])} {k} — {b['rol']}",
-                                 tur=tur, alt=b['alt'], ust=b['ust'], guc=b['guc']))
+        for x, ad_, tur in ((cz[h][0], 'Satış çizgisi', 'hedef'), (cz[h][1], 'Geri alış çizgisi', 'destek')):
+            if x: rows.append(dict(seviye=x, etiket=f'{ad_} {tr(x)}', tur=tur))
         if o['sigorta']: rows.append(dict(seviye=o['sigorta'], etiket=f"Sigorta (kapanış) {tr(o['sigorta'])}", tur='tetik'))
         rows.append(dict(seviye=o['A']['tetik'], etiket=f"A tetiği: {tr(o['A']['tetik'])} üstü kapanış → {o['A']['h1']}, sonra {o['A']['h2']}", tur='tetik'))
         rows.append(dict(seviye=o['B']['tetik'], etiket=f"B tetiği: {tr(o['B']['tetik'])} altı kapanış → {o['B']['h1']}, sonra {o['B']['h2']}", tur='asagi'))
@@ -505,8 +508,7 @@ def cmd_yayinla(a):
     TT = [r for r in TT if not (r.get('hafta') == T and r['hisse'] in H)]
     for h in H:
         o = p['hisseler'][h]
-        don = ' · '.join(f"{b['guc']}{'↓' if b['dusuruldu'] else ''} {tr(b['alt'])}–{tr(b['ust'])} {b['rol']} ({tr(b['puan'],1)})" for b in o['bolgeler'])
-        if o['uzak']: don += ' · uzak ' + ' / '.join(o['uzak'])
+        don = ' · '.join(f'{ad_} {tr(x)}' for ad_, x in (('Sat', cz[h][0]), ('Geri al', cz[h][1])) if x) or '—'
         TT.append(dict(id=f'{T}-{h}', hafta=T, surum=p['surum'], sembol=sym(h), hisse=h, para=para, analiz_fiyati=o['kapanis'],
                        ana_senaryo=f"B: {tr(o['B']['tetik'])} altı kapanış → {o['B']['h1']}, sonra {o['B']['h2']} / A: {tr(o['A']['tetik'])} üstü kapanış → {o['A']['h1']}, sonra {o['A']['h2']}",
                        olasilik='—', alt_senaryo=o.get('notlar', ''), donus_bolgesi=don, tetik=o['A']['tetik'], stop=o['stop'],
@@ -583,10 +585,10 @@ def cmd_yayinla(a):
     md += merdiven_ust_satirlar(p) + [f"**Rejim:** {p['rejim']}\n", nakit_metin(nakit_durum(p)) + '\n']
     if p.get('birlikte'): md.append(p['birlikte'] + '\n')
     if p.get('notlar'): md.append(p['notlar'] + '\n')
-    if os.path.exists(po): md.append('**Karne (`puan.py`):**\n```\n' + open(po).read().strip() + '\n```\n')
+    if os.path.exists(po): md.append('**Karne (`karne_net.py`):**\n```\n' + open(po).read().strip() + '\n```\n')
     if p.get('onceki_sonuclar'):
         md.append('**Geçen haftanın senaryo sonuçları:**\n'); md += [f"- {k}: {v[0]} — **{v[1]}**" for k, v in p['onceki_sonuclar'].items()]; md.append('')
-    md.append('| Hisse | Kapanış | B (önce) | A | Bölgeler | Sigorta | Çekirdek stop | Bağlam |\n|---|---|---|---|---|---|---|---|')
+    md.append('| Hisse | Kapanış | B (önce) | A | Çizgiler | Sigorta | Çekirdek stop | Bağlam |\n|---|---|---|---|---|---|---|---|')
     for r in TT:
         if r['hafta'] == T and r['hisse'] in H:
             o = p['hisseler'][r['hisse']]
@@ -694,21 +696,34 @@ def num(x):
     x = round(float(x), 6); return int(x) if x.is_integer() else x
 
 
+def gunluk_indir(repo, no):
+    """Bir iş akışı çalışmasının günlüğü (zip) → düz metin; alınamazsa boş (süresi dolmuş günlük)."""
+    import io, zipfile
+    b = subprocess.run(['gh', 'api', f'repos/{repo}/actions/runs/{no}/logs'], capture_output=True).stdout
+    try: z = zipfile.ZipFile(io.BytesIO(b))
+    except zipfile.BadZipFile: return ''
+    return '\n'.join(z.read(n).decode('utf-8', 'replace') for n in sorted(z.namelist()) if n.endswith('.txt') and '/' not in n)
+
+
 def pozisyon_oku(pazar, limit=300):
     """update-position*.yml günlüklerinin tamamından (önbellekli) işlemler + her hissenin son adedi + son nakit."""
     wf = 'update-position.yml' if pazar == 'abd' else 'update-position-bist.yml'
     R = 'ridvanylmz-code/portfolio-midas'
-    r = subprocess.run(['gh', 'run', 'list', '-R', R, '--workflow', wf, '-L', str(limit), '--json', 'databaseId,createdAt,conclusion'],
-                       capture_output=True, text=True)
-    if r.returncode: sys.exit('gh erişimi yok: ' + r.stderr.strip()[:200])
+    ham = []                                    # yalnız REST (`gh api`): bulut oturumunda `gh run` komutları kapalı
+    for sf in range(1, -(-limit // 100) + 1):
+        r = subprocess.run(['gh', 'api', f'repos/{R}/actions/workflows/{wf}/runs?per_page=100&page={sf}'], capture_output=True, text=True)
+        if r.returncode: sys.exit('gh erişimi yok: ' + r.stderr.strip()[:200])
+        y = json.loads(r.stdout)['workflow_runs']; ham += y
+        if len(y) < 100: break
+    ham = [dict(databaseId=x['id'], createdAt=x['created_at'], conclusion=x['conclusion']) for x in ham[:limit]]
     onb = os.path.join(IS, 'loglar'); os.makedirs(onb, exist_ok=True)
     son, islem, nakit = {}, [], None
-    for run in sorted(json.loads(r.stdout), key=lambda x: x['createdAt']):
+    for run in sorted(ham, key=lambda x: x['createdAt']):
         if run['conclusion'] != 'success': continue
         f = os.path.join(onb, f"{run['databaseId']}.txt")
         if os.path.exists(f): log = open(f).read()
         else:
-            log = subprocess.run(['gh', 'run', 'view', str(run['databaseId']), '-R', R, '--log'], capture_output=True, text=True).stdout
+            log = gunluk_indir(R, run['databaseId'])
             if log: open(f, 'w').write(log)
         gor, hisse = set(), None
         for l in log.splitlines():
@@ -865,7 +880,7 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sp = ap.add_subparsers(dest='k', required=True)
     x = sp.add_parser('veri'); x.add_argument('--klasor'); x.add_argument('--yarim-tut', action='store_true', help='seans açıkken bugünün yarım barını kırpma')
-    x = sp.add_parser('puan'); x.add_argument('--pazar', required=True, choices=PAZAR); x.add_argument('--analiz'); x.add_argument('--n', type=int, default=500); x.add_argument('--yalniz-son', action='store_true')
+    x = sp.add_parser('puan'); x.add_argument('--pazar', required=True, choices=PAZAR); x.add_argument('--analiz'); x.add_argument('--n', type=int, default=500); x.add_argument('--eski', action='store_true', help='27.12.2026 öncesi bölge isabeti (puan.py)')
     x = sp.add_parser('analiz'); x.add_argument('--pazar', required=True, choices=PAZAR); x.add_argument('--cfg', required=True); x.add_argument('--tarih', required=True); x.add_argument('--porsiyon', help='db_get data/porsiyon/<pazar> as_file çıktısı ya da {hisse: adet} JSON')
     x = sp.add_parser('yayinla'); x.add_argument('--plan', required=True)
     x = sp.add_parser('kontrol', help='bağlayıcı kuralların denetimi'); x.add_argument('--plan', required=True); x.add_argument('--duzelt', action='store_true', help='gevşeyen stopu eskisine çek (stop + emir + alarm + not), risk-off alım emirlerini kaldır')

@@ -1,8 +1,8 @@
-"""Kesişim bölgelerini çizen Pine v6 göstergesinin kodunu üretir (Chrome gerektirmez).
+"""Tek çizgi planını (27.12.2026 öncesi: kesişim bölgeleri) çizen Pine v6 göstergesinin kodunu üretir (Chrome gerektirmez).
 
 Kullanım: python3 pine.py bolgeler.csv cizgiler.csv > bolgeler.pine
   bolgeler.csv  analiz,ref,hisse,alt,ust,guc[,rol]   (her hissenin en son analizi kullanılır)
-  cizgiler.csv  hisse,fiyat,tur                      (tur: SIG = sigorta, STP = çekirdek stop)
+  cizgiler.csv  hisse,fiyat,tur                      (tur: SAT = satış, AL = geri alış, SIG = sigorta, STP = çekirdek stop)
 Üretilen kod TradingView'e MCP ile yazılır: ilk kez create-pine-script, sonra update-pine-script.
 Gösterge grafiğe bir kez eklenir; her haftalık analizde yalnız kod (veri bloğu) güncellenir.
 """
@@ -16,9 +16,8 @@ def veri(bolgeler, cizgiler):
     b = pd.read_csv(bolgeler)
     son = b.groupby("hisse").analiz.transform("max")
     b = b[b.analiz == son]
-    parca = [f"{r.hisse}|{r.alt:g}|{r.ust:g}|{G.get(r.guc, 'I')}" for r in b.itertuples()]
     c = pd.read_csv(cizgiler)
-    parca += [f"{r.hisse}|{r.fiyat:g}|{r.fiyat:g}|{r.tur}" for r in c.itertuples()]
+    parca = [f"{r.hisse}|{r.fiyat:g}|{r.fiyat:g}|{r.tur}" for r in c.itertuples()]
     tarih = ", ".join(f"{h} {a[8:10]}.{a[5:7]}" for h, a in b.groupby("hisse").analiz.max().items())
     # Uzun vadeli analizler (haftalık akıştan bağımsız; ör. SGO): veri/uzun_vade.csv  analiz,hisse,alt,ust,tur
     # tur: K/O/I bölge · AT al tetiği · BT B tetiği · US uzun vade stop · ZO/ZU zaman penceresi (alt/ust = başlangıç/bitiş YYYY-MM-DD)
@@ -42,7 +41,7 @@ def veri(bolgeler, cizgiler):
 SABLON = r'''//@version=6
 indicator("Claude Kesişim Bölgeleri", "Claude Bölgeler", overlay = true, max_boxes_count = 200, max_lines_count = 60, max_labels_count = 60)
 // Haftalık analizde Claude tarafından otomatik güncellenir; elle düzenleme bir sonraki güncellemede silinir.
-// Satır biçimi: SEMBOL|alt|üst|tür  (tür: K = KRİTİK, O = ÖNEMLİ, I = izleme/düşürülmüş, SIG = sigorta, STP = çekirdek stop,
+// Satır biçimi: SEMBOL|alt|üst|tür  (tür: SAT = satış çizgisi, AL = geri alış çizgisi, K/O/I = bölge (yalnız uzun vade), SIG = sigorta, STP = çekirdek stop,
 //   AT = al tetiği, BT = B tetiği, US = uzun vade stop (aylık kapanış), ZO/ZU = orta/uzun vade zaman penceresi: alt/üst = başlangıç/bitiş zamanı, ms)
 VERI = "__VERI__"
 ANALIZ = "__TARIH__"
@@ -87,10 +86,10 @@ if barstate.islast
                     array.push(cizgiler, line.new(t2, close, t2, close * 1.01, xloc = xloc.bar_time, extend = extend.both, color = zr, style = line.style_dashed, width = 1))
                 if etiket and t1 <= sinir
                     array.push(etiketler, label.new(t1, high, (tur == "ZO" ? "Orta vade zaman " : "Uzun vade zaman ") + str.format_time(t1, "dd.MM.yy") + "–" + str.format_time(t2, "dd.MM.yy"), xloc = xloc.bar_time, style = label.style_label_left, color = color.new(color.white, 100), textcolor = zr, size = size.small))
-            else if tur == "SIG" or tur == "STP" or tur == "AT" or tur == "BT" or tur == "US"
-                renk = tur == "SIG" or tur == "AT" ? color.new(#26a69a, 0) : tur == "BT" ? color.new(#ff9800, 0) : color.new(#e53935, 0)
-                ad = tur == "SIG" ? "Sigorta " : tur == "STP" ? "Ç.stop " : tur == "AT" ? "Al tetiği (ay kap.) " : tur == "BT" ? "B tetiği (ay kap.) " : "Uzun stop (ay kap.) "
-                l = line.new(bar_index - geri, alt, bar_index + uzat, alt, color = renk, style = line.style_dashed, width = 2)
+            else if tur == "SAT" or tur == "AL" or tur == "SIG" or tur == "STP" or tur == "AT" or tur == "BT" or tur == "US"
+                renk = tur == "SAT" ? color.new(#f57c00, 0) : tur == "AL" ? color.new(#1e88e5, 0) : tur == "SIG" or tur == "AT" ? color.new(#26a69a, 0) : tur == "BT" ? color.new(#ff9800, 0) : color.new(#e53935, 0)
+                ad = tur == "SAT" ? "SAT " : tur == "AL" ? "GERİ AL " : tur == "SIG" ? "Sigorta " : tur == "STP" ? "Ç.stop " : tur == "AT" ? "Al tetiği (ay kap.) " : tur == "BT" ? "B tetiği (ay kap.) " : "Uzun stop (ay kap.) "
+                l = line.new(bar_index - geri, alt, bar_index + uzat, alt, color = renk, style = tur == "SAT" or tur == "AL" ? line.style_solid : line.style_dashed, width = 2)
                 array.push(cizgiler, l)
                 if etiket
                     array.push(etiketler, label.new(bar_index + uzat, alt, ad + fmt(alt), style = label.style_label_left, color = color.new(color.white, 100), textcolor = renk, size = size.tiny))

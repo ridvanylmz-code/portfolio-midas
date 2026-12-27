@@ -1,6 +1,6 @@
 # teknik/ — Haftalık teknik analiz kodu (yöntem v2.4)
 
-Haftalık akış: [`haftalik-analiz` skill'i](../.claude/skills/haftalik-analiz/SKILL.md). Tek çalıştırıcı: `python3 teknik/haftalik.py {veri,puan,analiz,yayinla,alarm-sil}`.
+Haftalık akış: [`haftalik-analiz` skill'i](../.claude/skills/haftalik-analiz/SKILL.md). Tek çalıştırıcı: `python3 teknik/haftalik.py {veri,puan,analiz,yayinla,alarm-sil}`. Emirler hisse başına tek SAT ve tek GERİ AL fiyatıdır (`kod/cizgi.py`), geçmişi `veri/emirler.csv`, karnesi `kod/karne_net.py`. Dip limitinin parasız izlemesi: `dip_golge.py`, sonuç `dip-golge` dalında `son.md`.
 
 | Klasör | İçerik |
 |---|---|

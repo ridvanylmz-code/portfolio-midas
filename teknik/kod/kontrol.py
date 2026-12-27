@@ -56,6 +56,21 @@ def stop_koru(p, tahminler, kapanislar, tr=str):
     return out
 
 
+def alis_stop_alti(o):
+    """Geri alış çizgisi çekirdek stopun altında mı? Eski stop korununca sonradan oluşabilir."""
+    return [e for e in o['emirler'] if e['tip'] == 'al' and e.get('fiyat') and o.get('stop') and e['fiyat'] <= o['stop']]
+
+
+def alis_uygula(p):
+    """Stopun altındaki geri alış emri + alarmı düşer. Değişen hisseler."""
+    out = []
+    for h, o in p['hisseler'].items():
+        for e in alis_stop_alti(o):
+            e.update(tip='not', emir='Sattığını geri al', fiyat=None, metin='Yok', adet=None, kaynak='', kosul='Alış çizgisi çekirdek stopun altında kalıyor'); out.append(h)
+        if h in out: o['alarmlar'] = [x for x in o['alarmlar'] if 'geri al' not in x['ad']]
+    return out
+
+
 def riskoff_uygula(p):
     """Risk-off'ta alım yok (nakit kuralı): geri alım emri + alarmı düşer, kenardaki porsiyon 'Kullanma'. Değişen hisseler."""
     out = []
@@ -82,6 +97,9 @@ def plan_kontrol(p, tahminler, kapanislar, bantlar):
         e, a = _cekirdek(o), _stop_alarmi(o)
         for ad, x in (('emir', e), ('alarm', a)):
             if x and o['stop'] and abs(x['fiyat'] - o['stop']) > 0.005: hata.append(f"{h}: stop {o['stop']} ama {ad} {x['fiyat']}")
+        if alis_stop_alti(o): hata.append(f'{h}: geri alış çizgisi çekirdek stopun altında (kontrol --duzelt kaldırır)')
+        for t in ('sat', 'al'):                            # tek çizgi: hisse başına bir satış, bir alış fiyatı
+            if len({e['fiyat'] for e in o['emirler'] if e['tip'] == t and e.get('fiyat')}) > 1: hata.append(f'{h}: birden fazla {t} fiyatı (tek çizgi kuralı)')
     # 2) 4s / haftalık tetik → SAT en üstte, haftalıkta alım/satış emri kalmaz
     for h, o in H.items():
         M = o.get('merdiven') or {}

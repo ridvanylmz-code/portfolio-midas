@@ -9,7 +9,7 @@ Bu repo Rıdvan'ın ABD + BIST portföy botu (`scripts/`, `docs/` web/Telegram) 
 | İş | Nasıl çalışılır | Bütçe |
 |---|---|---|
 | **Rutin** (haftalık, ara, "güncelle") | Hazır komutlar; adımlar arası kararlar sende. İşi durduran hatayı düzelt, gördüğün diğer işleri yapma, sonda listele. `kontrol` ve testler sonda bir kez | ~30 dk |
-| **Geliştirme** (yalnız Rıdvan isteyince) | Hedef: karnede (`puan`) rastgele bölgeleri geçmek. Yöntem serbest: dene, ölç, yalnız açıkça daha iyiyse tut; seçimde kullanmadığın dönemde de sına. Yeni bir alt ajan en fazla 2 tur eleştirsin. Sonuç gölge olarak sunulur, bağlayıcı kural değişmez | ~2 saat |
+| **Geliştirme** (yalnız Rıdvan isteyince) | Hedef: karnede (`puan`) masraf sonrası rastgele çizgileri geçmek. Yöntem serbest: dene, ölç, yalnız açıkça daha iyiyse tut; seçimde kullanmadığın dönemde de sına. Yeni bir alt ajan en fazla 2 tur eleştirsin. Sonuç gölge olarak sunulur, bağlayıcı kural değişmez | ~2 saat |
 
 - Başlamadan planını bir iki cümleyle söyle; büyük adımda, plan değişince ya da uzun iş başlayınca kısa haber ver.
 - Bir yol tıkanırsa başka yol dene; üç farklı yaklaşım da olmazsa neyi denediğini ve en iyi alternatifi yaz.
