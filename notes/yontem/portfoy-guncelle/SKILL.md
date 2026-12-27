@@ -35,6 +35,8 @@ Kullanıcıyla ortak gibi doğrudan konuş; kaçamak ifade ve "yatırım tavsiye
    **TradingView bütçesi: günde en fazla 40 çağrı (kota 50), haftalık teknik analizle ortak.** Genelde 1 `get-symbol-data-batch` (pozisyonlar + takip + adaylar + SPY/VIX), 1 `get-economic-calendar` ve birkaç `get-news` (SPY, listeye giren/çıkan ya da sert hareket eden hisseler) yeter; takip taramasının dilüsyon kontrolü ek çağrı isterse yap. **`get-ohlcv` çağırma:** fiyat geçmişi, kapanışlar ve haftalık değişim market.json'da (`stocks`, `picks`, `benchmarks`); stop ihlali kapanışı oradan okunur. Sembolleri baştan tek listede topla.
 4. **Temel veri TradingView'dan alınmaz:** `docs/data/fundamentals.json` (SEC EDGAR + FMP; `fundamentals.yml` hafta içi 19:07 İstanbul) `analysis.json`'daki `fundamental.metrics`, `target_price`, `earn_date` alanlarını kendisi yazar. Bu alanları elle yeniden yazma; yalnız `fair_value` metnine haber notu eklenebilir. `updated` 3 günden eskiyse `gh api -X POST repos/ridvanylmz-code/portfolio-midas/actions/workflows/fundamentals.yml/dispatches -f ref=main -f 'inputs[market]=us'` ile tetikle, bitince `git pull`.
 
+5. **Short ve içeriden işlem:** `docs/data/finviz.json` (`finviz.yml`, hafta içi 08:00 ET). Her güncellemede tetikle: `gh api -X POST repos/ridvanylmz-code/portfolio-midas/actions/workflows/finviz.yml/dispatches -f ref=main`, bitince `git pull`. Dosyayı elle yazma; mini uygulama (Portföy › "Short ve içeriden işlem", Analiz › Temel) buradan okur. Çalışma başarısızsa eski veriyle devam et ve raporun veri satırında yaz.
+
 ## İşin parçaları (sırası ve yöntemi sende)
 1. Rejim ve nakit: rejim etiketini ve puanı yaz. Nakit bandı CLAUDE.md › Portföy kurallarındaki rejim tablosundan: risk-on hedef %10 (bant %0–20) · nötr %30 (%20–40) · risk-off %50 (%40–70). Direktifi "nakit hedef %X (bant %Y–Z)" biçiminde ver. Mevcut nakit oranı herkese açık dosyaya yazılmaz.
 2. Sektör yorumu: `docs/data/sector_notes.json`. Genel yorum **başlıklı bölümlerle** yazılır (`sections` + `sections_date`; `summary` yazılmaz, varsa sil): biçim `notes/yontem/RAPOR-SABLONU.md`.
@@ -61,6 +63,7 @@ Kısa rapor; bir dakikada okunsun. Tetiklenen çıkış (SAT / stop) varsa en ü
 3. Öne çıkan ve zayıf sektörler
 4. Takip listesinin son hali ve bu güncellemede değişen hisseler (gerekçesiyle)
 5. Momentumu kırılan pozisyonlar, porsiyon diliyle (yoksa "yok")
+6. Short ve içeriden işlem: `finviz.json` › `olaylar` içinden önceki güncellemeden beri gelenler, önce pozisyonlar, en fazla 3 satır (yoksa "yok"). Bilgidir; tek başına al/sat gerekçesi yazılmaz.
 
 Sonda: Kaynaklar, uyuşmayan kaynaklar ve kontrol edilemeyenler (varsa).
 

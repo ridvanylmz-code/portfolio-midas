@@ -1,0 +1,64 @@
+name: Short ve İçeriden İşlem - Finviz
+
+# Takip listesi ve pozisyonlar (docs/data/symbols.json) için finviz.com'dan short oranı, içeriden alım-satım ve analist notu.
+# Çıktı: docs/data/finviz.json; önemli değişiklik varsa Telegram'a (tarama konusu, sessiz) tek mesaj. Ücretsiz, anahtar gerekmez.
+# Kütüphane sürümü sabit (denetlenmiş sürüm); Telegram anahtarı yalnız son adımda, kütüphanenin çalıştığı adımda değil.
+# Zamanlama: saat.yml her hafta içi 08:00 ET (15:00/16:00 İstanbul) tetikler; cron yedektir; elle ve "güncelle"de de çalışır.
+on:
+  schedule:
+    - cron: "23 14 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "manual: elle çalıştırma | auto: zamanlayıcıdan"
+        type: choice
+        options:
+          - manual
+          - auto
+        default: manual
+
+permissions:
+  contents: write
+
+concurrency:
+  group: finviz
+  cancel-in-progress: false
+
+jobs:
+  finviz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TELEGRAM_OUTBOX: /tmp/finviz-outbox.jsonl
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Bağımlılıklar
+        run: pip install -q requests finvizfinance==1.7.1
+
+      - name: Finviz
+        run: python scripts/finviz.py
+
+      - name: Sadece finviz.json'u commit et
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/finviz.json
+          if git diff --cached --quiet; then echo "Değişiklik yok"; exit 0; fi
+          git commit -m "finviz: short ve içeriden işlem"
+          for i in 1 2 3 4; do
+            git pull --rebase origin main && git push && exit 0
+            sleep $((i * 5))
+          done
+          echo "push başarısız"; exit 1
+
+      - name: Telegram (veri kaydedildikten sonra)
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          PUSH_OK: "1"
+        run: python scripts/flush_outbox.py

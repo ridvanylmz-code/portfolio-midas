@@ -354,6 +354,16 @@ def nakit_metin(n):
     return t
 
 
+def birlikte_metin(hisseler):
+    """Haftalık rapordaki korelasyon satırı (bilgi). Hata analizi durdurmaz."""
+    try:
+        import birlikte as BR
+        from lib import load
+        return BR.metin(BR.ciftler({h: load(h).c for h in hisseler}))
+    except Exception as e:
+        print(f'UYARI: birlikte hareket satırı hesaplanamadı ({type(e).__name__})'); return ''
+
+
 def cmd_analiz(a):
     P = PAZAR[a.pazar]; os.makedirs(IS, exist_ok=True)
     shutil.copy(a.cfg, os.path.join(IS, P['cfg']))
@@ -401,6 +411,8 @@ def cmd_analiz(a):
         if s in st:
             g = st[s]; print('  boşluk:', [(x[0][:1], x[2], x[3]) for x in g['gaps']][-3:], '· hacim:', g['vp'][:3])
     plan['ref'] = ref
+    plan['birlikte'] = birlikte_metin(P['hisseler'])
+    if plan['birlikte']: print('\n' + plan['birlikte'].replace('**', ''))
     print('\n' + nakit_metin(nakit_durum(plan)).replace('**', '') + ('  (VIX ile düzelt: >25 risk-off, risk-on için <20)' if a.pazar == 'abd' else '  (ADX>40 ve −DI baskınsa risk-off)'))
     yol = os.path.join(IS, f"plan_{a.pazar}_{a.tarih.replace('-', '')}.json")
     json.dump(plan, open(yol, 'w'), ensure_ascii=False, indent=1, default=float)
@@ -569,6 +581,7 @@ def cmd_yayinla(a):
     po = os.path.join(IS, f'puan_ozet_{pz}.txt')
     md = [f"# Hafta {T} — {pz.upper()} (yöntem {p['surum']}; {p['ref']} kapanışı)\n"]
     md += merdiven_ust_satirlar(p) + [f"**Rejim:** {p['rejim']}\n", nakit_metin(nakit_durum(p)) + '\n']
+    if p.get('birlikte'): md.append(p['birlikte'] + '\n')
     if p.get('notlar'): md.append(p['notlar'] + '\n')
     if os.path.exists(po): md.append('**Karne (`puan.py`):**\n```\n' + open(po).read().strip() + '\n```\n')
     if p.get('onceki_sonuclar'):
@@ -592,6 +605,7 @@ def cmd_yayinla(a):
     cikti += ['is/tahmin_defteri.md  → Proje claude/tahmin_defteri.md', 'is/izleme_listesi.md  → Proje claude/izleme_listesi.md']
     for l in merdiven_ust_satirlar(p): print(l.replace('**', ''))
     print(nakit_metin(nakit_durum(p)).replace('**', ''))
+    if p.get('birlikte'): print(p['birlikte'].replace('**', ''))
     print('Üretildi:\n  ' + '\n  '.join(cikti))
     print('Repo değişiklikleri: teknik/veri/{bolgeler.csv,cizgiler.csv,pano_seviyeler.json,pano_tahminler.json,pano_fiyat_yedek.json}, docs/teknik/data/')
     if kontrol_yaz(KN.cikti_kontrol(p, VERI, DOCS, _defter_yolu(p)), uyari + _pozisyon_uyari(p)): sys.exit('Çıktı denetimi hatalı: commit etme, düzeltip yeniden yayinla.')

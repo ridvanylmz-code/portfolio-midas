@@ -9,6 +9,7 @@
   }catch(e){}
 
   var mode="all", sub="momentum", cur=null, P=null, Q=null, A=null, INTRA=null, BARS=null, H=null, M=null, NOTES=null, TRENDD=null;
+  var FV=null;  /* finviz.json */
   var PEND={a:true,i:true,m:true,b:true};  /* arka planda yüklenen dosyalar: true = henüz gelmedi */
   if(CFG.urls.trend)PEND.t=true;  /* ayrı trend dosyası yalnız ABD'de */
   function techPending(){return PEND.m||PEND.b||PEND.i||PEND.t}
@@ -427,6 +428,7 @@
         var r=el("div","kv"); r.appendChild(el("span","","Sermaye artırımı riski (12 ay)"));
         r.appendChild(el("span",riskCls(d.dilution.risk),d.dilution.risk)); box.appendChild(r);
         var tx=el("div","sub",d.dilution.text||""); tx.style.marginTop="8px"; box.appendChild(tx)}
+      finvizRows(box,cur);
     }else if(sub==="haber"){
       box.style.padding="0"; box.style.overflow="hidden";
       var items=d.news||[]; if(!items.length)box.appendChild(el("div","empty","Haber yok"));
@@ -437,6 +439,45 @@
   $("sub").addEventListener("click",function(e){
     var s=e.target.getAttribute&&e.target.getAttribute("data-s"); if(!s)return; sub=s; renderAnaliz();
   });
+
+  /* ---------- short, içeriden işlem, analist notu (docs/data/finviz.json; yalnız CFG.finviz olan sayfada) ---------- */
+  function fvMoney(v){return v>=999500?num(v/1e6,1)+" mn $":num(v/1e3,0)+" bin $"}
+  function fvAge(iso){return Math.floor((Date.now()-new Date(iso.length>10?iso:iso+"T00:00:00Z").getTime())/864e5)}
+  var FVK={short:"Short",iceriden:"İçeriden",analist:"Analist"}, fvAll=false;
+  function renderFinviz(){
+    var b=$("finviz"); if(!b)return; b.textContent="";
+    if(!FV||!FV.tickers)return;
+    var hl=Object.keys((P&&P.portfolio)||{}), all=hl.concat(((P&&P.watchlist)||[]).filter(function(t){return hl.indexOf(t)<0}));
+    var sh=all.filter(function(t){var x=FV.tickers[t];return x&&(hl.indexOf(t)>=0||x.short>=20)}).sort(function(x,y){return FV.tickers[y].short-FV.tickers[x].short});
+    var ev=(FV.olaylar||[]).filter(function(o){return all.indexOf(o.t)>=0&&fvAge(o.tarih)<=30});
+    if(!sh.length&&!ev.length)return;
+    b.appendChild(el("div","sec","Short ve içeriden işlem"));
+    var bx=el("div","box");
+    if(sh.length){
+      var w=el("div","fvs");
+      sh.forEach(function(t){var x=FV.tickers[t],c=el("button","fvc"+(x.short>=20?" hi":""));
+        c.type="button"; c.appendChild(el("b","",t)); c.appendChild(document.createTextNode(" %"+num(x.short,1)));
+        c.addEventListener("click",function(){sub="temel";openAnaliz(t)}); w.appendChild(c)});
+      bx.appendChild(el("div","fvl","Açığa satılan pay oranı (%20 ve üstü yüksek)")); bx.appendChild(w);
+    }
+    (fvAll?ev:ev.slice(0,6)).forEach(function(o){
+      var d=el("div","wl link"), l=el("div"); l.appendChild(el("b","",o.t)); l.appendChild(el("div","sub",o.metin));
+      var k=el("div","sub",FVK[o.tur]||""); k.style.textAlign="right"; k.style.flex="0 0 auto"; k.style.marginLeft="12px";
+      k.className="sub "+(o.yon>0?"up":o.yon<0?"dn":"warn"); k.appendChild(el("div","sub",dayTxt(o.tarih)));
+      d.appendChild(l); d.appendChild(k); d.addEventListener("click",function(){sub="temel";openAnaliz(o.t)}); bx.appendChild(d)});
+    if(!ev.length)bx.appendChild(el("div","empty","Son 30 günde önemli hareket yok"));
+    if(ev.length>6){var m=el("button","fvm",fvAll?"Daha az göster":"Tümünü göster ("+ev.length+")"); m.type="button";
+      m.addEventListener("click",function(){fvAll=!fvAll;renderFinviz()}); bx.appendChild(m)}
+    b.appendChild(bx);
+    var old=fvAge(FV.updated)>4;
+    b.appendChild(el("div","note"+(old?" stale":""),(old?"ESKİ VERİ · ":"")+"Finviz, "+fmtT(new Date(FV.updated).getTime())+". Bilgi amaçlı; stop ve alım kuralını değiştirmez."));
+  }
+  function finvizRows(box,t){
+    var x=FV&&FV.tickers&&FV.tickers[t]; if(!x)return;
+    addKV(box,"Short oranı"+(x.stale?" (eski)":""),"%"+num(x.short,1)+(x.short_gun?" · kapatma "+num(x.short_gun,1)+" gün":""),x.short>=20?"warn":"");
+    addKV(box,"İçeriden (90 gün)",x.iceriden_var?(x.al90||x.sat90?"alım "+fvMoney(x.al90)+" · satış "+fvMoney(x.sat90):"işlem yok"):"kayıt yok",x.al90>x.sat90?"up":x.sat90>x.al90?"dn":"");
+    var n=(x.analist||[])[0]; if(n)addKV(box,"Son analist notu",dayTxt(n.tarih)+" "+n.kurum+": "+n.not+(n.hedef?" ("+n.hedef+")":""));
+  }
 
   /* ---------- başlat ---------- */
   function loadRaw(u){return fetch(u+"?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}
@@ -459,7 +500,7 @@
     try{SectorView.render($("sbody"),ctx);SectorView.strip($("riskStrip"),P,Q,M,hide,ctx)}
     catch(e){$("sbody").textContent="Sektör görünümü hatası: "+e.message}
   }
-  function renderAll(){renderPortfolio();renderWatch();renderAnaliz();renderSector();if(!CFG.perfFromRows)renderPerf()}
+  function renderAll(){renderFinviz();renderPortfolio();renderWatch();renderAnaliz();renderSector();if(!CFG.perfFromRows)renderPerf()}
   /* İsteğe bağlı dosyalar arka planda yüklenir: gelmeyen dosya sayfayı bozmaz, gelen dosya ilgili görünümü yeniler. */
   function bg(p,key,set){
     p.then(set,function(){}).catch(function(){}).then(function(){PEND[key]=false;try{renderAll()}catch(e){}});
@@ -477,6 +518,7 @@
     bg(loadRaw(CFG.urls.intra),"i",function(j){INTRA=j});
     bg(loadRaw(CFG.urls.bars),"b",function(j){BARS=j});
     if(CFG.urls.trend)bg(loadRaw(CFG.urls.trend),"t",function(j){TRENDD=j});
+    if(CFG.finviz)bg(load("finviz.json",true),"f",function(j){FV=j});
     bg(load("sector_notes.json",true),"n",function(j){NOTES=j});
   }).catch(function(e){
     $("pnl").textContent="veri alınamadı";

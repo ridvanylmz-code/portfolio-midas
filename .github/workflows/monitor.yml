@@ -61,6 +61,7 @@ jobs:
           DASHBOARD_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
           TEKNIK_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/teknik/
           TELEGRAM_OUTBOX: ${{ runner.temp }}/outbox.jsonl
+          STOP_GRAFIK: "0"      # DENEME: stop uyarısına mum grafiği. "1" açık, "0" kapalı (yalnız metin)
           EVENT: ${{ github.event_name }}
           REPORT_INPUT: ${{ inputs.report }}
           MODE: ${{ inputs.mode }}
@@ -100,7 +101,12 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           TELEGRAM_OUTBOX: ${{ runner.temp }}/outbox.jsonl
           PUSH_OK: ${{ steps.run.outputs.ok }}
-        run: python scripts/flush_outbox.py
+        run: |
+          # Kütüphane yalnız gönderilecek grafik varsa kurulur; kurulamazsa metin yine gider
+          if grep -q '"grafik"' "$TELEGRAM_OUTBOX" 2>/dev/null; then
+            timeout 120 pip install -q mplfinance==0.12.10b0 six || true
+          fi
+          python scripts/flush_outbox.py
 
       - name: Sonuç
         if: always()

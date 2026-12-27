@@ -420,7 +420,8 @@ def check_alerts(portfolio, fresh_quotes, market_open=None):
         price = float(q["c"])
         stop, target = levels_for(portfolio, t)
         if stop is not None and price <= stop:
-            out.append({"key": f"{t}:stop", "text": f"🛑 {t} stop seviyesinde: {CUR}{price:.2f} (stop {CUR}{stop:.2f})"})
+            out.append({"key": f"{t}:stop", "text": f"🛑 {t} stop seviyesinde: {CUR}{price:.2f} (stop {CUR}{stop:.2f})",
+                        "grafik": {"t": t, "ad": "Stop", "seviye": stop}})
         if target is not None and price >= target:
             out.append({"key": f"{t}:target", "text": f"🎯 {t} hedefe ulaştı: {CUR}{price:.2f} (hedef {CUR}{target:.2f})"})
         dp = q.get("dp")
@@ -458,14 +459,18 @@ def konu_no(konu):
         return None
 
 
-def send_telegram(text, konu=None, sessiz=False):
+def send_telegram(text, konu=None, sessiz=False, grafik=None):
     """TELEGRAM_OUTBOX tanımlıysa mesaj dosyaya yazılır; iş akışı veriyi push ettikten SONRA
     scripts/flush_outbox.py ile gönderir (kaydedilmemiş işlem için 'güncellendi' denmesin).
-    konu: stop | rapor | tarama | defter; sessiz: telefonda ses çıkarmadan gelir."""
+    konu: stop | rapor | tarama | defter; sessiz: telefonda ses çıkarmadan gelir.
+    grafik: [{"t", "ad", "seviye"}] → metinden sonra mum grafiği (scripts/grafik.py; yalnız STOP_GRAFIK=1 ve giden kutusuyla)."""
     box = os.environ.get("TELEGRAM_OUTBOX")
     if box:
         with open(box, "a", encoding="utf-8") as f:
-            f.write(json.dumps({"text": text, "konu": konu, "sessiz": sessiz}, ensure_ascii=False) + "\n")
+            m = {"text": text, "konu": konu, "sessiz": sessiz}
+            if grafik and os.environ.get("STOP_GRAFIK", "0").strip() == "1":
+                m["grafik"] = grafik
+            f.write(json.dumps(m, ensure_ascii=False) + "\n")
         return True
     return send_telegram_now(text, konu, sessiz)
 
@@ -501,6 +506,29 @@ def _send_one(text, thread=None, sessiz=False):
         return True
     except requests.RequestException as e:
         print(f"[WARN] Telegram hatası: {type(e).__name__}")
+        return False
+
+
+def send_photo_now(path, caption="", konu=None):
+    """Sessiz fotoğraf (metin uyarısı sesi zaten verdi). Konu yoksa genele düşer."""
+    token, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
+    if not token or not chat:
+        print("[WARN] Telegram bilgileri yok; fotoğraf gönderilmedi.")
+        return False
+    body = {"chat_id": chat, "caption": caption[:1000], "disable_notification": "true"}
+    if konu_no(konu):
+        body["message_thread_id"] = str(konu_no(konu))
+    try:
+        for _ in range(2):
+            with open(path, "rb") as f:
+                r = requests.post(f"https://api.telegram.org/bot{token}/sendPhoto", data=body, files={"photo": f}, timeout=30)
+            if r.status_code != 400 or not body.pop("message_thread_id", None):
+                break
+        if r.status_code != 200:
+            print(f"[WARN] Telegram foto HTTP {r.status_code}")
+        return r.status_code == 200
+    except requests.RequestException as ex:
+        print(f"[WARN] Telegram foto hatası: {type(ex).__name__}")
         return False
 
 

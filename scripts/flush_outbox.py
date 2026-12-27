@@ -26,15 +26,25 @@ def main(argv=None):
             msgs = [json.loads(line) for line in f if line.strip()]
     if not ok_push and args.on_fail:
         msgs = [{"text": args.on_fail, "konu": "defter"}]
-    bad = 0
+    bad, cizilecek = 0, []
     for m in msgs:
+        gitti = False
         for attempt in range(3):
             if common.send_telegram_now(m["text"], m.get("konu"), m.get("sessiz", False)):
+                gitti = True
                 break
             time.sleep(3 * (attempt + 1))
         else:
             bad += 1
+        if gitti and m.get("grafik"):
+            cizilecek.append(m)
     print(f"Telegram: {len(msgs) - bad}/{len(msgs)} mesaj gönderildi" + ("" if ok_push else " (push başarısız)"))
+    for m in cizilecek:   # bütün metinler gittikten SONRA; grafik hatası uyarıyı etkilemez
+        try:
+            import grafik
+            print(f"Grafik: {grafik.gonder(m['grafik'], m.get('konu'))} gönderildi")
+        except Exception as ex:
+            print(f"[WARN] grafik: {type(ex).__name__}")
     return 0
 
 

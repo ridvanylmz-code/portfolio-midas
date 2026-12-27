@@ -1,0 +1,34 @@
+name: Grafik Denemesi - Stop mumu
+
+# Yalnız elle: stop uyarısına eklenecek mum grafiğinin örneğini Telegram'a "DENEME" etiketiyle ve sessiz gönderir. Veri yazmaz.
+on:
+  workflow_dispatch:
+    inputs:
+      hisse:
+        description: "ABD hissesi"
+        default: RKLB
+      seviye:
+        description: "Stop seviyesi (boşsa son 20 günün dibi)"
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  deneme:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests mplfinance==0.12.10b0 six
+      - name: Çiz ve gönder
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          HISSE: ${{ inputs.hisse }}
+          SEVIYE: ${{ inputs.seviye }}
+        run: |
+          python scripts/grafik.py "$HISSE" ${SEVIYE:+--seviye "$SEVIYE"} --gonder

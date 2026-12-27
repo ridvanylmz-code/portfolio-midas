@@ -504,12 +504,14 @@ def run(report=False, force=False, key=None, fetch=fetch_quote, status_fn=market
         if tk:
             text += "\n\n<b>📐 Teknik plan</b>\n" + "\n".join(tk)
         # rapor sessiz gelir; içinde ilk kez görülen alarm varsa sesli
-        if common.send_telegram(text, konu="rapor", sessiz=not new_alerts):
+        if common.send_telegram(text, konu="rapor", sessiz=not new_alerts,
+                                grafik=[a["grafik"] for a in new_alerts if a.get("grafik")]):
             state["sent"] = sorted(set(state["sent"]) | {a["key"] for a in alerts})
             state["once"] = once + [a["key"] for a in alerts if a.get("once")]
             state["reports"] = sorted(set(state["reports"]) | set(due))
     elif new_alerts:
-        if common.send_telegram("<b>🚨 Portföy Alarmı</b>\n" + "\n".join(common.e(a["text"]) for a in new_alerts), konu="stop"):
+        if common.send_telegram("<b>🚨 Portföy Alarmı</b>\n" + "\n".join(common.e(a["text"]) for a in new_alerts), konu="stop",
+                                grafik=[a["grafik"] for a in new_alerts if a.get("grafik")]):
             state["sent"] = sorted(set(state["sent"]) | {a["key"] for a in new_alerts})
             state["once"] = once + [a["key"] for a in new_alerts if a.get("once")]
     common.save_json(common.F_STATE, state)

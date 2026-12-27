@@ -71,6 +71,16 @@ def metin(h, p, r, pazar, son):
     return f"<b>{h}</b> {CUR[pazar]}{f2(p)} · {AD.get(t, t)} — {common.e(r.get('emir', ''))} {f2(float(r['fiyat']))} {son}{ek}"
 
 
+def grafik_adi(r):
+    """Stop grafiğindeki çizginin adı; stop olmayan satırda (satış, alış, B hedefi) None."""
+    em = r.get("emir", "")
+    if r.get("tip") == "stop":
+        return "Çekirdek stop" if "çekirdek" in em else "Stop"
+    if r.get("tip") == "uyari" and em.startswith("Merdiven"):
+        return em.split(":")[0].replace("Merdiven ", "").capitalize() + " stop"
+    return None
+
+
 def rapor_satirlari(pazar, quotes, now=None):
     """Portföy raporuna eklenecek satırlar: bugün geçilmiş ve hâlâ geçili stop/uyarılar + yaklaşılan emirler."""
     bugun = (now or datetime.now(timezone.utc)).astimezone(TZ[pazar]).date()
@@ -105,7 +115,7 @@ def main(argv=None):
     durum = oku(D / f"bildirim_durum_{a.pazar}.json", {})
     gun = datetime.now(TZ[a.pazar]).date()
     bugun = gun.isoformat()
-    satir, eski, sesli = [], [], False
+    satir, eski, sesli, grafik = [], [], False, []
     for h, m in sorted(meta.items()):
         if m.get("pazar") != a.pazar:
             continue
@@ -135,6 +145,9 @@ def main(argv=None):
                 if taraf == hedef(t) and st.get("gecti") != bugun:
                     satir.append("✅ " + metin(h, p, r, a.pazar, "geçildi"))
                     st["gecti"] = bugun
+                    ad = grafik_adi(r)
+                    if ad:
+                        grafik.append({"t": h, "ad": ad, "seviye": f})
                     sesli = True
     if eski and durum.get("_eski") != bugun:
         durum["_eski"] = bugun
@@ -145,7 +158,7 @@ def main(argv=None):
         if a.dry:
             print(msg)
         else:
-            common.send_telegram(msg, konu="stop", sessiz=not sesli)
+            common.send_telegram(msg, konu="stop", sessiz=not sesli, grafik=grafik)
     durum["_son"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     if not a.dry:
         with open(D / f"bildirim_durum_{a.pazar}.json", "w", encoding="utf-8") as f:

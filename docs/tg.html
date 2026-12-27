@@ -79,6 +79,12 @@ body{padding:0 14px calc(92px + env(safe-area-inset-bottom));max-width:560px;mar
 .err{background:rgba(255,92,108,.1);border:1px solid rgba(255,92,108,.3);color:var(--dn);
   border-radius:12px;padding:12px;margin-top:16px;font-size:13px}
 .note{color:var(--mut);font-size:12px;margin:8px 4px}
+/* short ve içeriden işlem */
+.fvl{color:var(--mut);font-size:12px;padding:12px 14px 0}
+.fvs{display:flex;flex-wrap:wrap;gap:8px;padding:8px 14px 12px;border-bottom:1px solid var(--line)}
+.fvc{border:1px solid var(--line);background:transparent;color:var(--txt);font:inherit;font-size:13px;padding:8px 11px;border-radius:999px;cursor:pointer;font-variant-numeric:tabular-nums}
+.fvc.hi{border-color:var(--warn);color:var(--warn)}
+.fvm{width:100%;border:0;background:transparent;color:var(--acc);font:inherit;font-size:13px;padding:12px;cursor:pointer}
 /* analiz */
 .chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
@@ -147,6 +153,7 @@ body{padding:0 14px calc(92px + env(safe-area-inset-bottom));max-width:560px;mar
   <div id="list"></div>
   <div class="row"><span class="lbl">Nakit</span><b id="cash">–</b></div>
   <div id="riskStrip"></div>
+  <div id="finviz"></div>
   <div id="perfBox"></div>
   <div class="foot" id="foot"></div>
 </section>
@@ -228,7 +235,7 @@ body{padding:0 14px calc(92px + env(safe-area-inset-bottom));max-width:560px;mar
 <script>
 /* Sayfa ayarı: tüm mantık app.js'te. */
 window.APP_CFG={
-  market:"us", cur:"$",
+  market:"us", cur:"$", finviz:true,
   tabs:["portfoy","takip","analiz","sektor","poz"], poz:true,   /* Pozisyon sekmesi yalnız ABD'de */
   mkt:{tz:"America/New_York",from:570,to:960},                  /* seans 09:30–16:00 New York (dakika) */
   urls:{market:"https://raw.githubusercontent.com/ridvanylmz-code/portfolio-midas/market-data/market.json",
@@ -248,6 +255,6 @@ window.APP_CFG={
        written:"Yazılı analiz", intraTitle:"Gün içi göstergeler (4s, 15dk, Elliott)", emptyPortfolio:null}
 };
 </script>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>
