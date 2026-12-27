@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T19:41:31+00:00",
+ "updated": "2026-12-27T19:50:23+00:00",
  "source": "İş Yatırım mali tabloları; TÜFE ile son bilanço ayının parasına çevrildi",
  "tufe_son": "2026-11",
  "medyan": {
@@ -119,8 +119,8 @@
     },
     {
      "soru": "Büyüyor mu?",
-     "sonuc": "orta",
-     "metin": "son 12 ay satış, reel +%10"
+     "sonuc": "yok",
+     "metin": "Önceki dönem kurulamadı"
     },
     {
      "soru": "Sağlam mı?",
@@ -129,8 +129,8 @@
     },
     {
      "soru": "İyileşiyor mu?",
-     "sonuc": "orta",
-     "metin": "faaliyet marjı +9,7 puan · serbest nakit marjı −6,3 puan"
+     "sonuc": "yok",
+     "metin": "Geçen yıl verisi yok"
     },
     {
      "soru": "Ucuz mu?",
@@ -140,11 +140,11 @@
    ],
    "puan": {
     "piotroski": [
-     6,
-     9
+     5,
+     6
     ],
     "altman": 0.75,
-    "beneish": -2.78
+    "beneish": null
    },
    "kosullar": [
     [
@@ -157,7 +157,7 @@
     ],
     [
      "Varlık kârlılığı arttı",
-     false
+     null
     ],
     [
      "Nakit akışı kârdan yüksek",
@@ -177,24 +177,19 @@
     ],
     [
      "Brüt marj arttı",
-     true
+     null
     ],
     [
      "Varlık devir hızı arttı",
-     false
+     null
     ]
    ],
    "arti": [
-    "Serbest nakdin satışa oranı yüksek: %22",
-    "Brüt marj bir yılda +12,6 puan"
+    "Serbest nakdin satışa oranı yüksek: %22"
    ],
    "eksi": [],
    "seri": {
     "donem": [
-     "2024-03-31",
-     "2024-06-30",
-     "2024-09-30",
-     "2024-12-31",
      "2025-03-31",
      "2025-06-30",
      "2025-09-30",
@@ -204,10 +199,6 @@
      "2026-09-30"
     ],
     "satis": [
-     15231.4,
-     5398.9,
-     5470.8,
-     16499.4,
      19451.3,
      9194.0,
      5713.0,
@@ -217,10 +208,6 @@
      6512.8
     ],
     "marj": [
-     7.0,
-     0.7,
-     -4.3,
-     11.2,
      14.0,
      14.1,
      13.8,
@@ -230,10 +217,6 @@
      23.3
     ],
     "sna": [
-     1076.9,
-     -14958.9,
-     3191.9,
-     6014.5,
      9369.1,
      -5808.7,
      5065.2,
@@ -243,10 +226,6 @@
      -667.5
     ],
     "hisse": [
-     null,
-     null,
-     null,
-     null,
      null,
      null,
      null,
