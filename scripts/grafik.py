@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stop uyarısına mum grafiği (DENEME; Rıdvan, 27.12.2026). Yalnız herkese açık fiyat verisi çizilir: adet, maliyet, nakit yok.
+"""Stop uyarısına mum grafiği (Rıdvan açtı, 27.12.2026). Yalnız herkese açık fiyat verisi çizilir: adet, maliyet, nakit yok.
 
 Aç / kapat: monitor.yml ve monitor-bist.yml içindeki STOP_GRAFIK ("1" açık, "0" kapalı). Kapalıyken uyarılar eskisi gibi yalnız metindir.
 Akış: uyarıyı üreten betik mesaja `grafik` listesi ekler ({"t", "ad", "seviye"}); flush_outbox.py ÖNCE metni gönderir,

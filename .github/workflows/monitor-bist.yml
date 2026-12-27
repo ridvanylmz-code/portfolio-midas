@@ -53,7 +53,7 @@ jobs:
           MARKET: bist
           PORTFOLIO_KEY: ${{ secrets.PORTFOLIO_KEY }}
           TELEGRAM_OUTBOX: ${{ runner.temp }}/outbox.jsonl
-          STOP_GRAFIK: "0"      # DENEME: stop uyarısına mum grafiği. "1" açık, "0" kapalı (yalnız metin)
+          STOP_GRAFIK: "1"      # stop uyarısına mum grafiği (Rıdvan açtı, 27.12.2026). "1" açık, "0" kapalı (yalnız metin)
           DASHBOARD_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/bist/
           TEKNIK_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/teknik/
           EVENT: ${{ github.event_name }}
