@@ -358,6 +358,23 @@ def bist_one(p, sym, diag=None, ham=None):
 NOT_COMPANY = {"ALTIN"}  # altın sertifikası
 
 
+TARAMA_URL = {"us": "https://raw.githubusercontent.com/ridvanylmz-code/portfolio-midas/market-data/market.json",
+              "bist": "https://raw.githubusercontent.com/ridvanylmz-code/portfolio-midas/market-bist-data/market-bist.json"}
+
+
+def adaylar(pazar, haric):
+    """Hisse taramasındaki adaylar {hisse: piyasa değeri}: yalnız şirket karnesi için (analysis.json'a girmez). Okunamazsa boş."""
+    import requests
+    try:
+        r = requests.get(TARAMA_URL[pazar], timeout=30)
+        r.raise_for_status()
+        L = (r.json().get("tarama") or {}).get("liste") or []
+    except Exception as e:  # noqa: BLE001
+        log(f"tarama listesi okunamadı: {type(e).__name__}")
+        return {}
+    return {x["t"]: (x.get("mcap_bn") or 0) * 1e9 or None for x in L if x["t"] not in haric}
+
+
 def bist_symbols():
     syms = (load(SYMBOLS["bist"], {}) or {}).get("tickers", [])
     snap = (load(SNAPSHOT, {}) or {}).get("symbols", {})
@@ -370,6 +387,14 @@ def fetch_bist():
     prev = (load(OUT["bist"], {}) or {}).get("symbols", {})
     out, ok, fail, diags = {}, 0, [], {}
     ham = (load(MALI, {}) or {}).get("symbols", {})
+    ad = adaylar("bist", set(bist_symbols()))
+    aday_kart = {}
+    for s in list(ad):
+        r = bist_one(p, s, {}, ham)
+        time.sleep(0.4)
+        if r:
+            aday_kart[s] = {k: r.get(k) for k in ("market_cap_basic", "price_earnings_ttm", "price_book_ratio")}
+    log(f"  tarama adayı: {len(aday_kart)}/{len(ad)} karne için okundu")
     for s in bist_symbols():
         dg = {}
         r = bist_one(p, s, dg, ham)
@@ -386,10 +411,10 @@ def fetch_bist():
             if s in prev:
                 out[s] = {**prev[s], "stale": True}
     save(OUT["bist"], {"updated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                       "source": "İş Yatırım (borsapy): şirket kartı + mali tablolar", "symbols": out,
+                       "source": "İş Yatırım (borsapy): şirket kartı + mali tablolar", "symbols": out, "adaylar": aday_kart,
                        "diag": diags})
     import karne_bist
-    syms = set(bist_symbols())
+    syms = set(bist_symbols()) | set(ad)
     ham = {t: {c: [x[0], {k: round(v) for k, v in x[1].items()}] for c, x in y.items() if c in karne_bist.KODLAR} for t, y in sorted(ham.items()) if t in syms}
     if (load(MALI, {}) or {}).get("symbols") != ham:   # yalnız bilanço değişince yazılır (her gün büyük diff olmasın)
         with open(MALI, "w", encoding="utf-8") as f:
@@ -633,7 +658,18 @@ def fetch_us():
     save(OUT["us"], {"updated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                      "source": "SEC EDGAR companyfacts" + (" + FMP" if fkey else "") + (" + Finnhub takvimi" if hkey else ""),
                      "symbols": out})
-    syms = set(us_symbols())
+    ad = adaylar("us", set(us_symbols()))
+    for t, mc in ad.items():                           # tarama adayları: yalnız karne
+        try:
+            facts = get_json(s, f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik[t]:010d}.json") if t in cik else None
+            k = karne.hesapla(facts, mc, today()) if facts else None
+        except Exception as e:  # noqa: BLE001
+            log(f"  {t} (aday): karne hata {type(e).__name__}")
+            k = None
+        if k:
+            kout[t] = {**k, "asof": today().isoformat()}
+    log(f"  tarama adayı: {sum(t in kout for t in ad)}/{len(ad)} karne")
+    syms = set(us_symbols()) | set(ad)
     save(KARNE, {"updated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "source": "SEC EDGAR companyfacts",
                  "symbols": {t: x for t, x in kout.items() if t in syms}})
     log(f"ABD temel veri: {ok} hisse yenilendi, {len(fail)} okunamadı {fail}")

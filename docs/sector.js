@@ -232,17 +232,17 @@
     c2.appendChild(ch2);
     foldCard(c2, c2h, "nerede");
     box.appendChild(c2);
-    picksCard(box, M, go);
 
     // alt görünüm seçimi
     var seg = el("div", "sx-seg");
-    [["sektor", "Sektörler"], ["hisse", "Hisseler"], ["risk", "Risk & Boyut"]].filter(function (x) { return !(shr && x[0] === "risk") }).forEach(function (x) {
+    [["sektor", "Sektörler"], ["hisse", "Hisseler"], ["tarama", "Tarama"], ["risk", "Risk & Boyut"]].filter(function (x) { return !(shr && x[0] === "risk") }).forEach(function (x) {
       var b = el("button", view === x[0] ? "on" : "", x[1]); b.onclick = function () { view = x[0]; render(box, ctx) }; seg.appendChild(b);
     });
     box.appendChild(seg);
     window.__MK = M;
     if (view === "sektor") sectors(box, G, gn);
     else if (view === "hisse") stocks(box, M, N, shr ? null : P, ctx.A);
+    else if (view === "tarama") TaramaView.render(box, { M: M, P: shr ? null : P, KRN: ctx.KRN, bench: cfg.bench, cur: cfg.cur });
     else risk(box, P, Q, M, hide);
     var ft = el("div", "note", "Veri: " + new Date(M.updated).toLocaleString("tr-TR", { timeZone: "Europe/Istanbul", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) +
       " (İstanbul) · kaynak " + Object.keys(M.sources || {}).map(function (k) { return k + " " + M.sources[k] }).join(", ") +
@@ -258,21 +258,6 @@
     row.appendChild(el("div", "sx-r2", n(x.close, 2) + " (" + sp(x.chg, 2) + "%) · trend " + x.trend + "/7 · grubuna göre " + sp(x.rs_group) +
       " · RSI " + n(x.rsi, 0) + " · ATR %" + n(x.atr_pct, 1) + " · stop ≈ " + n(x.stop_atr, 2) + " · " + n(x.mcap_bn, 1) + " mlr " + cfg.cur));
     return row;
-  }
-
-  function picksCard(box, M, go) {
-    var P = M.picks || {}, groups = go.filter(function (g) { return (P[g.sym] || []).length });
-    if (!groups.length) return;
-    var c = el("div", "sx-card"), ph = el("div", "sx-t", "Güçlü sektörlerde aday hisseler");
-    c.appendChild(ph);
-    c.appendChild(el("div", "sx-s", (cfg.picksNote || ("Her grupta trendi en az 5/7 ve " + cfg.bench + "'den güçlü ilk 3 hisse (banka, alkol ve tercihli hisse hariç; ~1.500 hisse + tema listeleri taranır). ")) +
-      "Alım öncesi: sermaye artırımı riski, bilanço tarihi ve giriş noktası ayrıca kontrol edilmeli."));
-    groups.forEach(function (g) {
-      var h = el("div", "sx-nm", g.name); h.appendChild(el("small", "", g.sym)); h.style.marginTop = "12px"; c.appendChild(h);
-      P[g.sym].forEach(function (x) { c.appendChild(pickRow(x)) });
-    });
-    foldCard(c, ph, "adaylar");
-    box.appendChild(c);
   }
 
   function sectors(box, G, gn) {

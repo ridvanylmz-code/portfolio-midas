@@ -80,7 +80,8 @@ jobs:
           if git diff --cached --quiet; then echo "Değişiklik yok"; exit 0; fi
           git commit -m "data: temel veri"
           for i in 1 2 3; do
-            git pull --rebase origin main && git push && exit 0
+            git pull --rebase -X theirs origin main && git push && exit 0   # çakışmada bu çalışmanın yeni verisi kalır
+            git rebase --abort 2>/dev/null || true
             sleep 5
           done
           echo "push başarısız"; exit 1

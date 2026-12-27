@@ -309,6 +309,8 @@ def load_tickers(market_path):
         for lst in (m.get("picks") or {}).values():
             for p in lst:
                 roles.setdefault(p["t"], "aday")
+        for p in (m.get("tarama") or {}).get("liste") or []:
+            roles.setdefault(p["t"], "aday")
     return roles
 
 

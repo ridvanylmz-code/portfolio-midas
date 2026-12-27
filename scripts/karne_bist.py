@@ -272,7 +272,7 @@ def tufe_guncelle(log=print):
 
 
 def uret(ag=False, log=print):
-    ham, fund, U = oku(MALI) or {}, (oku(FUND) or {}).get("symbols", {}), oku(EVREN)
+    ham, fund, U = oku(MALI) or {}, (lambda f: {**(f.get("adaylar") or {}), **f.get("symbols", {})})(oku(FUND) or {}), oku(EVREN)
     eski = oku(OUT) or {}
     grup, med, tufe = eski.get("grup") or {}, eski.get("medyan") or {}, (oku(TUFE) or {}).get("endeks", {})
     if ag:

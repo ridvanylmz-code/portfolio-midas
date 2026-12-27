@@ -29,6 +29,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common  # noqa: E402
 import tvscan  # noqa: E402
 import technicals as tk  # noqa: E402  (saf Python göstergeler: rsi, atr, ema_series, sma)
+import takvim  # noqa: E402
+import hisse_tarama as tarama  # noqa: E402
 import rejim as rj  # noqa: E402  (bağlayıcı rejim ve nakit hedefi)
 
 UNIVERSE = "market/universe.json"
@@ -188,7 +190,7 @@ def durgun(c, t, sektor=None):
     return True
 
 
-def build_picks(uni, gmap, spy_p, held):  # held: izlenen semboller (pozisyon + izleme listesi)
+def build_picks(uni, gmap, spy_p, held, huni=None):  # held: izlenen semboller (pozisyon + izleme listesi)
     """Sektör/tema başına en çok N hisse: trend >= min_trend, SPY'ye göre RS > 0, yeterli işlem hacmi.
     Aday havuzu: büyük tarama (piyasa değeri > min_mcap, TEK istek) + tema aday listeleri (TEK istek)."""
     cfg = uni.get("picks") or {}
@@ -202,6 +204,8 @@ def build_picks(uni, gmap, spy_p, held):  # held: izlenen semboller (pozisyon + 
     curated = sorted({t for v in themes.values() for t in v})
     cur = tvscan.fetch(curated, log=log) or {}
     log(f"Hisse seçimi: büyük tarama {len(big)} hisse, tema adayları {len(cur)}/{len(curated)}")
+    if huni:
+        huni.s[0] |= {x["name"] for x in big if "/" not in x["name"]}
     pool = {}
     for rec in big:
         g = ind_g.get(rec.get("industry") or "") or sec_g.get(rec.get("sector") or "")
@@ -220,18 +224,27 @@ def build_picks(uni, gmap, spy_p, held):  # held: izlenen semboller (pozisyon + 
         gperf = gmap[g].get("perf") or {}
         cands = []
         for t, x in recs.items():
+            gec = huni.gec if huni and "/" not in t else lambda *_: None
+            gec(0, t)
             if (x.get("industry") or "") in excl or "/" in t:  # banka/alkol ve tercihli hisse (ör. HPE/PC) hariç
                 continue
+            gec(1, t)
             c = compact(x, "tv")
             dv = (num(x.get("average_volume_10d_calc")) or 0) * (c["close"] or 0)
             if dv < cfg.get("min_dollar_vol", 2e7):
                 continue
+            gec(2, t)
             if durgun(c, t, x.get("sector")):
                 continue
+            gec(3, t)
             tr = trend_points(x)
             rs = rel(perf_of(x), spy_p)
-            if not tr or tr["points"] < cfg.get("min_trend", 5) or (rs.get("score") or -1) <= 0:
+            if not tr or tr["points"] < cfg.get("min_trend", 5):
                 continue
+            gec(4, t)
+            if (rs.get("score") or -1) <= 0:
+                continue
+            gec(5, t)
             rg = rel(perf_of(x), gperf) if gperf else {}
             cands.append({"t": t, "name": x.get("description") or t, "close": c["close"], "chg": c["chg"],
                           "rs": rs.get("score"), "rs_m1": rs.get("m1"), "rs_m3": rs.get("m3"), "rs_group": rg.get("score"),
@@ -239,6 +252,8 @@ def build_picks(uni, gmap, spy_p, held):  # held: izlenen semboller (pozisyon + 
                           "stop_atr": atr_stop(c), "mcap_bn": rnd((num(x.get("market_cap_basic")) or 0) / 1e9, 1),
                           "industry": x.get("industry"), "tracked": t in held,
                           "_k": (rs.get("score") or 0) + 0.5 * (rg.get("score") or 0)})
+            if huni and num(x.get("SMA200")):
+                huni.ekle(g, {**cands[-1], "earn_next": c["earn_next"]}, x)
         cands.sort(key=lambda z: z["_k"], reverse=True)
         for z in cands:
             z.pop("_k")
@@ -436,11 +451,17 @@ def main(argv=None):
                    **c, "rs": rs, "rs_group": rel(perf_of(x), gp) if gp else None, "trend": tr, "quadrant": q,
                    "verdict": verdict(q, tr, bool((gmap.get(grp) or {}).get("bank"))), "stop_atr": stop}
 
+    huni, tara = tarama.Huni(), prev.get("tarama")
     try:
-        picks, pool_n, pool_rows = build_picks(uni, gmap, spy_p, set(common.public_symbols("docs/data")))
+        picks, pool_n, pool_rows = build_picks(uni, gmap, spy_p, set(common.public_symbols("docs/data")), huni)
     except Exception as ex:  # seçim hatası ana çıktıyı düşürmesin
         log(f"Hisse seçimi hatası: {type(ex).__name__}: {tk.scrub(ex)[:100]}")
         picks, pool_n, pool_rows = (prev.get("picks") or {}), 0, []
+    if pool_n:
+        try:
+            tara = tarama.uret(huni, gmap, "abd", now.astimezone(takvim.TZ["abd"]).date())
+        except Exception as ex:
+            log(f"Tarama hatası: {type(ex).__name__}: {tk.scrub(ex)[:100]}")
     reg = regime(data, [x for x in gout if not x.get("stale")] + [{"close": num(data[b].get("close")),
                  "sma50": num(data[b].get("SMA50"))} for b in bench if b in data], sout, pool_rows)
     spy_x = data["SPY"]
@@ -458,7 +479,7 @@ def main(argv=None):
         "missing": [s for s in allsyms if s not in data],
         "benchmarks": {b: {"name": uni["benchmarks"][b], **compact(data[b], src[b]), "trend": trend_points(data[b])}
                        for b in bench if b in data},
-        "regime": reg, "groups": gout, "stocks": sout, "picks": picks, "picks_pool": pool_n, "log": LOG,
+        "regime": reg, "groups": gout, "stocks": sout, "picks": picks, "picks_pool": pool_n, "tarama": tara, "log": LOG,
         "method": "RS = performans − SPY (puan). Bileşik: 0.15·1H+0.35·1A+0.35·3A+0.15·6A. Trend 0-7 (5 günlük + 2 haftalık koşul). "
                   "Çeyrek: 3A RS (uzun) ve 1A RS (kısa); Toparlanan için trend ≥3/7, altı Dip arıyor. Stop önerisi: kapanış − 2×ATR. "
                   "Rejim genişliği: hisse havuzunda (büyük tarama + tema adayları) kapanış > SMA50 payı; havuz yoksa ETF+hisse+gösterge karışık.",

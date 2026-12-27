@@ -40,7 +40,8 @@ def satir(gun, m):
     bench = next(iter(m.get("benchmarks") or {"": {}}))
     return {"hafta": gun, "rejim": (r.get("kural") or {}).get("kod"), "bot_puani": f"{r.get('score')}/{r.get('max')}",
             "endeks": [bench, ((m.get("benchmarks") or {}).get(bench) or {}).get("close")], "gruplar": g,
-            "adaylar": {k: [[p["t"], p["close"], p["rs"]] for p in (m.get("picks") or {}).get(k) or []] for k in lider}}
+            "adaylar": {k: [[p["t"], p["close"], p["rs"]] for p in (m.get("picks") or {}).get(k) or []] for k in lider},
+            "tarama": [[p["t"], p["close"], p["rs"], p["engel"]] for p in (m.get("tarama") or {}).get("liste") or []]}
 
 
 def main(argv=None):

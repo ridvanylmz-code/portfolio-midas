@@ -26,6 +26,8 @@ import common  # noqa: E402
 import market as mk  # noqa: E402  (trend_points, rel, quadrant, verdict, compact, atr_stop ... ABD ile ortak)
 import technicals as tk  # noqa: E402
 import tvscan  # noqa: E402
+import takvim  # noqa: E402
+import hisse_tarama as tarama  # noqa: E402
 
 UNIVERSE = "market/universe_bist.json"
 TICKERS_FILE = "trend/bist_tickers.txt"
@@ -138,11 +140,13 @@ def build_groups(uni, pool, bench_p):
     return out
 
 
-def build_picks(uni, pool, gmap, bench_p, held):
+def build_picks(uni, pool, gmap, bench_p, held, huni=None):
     """Sektör başına en çok N hisse: trend >= min_trend, XU100'e göre RS > 0, yeterli TL hacmi. Banka/alkol hariç."""
     cfg = uni["picks"]
     excl_ind, excl_t = set(cfg["exclude_industries"]), set(cfg["exclude_tickers"])
     by_g = {}
+    if huni:
+        huni.s[0] |= {x["name"] for x in pool}
     for x in pool:
         g = group_of(uni, x)
         if g and not gmap.get(g, {}).get("bank") and g in gmap:
@@ -153,18 +157,27 @@ def build_picks(uni, pool, gmap, bench_p, held):
         cands = []
         for x in recs:
             t = x["name"]
+            gec = huni.gec if huni else lambda *_: None
+            gec(0, t)
             if t in excl_t or (x.get("industry") or "") in excl_ind or (x.get("mcap") or num(x.get("market_cap_basic")) or 0) < cfg["min_mcap"]:
                 continue
+            gec(1, t)
             c = mk.compact(x, "tv")
             dv = (num(x.get("average_volume_10d_calc")) or 0) * (c["close"] or 0)  # adet × fiyat = TL
             if dv < cfg["min_tl_vol"]:
                 continue
+            gec(2, t)
             if mk.durgun(c, t, x.get("sector")):
                 continue
+            gec(3, t)
             tr = mk.trend_points(x)
             rs = mk.rel(perf_of(x), bench_p)
-            if not tr or tr["points"] < cfg["min_trend"] or (rs.get("score") or -1) <= 0:
+            if not tr or tr["points"] < cfg["min_trend"]:
                 continue
+            gec(4, t)
+            if (rs.get("score") or -1) <= 0:
+                continue
+            gec(5, t)
             rg = mk.rel(perf_of(x), gperf) if gperf else {}
             cands.append({"t": t, "name": x.get("description") or t, "close": c["close"], "chg": c["chg"],
                           "rs": rs.get("score"), "rs_m1": rs.get("m1"), "rs_m3": rs.get("m3"), "rs_group": rg.get("score"),
@@ -172,6 +185,8 @@ def build_picks(uni, pool, gmap, bench_p, held):
                           "stop_atr": mk.atr_stop(c), "mcap_bn": rnd((num(x.get("market_cap_basic")) or 0) / 1e9, 1),
                           "dvol_mn": rnd(dv / 1e6, 0), "earn_next": c["earn_next"], "industry": x.get("industry"),
                           "tracked": t in held, "_k": (rs.get("score") or 0) + 0.5 * (rg.get("score") or 0)})
+            if huni and num(x.get("SMA200")):
+                huni.ekle(g, cands[-1], x)
         cands.sort(key=lambda z: z["_k"], reverse=True)
         for z in cands:
             z.pop("_k")
@@ -298,11 +313,17 @@ def main(argv=None):
                    "rs_group": mk.rel(perf_of(x), gp) if gp else None, "trend": tr, "quadrant": q,
                    "verdict": mk.verdict(q, tr, bool((gmap.get(grp) or {}).get("bank"))), "stop_atr": mk.atr_stop(c)}
 
+    huni, tara = tarama.Huni(), prev.get("tarama")
     try:
-        picks = build_picks(uni, pool, gmap, bench_p, set(stocks))
+        picks = build_picks(uni, pool, gmap, bench_p, set(stocks), huni)
     except Exception as ex:  # seçim hatası ana çıktıyı düşürmesin
         log(f"Hisse seçimi hatası: {type(ex).__name__}: {tk.scrub(ex)[:100]}")
         picks = prev.get("picks") or {}
+    if pool:
+        try:
+            tara = tarama.uret(huni, gmap, "bist", now.astimezone(takvim.TZ["bist"]).date())
+        except Exception as ex:
+            log(f"Tarama hatası: {type(ex).__name__}: {tk.scrub(ex)[:100]}")
     reg, usd = regime(bench, fxd, pool)
     xu = bench["XU100"]
     kural = mk.rj.dosyadan(args.teknik_dir, "bist", (num(xu.get("high")), num(xu.get("low")), num(xu.get("close"))),
@@ -317,7 +338,7 @@ def main(argv=None):
                        for b in uni["benchmarks"] if b in bench},
         "fx": ({"usdtry": rnd(num(fxd.get("close")), 4), "perf": {k: rnd(v, 2) for k, v in perf_of(fxd).items()},
                 "xu100_usd": usd} if fxd else None),
-        "regime": reg, "groups": gout, "stocks": sout, "picks": picks, "picks_pool": len(pool), "log": LOG,
+        "regime": reg, "groups": gout, "stocks": sout, "picks": picks, "picks_pool": len(pool), "tarama": tara, "log": LOG,
         "method": "RS = performans − XU100 (puan). Sektör = üye hisselerin medyanı. Bileşik: 0.15·1H+0.35·1A+0.35·3A+0.15·6A. "
                   "Trend 0-7 (5 günlük + 2 haftalık koşul). Çeyrek: 3A RS (uzun) ve 1A RS (kısa); Toparlanan için trend ≥3/7, altı Dip arıyor. "
                   "Stop önerisi: kapanış − 2×ATR. Banka ve alkol önerilmez.",
