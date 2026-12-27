@@ -1,9 +1,13 @@
-# Devir: dar seviye ve swing araştırması (27.12.2026, sürüyor)
-Amaç (Rıdvan): salınımlardan para kazanmak, yalnız spot alış; geniş bölge yerine tek fiyat; hisse ve döneme göre farklı yöntem kullanılabilir. Kural dondurma kaldırıldı. Sunumdan önce ayrı bir Opus ajanı sıfırdan denetleyecek.
-Sonuçlar (hepsi orkestra tarafından ayrı kodla yeniden hesaplandı; `denetim/`):
-- Mevcut bölgeler kaydırılmış sahte bölgeden iyi değil; "en doğru çıkana yüksek puan" desteklenmiyor (C_karne).
-- Tek çizgi türleri (Fib düzeltme, EMA, Ichimoku) tek başına avantajsız (A_seviye). Teyit beklemek ve 0,15 ATR stop işe yaramıyor (D_teyit).
-- Ön kayıtlı son sınav, 946 yeni hisse (denetim/SON_SINAV.md, son.log): dip limiti GEÇTİ (net +0,68, t 4,4; 2022+ net +0,37), Fib uzatmaya denk gelen dip limiti GEÇTİ (+2,00'a karşı +0,61, t 2,3, n 190), toparlanmada RSI2 GEÇTİ (net +0,47, t 2,8). Yükseliş/duraklama ayrımı ve tek başına Fib uzatma GEÇEMEDİ.
-- Hisseye özel yöntem seçimi kalıcı değil.
-Kalan: iki kuralın birlikte portföy sonucu, bugünkü emir taraması, taslak öneri, bağımsız Opus denetimi, sunum. Bağlayıcı kurallar değişmedi.
-Veri repoda yok: `indir.py`, `denetim/yeni_evren.py`, `denetim/son_evren.py` yeniden indirir (yollar /home/user/ar'a göre).
+# Devir: dar seviye ve swing araştırması (27.12.2026, bitti; Rıdvan'ın kararı bekleniyor)
+Amaç (Rıdvan): salınımlardan para kazanmak, yalnız spot alış; geniş bölge yerine tek fiyat; hisse ve döneme göre farklı yöntem kullanılabilir. Kural dondurma kaldırıldı. Bağlayıcı kurallar ve stop merdiveni DEĞİŞMEDİ.
+## Sonuç (orkestra ayrı kodla yeniden hesapladı, bağımsız denetçi çürütmeye çalıştı: F_denetci/RAPOR.md)
+1. Mevcut bölgeler ve tek tek çizgiler (Fib düzeltme, EMA, Ichimoku) kaydırılmış sahte çizgiden iyi değil. "En doğru çıkana yüksek puan" desteklenmiyor.
+2. Tek aday "Dip limiti": kapanış>SMA200, EMA50>SMA200, ATR>=%4,5, IBS<0,20 -> ertesi gün limit = kapanış-1 ATR14; ilk yükselen kapanışın ertesi açılışında sat, azami 10 gün. 946 yeni hissede 2022+ işlem başı net +%0,37..+0,56, gün ağırlıklı +%0,40 (t 1,5). Gerçekçi portföy (20 yer, yalnız boş yer kadar emir) yılda ~%6,5, masraf %0,60 olursa ~%2.
+3. Ön kayıtlı 5 testten 3'ü geçti (S1, S2, S4), 2'si kaldı (S1b yükseliş/duraklama ayrımı, S3 tek başına Fib uzatma). S4 (RSI2) gün ağırlıklı ortalamada zayıf (t 1,0).
+4. Fib uzatmaya denk gelen dip limiti daha iyi (+1,4 puan t 2,3; denetçide +1,1 puan, t 1,7): ipucu, kanıt değil.
+5. Dar stop zararlı: stopsuz +0,65, 0,15 ATR -0,12, 1 ATR +0,25, 3 ATR +0,62 (denetçi).
+6. SMA200 altında alış yasağı kanıtlı değil, risk tercihi. Hisseye özel yöntem kalıcı değil. BIST'te kanıt yok.
+## Karar bekleyen
+- Dip limitinin geniş ABD listesinde parasız gölge izlemesi · bölgelerin tek fiyata indirilmesi ve yeni karne.
+- Gerçek alım başlarsa: ayrı cep ve 3 ATR stop, stop merdiveniyle çelişir; Rıdvan'a sorulmadan uygulanmaz.
+Veri repoda yok: `indir.py`, `denetim/yeni_evren.py`, `denetim/son_evren.py` yeniden indirir.
