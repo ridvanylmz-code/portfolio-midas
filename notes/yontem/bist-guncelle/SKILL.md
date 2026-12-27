@@ -17,13 +17,14 @@ Dil: Türkçe, kısa, uygulanabilir. Basit tablolar. Sade Türkçe terimler.
 ## Kapsam
 - Yalnız BIST. ABD dosyalarına (`docs/data/*`, `market-data` dalı) yazma.
 - Tam güncelleme = piyasa analizi + sektör analizi + mini uygulama (Telegram) + trend tarama ve dashboard verisi + teknik plan verisi; haber, temel ve teknik dahil.
-- Portföy tutarları (adet, maliyet, K/Z, nakit) okunmaz, hesaplanmaz. `bist/portfolio.json` şifrelidir. Pozisyonların **yalnız sembolleri** `docs/bist/data/holdings.json`'dan okunur. Dosya yoksa ya da 7 günden eskiyse pozisyon maddesini atla ve veri eksikliği olarak yaz.
+- **Portföye göre planla (Rıdvan 28.12.2026):** adet ve nakit Claude'a açıktır; "portföye erişemedim" deyip genel plan yazma. Başta `python3 teknik/haftalik.py pozisyon --pazar bist --since <son güncelleme>` çalıştır (Midas hesabı; sonuç `teknik/is/pozisyon_bist.json`). Öneriyi eldeki porsiyona ve nakit oranına göre ver; adetler sohbette yazılabilir. Öteki hesap (Info-TR) şifreli olduğu için görülmez; gerekiyorsa yalnız bunu tek satırda belirt. Komut çalışmazsa nedenini yaz.
+- Herkese açık dosyaya ve commit'e adet, maliyet, nakit **yazılmaz**; orada yalnız semboller (`holdings.json`) ve porsiyon dili kullanılır. Semboller `docs/bist/data/holdings.json`'da da vardır; dosya yoksa ya da 7 günden eskiyse veri eksikliği olarak yaz.
 - Kesin kısıtlar: yalnız spot (T+2); short, kaldıraç, opsiyon yok; banka hisseleri (AKBNK, GARAN, YKBNK, ISCTR, HALKB, VAKBN, TSKB, SKBNK, ALBRK, QNBTR…) ve alkol üreticisi (AEFES…) önerilmez.
 - Takip listesi (`docs/bist/data/symbols.json`) kullanıcı onayı olmadan değiştirilmez. Aday hisseler yalnız "izle" diye yazılır. "Çıkar" gibi belirsiz isteklerde önce teyit al.
 
 ## Terimler (zorunlu)
 - Trend başlıkları yalnız şu adlarla yazılır: **4S Trend**, **15dk Trend**, **15dk Tamam yada Devam** (yukarı = Devam, aşağı = Tamam), **Elliott**. Açıklamalarda EMA/Supertrend adı geçmez.
-- Al-sat önerileri **porsiyon dilinde**: tam pozisyon = 4 porsiyon. "1 porsiyon al/sat", "sattığını geri al", "1 porsiyon çekirdek sat", "kenardaki porsiyonu al". Adet ve tutar yazılmaz. "Yatırım tavsiyesi değildir" satırı eklenmez.
+- Al-sat önerileri **porsiyon dilinde**: tam pozisyon = 4 porsiyon. "1 porsiyon al/sat", "sattığını geri al", "1 porsiyon çekirdek sat", "kenardaki porsiyonu al". Herkese açık dosyalara adet ve tutar yazılmaz. "Yatırım tavsiyesi değildir" satırı eklenmez.
 - Stop: ATR tabanlı (`stop_atr = günlük kapanış − 2×ATR`); takip eden stop yalnız günlük kapanışla ve yalnız yukarı taşınır. Teknik planda (haftalık analiz) yazılı stop varsa o bağlayıcıdır.
 
 ## 0. Repo bağlantısı
