@@ -42,6 +42,7 @@ PAZAR = {
                  cfg='cfgb.py', indjson='indb.json', res='resb.pkl'),
 }
 BIST = set(PAZAR['bist']['hisseler'])
+PORSIYON = {'abd': 1200, 'bist': 10000}   # varsayılan 1 porsiyonun para karşılığı, USD / TL (Rıdvan 28.12.2026); telefonda docs/karar.js PORSIYON ile aynı
 EXCH = {h: v['borsa'] for h, v in LISTE.items() if v.get('borsa')}   # pazar varsayılanından farklı borsa
 
 
@@ -276,15 +277,28 @@ def aday_uygula(s, o):
     o['alarmlar'] = [dict(fiyat=al['fiyat'], yon='cross_down', ad=f"{s} {tr(al['fiyat'])} — 1 porsiyon al", mesaj=f"{al['kaynak']}. {al['kosul']}")] if al else []
 
 
+def porsiyon_varsayilan(pazar, fiyat):
+    """1 porsiyonun varsayılan adedi: ABD 1.200 $, BIST 10.000 TL karşılığı. ABD'de 10 adetten azı kesirli (0,01), BIST'te en az 1 tam adet."""
+    x = PORSIYON[pazar] / fiyat
+    return round(x, 2) if pazar == 'abd' and x < 10 else float(max(1, round(x)))
+
+
 def porsiyon_yukle(pazar, dosya):
-    """Porsiyon boyları: pano veritabanı data/porsiyon/<pazar> (db_get as_file) ya da düz JSON {hisse: adet}."""
+    """ELLE verilmiş porsiyon boyları: pano veritabanı data/porsiyon/<pazar> (db_get as_file) ya da düz JSON {hisse: adet, oto: {hisse: adet}}.
+    'oto' analizin yazdığı varsayılandır; ona eşit sayı elle girilmiş sayılmaz ve her analizde fiyattan yeniden hesaplanır."""
     if not dosya or not os.path.exists(dosya): return {}
     try: j = json.load(open(dosya))
     except Exception:
         r = db_satirlar(dosya); j = r[0]['data'] if r else {}
         if r and r[0].get('version'): open(os.path.join(IS, f'porsiyon_surum_{pazar}.txt'), 'w').write(str(r[0]['version']))
-    j = j.get('data', j)
-    return {k: float(v) for k, v in j.items() if k in PAZAR[pazar]['hisseler'] and v}
+    j = j.get('data', j); oto = j.get('oto') or {}
+    return {k: float(v) for k, v in j.items() if k in PAZAR[pazar]['hisseler'] and v and float(v) != float(oto.get(k) or 0)}
+
+
+def son_satilan(islemler, h, bugun, gun=30):
+    """Son `gun` günde net satılan adet: geri alım yalnız gerçekten satılmış porsiyon içindir."""
+    bas = str((dt.date.fromisoformat(bugun) - dt.timedelta(days=gun)))
+    return max(0.0, sum(float(x['adet']) * (1 if x['islem'] == 'SATIŞ' else -1) for x in islemler if x['hisse'] == h and x['zaman'][:10] >= bas))
 
 
 def porsiyon_kutu(pz, boy):
@@ -297,8 +311,8 @@ def porsiyon_kutu(pz, boy):
     except Exception as e: print(f'porsiyon kutusu yazılamadı ({type(e).__name__}); karar takibi önceki boyu kullanır')
 
 
-def porsiyon_doldur(o, adet, p):
-    """Salınım emirlerine adet yazar. Tam yemek = 4 porsiyon (2 çekirdek + 2 ticaret); 4p üstü 'fazla' ilk dirençte satılır."""
+def porsiyon_doldur(o, adet, p, oto=False, satilan=0.0):
+    """oto: p varsayılan para karşılığıdır; eksik porsiyon "satılmış" sayılmaz, yalnız `satilan` (son 30 gün) geri alınır. Salınım emirlerine adet yazar. Tam yemek = 4 porsiyon (2 çekirdek + 2 ticaret); 4p üstü 'fazla' ilk dirençte satılır."""
     if adet is None: return
     if not p: p = max(1, int(adet // 4))
     fazla = max(0.0, adet - 4 * p) if p else 0
@@ -307,9 +321,10 @@ def porsiyon_doldur(o, adet, p):
     ticaret = min(2 * p, max(0.0, adet - fazla - artik - 2 * p)) + artik
     cekirdek = adet - fazla - ticaret
     satilmis = max(0.0, 2 * p - ticaret)
-    o['pozisyon'] = dict(adet=num(adet), porsiyon=num(p), fazla=num(fazla), ticaret=num(ticaret), cekirdek=num(cekirdek))
+    if oto: satilmis = min(satilmis, satilan)
+    o['pozisyon'] = dict(adet=num(adet), porsiyon=num(p), oto=oto, fazla=num(fazla), ticaret=num(ticaret), cekirdek=num(cekirdek))
     if not o.get('gercek'):
-        o['gercek'] = f"{num(adet)} adet · 1 porsiyon {num(p)}" + (f" · fazla {num(fazla)}" if fazla else '') + \
+        o['gercek'] = f"{num(adet)} adet · 1 porsiyon {num(p)} (elde {tr(adet / p, 1)} porsiyon)" + (f" · fazla {num(fazla)}" if fazla else '') + \
                       (f" · ticaretten satılmış {num(satilmis)}" if satilmis else '')
     for e in o['emirler']:
         if e.get('merdiven') and not e.get('seviye') and e.get('kalan') is not None:
@@ -435,7 +450,8 @@ def cmd_analiz(a):
     POZ = json.load(open(pf))['son'] if os.path.exists(pf) else {}
     PORS = porsiyon_yukle(a.pazar, a.porsiyon or os.path.join(IS, f'porsiyon_{a.pazar}.json'))
     if not POZ: print('UYARI: teknik/is/pozisyon_%s.json yok → adetler boş kalır (önce `pozisyon`)' % a.pazar)
-    if POZ and not PORS: print('UYARI: porsiyon boyu yok → adet/4 varsayıldı (pano data/porsiyon/%s okunmadı)' % a.pazar)
+    if POZ: print(f"Porsiyon: varsayılan {PORSIYON[a.pazar]} {P['para']} karşılığı" + (' · elle: ' + ', '.join(f'{h} {num(v)}' for h, v in PORS.items()) if PORS else ''))
+    ISL = json.load(open(pf)).get('islemler') or [] if os.path.exists(pf) else []
     ESKI_H = {x['hisse'] for x in json.load(open(os.path.join(VERI, 'pano_tahminler.json')))}
     for s in P['hisseler']:
         d = load(s); ref = str(d.index[-1].date()); I = IND[s]
@@ -445,7 +461,7 @@ def cmd_analiz(a):
         merdiven_uygula(s, o, a.pazar)
         aday = a.pazar == 'abd' and LISTE[s]['rol'] == 'aday' and not float(POZ.get(s) or 0)
         if aday: aday_uygula(s, o)
-        elif s in POZ: porsiyon_doldur(o, float(POZ[s]), PORS.get(s))
+        elif s in POZ: porsiyon_doldur(o, float(POZ[s]), PORS.get(s) or porsiyon_varsayilan(a.pazar, o['kapanis']), s not in PORS, son_satilan(ISL, s, a.tarih))
         if o.get('merdiven_ust'): print(f"\n⛔ {s}: {o['merdiven_ust']}")
         print(f"\n## {s} {tr(o['kapanis'])} · ATR {tr(o['atr'])} · {o['mod']} · RS {I['rs']}{' · ADAY (elde yok)' if aday else ''} · son 3 gün {tr(o['A']['tetik'])} / {tr(o['B']['tetik'])}")
         for b in o['bolgeler']:
@@ -617,7 +633,9 @@ def cmd_yayinla(a):
     PS = eski + rows; PS.sort(key=lambda r: (r['hisse'] in BIST, r['hisse'], r['sira']))
     json.dump(PS, open(ps, 'w'), ensure_ascii=False, indent=1); cikti.append('is/pano_salinim.json (adetli, pano)')
     pors = {h: p['hisseler'][h]['pozisyon']['porsiyon'] for h in H if p['hisseler'][h].get('pozisyon')}
-    if pors: json.dump(pors, open(os.path.join(IS, f'porsiyon_{pz}.json'), 'w'), indent=1); porsiyon_kutu(pz, pors)
+    oto = {h: v for h, v in pors.items() if p['hisseler'][h]['pozisyon'].get('oto')}
+    if pors:   # telefona yalnız elle verilmiş boylar gider; varsayılanı karar.js sinyal fiyatından kendisi hesaplar
+        json.dump(dict(pors, oto=oto), open(os.path.join(IS, f'porsiyon_{pz}.json'), 'w'), indent=1); porsiyon_kutu(pz, {h: v for h, v in pors.items() if h not in oto})
     # 5) alarm listesi
     AL, gecti = [], []
     for h in H:

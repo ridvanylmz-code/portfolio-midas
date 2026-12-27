@@ -122,9 +122,33 @@ def test_dort_hesap_ayri_izlenir():
 
 @js
 def test_porsiyon_boyu_otomatik_gelir():
-    """Kutu boşken haftalık analizin boyu kullanılır (yalnız Midas); kutudaki sayı önceliklidir."""
+    """Elle verilmiş boy yalnız Midas'ta; öteki hesapta varsayılan 1.200 $ / 10.000 TL (sinyal fiyatından); kutudaki sayı önceliklidir."""
     I = dict(rows=[dict(acc=a, act="buy", sym="AAA", qty=40, px=9, d="2026-11-02") for a in ("midas_usd", "ibkr")], recon=[], porsiyon=dict(abd=dict(AAA=15)))
     v = dict(I=I, SL=dict(son_bar="2026-12-24", sinyaller=[sig("AAA", "4s", "2026-12-22", 100, 1)]))
     f = "K.topla(V.SL,K.kitaplar(V.I,'us'),{},null,%s).acik.map(function(o){return [o.ad,o.hedef,o.tahmin]})"
-    assert node(f % "{}", v) == [["Midas-USD", 25, False], ["IBKR", 30, True]]
+    assert node(f % "{}", v) == [["Midas-USD", 25, False], ["IBKR", 28, False]]
     assert node(f % "{'midas_usd:AAA':20}", v)[0] == ["Midas-USD", 20, False]
+
+
+def test_varsayilan_porsiyon_telefon_ve_analiz_ayni(tmp_path):
+    import re
+    sys.path.insert(0, str(ROOT / "teknik"))
+    import haftalik as HF
+    m = re.search(r"PORSIYON=\{us:(\d+),bist:(\d+)\}", (ROOT / "docs/karar.js").read_text())
+    assert HF.PORSIYON == {"abd": int(m[1]), "bist": int(m[2])} == {"abd": 1200, "bist": 10000}
+    assert [HF.porsiyon_varsayilan("abd", 100), HF.porsiyon_varsayilan("abd", 400), HF.porsiyon_varsayilan("bist", 336), HF.porsiyon_varsayilan("bist", 25000)] == [12, 3, 30, 1]
+    f = tmp_path / "p.json"                                   # oto değere eşit sayı elle sayılmaz; değiştirilen sayı korunur
+    f.write_text(json.dumps(dict(SASA=8000, THYAO=50, oto=dict(SASA=8000, THYAO=30))))
+    assert HF.porsiyon_yukle("bist", str(f)) == {"THYAO": 50}
+
+
+def test_varsayilan_porsiyonda_eksik_satilmis_sayilmaz():
+    sys.path.insert(0, str(ROOT / "teknik"))
+    import haftalik as HF
+    def o(): return dict(emirler=[dict(tip="al", emir="Sattığını geri al (yarım)"), dict(tip="stop", merdiven=True, kalan=1, emir="SAT")])
+    a = o(); HF.porsiyon_doldur(a, 15, 10, True, 0)
+    assert "adet" not in a["emirler"][0] and a["emirler"][1]["adet"] == 5 and "satılmış" not in a["gercek"]
+    b = o(); HF.porsiyon_doldur(b, 15, 10, True, 6)
+    assert b["emirler"][0]["adet"] == 3
+    I = [dict(zaman="2026-12-20T10:00", islem="SATIŞ", hisse="A", adet=6), dict(zaman="2026-12-21T10:00", islem="ALIŞ", hisse="A", adet=2), dict(zaman="2026-10-01T10:00", islem="SATIŞ", hisse="A", adet=9)]
+    assert HF.son_satilan(I, "A", "2026-12-28") == 4

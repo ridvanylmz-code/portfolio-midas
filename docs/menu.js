@@ -13,7 +13,7 @@
   var ESKI={takip:"firsat/takip",sektor:"piyasa/sektor",poz:"portfoy/hesap"};   /* eski bağlantılar çalışmaya devam etsin */
   var ZAMAN=[["Her gün","Bugün",null],["Alım düşünürken","Fırsat, sonra Portföy › Risk","firsat/takip"],["Hafta sonu","Piyasa ve haftalık plan","piyasa/rejim"],["Ay sonunda","Kayıt › Performans","kayit/performans"]];
   var RENK=[["dn","Kırmızı","satış ya da kural ihlali; önce buna bak"],["warn","Sarı","seviyeye yaklaştı ya da dikkat ister"],["up","Yeşil","sorun yok ya da kâr"]];
-  var TERIM=[["Porsiyon","Bir hissedeki alım satım birimi. Tam pozisyon 4 porsiyondur: 2 çekirdek, 2 ticaret."],
+  var TERIM=[["Porsiyon","Bir hissedeki alım satım birimi. Varsayılan ABD'de 1.200 $, BIST'te 10.000 TL karşılığı adet; elle değiştirilebilir. Tam pozisyon 4 porsiyondur: 2 çekirdek, 2 ticaret."],
     ["Stop merdiveni","1 saatlik kırılırsa en fazla 2, 4 saatlik kırılırsa en fazla 1 porsiyon kalır. Haftalık kapanış kırılırsa tamamen çıkılır."],
     ["Nakit bandı","Piyasa durumuna göre tutulacak nakit aralığı. Altındaysan yeni alım yok."],
     ["Rejim","Piyasanın genel havası: risk-on, nötr ya da risk-off. Değişmesi için 3 kapanış üst üste gerekir."],
