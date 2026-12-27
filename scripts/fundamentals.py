@@ -563,6 +563,7 @@ def fetch_us():
     cik = {v["ticker"].upper(): int(v["cik_str"]) for v in cmap.values()}
     prev = (load(OUT["us"], {}) or {}).get("symbols", {})
     import karne
+    elle = load(ROOT / "market" / "karne_notlari.json", {}) or {}
     kout = (load(KARNE, {}) or {}).get("symbols", {})
     out, ok, fail = {}, 0, []
     for t in us_symbols():
@@ -585,7 +586,9 @@ def fetch_us():
             log(f"  {t}: karne hata {type(e).__name__}: {e}")
             k = None
         if k:
-            kout[t] = {**k, "asof": today().isoformat()}
+            # bilanço tarihinden sonraki büyük olay (market/karne_notlari.json); yeni bilanço olayı kapsayınca düşer
+            ek = [x["metin"] for x in elle.get(t, []) if x["tarih"] > k["donem"]]
+            kout[t] = {**k, "eksi": ek + k["eksi"], "asof": today().isoformat()}
         elif t in kout:
             kout[t]["stale"] = True
         if r and (facts or fm):

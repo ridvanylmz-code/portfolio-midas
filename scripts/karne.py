@@ -214,7 +214,7 @@ def _soru(ad, sonuc, metin):
     return {"soru": ad, "sonuc": sonuc, "metin": metin}
 
 
-def sorular(v, z, mcap, ayni_para):
+def sorular(v, z, mcap, ayni_para, dayanak="son 12 ay", ceyrek=None):
     s = v["gelir"]
     out = []
     # 1 kârlılık
@@ -228,18 +228,22 @@ def sorular(v, z, mcap, ayni_para):
         out.append(_soru("Kârlı mı?", r, " · ".join(p)))
     # 2 büyüme
     b = _bol(s[0], s[1])
+    etiket = "yıllık satış" if dayanak == "yıllık" else "son 12 ay satış"
+    if b is None and ceyrek:   # önceki 12 ay yoksa son çeyrek / geçen yılın aynı çeyreği
+        b, etiket = ceyrek, "son çeyrek satış, yıllık"
     if b is None:
-        out.append(_soru("Büyüyor mu?", YOK, "Önceki 12 ay kurulamadı"))
+        out.append(_soru("Büyüyor mu?", YOK, "Önceki dönem kurulamadı"))
     else:
         b = (b - 1) * 100
-        out.append(_soru("Büyüyor mu?", IYI if b >= 15 else ORTA if b >= 5 else ZAYIF, f"son 12 ay satış {'+' if b >= 0 else ''}{_y(b)}"))
+        out.append(_soru("Büyüyor mu?", IYI if b >= 15 else ORTA if b >= 5 else ZAYIF, f"{etiket} {'+' if b >= 0 else ''}{_y(b)}"))
     # 3 sağlamlık
     likit = None if v["nakit"][0] is None else v["nakit"][0] + (v["kv_yatirim"][0] or 0)
     sna, cari = v["sna"][0], _bol(v["donen"][0], v["kvyuk"][0])
     omur = likit / (-sna / 4) if likit is not None and sna is not None and sna < 0 else None
     p, kotu, iyi = [], 0, 0
     if omur is not None:
-        p.append(f"nakit bu hızla {_s(omur, 0)} çeyrek yeter" if omur < 20 else "nakit 5 yıldan uzun yeter")
+        p.append(("nakit bu harcama hızıyla 1 çeyrekten az yeter" if omur < 1 else f"nakit bu harcama hızıyla yaklaşık {_s(omur, 0)} çeyrek yeter") if omur < 20
+                 else "nakit bu harcama hızıyla 5 yıldan uzun yeter")
         kotu += omur < 4
         iyi += omur >= 8
     elif sna is not None:
@@ -278,8 +282,9 @@ def sorular(v, z, mcap, ayni_para):
     else:
         fs = mcap / s[0]
         fk = mcap / v["net"][0] if v["net"][0] and v["net"][0] > 0 else None
-        sv = sna / mcap * 100 if sna is not None and sna > 0 else None
-        p = [f"F/S {_s(fs)}"] + ([f"F/K {_s(fk, 0)}"] if fk else ["F/K yok (zarar)"]) + ([f"serbest nakit verimi {_y(sv, 1)}"] if sv else [])
+        temiz = sna - (v["hisse_odeme"][0] or 0) if sna is not None else None   # çalışana verilen hisse gerçek giderdir
+        sv = temiz / mcap * 100 if temiz is not None and temiz > 0 else None
+        p = [f"F/S {_s(fs)}"] + ([f"F/K {_s(fk, 0)}"] if fk else ["F/K yok (zarar)"]) + ([f"nakit verimi {_y(sv, 1)} (hisse ödemesi düşülmüş)"] if sv else [])
         if (fk and fk < 18) or (sv and sv > 6):
             r = IYI
         elif (fk and fk < 35) or (sv and sv > 2.5):
@@ -359,7 +364,10 @@ def hesapla(facts, mcap=None, bugun=None):
     p, pn, pk = piotroski(v)
     z, m = altman(v), beneish(v)
     arti, eksi = notlar(v, m, son, bugun or date.today())
-    return {"donem": son, "para": para, "dayanak": "son 12 ay" if ceyrek and son12(ceyrekler(facts, K["gelir"])[0], son) is not None else "yıllık",
-            "sorular": sorular(v, z, mcap, para == "USD"),
+    q, _ = ceyrekler(facts, K["gelir"])
+    a, b = _bul(q, son), _bul(q, _geri(son))
+    dayanak = "son 12 ay" if ceyrek and son12(q, son) is not None else "yıllık"
+    return {"donem": son, "para": para, "dayanak": dayanak,
+            "sorular": sorular(v, z, mcap, para == "USD", dayanak, _bol(q[a], q[b]) if a and b else None),
             "puan": {"piotroski": [p, pn], "altman": z, "beneish": m}, "kosullar": pk,
             "arti": arti, "eksi": eksi, "seri": seriler(facts, son)}
