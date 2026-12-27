@@ -1,6 +1,7 @@
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import eng, json
-BIST_TATIL=['2026-10-29','2027-01-01']  # BIST resmi tatilleri; her analizde önümüzdeki 6 hafta için güncelle
+from merdiven import TATIL
+BIST_TATIL=sorted(TATIL['bist'])  # tek kaynak: merdiven.py TATIL
 eng.IND=json.load(open('indb.json')); eng.HOL=[eng.pd.Timestamp(x) for x in BIST_TATIL]
 from eng import *; import eng as E2
 from cfgb import CFG; from struct_ import gaps

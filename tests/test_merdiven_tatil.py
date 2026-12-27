@@ -17,9 +17,18 @@ import merdiven as MD  # noqa: E402
     ("2026-12-31", False, True),
     ("2026-12-31", True, True),
     ("2027-01-07", False, False),   # normal perşembe
+    ("2027-03-08", True, False),    # Ramazan Bayramı 9-11 Mart; cuma 12 Mart açık, hafta kapanmadı
+    ("2027-03-12", True, True),
+    ("2027-05-20", True, False),    # Kurban Bayramı 17-19 Mayıs; cuma 21 Mayıs açık
 ])
 def test_hafta_kapandi(gun, bist, beklenen):
     assert MD.hafta_kapandi(pd.Timestamp(gun + " 14:30", tz="UTC"), bist) is beklenen
+
+
+def test_bist_2027_takvimi():
+    g = {x for x in MD.TATIL["bist"] if x.startswith("2027")}
+    assert len(g) == 11 and all(pd.Timestamp(x).weekday() < 5 for x in g)
+    assert {"2027-03-09", "2027-03-10", "2027-03-11", "2027-05-17", "2027-05-18", "2027-05-19"} <= g
 
 
 def _yaz(tmp_path, son_gun):
