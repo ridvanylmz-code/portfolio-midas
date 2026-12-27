@@ -102,3 +102,12 @@ def test_gunduz_girilen_satis_gece_beklemez():
     # açılış satırı yeterli: eski alımlar ikinci kez eklenmez
     J = dict(rows=[dict(acc="midas_usd", sym="A", act="open", qty=12, d="2026-12-24")], recon=[])
     assert node("window.KararView.kitaplar(V.I,'us',V.H,{})", dict(I=J, H=H))[0]["P"]["portfolio"] == {"A": {"shares": 12}}
+
+
+def test_haftalik_cikis_onceki_kismi_satista_gizlenmez():
+    """28.12.2026: 4s sinyalinden sonra bir kısım satılınca haftalık 'tamamen çık' yerine 4s gösteriliyordu."""
+    s = lambda tf, kalan, tarih: dict(id=tf, hisse="A", tf=tf, kalan=kalan, tarih=tarih, bar=tarih + " 10:00", seviye=11, fiyat=10, donus=None)
+    v = dict(SL=dict(son_bar="2026-12-24", sinyaller=[s("4s", 1, "2026-12-22"), s("1H", 0, "2026-12-24")]),
+             K=[dict(acc="midas_usd", ad="M", P=dict(portfolio={"A": dict(shares=30)}), H=dict(transactions=[dict(action="sell", ticker="A", date="2026-12-23", shares=10, price=10)]))])
+    r = node("window.KararView.topla(V.SL,V.K,{quotes:{A:{c:10}}}).acik.map(function(o){return [o.s.tf,o.hedef-o.satilan]})", v)
+    assert r == [["1H", 30]]

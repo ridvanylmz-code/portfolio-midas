@@ -53,12 +53,17 @@
     o.etki=o.fiyat?(o.fiyat/s.fiyat-1)*100:null;
     return o;
   }
+  /* Hangi açık sinyal daha ağır: "tamamen çık" her zaman önce; sonra HÂLÂ satılacak miktar (satılan düşülür); eşitse eski olan */
+  function agir(o,e){
+    var x=o.s.kalan===0, y=e.s.kalan===0; if(x!==y)return x;
+    var f=(o.hedef-o.satilan)-(e.hedef-e.satilan); return Math.abs(f)>1e-6?f>0:o.s.bar<e.s.bar;
+  }
   function hesap(SL,H,P,Q,pors){return topla(SL,[{acc:"",ad:"",H:H,P:P}],Q,null,pors)}
   function topla(SL,K,Q,BARS,pors){
     pors=pors||porsOku(); var D=[], by={}, acik, sonBar=(SL&&SL.son_bar)||"";
     K.forEach(function(k){((SL&&SL.sinyaller)||[]).forEach(function(s){var o=durum(s,k.H,k.P,Q,pors,k.acc,BARS,k.boy); if(o){o.ad=k.ad;o.yeni=s.tarih>=sonBar;D.push(o)}})});
-    D.forEach(function(o){if(o.d!=="bekliyor"&&o.d!=="kismen")return; var t=o.acc+":"+o.s.hisse, e=by[t];   /* hisse başına en ağır, eşitse en eski sinyal */
-      if(!e||o.hedef>e.hedef+1e-6||(Math.abs(o.hedef-e.hedef)<=1e-6&&o.s.bar<e.s.bar))by[t]=o});
+    D.forEach(function(o){if(o.d!=="bekliyor"&&o.d!=="kismen")return; var t=o.acc+":"+o.s.hisse, e=by[t];   /* hisse başına en ağır sinyal */
+      if(!e||agir(o,e))by[t]=o});
     acik=Object.keys(by).map(function(t){return by[t]}).sort(function(a,b){return (a.s.kalan===0?0:1)-(b.s.kalan===0?0:1)||(a.s.bar<b.s.bar?-1:1)});
     var uy=D.filter(function(o){return o.d==="uygulandi"}), kac=D.filter(function(o){return o.d==="dondu"}), gec=acik.filter(function(o){return !o.yeni}), top=uy.length+kac.length+gec.length;
     return {hepsi:D,acik:acik,uygulanan:uy,donen:kac,toplam:top,baslangic:SL&&SL.baslangic,
