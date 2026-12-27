@@ -274,6 +274,10 @@
   }
 
   function sectors(box, G, gn) {
+    // teknik/arastirma/sektor_2026-12/SINAMA.md: iki piyasada da rastgele sektör seçimini geçmedi
+    var nt = el("div", "sx-s", (BENCH === "SPY" ? "Geçmişte sınandı (1999–2026): bu sıralamayla seçilen sektörler, rastgele seçilenlerden iyi çıkmadı." :
+      "Geçmişte sınandı (2008–2026): endeksi az farkla geçti ama rastgele seçilen sektörlerden iyi çıkmadı.") + " Etiketler bilgi içindir, tek başına alım nedeni değildir.");
+    nt.style.margin = "4px 4px 8px"; box.appendChild(nt);
     var kinds = ["sektör", "tema"].filter(function (k) { return G.some(function (g) { return g.kind === k }) });
     if (kinds.length < 2) return sectorList(box, G, gn);
     kinds.forEach(function (k) {   // sektörler ve temalar örtüştüğü için ayrı sıralanır
