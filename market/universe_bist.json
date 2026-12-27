@@ -53,7 +53,7 @@
     "Construction Materials": "INSAAT",
     "Engineering & Construction": "INSAAT"
   },
-  "stock_group": {},
+  "stock_group": {"SMRTG": "SANAYI", "DOHOL": "HOLDING", "KAYSE": "GIDA", "GMSTR": ""},
   "picks": {
     "_not": "Sektör başına 3 hisse: tarama (piyasa değeri > min_mcap) içinde trend >= min_trend, XU100'e göre RS > 0 ve günlük işlem hacmi (adet × fiyat) > min_tl_vol. Banka ve alkol hariç.",
     "min_mcap": 10000000000,

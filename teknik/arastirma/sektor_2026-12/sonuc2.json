@@ -1,0 +1,200 @@
+{
+ "abd_1926_1998": {
+  "donem": [
+   "1927-08-01",
+   "1998-10-01"
+  ],
+  "ay": 855,
+  "sektor": 12,
+  "esit": {
+   "yillik": 11.2,
+   "sharpe": 0.65,
+   "dusus": -83.7
+  },
+  "A": {
+   "yillik": 8.6,
+   "sharpe": 0.77,
+   "dusus": -55.9,
+   "yari": [
+    [
+     0.67,
+     0.51
+    ],
+    [
+     0.91,
+     0.91
+    ]
+   ],
+   "yuzdelik": 100.0,
+   "sart1": [
+    true,
+    true
+   ],
+   "sart2": true,
+   "sart3": true,
+   "gecti": true,
+   "dolu": 69,
+   "sonraki_ay": {
+    "ustunde": 1.14,
+    "altinda": 0.82,
+    "std_ust": 5.1,
+    "std_alt": 8.5
+   }
+  },
+  "B": {
+   "yillik": 12.0,
+   "sharpe": 0.7,
+   "dusus": -76.9,
+   "yari": [
+    [
+     0.6,
+     0.51
+    ],
+    [
+     0.87,
+     0.91
+    ]
+   ],
+   "yuzdelik": 100.0,
+   "sart1": [
+    true,
+    false
+   ],
+   "sart2": true,
+   "sart3": null,
+   "gecti": false
+  }
+ },
+ "abd_fon_1999_2026": {
+  "donem": [
+   "2000-01-03",
+   "2026-10-01"
+  ],
+  "ay": 322,
+  "sektor": 11,
+  "esit": {
+   "yillik": 8.8,
+   "sharpe": 0.62,
+   "dusus": -50.9
+  },
+  "A": {
+   "yillik": 6.2,
+   "sharpe": 0.76,
+   "dusus": -18.6,
+   "yari": [
+    [
+     0.61,
+     0.41
+    ],
+    [
+     0.9,
+     0.87
+    ]
+   ],
+   "yuzdelik": 100.0,
+   "sart1": [
+    true,
+    true
+   ],
+   "sart2": true,
+   "sart3": true,
+   "gecti": true,
+   "dolu": 72,
+   "sonraki_ay": {
+    "ustunde": 0.82,
+    "altinda": 0.87,
+    "std_ust": 4.5,
+    "std_alt": 8.3
+   }
+  },
+  "B": {
+   "yillik": 7.2,
+   "sharpe": 0.53,
+   "dusus": -43.1,
+   "yari": [
+    [
+     0.29,
+     0.41
+    ],
+    [
+     0.83,
+     0.87
+    ]
+   ],
+   "yuzdelik": 69.6,
+   "sart1": [
+    false,
+    false
+   ],
+   "sart2": false,
+   "sart3": null,
+   "gecti": false
+  }
+ },
+ "bist": {
+  "donem": [
+   "2008-07-01",
+   "2026-10-01"
+  ],
+  "ay": 220,
+  "sektor": 21,
+  "esit": {
+   "yillik": 25.8,
+   "sharpe": 0.98,
+   "dusus": -41.6
+  },
+  "A": {
+   "yillik": 20.4,
+   "sharpe": 1.0,
+   "dusus": -22.2,
+   "yari": [
+    [
+     0.83,
+     0.76
+    ],
+    [
+     1.17,
+     1.16
+    ]
+   ],
+   "yuzdelik": 96.7,
+   "sart1": [
+    true,
+    true
+   ],
+   "sart2": false,
+   "sart3": true,
+   "gecti": false,
+   "dolu": 67,
+   "sonraki_ay": {
+    "ustunde": 2.73,
+    "altinda": 1.41,
+    "std_ust": 11.1,
+    "std_alt": 10.5
+   }
+  },
+  "B": {
+   "yillik": 27.8,
+   "sharpe": 1.0,
+   "dusus": -48.3,
+   "yari": [
+    [
+     0.79,
+     0.76
+    ],
+    [
+     1.18,
+     1.16
+    ]
+   ],
+   "yuzdelik": 94.0,
+   "sart1": [
+    true,
+    true
+   ],
+   "sart2": false,
+   "sart3": null,
+   "gecti": false
+  }
+ }
+}

@@ -79,6 +79,7 @@ def from_yfinance(sym):
 
 # ------------------------------------------------------------------ sektör grupları
 def group_of(uni, x):
+    if uni["stock_group"].get(x.get("name")) == "": return None      # sektörü yok (ör. gümüş fonu GMSTR)
     return (uni["stock_group"].get(x.get("name")) or uni["industry_group"].get(x.get("industry") or "")
             or uni["sector_group"].get(x.get("sector") or ""))
 

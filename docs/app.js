@@ -513,7 +513,7 @@
   function renderSector(){
     if(PEND.m)return;
     if(!window.SectorView)return;
-    var ctx={M:M,N:NOTES,A:A,P:P,Q:Q,hide:hide,bench:CFG.sector.bench,cur:CFG.cur,picksNote:CFG.sector.picksNote};
+    var ctx={M:M,N:NOTES,A:A,P:P,Q:Q,BARS:BARS,hide:hide,bench:CFG.sector.bench,cur:CFG.cur,picksNote:CFG.sector.picksNote};
     try{SectorView.render($("sbody"),ctx);SectorView.strip($("riskStrip"),P,Q,M,hide,ctx)}
     catch(e){$("sbody").textContent="Sektör görünümü hatası: "+e.message}
   }

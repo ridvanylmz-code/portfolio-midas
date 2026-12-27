@@ -10,7 +10,7 @@
   var cfg = { bench: "SPY", cur: "$", picksNote: null };
   function setCtx(c) {
     if (!c) return;
-    cfg.bench = c.bench || "SPY"; cfg.cur = c.cur || "$"; cfg.picksNote = c.picksNote || null;
+    cfg.bench = c.bench || "SPY"; cfg.cur = c.cur || "$"; cfg.picksNote = c.picksNote || null; cfg.bars = c.BARS || null;
   }
   function rkey() { return RISK_PCT_KEY + (cfg.bench === "SPY" ? "" : "_" + cfg.bench.toLowerCase()) }
 
@@ -138,6 +138,8 @@
     else if (b.cashPct > hi) msg = "Nakit hedefin üstünde: " + (hide ? "*****" : cfg.cur + n((b.cashPct - hi) / 100 * b.eq, 0)) + " güçlü sektörlerde kademeli kullanılabilir.";
     else msg = "Nakit hedef aralığında.";
     c.appendChild(el("div", "sx-s", msg));
+    var kg = window.RiskView && RiskView.kotuGun(cfg.bars, b.rows);
+    if (kg) { var kd = el("div", "sx-s", "Kötü bir günde beklenen kayıp: %" + n(kg.kayip, 1) + (hide ? "" : " · " + cfg.cur + n(kg.kayip / 100 * b.eq, 0)) + "; en çok " + kg.pay[0].t + " kaynaklı (%" + n(kg.pay[0].pay, 0) + "). Ayrıntı: Sektör › Risk & Boyut"); kd.style.marginTop = "4px"; c.appendChild(kd) }
     var below = b.rows.filter(function (x) { return x.below }), nost = b.rows.filter(function (x) { return x.stop === null });
     var heat = el("div", "sx-s"); heat.appendChild(el("span", "", "Portföy ısısı (tüm stoplar tetiklenirse kayıp): %" + n(b.heatPct, 1) + (hide ? "" : " · " + cfg.cur + n(b.heat, 0)) +
       (b.heatPct > 8 ? " — yüksek (öneri ≤ %6)" : "")));
@@ -220,12 +222,12 @@
     function view_of(g) { return (gn[g.sym] && gn[g.sym].view) || g.verdict }
     var go = G.filter(function (g) { return /^(Ol|Erken)/.test(view_of(g)) && !g.bank });
     var avoid = G.filter(function (g) { return /^(Uzak|Azalt)/.test(view_of(g)) }).slice(-8).reverse();
-    var c2 = el("div", "sx-card"), c2h = el("div", "sx-t", "Nerede olmalı?");
+    var c2 = el("div", "sx-card"), c2h = el("div", "sx-t", "Güçlü sektörler (bilgi)");
     c2.appendChild(c2h);
     var ch = el("div", "sx-chips"); go.forEach(function (g) { ch.appendChild(el("span", "sx-chip up", g.name + " · " + g.sym)) });
     if (!go.length) ch.appendChild(el("span", "sx-s", "Şu an net lider yok"));
     c2.appendChild(ch);
-    var t2 = el("div", "sx-t", "Uzak durulacak"); t2.style.marginTop = "12px"; c2.appendChild(t2);
+    var t2 = el("div", "sx-t", "Zayıf sektörler"); t2.style.marginTop = "12px"; c2.appendChild(t2);
     var ch2 = el("div", "sx-chips"); avoid.forEach(function (g) { ch2.appendChild(el("span", "sx-chip dn", g.name + " · " + g.sym)) });
     c2.appendChild(ch2);
     foldCard(c2, c2h, "nerede");
@@ -276,7 +278,7 @@
   function sectors(box, G, gn) {
     // teknik/arastirma/sektor_2026-12/SINAMA.md: iki piyasada da rastgele sektör seçimini geçmedi
     var nt = el("div", "sx-s", (cfg.bench === "SPY" ? "Geçmişte sınandı (1999–2026): bu sıralamayla seçilen sektörler, rastgele seçilenlerden iyi çıkmadı." :
-      "Geçmişte sınandı (2008–2026): endeksi az farkla geçti ama rastgele seçilen sektörlerden iyi çıkmadı.") + " Etiketler bilgi içindir, tek başına alım nedeni değildir.");
+      "Geçmişte sınandı (2008–2026): endeksi az farkla geçti ama rastgele seçilen sektörlerden iyi çıkmadı.") + " Etiketler bilgi içindir, tek başına alım nedeni değildir. " + (cfg.bench === "SPY" ? "İşe yarayan tek şey zayıftan uzak durmak: 200 günlük ortalamasının altındaki sektörü tutmamak 1927–2026'da düşüşleri belirgin küçülttü, getiriyi de biraz azalttı." : "Zayıf sektörden uzak durmak düşüşü küçülttü ama sınavı kıl payı geçemedi; ipucu say, kural değil."));
     nt.style.margin = "4px 4px 8px"; box.appendChild(nt);
     var kinds = ["sektör", "tema"].filter(function (k) { return G.some(function (g) { return g.kind === k }) });
     if (kinds.length < 2) return sectorList(box, G, gn);
@@ -357,23 +359,13 @@
 
   function risk(box, P, Q, M, hide) {
     if (!P) { box.appendChild(el("div", "empty", "Portföy kilitli; risk hesabı için parolayla aç.")); return }
-    var b = book(P, Q, M), c = el("div", "sx-card");
-    c.appendChild(el("div", "sx-t", "Pozisyon riski"));
-    b.rows.sort(function (x, y) { return (y.risk || 0) - (x.risk || 0) }).forEach(function (r) {
-      var row = el("div", "sx-row"); row.style.cursor = "default";
-      var r1 = el("div", "sx-r1"); r1.appendChild(el("div", "sx-nm", r.t + " · %" + n(r.w, 1)));
-      r1.appendChild(el("span", "sx-v " + (r.below ? "dn" : ""), r.below ? "stop altında" : "stopa %" + n(r.stop ? (r.px - r.stop) / r.px * 100 : null, 1)));
-      row.appendChild(r1);
-      row.appendChild(el("div", "sx-r2", "Stop " + n(r.stop, 2) + " (" + r.stopSrc + ") · stopta kayıp " + (hide ? "*****" : cfg.cur + n(r.risk, 0)) + " = portföyün %" + n(b.eq ? (r.risk || 0) / b.eq * 100 : 0, 1)));
-      c.appendChild(row);
-    });
-    c.appendChild(el("div", "sx-s", "Toplam ısı %" + n(b.heatPct, 1) + " · öneri: işlem başına %1–1,5, toplam ≤ %6"));
-    box.appendChild(c);
+    var b = book(P, Q, M);
+    if (window.RiskView) RiskView.render(box, { P: P, Q: Q, M: M, BARS: cfg.bars, book: b, hide: hide, cur: cfg.cur });
 
     // pozisyon büyüklüğü hesaplayıcı
     var S = (M && M.stocks) || {}, c2 = el("div", "sx-card");
-    c2.appendChild(el("div", "sx-t", "Pozisyon büyüklüğü"));
-    c2.appendChild(el("div", "sx-s", "Stopa kadar kayıp portföyün seçtiğin yüzdesini geçmesin; tek hisse en çok %20, nakitten fazla değil."));
+    c2.appendChild(el("div", "sx-t", "Başka fiyat ya da stopla dene"));
+    c2.appendChild(el("div", "sx-s", "İsteğe bağlı: giriş ya da stop farklıysa aynı sınırlarla yeniden hesaplar."));
     var g = el("div", "sx-calc");
     function field(lbl, input) { var l = el("label", "", lbl); l.appendChild(input); g.appendChild(l); return input }
     var sel = field("Hisse", el("select")); Object.keys(S).sort().forEach(function (t) { var o = el("option", "", t); o.value = t; sel.appendChild(o) });
@@ -389,12 +381,11 @@
       var e = +en.value, s = +stp.value, pr = +rp.value / 100;
       out.textContent = "";
       if (!(e > 0) || !(s > 0) || s >= e) { out.appendChild(el("div", "warn", "Stop giriş fiyatının altında olmalı.")); return }
-      var riskUsd = b.eq * pr, perShare = e - s, sh = Math.floor(riskUsd / perShare);
-      var capW = Math.floor(b.eq * 0.20 / e), capC = Math.floor(b.cash / e), fin = Math.max(0, Math.min(sh, capW, capC));
-      var why = fin === sh ? "risk sınırı" : fin === capW ? "%20 tek hisse sınırı" : "eldeki nakit";
-      out.appendChild(el("div", "", "Önerilen: " + fin + " adet ≈ " + (hide ? "*****" : cfg.cur + n(fin * e, 0)) + " (belirleyen: " + why + ")"));
-      out.appendChild(el("div", "sx-s", "Stopa mesafe %" + n(perShare / e * 100, 1) + " · stopta kayıp " + (hide ? "*****" : cfg.cur + n(fin * perShare, 0)) +
-        " = portföyün %" + n(b.eq ? fin * perShare / b.eq * 100 : 0, 2) + " · hedef için en az 2R: " + n(e + 2 * perShare, 2)));
+      var y = RiskView.boy(b, M, sel.value, e, s, pr * 100), kp = RiskView.kapali(b, M);
+      out.appendChild(el("div", "", "En çok: " + n(y.adet, y.adet % 1 ? 2 : 0) + " adet ≈ " + (hide ? "*****" : cfg.cur + n(y.tutar, 0)) + " (belirleyen: " + y.nedenAd + ")"));
+      if (kp) out.appendChild(el("div", "warn", kp));
+      out.appendChild(el("div", "sx-s", "Stopa mesafe %" + n(y.uzak, 1) + " · stopta kayıp " + (hide ? "*****" : cfg.cur + n(y.kayip, 0)) +
+        " = portföyün %" + n(y.kayipPct, 2) + " · hedef için en az 2R: " + n(e + 2 * (e - s), 2)));
       var s0 = S[sel.value];
       if (s0 && /^(Uzak|Azalt)/.test(s0.verdict)) out.appendChild(el("div", "dn", "Dikkat: " + sel.value + " şu an '" + s0.verdict + "' (momentum zayıf)."));
     }
