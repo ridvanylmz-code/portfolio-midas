@@ -63,3 +63,5 @@ def test_hatali_kaynak_bilancoyla_duzelir():
     assert K.duzelt({**x, "price_sales_ratio": 4, "price_book_ratio": 1, "total_revenue_yoy_growth_ttm": 41}, f, "abd")[1] == []      # yakınsa dokunma
     assert K.duzelt(dict(total_revenue_yoy_growth_ttm=557), dict(total_revenue_yoy_growth_ttm=-2.5), "bist")[0]["total_revenue_yoy_growth_ttm"] is None
     assert K.duzelt(x, None, "abd") == (x, [])
+    eski = {**f, "period": "2025-12-31"}
+    assert K.duzelt(x, eski, "abd", date(2026, 12, 28))[1] == [] and len(K.duzelt(x, {**f, "period": "2026/9"}, "abd", date(2026, 12, 28))[1]) == 4

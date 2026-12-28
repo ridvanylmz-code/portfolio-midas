@@ -10,7 +10,7 @@ import argparse
 import json
 import statistics
 import sys
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -41,10 +41,16 @@ def sayi(x, arti):
     return float(x) if isinstance(x, (int, float)) and x == x and (x > 0 or not arti) else None
 
 
-def duzelt(x, f, pazar):
+def duzelt(x, f, pazar, bugun=None):
     """Şirketin tarama rakamlarını bilanço verimizle (SEC / İş Yatırım, fundamentals.json) karşılaştırır; belirgin yanlışı onunla değiştirir ya da siler.
     → (düzeltilmiş kayıt, değiştirilen sütunlar). TradingView yeni halka arzlarda çok yanlış yazabiliyor (WYFI: F/S 505, SEC'e göre 3,7)."""
     x, d, f = dict(x), [], f or {}
+    try:                                                 # bilançomuz eskiyse (yıllık raporlayan yabancı şirket, ör. SGML) düzeltmede kullanılmaz
+        y, a, g = ([int(v) for v in f["period"].replace("/", "-").split("-")] + [30])[:3]
+        if ((bugun or date.today()) - date(y, a, min(g, 28))).days > 200:
+            f = {}
+    except (KeyError, ValueError, AttributeError):
+        pass
     m, s = x.get("market_cap_basic") or f.get("market_cap_basic"), f.get("total_revenue_ttm")
     para = f.get("currency") in (None, "USD") if pazar == "abd" else True
     for k, b in (("price_sales_ratio", m / s if m and para and s and s > 0 else None), ("price_book_ratio", m / f["equity"] if m and para and (f.get("equity") or 0) > 0 else None)):
