@@ -18,11 +18,12 @@ def ozet(Y, E, zaman=""):
     """Bütün listeden haftalık ve günlük yeni girişler; izlenen hisselerde her periyot, kırılım bekleyenler dahil (girişe en çok 1 ATR)."""
     N = yeniler(Y, E); g = N[(N.durum == "Yeni giriş") & N.periyot.isin(["1W", "1D"]) & ~N.izlenen]; i = N[N.izlenen & ((N.durum == "Yeni giriş") | (N.uzaklik_atr <= 1))]
     if g.empty and i.empty: return ""
-    M = [f"Casper taraması{' · ' + zaman if zaman else ''}"]; satir = lambda r: f"{r.hisse}: giriş {say(r.giris)} · stop {say(r.stop)} · 1.00 {say(r.h100)}"
+    M = [f"Casper taraması{' · ' + zaman if zaman else ''}"]; satir = lambda r: f"{r.hisse}: giriş {say(r.giris)} · stop {say(r.stop)} · 1.00 {say(r.h100)}" + ("" if pd.isna(r.eski_giris) else f" · ⚠️ eski plan açık (giriş {say(r.eski_giris)}, stop {say(r.eski_stop)})")
     if len(i): M += ["", "İzlediğin hisseler"] + [f"{AD[r.periyot]} · {r.durum.lower()} · {satir(r)}" for r in i.sort_values(["hisse", "periyot"]).itertuples()]
     for tf in ("1W", "1D"):
         x = g[g.periyot == tf].sort_values(["puan", "guc_sirasi"], ascending=False)
         if len(x): M += ["", f"{AD[tf]} yeni giriş: {len(x)}"] + [satir(r) for r in x.head(COK).itertuples()] + ([f"ve {len(x) - COK} hisse daha"] if len(x) > COK else [])
+    if g.eski_giris.notna().any() or i.eski_giris.notna().any(): M += ["", "Eski plan açık: grafik o planı izlemeyi sürdürür, yeni kurulum soluk çizilir. İkinci alım sayma."]
     return "\n".join(M) + "\n"
 
 def main():

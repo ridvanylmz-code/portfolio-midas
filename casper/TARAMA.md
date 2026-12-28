@@ -19,7 +19,7 @@ Normal hisse tarayıcısı (`/screener`) kişisel gösterge çalıştırmaz; `tr
 3. Kaynak: S&P 500 için endeks sekmesinden **S&P 500**; BIST için izleme listesi **Casper BIST100** (90 hisse) ya da **Casper BIST Tümü** (608 hisse). Gösterge: **Casper**. Periyot: 1 hafta, 1 gün, 4 saat ya da 1 saat.
 4. Filtre: **"Yeni giriş veya yakın"** = doğru, sonra **Scan**. (Ayrı görmek için "Yeni giriş" ya da "Kırılıma yakın".)
 
-Banka ve alkol üreticileri bu filtrelere takılmaz (gösterge eler). Sütunlar: durum, giriş, güncel stop, 1.00, girişe uzaklık, risk, kazanç/risk, haftalık yön.
+Banka ve alkol üreticileri bu filtrelere takılmaz (gösterge eler). Sütunlar: durum, giriş, güncel stop, 1.00, girişe uzaklık, risk, kazanç/risk, haftalık yön (40 haftadan kısa geçmişte "bilinmiyor"). Rapor ve Telegram özeti, göstergenin hâlâ izlediği eski planı "açık eski plan" diye yazar.
 BIST listeleri 22.12.2026 tarihlidir, kendiliğinden güncellenmez (kaynak: `casper/listeler/`). SAHOL, TradingView'de banka sınıfında olduğu için elenir.
 Tarayıcı yaklaşık son 500 barı hesaplar; çok eski açık planlar grafiktekinden farklı görünebilir.
 
@@ -104,7 +104,7 @@ Kademeli stopla, asıl göstergedeki hesapla (`sn.kademe`), işlem başına +20R
 
 ## Sınırlar
 - 4 saat ve 1 saat testi yalnız son iki yıl; testte BIST barları Yahoo saatiyle (09:30 başlangıç), taramada TradingView saatiyle.
-- Üst periyot stopu tetiklenince göstergedeki ÇIK işareti yeni haftanın (haftalıkta yeni ayın) ilk barında çıkar.
+- Üst periyot stopu tetiklenince ÇIK, haftanın (haftalıkta ayın) son barının kapanışında çıkar; hafta tatille erken biterse sonraki barda.
 - Haftalık puandaki 52 hafta zirvesi göstergede haftalık, taramada günlük bardan hesaplanır; sınırda 1 puan oynayabilir.
 - Tarama bilanço tarihini bilmez.
 

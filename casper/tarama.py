@@ -8,7 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 import numpy as np, pandas as pd
-import dip_test as dt, genis_veri as gv, v3
+import dip_test as dt, genis_veri as gv, stop_net as sn, v3
 
 BURA = os.path.dirname(os.path.abspath(__file__)); TZ = {"BIST": "Europe/Istanbul", "ABD": "America/New_York"}; KAPANIS = {"BIST": 18 * 60 + 10, "ABD": 16 * 60}
 IZLE = [("BIST", s) for s in dt.BIST] + [("ABD", s) for s in list(dt.US) + dt.US_YENI]; GECIKME = pd.Timedelta(minutes=20); CEKILME = .382      # Yahoo gecikmesi
@@ -48,10 +48,14 @@ def seriler(a):
     for tf in v3.TFS:
         if tf in ("4h", "1h") and h is None: continue
         b = tamam(dort(y) if tf == "4h" and pazar == "BIST" else v3.topla(x if tf in ("1W", "1D") else y, tf), pazar, tf, simdi)
-        if len(b) >= 60: s = v3.seri(sym, pazar, tf, b, x); s.son = b.t.iloc[-1]; L.append(s)
+        if len(b) >= 60: s = v3.seri(sym, pazar, tf, b, x); s.son = b.t.iloc[-1]; s.hs[-1] = ust_bitti(s.son, tf); L.append(s)
     return L
 
-def tekrar(h, l, c, atr, N, d, p, e, S, X=2.0, k=2.0):
+def ust_bitti(t, tf):
+    """t, üst periyodunun (haftanın, ayın) son barı mı? Tatille kısalan haftada bilinemez, sonraki barda anlaşılır."""
+    n = pd.Series([t, t + pd.Timedelta(days=7 if tf == "1W" else 3 if t.weekday() == 4 else 1)]); u = v3.anahtar(n, v3.UST[tf]); return tf in ("1W", "1D") and bool(u[0] != u[1])
+
+def tekrar(h, l, c, atr, N, d, p, e, S, X=0.0, k=2.0):
     """Kırılım başarısız olur (ilk stop altında kapanış) ama dip kırılmazsa aynı dip yeni tepeyle yeniden kurulum sayılır.
     e'deki ilk girişten sonrasını yürütür. Çıktı: girişler [(p, e, S)] ve son durum (p, giriş barı ya da -1, S, kurulum hazır mı)."""
     n = len(c); D = l[d]; G = [(p, e, S)]; H = h[p]; bitti = fz = True
@@ -73,6 +77,19 @@ def tekrar(h, l, c, atr, N, d, p, e, S, X=2.0, k=2.0):
     else: return G, (p, e, S, fz)
     return G, (p, e, S, fz and e >= 0)
 
+def acik_plan(s, O):
+    """Göstergenin izlediği plan: açık plan varken yeni kırılım yeni plan açmaz. O: dt.bul çıktısı. Döner: son barda açık planın (giriş barı, giriş, güncel stop, 1.00 görüldü mü) ya da None."""
+    G = []
+    for d, _, p, _, e, S, *_ in O:
+        if e >= 0: G += [(b, s.h[t], S2, s.l[d]) for t, b, S2 in tekrar(s.h, s.l, s.c, s.atr, 50, d, p, e, S)[0]]
+    ua = sn.ust_atr(s); ust = s.tf in ("1W", "1D"); bos = 0; n = s.n - 1
+    for e, H, S, D in sorted(G):
+        if e < bos: continue
+        iz = np.empty(s.n - e); _, j, hed = sn.cik(s.o, s.h, s.l, s.c, s.hs, s.atr, ua, e, S, D + (H - D) / .382, ust, iz)
+        if j == n and not (e < n and s.c[n] < iz[-1] and (not (ust and hed) or s.hs[n])): return e, H, iz[-1], hed
+        bos = j
+    return None
+
 def durumlar(Z):
     L = []; sonbar = Z.gun[-1]
     for i, s in enumerate(Z.P):
@@ -91,7 +108,8 @@ def durumlar(Z):
         if dr != "Yeni giriş": F["ko"] = (B(1) - P1) / (P1 - S); F["guc"] = np.nan; F["zirve"] = P1 / s.zir[n] if s.zir[n] > 0 else np.nan
         elif s.h[e + 1:].max(initial=0) >= B(1): continue
         r = dict(periyot=s.tf, pazar=s.pazar, hisse=s.sym, durum=dr, son_bar=str(s.son)[:16], fiyat=f, giris=giris, stop=S, risk_yuzde=100 * (giris / S - 1) * S / giris, uzaklik_yuzde=100 * (giris / f - 1), uzaklik_atr=(giris - f) / s.atr[n],
-                 h618=B(.618), h786=B(.786), h100=B(1), h1618=D + (P1 - D) / .236, kr=(B(1) - P1) / (P1 - S), dip=D, dip_zaman=str(s.gun[d])[:16].replace("T", " "), ilk_tepe=P1, guc_sirasi=100 * F["mom"], haftalik_yon={1.0: "yukarı", 0.0: "aşağı"}.get(F["hafta"], "?"))
+                 h618=B(.618), h786=B(.786), h100=B(1), h1618=D + (P1 - D) / .236, kr=(B(1) - P1) / (P1 - S), dip=D, dip_zaman=str(s.gun[d])[:16].replace("T", " "), ilk_tepe=P1, guc_sirasi=100 * F["mom"], haftalik_yon={1.0: "yukarı", 0.0: "aşağı"}.get(F["hafta"], "bilinmiyor"))
+        a = acik_plan(s, O); eski = a is not None and not (dr == "Yeni giriş" and a[0] == g); r["eski_giris"], r["eski_stop"] = (a[1], a[2]) if eski else (np.nan, np.nan)
         k = [(a, bool(t(F))) for a, t in PUAN.get(s.tf, []) if not (a == "güçlü kapanış" and dr != "Yeni giriş")]; r["puan"] = sum(v for _, v in k) if k else np.nan; r["puan_max"] = len(k); r["artilar"] = ", ".join(a for a, v in k if v)
         r["agirlik_ust"] = min(20., 100 / r["risk_yuzde"]) if r["risk_yuzde"] > 0 else np.nan; L.append(r)
     return L
@@ -115,23 +133,25 @@ def sirala(X):
 
 def f(x): return "–" if pd.isna(x) else (f"{x:,.0f}" if abs(x) >= 1000 else f"{x:.2f}" if abs(x) >= 1 else f"{x:.4f}").replace(",", " ").replace(".", ",")
 
+def eski(r): return "–" if pd.isna(r["eski_giris"]) else f"giriş {f(r['eski_giris'])}, stop {f(r['eski_stop'])}"
+
 def tablo(X, k):
-    y = X.durum.iloc[0] == "Yeni giriş"; T = ["| Hisse | Fiyat | " + ("Giriş" if y else "Giriş (üstünde kapanış)") + " | Stop | Risk | 0.618 | 0.786 | 1.00 | K/R | Puan | Haftalık yön | Güç sırası | Periyotlar |", "|" + "---|" * 13]
+    y = X.durum.iloc[0] == "Yeni giriş"; T = ["| Hisse | Fiyat | " + ("Giriş" if y else "Giriş (üstünde kapanış)") + " | Stop | Risk | 0.618 | 0.786 | 1.00 | K/R | Puan | Haftalık yön | Güç sırası | Periyotlar | Açık eski plan |", "|" + "---|" * 14]
     for r in X.head(k).to_dict("records"):
         T.append(f"| {'★ ' if r['izlenen'] else ''}**{r['hisse']}** ({r['pazar']}) | {f(r['fiyat'])} | {f(r['giris'])} | {f(r['stop'])} | %{r['risk_yuzde']:.1f} | {f(r['h618'])} | {f(r['h786'])} | {f(r['h100'])} | {r['kr']:.1f} | "
-                 + (f"{r['puan']:.0f}/{r['puan_max']}" if r["puan_max"] else "–") + f" | {r['haftalik_yon']} | {'–' if pd.isna(r['guc_sirasi']) else '%.0f' % r['guc_sirasi']} | {r['periyotlar']} |")
+                 + (f"{r['puan']:.0f}/{r['puan_max']}" if r["puan_max"] else "–") + f" | {r['haftalik_yon']} | {'–' if pd.isna(r['guc_sirasi']) else '%.0f' % r['guc_sirasi']} | {r['periyotlar']} | {eski(r)} |")
     return T + ([f"\n_{len(X) - k} hisse daha: `son.csv`_"] if len(X) > k else [])
 
 def rapor(R, an, sayi):
     M = [f"# Casper taraması", "", f"Tarama: {an.astimezone(ZoneInfo('Europe/Istanbul')):%d.%m.%Y %H:%M} (İstanbul) · {sayi} hisse · yalnız kapanmış barlar · izleme amaçlı", "",
          "**Uyarı:** testlerde bu sinyaller, aynı anda alınan rastgele hisselerden daha iyi çıkmadı. 4 saat ve 1 saatte masraf sonrası ortalama kazanç sıfıra yakın. Liste bir plan çizer, kazanç vaat etmez.", "",
-         "Puan yalnız haftalık ve günlükte var (testte ayırt edici çıkan özellikler). Güç sırası: 12 aylık getiride pazarındaki yüzdelik, 100 en güçlü. ★ izlediğin hisse.", ""]
+         "Puan yalnız haftalık ve günlükte var (testte ayırt edici çıkan özellikler). Güç sırası: 12 aylık getiride pazarındaki yüzdelik, 100 en güçlü. ★ izlediğin hisse. Açık eski plan: gösterge grafikte hâlâ o planı izliyor; yeni kurulum soluk çizilir.", ""]
     for tf in v3.TFS:
         X = R[R.periyot == tf]; M += [f"## {AD[tf]}", "", f"Satış planı: 1.00'de 1 porsiyon, hassas stop altında kapanışta 1 porsiyon, normal stop altında kapanışta kalanlar. 1.00'den sonra normal stop {UADI[tf]} net yükselen dibe taşınır, {'üst' if tf in ('1W', '1D') else 'aynı'} periyodun kapanışıyla çalışır.", ""]
         for dr in ("Yeni giriş", "Kırılım bekliyor"):
             Y = X[X.durum == dr]; Y = Y if dr == "Yeni giriş" else Y[Y.uzaklik_atr <= 1]
             M += [f"### {dr}" + (" (girişe en çok 1 ATR kalmış)" if dr != "Yeni giriş" else "") + f": {len(Y)}", ""] + (tablo(sirala(Y), 12) if len(Y) else ["Yok."]) + [""]
-    I = R[R.izlenen]; M += ["## İzlediğin 10 hisse", ""] + (["| Hisse | Periyot | Durum | Giriş | Stop | 1.00 |", "|---|---|---|---|---|---|"] + [f"| {r['hisse']} | {AD[r['periyot']]} | {r['durum']} | {f(r['giris'])} | {f(r['stop'])} | {f(r['h100'])} |" for r in I.sort_values(["hisse", "periyot"]).to_dict("records")] if len(I) else ["Şu an kurulum yok."])
+    I = R[R.izlenen]; M += ["## İzlediğin 10 hisse", ""] + (["| Hisse | Periyot | Durum | Giriş | Stop | 1.00 | Açık eski plan |", "|---|---|---|---|---|---|---|"] + [f"| {r['hisse']} | {AD[r['periyot']]} | {r['durum']} | {f(r['giris'])} | {f(r['stop'])} | {f(r['h100'])} | {eski(r)} |" for r in I.sort_values(["hisse", "periyot"]).to_dict("records")] if len(I) else ["Şu an kurulum yok."])
     return "\n".join(M) + "\n"
 
 def main():

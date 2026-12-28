@@ -1,6 +1,6 @@
 //@version=6
 // Casper: dip -> ilk tepe (P1) -> geri çekilme -> P1 üstünde kapanış -> 1.00'de 1 porsiyon -> net yükselen dip stopu.
-// casper/tarama.py ile aynı kurallar. Yalnız alış, spot, izleme amaçlı. Kapanmış barla çalışır, geriye dönük değişmez.
+// casper/tarama.py ile aynı kurallar. Yalnız alış, spot, izleme amaçlı. Kapanmış barla çalışır, geriye dönük değişmez; yalnız 1.00 haberi fiyat değdiği an gelir.
 indicator("Casper", "Casper v16", overlay = true, max_lines_count = 100, max_labels_count = 300, max_bars_back = 1000)
 color TURKUAZ = #00CED1  // stoplar dışındaki bütün seviyeler; stoplar kırmızı
 
@@ -23,9 +23,9 @@ bool   HAS = SMOD != "Kapalı"
 float  atr = ta.atr(14)
 float  uatr = request.security(syminfo.tickerid, UST, ta.atr(14)[1], lookahead = barmerge.lookahead_on)
 float  lo  = ta.lowest(low, N - 1)[1]
-float  hi  = ta.highest(high, N - 1)[1]
+bool   dipN = low <= lo
 float  zir = ta.highest(high, timeframe.isweekly ? 52 : 252)
-bool   hv  = request.security(syminfo.tickerid, "1W", close[1] > ta.sma(close, 40)[1], lookahead = barmerge.lookahead_on)
+float  hv  = request.security(syminfo.tickerid, "1W", na(ta.sma(close, 40)[1]) ? na : close[1] > ta.sma(close, 40)[1] ? 1.0 : 0.0, lookahead = barmerge.lookahead_on) // 40 haftadan kısa geçmişte na: bilinmiyor
 
 // --- kurulum
 var float D = na
@@ -64,7 +64,6 @@ var string son = ""
 float BUYUK = 1e18
 bool sGir = false
 bool sEk = false
-bool sHed = false
 bool sSat = false
 bool sYuk = false
 bool sKur = false
@@ -96,8 +95,13 @@ f_iz(float h1, float l1, float c1, float a1, float hl0, float pk0, float pl0, fl
             p := 1e18
     [cik, hl, pk, p]
 
-// 1) Üst periyot kapandıysa (yeni üst bar başladı) önceki barın kapanışıyla değerlendir
+// Üst periyodun son barı ve o periyodun bittiği andaki ATR'si (ay, haftanın ortasında değiştiyse biten ayınki)
 bool yeniUst = timeframe.change(UST)
+bool sonUst = (timeframe.isdaily or timeframe.isweekly) and time_close >= time_close(UST)
+[uS0, uS1, uT] = request.security(syminfo.tickerid, UST, [ta.atr(14), ta.atr(14)[1], time])
+float uSon = uT > time ? uS1 : uS0
+
+// 1) Son bar önceden bilinemediyse (tatilde kısalan hafta) yeni üst bar başlayınca önceki barın kapanışıyla değerlendir
 if acik and hed and HFT and yeniUst and HH > 0
     [x1, x2, x3, x4] = f_iz(HH, LL, close[1], uatr, HL, Pk, tl, NDUS, NATR)
     sYuk := x2 > HL
@@ -111,13 +115,15 @@ if acik and hed and HFT and yeniUst and HH > 0
         acik := false
         son := "SAT: stop altında kapandı"
 
+// 1.00: bar kapanmadan, fiyat değdiği an
+bool sHed = acik and not hed and bar_index > gb and gT > gC and high >= gT
+
 // 2) Kapanan bar
 if barstate.isconfirmed
     if acik and bar_index > gb
         gM := math.max(gM, high)
-        if not hed and gT > gC and high >= gT
+        if sHed
             hed := true
-            sHed := true
             if HFT
                 Pk := math.max(Pk, high)
                 tl := BUYUK
@@ -126,12 +132,16 @@ if barstate.isconfirmed
         if hed and HFT
             HH := math.max(HH, high)
             LL := math.min(LL, low)
-        else
-            [x1, x2, x3, x4] = f_iz(high, low, close, atr, HL, Pk, tl, NDUS, NATR)
+        if not (hed and HFT) or sonUst
+            bool ustte = hed and HFT
+            [x1, x2, x3, x4] = f_iz(ustte ? HH : high, ustte ? LL : low, close, ustte ? uSon : atr, HL, Pk, tl, NDUS, NATR)
             sYuk := sYuk or x2 > HL
             HL := x2
             Pk := x3
             tl := x4
+            if ustte
+                HH := -1.0
+                LL := BUYUK
             if x1
                 sSat := true
                 acik := false
@@ -147,7 +157,7 @@ if barstate.isconfirmed
                 hs := true
                 son := "1 porsiyon sat: hassas stop"
     if bar_index >= math.max(N, 50) - 1
-        bool yeni = low <= lo and hi - low >= KATR * atr
+        bool yeni = dipN
         if not na(D) and low <= D
             D := na
         if yeni
@@ -249,6 +259,9 @@ plot(bekler and not acik ? H : na, "Giriş seviyesi (P1)", TURKUAZ, 1, plot.styl
 float gB = (gP - gD) / 0.382
 float sK = not acik or gM < gD + gB * 1.618 ? na : gM < gD + gB * 2.618 ? 2.618 : gM < gD + gB * 3.618 ? 3.618 : gM < gD + gB * 4.236 ? 4.236 : na
 
+// 1.00'den sonra stop üst periyodun kapanışıyla çalışır; adı da öyle yazılır
+string sAd = acik and hed and HFT ? "Stop (" + (UST == "1M" ? "aylık" : UST == "1W" ? "haftalık" : "günlük") + " kapanış)" : "Stop"
+
 // --- son planın seviyeleri
 var array<line> LN = array.new<line>()
 var array<label> LB = array.new<label>()
@@ -277,7 +290,7 @@ if barstate.islast
         int x0 = math.max(acik ? gDb : Db, bar_index - 900)
         f_sev(d0, x0, "Dip 0", TURKUAZ)
         f_sev(e0, x0, acik ? "Giriş" : "Giriş: üstünde kapanış", TURKUAZ)
-        f_sev(s0, x0, HAS ? "Stop: kalanların hepsi" : "Stop", color.red)
+        f_sev(s0, x0, HAS ? sAd + ": kalanların hepsi" : sAd, color.red)
         if hAcik
             f_sev(HL2, x0, "Hassas stop: 1 porsiyon", color.red)
         f_sev(d0 + birim * 0.618, x0, "0.618", TURKUAZ)
@@ -296,11 +309,11 @@ if barstate.islast
         string du = acik ? ("Pozisyonda, " + str.tostring(kalan) + " porsiyon") : bekler ? "Kırılım bekliyor" : not na(D) and not bitti ? "Dip var, ilk tepe bekleniyor" : "Kurulum yok"
         f_sat(0, "Casper", du, acik ? color.teal : bekler ? color.orange : color.gray)
         f_sat(1, "Giriş", var1 ? f_yaz(e0) : "–", chart.fg_color)
-        f_sat(2, HAS ? "Stop: kalanların hepsi" : "Stop (kapanışla)", var1 ? f_yaz(s0) : "–", color.red)
+        f_sat(2, HAS ? sAd + ": kalanların hepsi" : sAd == "Stop" ? "Stop (kapanışla)" : sAd, var1 ? f_yaz(s0) : "–", color.red)
         f_sat(3, acik ? "Stopa uzaklık" : "Risk", var1 ? str.tostring(100 * (acik ? close - s0 : e0 - s0) / (acik ? close : e0), "#.0") + "%" : "–", chart.fg_color)
         f_sat(4, "1.00", var1 ? f_yaz(d0 + birim) : "–", TURKUAZ)
         f_sat(5, "Puan", acik and puanMax > 0 ? str.tostring(puan) + "/" + str.tostring(puanMax) : "–", chart.fg_color)
-        f_sat(6, "Haftalık yön", hv ? "yukarı" : "aşağı", hv ? color.teal : color.red)
+        f_sat(6, "Haftalık yön", na(hv) ? "bilinmiyor" : hv > 0 ? "yukarı" : "aşağı", na(hv) ? color.gray : hv > 0 ? color.teal : color.red)
         f_sat(7, "Son", son == "" ? "–" : son, chart.fg_color)
         if HAS
             f_sat(8, "Hassas stop: 1 porsiyon", hs and acik ? "satıldı" : hAcik ? f_yaz(HL2) : acik ? "henüz stopla aynı" : "–", color.red)
@@ -339,7 +352,7 @@ plot(tT, "1.00 hedefi", display = display.data_window + display.pine_screener)
 plot(uzak, "Girişe uzaklık %", display = display.data_window + display.pine_screener)
 plot(acik ? 100 * (close - tS) / close : 100 * (tE - tS) / tE, "Stopa risk %", display = display.data_window + display.pine_screener)
 plot((tT - (acik ? close : tE)) / ((acik ? close : tE) - tS), "Kazanç / risk", display = display.data_window + display.pine_screener)
-plot(hv ? 1 : 0, "Haftalık yön: 1 yukarı", display = display.data_window + display.pine_screener)
+plot(hv, "Haftalık yön: 1 yukarı", display = display.data_window + display.pine_screener)
 alertcondition(tYeni or tYakin, "Yeni giriş veya yakın", "Casper yeni giriş veya yakın: {{ticker}} {{interval}}")
 alertcondition(tYeni, "Yeni giriş", "Casper yeni giriş: {{ticker}} {{interval}}")
 alertcondition(tYakin, "Kırılıma yakın (1 ATR)", "Casper kırılıma yakın: {{ticker}} {{interval}}")
