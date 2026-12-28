@@ -36,12 +36,12 @@
         (acik?L:L.slice(0,8).concat(L.slice(-4))).forEach(function(g,i){
           if(!acik&&i===8){var ar=el("tr"), ac=el("td"), bt=el("button","isi-b","Aradaki "+(L.length-12)+" temayı göster"); ac.colSpan=6; ac.style.width="auto"; bt.type="button"; bt.onclick=function(){ACIK[k+cfg.bench]=1;ciz()}; ac.appendChild(bt); ar.appendChild(ac); t.appendChild(ar)}
           var r=el("tr"), sd=el("td","s",R[g.sym]||"–"), o=E&&E.S[g.sym], f=o&&R[g.sym]?o[0]-R[g.sym]:null;
-          if(f!==null){var z=el("small",f>0?"up":f<0?"dn":"",f>0?"▲"+f:f<0?"▼"+(-f):"="); z.setAttribute("aria-label",f>0?f+" sıra yükseldi":f<0?(-f)+" sıra düştü":"değişmedi"); sd.appendChild(z)}
+          if(f!==null){var z=el("small",Math.abs(f)<3?"":f>0?"up":"dn",f>0?"▲"+f:f<0?"▼"+(-f):"="); z.setAttribute("aria-label",f>0?f+" sıra yükseldi":f<0?(-f)+" sıra düştü":"değişmedi"); sd.appendChild(z)}
           r.appendChild(el("td","",g.name+(g.stale?" (eski)":""))); r.appendChild(sd);
           SURE.forEach(function(s){var v=deger(g,s[0],MOD), d=el("td","",v===null?"–":sy(v)); d.style.background=v===null?"transparent":renk(v,T[s[0]]); r.appendChild(d)}); t.appendChild(r)});
         ic.appendChild(t)});
       ic.appendChild(el("div","sx-s",(MOD==="getiri"?"Yüzde getiri":"Endeksle getiri farkı, puan")+(M.groups[0].close==null?"; grup içindeki hisselerin ortancası":"; sektör fonunun fiyatından")+". Renk her sütunda ayrı ölçeklenir."+
-        (E?" ▲▼ "+E.gun.slice(8,10)+"."+E.gun.slice(5,7)+" sırasına göre"+(SR.geriye.indexOf(E.gun)>=0?" (geçmiş fiyatlardan hesaplandı)":"")+".":"")+" Bilgi içindir, alım nedeni değildir."));
+        (E?" ▲▼ "+E.gun.slice(8,10)+"."+E.gun.slice(5,7)+" sırasına göre; 1–2 sıralık fark önemsizdir"+(SR.geriye.indexOf(E.gun)>=0?" (geçmiş fiyatlardan hesaplandı)":"")+".":"")+" Bilgi içindir, alım nedeni değildir."));
     }
     ciz();
   }

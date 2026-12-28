@@ -16,7 +16,6 @@ on:
       - scripts/fundamentals.py
       - scripts/karne.py
       - scripts/karne_bist.py
-      - scripts/kiyas.py
       - .github/workflows/fundamentals.yml
   workflow_dispatch:
     inputs:

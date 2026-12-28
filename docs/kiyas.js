@@ -12,10 +12,11 @@
     document.head.appendChild(s);
   }
   function render(box,t,D,TR){
-    var k=D&&D.symbols&&D.symbols[t]; if(!k)return false; css();
+    var k=D&&D.symbols&&D.symbols[t]; css();
+    if(!k){var y=D&&D.yok&&D.yok[t]; if(!y)return false; box.appendChild(el("div","big","Sektörüne göre")); box.appendChild(el("div","sub","Kıyaslanmadı: "+y+".")); return true}
     var w=el("div"), iyi=0, kotu=0, n=0, L=[]; w.style.marginBottom="16px";
     OLCU.forEach(function(o){var x=k.olcu[o[0]]; if(!x||x[1]===null)return; if(x[2]!==null){n++;if(x[2]>=67)iyi++;if(x[2]<=33)kotu++} L.push([o,x])});
-    w.appendChild(el("div","big","Sektörüne göre")); w.appendChild(el("div","sub",(D.adlar&&D.adlar[k.grup]||k.grup)+" · "+k.n+" benzer şirket"));
+    w.appendChild(el("div","big","Sektörüne göre")); w.appendChild(el("div","sub",k.grup+" · "+k.n+" benzer şirket"));
     w.appendChild(el("div","sub",n+" ölçünün "+iyi+" tanesinde önde, "+kotu+" tanesinde geride."));
     L.forEach(function(p){var o=p[0],x=p[1],h=hukum(x[2],o),r=el("div","kys"),u=el("div","kys-u");
       u.appendChild(el("b","",o[1])); u.appendChild(el("span",h[1],h[0])); r.appendChild(u);
