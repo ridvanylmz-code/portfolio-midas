@@ -28,7 +28,7 @@ concurrency:
 jobs:
   dilution:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
 
@@ -50,11 +50,18 @@ jobs:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
         run: python scripts/dilution.py --market /tmp/market.json
 
-      - name: Sadece dilution.json'u commit et
+      - name: Şirket olayları (8-K, birleşme, hisse satışı)
+        continue-on-error: true
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python scripts/olaylar.py abd --market /tmp/market.json
+
+      - name: Sadece dilution.json ve olaylar.json'u commit et
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/data/dilution.json
+          git add docs/data/olaylar.json 2>/dev/null || true
           if git diff --cached --quiet; then echo "Değişiklik yok"; exit 0; fi
           git commit -m "dilüsyon: EDGAR taraması"
           for i in 1 2 3; do

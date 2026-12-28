@@ -65,7 +65,7 @@
     /* Midas defteri formdan işlenir; islem.json gece gelir. Gündüz yapılan işlem kaçmasın diye portföy dosyası da eklenir. */
     K=K.concat([{acc:"",ad:"",P:s.P}]);
     var sonra=b&&b.eq?acik.reduce(function(t,o){return (!o.acc||o.acc.indexOf("midas")===0)&&o.px?t+Math.max(0,o.hedef-o.satilan)*o.px:t},b.cash)/b.eq*100:null;
-    var r=Gunluk.hesapla({k:m.k,ad:m.name,cur:m.cur,P:s.P,Q:Q,M:s.M,SL:s.SL,PLAN:PLAN,acik:acik,kitaplar:K,bugun:today(m),nakit:b?b.cashPct:null,nakitSonra:sonra,kapali:b&&window.RiskView?RiskView.kapali(b,s.M):null});
+    var r=Gunluk.hesapla({k:m.k,ad:m.name,cur:m.cur,P:s.P,Q:Q,M:s.M,SL:s.SL,O:s.O,PLAN:PLAN,acik:acik,kitaplar:K,bugun:today(m),nakit:b?b.cashPct:null,nakitSonra:sonra,kapali:b&&window.RiskView?RiskView.kapali(b,s.M):null});
     r.b=b; r.sonra=sonra; r.kapali=b&&window.RiskView?RiskView.kapali(b,s.M):null; r.m=m; r.sinyalYok=s.SL===null; return r;
   }
 
@@ -203,6 +203,7 @@
     var s=S[m.k];
     load(m.dir+"data/portfolio.json",true).then(function(j){s.P=j;render()});
     load(m.dir+"data/history.json",true).then(function(j){s.H=j;render()});
+    load(m.dir+"data/olaylar.json").then(function(j){s.O=j;render()});
     load(m.dir+"data/sinyal_log.json").then(function(j){s.SL=j;render()});
     load(m.dir+"data/quotes.json").then(function(j){s.Q=j;render()});
     load(m.market).then(function(j){s.M=j;render()});

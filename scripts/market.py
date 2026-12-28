@@ -198,6 +198,7 @@ def build_picks(uni, gmap, spy_p, held, huni=None):  # held: izlenen semboller (
         return {}, 0, []
     ind_g, sec_g, themes = cfg.get("industry_group", {}), uni.get("sector_group", {}), cfg.get("theme_candidates", {})
     excl = set(cfg.get("exclude_industries", []))
+    alinan = tarama._oku("docs/data/olaylar.json").get("satin_alinan") or {}   # scripts/olaylar.py: birleşme anlaşmasıyla satın alınan şirketler
     big = tvscan.screen([{"left": "market_cap_basic", "operation": "greater", "right": cfg.get("min_mcap", 3e9)},
                          {"left": "exchange", "operation": "in_range", "right": ["NASDAQ", "NYSE", "AMEX"]}],
                         log=log) or []
@@ -235,6 +236,9 @@ def build_picks(uni, gmap, spy_p, held, huni=None):  # held: izlenen semboller (
                 continue
             gec(2, t)
             if durgun(c, t, x.get("sector")):
+                continue
+            if t in alinan:
+                log(f"Aday elendi: {t} satın alınıyor ({alinan[t]['tarih']}, SEC)")
                 continue
             gec(3, t)
             tr = trend_points(x)

@@ -82,6 +82,10 @@
     tut.concat(izle).forEach(function(t){var d=(st[t]||{}).earn_next; if(!d)return; var g=gunFark(x.bugun,d);
       if(g>=0&&g<=3)ekle(t,E[t]?"yap":"yakin",{on:E[t]?4:6,tur:"bilanco",cls:"warn",ne:g===0?"Bilanço bugün":"Bilanço "+g+" gün sonra",not:E[t]?"Bilançodan 2 işlem günü önce 1 ticaret porsiyonu nakde":"Alım bilanço sonrasına kalsın"})});
 
+    /* 5. şirket olayı: kritik olan 7 gün "Şimdi"de, önemli olan 14 gün "Yaklaşan"da. Kendi başına al/sat emri değildir. */
+    tut.forEach(function(t){((((x.O||{}).hisseler||{})[t]||{}).olaylar||[]).forEach(function(o){var g=gunFark(o.tarih,x.bugun), kr=o.onem==="kritik"; if(g<0||o.onem==="bilgi"||g>(kr?7:14))return;
+      ekle(t,kr?"yap":"yakin",{on:kr?3:7,tur:"olay",cls:"warn",ne:o.metin,not:(g===0?"Bugün":g+" gün önce")+" · ayrıntı Analiz › Temel"})})});
+
     /* Süzgeç: hisse başına tek karar */
     var alimGizli=0;
     Object.keys(H).forEach(function(t){var h=H[t], tam=h.yap.some(function(a){return a.tam}), sat=h.yap.some(function(a){return a.tur==="sinyal"||a.tur==="stop"});

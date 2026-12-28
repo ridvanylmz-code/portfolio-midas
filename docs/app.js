@@ -12,6 +12,7 @@
   var FV=null;  /* finviz.json */
   var ISL=null;  /* defter/data/islem.json: 4 hesabın işlemleri (karar takibi) */
   var SLOG=null; /* sinyal_log.json (karar takibi) */
+  var OLY=null; /* olaylar.json (şirket olayları) */
   var KRN=null; /* karne.json (şirket karnesi, yalnız CFG.karne) */
   var PEND={a:true,i:true,m:true,b:true};  /* arka planda yüklenen dosyalar: true = henüz gelmedi */
   if(CFG.urls.trend)PEND.t=true;  /* ayrı trend dosyası yalnız ABD'de */
@@ -401,6 +402,7 @@
     var krn=sub==="temel"&&KRN&&KRN.symbols&&KRN.symbols[cur]&&window.KarneView;
     var noText=!T[cur]&&sub!=="teknik"&&!krn;
 
+    if(sub==="temel"&&OLY&&window.OlayView)OlayView.render(box,cur,OLY,new Date().toLocaleDateString("en-CA",{timeZone:MKT.tz}));
     if(sub!=="teknik"&&PEND.a){
       box.appendChild(el("div","empty","Yükleniyor…"));
     }else if(noText){
@@ -568,6 +570,7 @@
     if(CFG.urls.trend)bg(loadRaw(CFG.urls.trend),"t",function(j){TRENDD=j});
     if(CFG.finviz)bg(load("finviz.json",true),"f",function(j){FV=j});
     if(CFG.karne)bg(load("karne.json",true),"k",function(j){KRN=j});
+    if(window.OlayView)bg(load("olaylar.json",true),"ol",function(j){OLY=j});
     bg(load((CFG.defterHref||"defter/index.html").replace("index.html","")+"data/islem.json",true,1),"is",function(j){ISL=j});
     bg(load("sinyal_log.json",true),"sl",function(j){SLOG=j});
     bg(load("sector_notes.json",true),"n",function(j){NOTES=j});
