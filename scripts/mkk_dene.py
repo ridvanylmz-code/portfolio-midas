@@ -40,8 +40,10 @@ def main():
     print("bildirim sayısı", len(L or []))
     for x in (L or [])[:3] + (L or [])[-3:]:
         print(json.dumps(x, ensure_ascii=False)[:300])
-    if L:
-        iste(f"/disclosureDetail/{L[-1].get('disclosureIndex')}", (k, s), fileType="data")
+    for n in (son, son - 40):                            # veri güncel mi: bildirimin tarihi
+        x = iste(f"/disclosureDetail/{n}", (k, s), fileType="data") or {}
+        print("TARİH", n, {a: b for a, b in x.items() if any(z in a.lower() for z in ("time", "date", "year", "period")) and not isinstance(b, (list, dict))})
+    iste("/disclosures", (k, s), disclosureIndex=son + 1)   # sonrası var mı
     iste("/members", (k, s))
     return 0
 
