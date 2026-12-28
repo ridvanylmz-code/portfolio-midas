@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T08:41:02+00:00",
+ "updated": "2026-12-28T09:07:31+00:00",
  "source": "SEC EDGAR companyfacts",
  "symbols": {
   "CRWV": {
@@ -2360,161 +2360,6 @@
      711.7,
      716.8,
      715.9
-    ]
-   },
-   "asof": "2026-12-28"
-  },
-  "MOD": {
-   "donem": "2026-09-30",
-   "para": "USD",
-   "dayanak": "son 12 ay",
-   "sorular": [
-    {
-     "soru": "Kârlı mı?",
-     "sonuc": "iyi",
-     "metin": "net marj %3,6 · faaliyet marjı %10,1 · brüt marj %22"
-    },
-    {
-     "soru": "Büyüyor mu?",
-     "sonuc": "iyi",
-     "metin": "son 12 ay satış +%35"
-    },
-    {
-     "soru": "Sağlam mı?",
-     "sonuc": "iyi",
-     "metin": "nakit bu harcama hızıyla 5 yıldan uzun yeter · cari oran 2,2 · Altman 4,7"
-    },
-    {
-     "soru": "İyileşiyor mu?",
-     "sonuc": "zayif",
-     "metin": "faaliyet marjı −0,5 puan · serbest nakit marjı −1,8 puan"
-    },
-    {
-     "soru": "Ucuz mu?",
-     "sonuc": "zayif",
-     "metin": "F/S 3,7 · F/K 103"
-    }
-   ],
-   "puan": {
-    "piotroski": [
-     5,
-     9
-    ],
-    "altman": 4.68,
-    "beneish": -2.17
-   },
-   "kosullar": [
-    [
-     "Net kâr artıda",
-     true
-    ],
-    [
-     "Faaliyet nakdi artıda",
-     true
-    ],
-    [
-     "Varlık kârlılığı arttı",
-     false
-    ],
-    [
-     "Nakit akışı kârdan yüksek",
-     true
-    ],
-    [
-     "Yükümlülük oranı azaldı",
-     false
-    ],
-    [
-     "Cari oran arttı",
-     true
-    ],
-    [
-     "Hisse sayısı artmadı",
-     false
-    ],
-    [
-     "Brüt marj arttı",
-     false
-    ],
-    [
-     "Varlık devir hızı arttı",
-     true
-    ]
-   ],
-   "arti": [],
-   "eksi": [
-    "Brüt marj bir yılda −2,3 puan"
-   ],
-   "seri": {
-    "donem": [
-     "2023-12-31",
-     "2024-03-31",
-     "2024-06-30",
-     "2024-09-30",
-     "2024-12-31",
-     "2025-03-31",
-     "2025-06-30",
-     "2025-09-30",
-     "2025-12-31",
-     "2026-03-31",
-     "2026-06-30",
-     "2026-09-30"
-    ],
-    "satis": [
-     561.4,
-     603.5,
-     661.5,
-     658.0,
-     616.8,
-     647.2,
-     682.8,
-     738.9,
-     805.0,
-     954.4,
-     874.1,
-     994.4
-    ],
-    "marj": [
-     11.0,
-     7.8,
-     11.2,
-     11.4,
-     9.6,
-     11.5,
-     11.1,
-     9.9,
-     11.1,
-     10.9,
-     8.6,
-     9.8
-    ],
-    "sna": [
-     46.6,
-     -4.3,
-     13.7,
-     43.8,
-     44.7,
-     27.1,
-     0.2,
-     -30.5,
-     -17.1,
-     152.8,
-     -5.0,
-     -140.6
-    ],
-    "hisse": [
-     52.3,
-     null,
-     52.5,
-     52.6,
-     52.7,
-     null,
-     52.6,
-     52.7,
-     52.8,
-     null,
-     53.3,
-     53.3
     ]
    },
    "asof": "2026-12-28"
@@ -5052,6 +4897,123 @@
      1257.7,
      1260.1,
      1262.2
+    ]
+   },
+   "asof": "2026-12-28"
+  },
+  "CHKP": {
+   "donem": "2025-12-31",
+   "para": "USD",
+   "dayanak": "yıllık",
+   "sorular": [
+    {
+     "soru": "Kârlı mı?",
+     "sonuc": "iyi",
+     "metin": "net marj %38,8 · faaliyet marjı %30,5 · brüt marj %87"
+    },
+    {
+     "soru": "Büyüyor mu?",
+     "sonuc": "orta",
+     "metin": "yıllık satış +%6"
+    },
+    {
+     "soru": "Sağlam mı?",
+     "sonuc": "iyi",
+     "metin": "nakit üretiyor · cari oran 2,0 · Altman 9,3"
+    },
+    {
+     "soru": "İyileşiyor mu?",
+     "sonuc": "orta",
+     "metin": "faaliyet marjı −3,7 puan · serbest nakit marjı +2,9 puan"
+    },
+    {
+     "soru": "Ucuz mu?",
+     "sonuc": "iyi",
+     "metin": "F/S 6,9 · F/K 18 · nakit verimi %5,1 (hisse ödemesi düşülmüş)"
+    }
+   ],
+   "puan": {
+    "piotroski": [
+     4,
+     8
+    ],
+    "altman": 9.33,
+    "beneish": null
+   },
+   "kosullar": [
+    [
+     "Net kâr artıda",
+     true
+    ],
+    [
+     "Faaliyet nakdi artıda",
+     true
+    ],
+    [
+     "Varlık kârlılığı arttı",
+     false
+    ],
+    [
+     "Nakit akışı kârdan yüksek",
+     true
+    ],
+    [
+     "Yükümlülük oranı azaldı",
+     false
+    ],
+    [
+     "Cari oran arttı",
+     true
+    ],
+    [
+     "Hisse sayısı artmadı",
+     null
+    ],
+    [
+     "Brüt marj arttı",
+     false
+    ],
+    [
+     "Varlık devir hızı arttı",
+     false
+    ]
+   ],
+   "arti": [
+    "Serbest nakdin satışa oranı yüksek: %43"
+   ],
+   "eksi": [
+    "Bilanço 362 günlük; güncel durumu göstermeyebilir"
+   ],
+   "seri": {
+    "donem": [
+     "2024-09-30",
+     "2024-12-31",
+     "2025-09-30",
+     "2025-12-31"
+    ],
+    "satis": [
+     -703.7,
+     703.7,
+     -744.9,
+     744.9
+    ],
+    "marj": [
+     null,
+     36.1,
+     null,
+     31.3
+    ],
+    "sna": [
+     -240.1,
+     240.1,
+     -277.3,
+     277.3
+    ],
+    "hisse": [
+     null,
+     null,
+     null,
+     null
     ]
    },
    "asof": "2026-12-28"

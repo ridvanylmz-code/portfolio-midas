@@ -1,30 +1,30 @@
 {
- "updated": "2026-12-28T08:40:45+00:00",
+ "updated": "2026-12-28T09:07:17+00:00",
  "source": "İş Yatırım mali tabloları; TÜFE ile son bilanço ayının parasına çevrildi",
  "tufe_son": "2026-11",
  "medyan": {
   "SAVUNMA": {
-   "fk": 30.47,
+   "fk": 30.58,
    "pd": 1.82
   },
   "BANKA": {
-   "fk": 5.01,
-   "pd": 1.03
+   "fk": 5.03,
+   "pd": 1.04
   },
   "ENERJI": {
    "fk": null,
    "pd": null
   },
   "PERAKENDE": {
-   "fk": 12.89,
+   "fk": 12.92,
    "pd": 0.91
   },
   "ULASTIRMA": {
-   "fk": 9.99,
-   "pd": 0.69
+   "fk": 10.07,
+   "pd": 0.7
   },
   "INSAAT": {
-   "fk": 14.05,
+   "fk": 14.04,
    "pd": 1.15
   },
   "METAL": {
@@ -32,11 +32,11 @@
    "pd": 0.52
   },
   "GIDA": {
-   "fk": 10.33,
-   "pd": 0.79
+   "fk": 10.31,
+   "pd": 0.8
   },
   "OTOMOTIV": {
-   "fk": 11.34,
+   "fk": 11.35,
    "pd": 1.18
   },
   "TELEKOM": {
@@ -44,11 +44,11 @@
    "pd": null
   },
   "HIZMET": {
-   "fk": 17.61,
-   "pd": 1.13
+   "fk": 17.64,
+   "pd": 1.12
   },
   "ELEKTRIK": {
-   "fk": 7.65,
+   "fk": 7.68,
    "pd": 0.61
   },
   "HOLDING": {
@@ -56,23 +56,23 @@
    "pd": 0.99
   },
   "SANAYI": {
-   "fk": 14.98,
+   "fk": 14.94,
    "pd": 1.25
   },
   "GYO": {
-   "fk": 4.91,
+   "fk": 4.93,
    "pd": 0.42
   },
   "KIMYA": {
-   "fk": 10.1,
+   "fk": 10.08,
    "pd": 0.81
   },
   "SAGLIK": {
-   "fk": 19.77,
+   "fk": 19.72,
    "pd": 0.95
   },
   "TEKNOLOJI": {
-   "fk": 8.96,
+   "fk": 8.99,
    "pd": 1.99
   }
  },
@@ -1653,7 +1653,7 @@
     {
      "soru": "Ucuz mu?",
      "sonuc": "zayif",
-     "metin": "F/K yok (zarar) · PD/DD 6,20 · sektör PD/DD medyanı 0,79"
+     "metin": "F/K yok (zarar) · PD/DD 6,20 · sektör PD/DD medyanı 0,80"
     }
    ],
    "puan": {
@@ -2108,7 +2108,7 @@
     {
      "soru": "Ucuz mu?",
      "sonuc": "zayif",
-     "metin": "F/K yok (zarar) · PD/DD 5,80 · sektör PD/DD medyanı 0,79"
+     "metin": "F/K yok (zarar) · PD/DD 5,80 · sektör PD/DD medyanı 0,80"
     }
    ],
    "puan": {
@@ -2405,7 +2405,7 @@
     {
      "soru": "Ucuz mu?",
      "sonuc": "zayif",
-     "metin": "F/K 38,4 · PD/DD 2,40 · sektör F/K medyanı 30,5"
+     "metin": "F/K 38,4 · PD/DD 2,40 · sektör F/K medyanı 30,6"
     }
    ],
    "puan": {
@@ -2988,7 +2988,7 @@
     {
      "soru": "Ucuz mu?",
      "sonuc": "zayif",
-     "metin": "F/K yok (zarar) · PD/DD 1,30 · sektör PD/DD medyanı 0,69"
+     "metin": "F/K yok (zarar) · PD/DD 1,30 · sektör PD/DD medyanı 0,70"
     }
    ],
    "puan": {
@@ -3138,7 +3138,7 @@
     {
      "soru": "Ucuz mu?",
      "sonuc": "orta",
-     "metin": "F/K yok (zarar) · PD/DD 0,10 · sektör PD/DD medyanı 0,79"
+     "metin": "F/K yok (zarar) · PD/DD 0,10 · sektör PD/DD medyanı 0,80"
     }
    ],
    "puan": {
@@ -3283,7 +3283,7 @@
     {
      "soru": "Ucuz mu?",
      "sonuc": "orta",
-     "metin": "F/K 11,3 · PD/DD 0,90 · sektör F/K medyanı 15,0"
+     "metin": "F/K 11,3 · PD/DD 0,90 · sektör F/K medyanı 14,9"
     }
    ],
    "puan": {
@@ -3739,7 +3739,7 @@
     {
      "soru": "Ucuz mu?",
      "sonuc": "iyi",
-     "metin": "F/K 12,0 · PD/DD 1,90 · sektör F/K medyanı 19,8"
+     "metin": "F/K 12,0 · PD/DD 1,90 · sektör F/K medyanı 19,7"
     }
    ],
    "puan": {
@@ -3862,86 +3862,82 @@
   "PGSUS": {
    "donem": "2026-09-30",
    "para": "TRY",
-   "dayanak": "son 12 ay",
+   "dayanak": "eksik dönem",
    "sorular": [
     {
      "soru": "Kârlı mı?",
-     "sonuc": "orta",
-     "metin": "net marj −%0,8 · faaliyet marjı %4,5 · brüt marj %10"
+     "sonuc": "yok",
+     "metin": "Kâr verisi yok"
     },
     {
      "soru": "Büyüyor mu?",
-     "sonuc": "orta",
-     "metin": "son 12 ay satış, enflasyon düşülünce +%5"
+     "sonuc": "yok",
+     "metin": "Önceki dönem kurulamadı"
     },
     {
      "soru": "Sağlam mı?",
-     "sonuc": "zayif",
-     "metin": "net borç / FAVÖK 5,5 · cari oran 1,0 · Altman 0,9"
+     "sonuc": "yok",
+     "metin": "cari oran 1,0"
     },
     {
      "soru": "İyileşiyor mu?",
-     "sonuc": "zayif",
-     "metin": "faaliyet marjı −9,3 puan · serbest nakit marjı −2,5 puan"
+     "sonuc": "yok",
+     "metin": "Geçen yıl verisi yok"
     },
     {
      "soru": "Ucuz mu?",
      "sonuc": "zayif",
-     "metin": "F/K 33,0 · PD/DD 0,60 · sektör F/K medyanı 10,0"
+     "metin": "F/K 33,0 · PD/DD 0,60 · sektör F/K medyanı 10,1"
     }
    ],
    "puan": {
     "piotroski": [
-     3,
-     9
+     0,
+     0
     ],
-    "altman": 0.89,
-    "beneish": -2.35
+    "altman": null,
+    "beneish": null
    },
    "kosullar": [
     [
      "Net kâr artıda",
-     false
+     null
     ],
     [
      "Faaliyet nakdi artıda",
-     true
+     null
     ],
     [
      "Varlık kârlılığı arttı",
-     false
+     null
     ],
     [
      "Nakit akışı kârdan yüksek",
-     true
+     null
     ],
     [
      "Yükümlülük oranı azaldı",
-     false
+     null
     ],
     [
      "Cari oran arttı",
-     false
+     null
     ],
     [
      "Bedelli sermaye artırımı yok",
-     true
+     null
     ],
     [
      "Brüt marj arttı",
-     false
+     null
     ],
     [
      "Varlık devir hızı arttı",
-     false
+     null
     ]
    ],
-   "arti": [
-    "Serbest nakdin satışa oranı yüksek: %20"
-   ],
+   "arti": [],
    "eksi": [
-    "Brüt marj bir yılda −8,9 puan",
-    "Ana iş kâr ediyor ama net sonuç zarar: finansman gideri, kur ya da enflasyon düzeltmesi kârı yiyor",
     "Şirket dövizle raporluyor: büyümede kur etkisi de var"
    ],
    "seri": {
@@ -3949,11 +3945,6 @@
      "2024-03-31",
      "2024-06-30",
      "2024-09-30",
-     "2024-12-31",
-     "2025-03-31",
-     "2025-06-30",
-     "2025-09-30",
-     "2025-12-31",
      "2026-03-31",
      "2026-06-30",
      "2026-09-30"
@@ -3962,11 +3953,6 @@
      35508.4,
      47297.1,
      62531.4,
-     36622.9,
-     34873.0,
-     51614.9,
-     61931.7,
-     43187.5,
      37010.6,
      45823.9,
      67792.4
@@ -3975,11 +3961,6 @@
      -9.1,
      21.5,
      34.7,
-     9.5,
-     -10.2,
-     17.3,
-     26.9,
-     1.0,
      -16.8,
      -3.3,
      23.8
@@ -3988,21 +3969,11 @@
      13622.3,
      15068.9,
      21759.1,
-     6209.1,
-     8528.3,
-     13981.7,
-     13334.7,
-     4238.7,
      5057.4,
      5451.0,
      24433.6
     ],
     "hisse": [
-     null,
-     null,
-     null,
-     null,
-     null,
      null,
      null,
      null,
@@ -4345,7 +4316,7 @@
     {
      "soru": "Ucuz mu?",
      "sonuc": "orta",
-     "metin": "F/K 11,8 · PD/DD 1,40 · sektör F/K medyanı 10,0"
+     "metin": "F/K 11,8 · PD/DD 1,40 · sektör F/K medyanı 10,1"
     }
    ],
    "puan": {
@@ -4796,7 +4767,7 @@
     {
      "soru": "Ucuz mu?",
      "sonuc": "iyi",
-     "metin": "F/K 11,0 · PD/DD 0,80 · sektör F/K medyanı 15,0"
+     "metin": "F/K 11,0 · PD/DD 0,80 · sektör F/K medyanı 14,9"
     }
    ],
    "puan": {
@@ -5245,7 +5216,7 @@
     {
      "soru": "Ucuz mu?",
      "sonuc": "iyi",
-     "metin": "F/K 3,2 · PD/DD 0,40 · sektör F/K medyanı 10,0"
+     "metin": "F/K 3,2 · PD/DD 0,40 · sektör F/K medyanı 10,1"
     }
    ],
    "puan": {
