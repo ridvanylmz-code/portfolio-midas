@@ -42,7 +42,7 @@ PAZAR = {
                  cfg='cfgb.py', indjson='indb.json', res='resb.pkl'),
 }
 BIST = set(PAZAR['bist']['hisseler'])
-PORSIYON = {'abd': 1200, 'bist': 10000}   # varsayılan 1 porsiyonun para karşılığı, USD / TL (Rıdvan 28.12.2026); telefonda docs/karar.js PORSIYON ile aynı
+PORSIYON = {'abd': 1200, 'bist': 20000}   # varsayılan 1 porsiyonun para karşılığı, USD / TL (Rıdvan 28.12.2026); BIST'te o gün elde olan hisselerin boyu sabittir (adet/4, pano data/porsiyon/bist); telefonda docs/karar.js PORSIYON ile aynı
 EXCH = {h: v['borsa'] for h, v in LISTE.items() if v.get('borsa')}   # pazar varsayılanından farklı borsa
 
 
@@ -278,7 +278,7 @@ def aday_uygula(s, o):
 
 
 def porsiyon_varsayilan(pazar, fiyat):
-    """1 porsiyonun varsayılan adedi: ABD 1.200 $, BIST 10.000 TL karşılığı. ABD'de 10 adetten azı kesirli (0,01), BIST'te en az 1 tam adet."""
+    """1 porsiyonun varsayılan adedi: ABD 1.200 $, BIST'te yeni hisse 20.000 TL karşılığı. ABD'de 10 adetten azı kesirli (0,01), BIST'te en az 1 tam adet."""
     x = PORSIYON[pazar] / fiyat
     return round(x, 2) if pazar == 'abd' and x < 10 else float(max(1, round(x)))
 
@@ -451,6 +451,7 @@ def cmd_analiz(a):
     PORS = porsiyon_yukle(a.pazar, a.porsiyon or os.path.join(IS, f'porsiyon_{a.pazar}.json'))
     if not POZ: print('UYARI: teknik/is/pozisyon_%s.json yok → adetler boş kalır (önce `pozisyon`)' % a.pazar)
     if POZ: print(f"Porsiyon: varsayılan {PORSIYON[a.pazar]} {P['para']} karşılığı" + (' · elle: ' + ', '.join(f'{h} {num(v)}' for h, v in PORS.items()) if PORS else ''))
+    for h in [h for h in PORS if h in POZ and not float(POZ[h] or 0)]: PORS.pop(h)      # tamamen satılmış hisse yeniden alınırsa yeni sayılır
     ISL = json.load(open(pf)).get('islemler') or [] if os.path.exists(pf) else []
     ESKI_H = {x['hisse'] for x in json.load(open(os.path.join(VERI, 'pano_tahminler.json')))}
     for s in P['hisseler']:
@@ -635,7 +636,7 @@ def cmd_yayinla(a):
     pors = {h: p['hisseler'][h]['pozisyon']['porsiyon'] for h in H if p['hisseler'][h].get('pozisyon')}
     oto = {h: v for h, v in pors.items() if p['hisseler'][h]['pozisyon'].get('oto')}
     if pors:   # telefona yalnız elle verilmiş boylar gider; varsayılanı karar.js sinyal fiyatından kendisi hesaplar
-        json.dump(dict(pors, oto=oto), open(os.path.join(IS, f'porsiyon_{pz}.json'), 'w'), indent=1); porsiyon_kutu(pz, {h: v for h, v in pors.items() if h not in oto})
+        json.dump(dict(pors, oto=oto), open(os.path.join(IS, f'porsiyon_{pz}.json'), 'w'), indent=1); porsiyon_kutu(pz, {h: 0 if h in oto else v for h, v in pors.items()})   # 0: sabit boyu sil, varsayılana dön
     # 5) alarm listesi
     AL, gecti = [], []
     for h in H:
@@ -698,8 +699,8 @@ def merdiven_ust_satirlar(p):
 def merdiven_tablo(p):
     H = [h for h, o in p['hisseler'].items() if o.get('merdiven')]
     if not H: return []
-    md = ['\n## Stop merdiveni (v2.7, bağlayıcı)\n', 'Kapanış çizginin altında: 1 s → elde en fazla 2 porsiyon · 4 s → en fazla 1 · haftalık (cuma) → tamamen çık · 15 dk yalnız uyarı (Pine). Çizgiler hareketli; anlık değer Pine "Claude Stop Merdiveni".\n',
-          '| Hisse | 1 saat | 4 saat | Haftalık |', '|---|---|---|---|']
+    md = ['\n## Stop merdiveni (v2.7, bağlayıcı)\n', 'Kapanış çizginin altında: 4 s → elde en fazla 1 porsiyon · haftalık (cuma) → tamamen çık · 15 dk ve 1 s yalnız uyarı. Çizgiler hareketli; anlık değer Pine "Claude Stop Merdiveni".\n',
+          '| Hisse | 1 saat (uyarı) | 4 saat | Haftalık |', '|---|---|---|---|']
     for h in H:
         M = p['hisseler'][h]['merdiven']
         f = lambda k: (f"{M[k]['yontem']} {tr(M[k]['seviye'])}" + ((' **ALTINDA**' if M[k].get('gecerli', M[k]['alti']) else f" altında (eski kırılım {M[k].get('kirilim_kapanis')}, emir düşmez)") if M[k]['alti'] else '')) if k in M else '—'

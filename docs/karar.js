@@ -3,9 +3,9 @@
    ES5; tüm metin textContent ile yazılır. */
 (function(){
   "use strict";
-  var TF={"1s":["1 saatlik stop","en fazla 2 porsiyon kalsın"],"4s":["4 saatlik stop","en fazla 1 porsiyon kalsın"],"1H":["Haftalık stop","tamamen çık"],cekirdek:["Çekirdek stop","1 porsiyon sat"]};
+  var TF={"4s":["4 saatlik stop","en fazla 1 porsiyon kalsın"],"1H":["Haftalık stop","tamamen çık"],cekirdek:["Çekirdek stop","1 porsiyon sat"]};
   var AY=["Oca","Şub","Mar","Nis","May","Haz","Tem","Ağu","Eyl","Eki","Kas","Ara"], AZ=10;
-  var PORSIYON={us:1200,bist:10000};   /* 1 porsiyonun varsayılan para karşılığı ($ / TL); teknik/haftalik.py PORSIYON ile aynı */
+  var PORSIYON={us:1200,bist:20000};   /* 1 porsiyonun varsayılan para karşılığı ($ / TL); teknik/haftalik.py PORSIYON ile aynı */
   function varsayilan(k,f){var x=PORSIYON[k]/f; return !(x>0)?0:k==="us"&&x<10?Math.round(x*100)/100:Math.max(1,Math.round(x))}
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined&&x!==null)e.textContent=x;return e}
   function n(x,d){return (+x).toLocaleString("tr-TR",{minimumFractionDigits:d,maximumFractionDigits:d})}
@@ -21,7 +21,8 @@
   var HESAP={us:[["midas_usd","Midas-USD"],["ibkr","IBKR"]],bist:[["midas_tr","Midas-TR"],["info_tr","Info-TR"]]};
   function kitaplar(ISL,pazar,H,P){
     if(!ISL||!ISL.rows)return [{acc:"",ad:"",H:H,P:P,k:pazar}];
-    var boy=(ISL.porsiyon||{})[pazar==="us"?"abd":"bist"]||{};   /* elle verilmiş boylar (haftalık analiz kutusu): Midas hesapları içindir */
+    var boy=(ISL.porsiyon||{})[pazar==="us"?"abd":"bist"]||{};   /* sabit boylar (şifreli kutu): "HİSSE" Midas, "info_tr:HİSSE" öteki hesap */
+    function boyu(acc){var o={}, m=acc.indexOf("midas")===0; Object.keys(boy).forEach(function(b){var i=b.indexOf(":"); if(i<0?m:b.slice(0,i)===acc)o[b.slice(i+1)]=boy[b]}); return o}
     return HESAP[pazar].map(function(a){var tx=[],net={},pf={};
       ISL.rows.forEach(function(r){if(r.acc!==a[0]||!r.sym||!(+r.qty>0)||["open","buy","sell"].indexOf(r.act)<0)return;
         net[r.sym]=(net[r.sym]||0)+(r.act==="sell"?-r.qty:+r.qty); if(r.act!=="open")tx.push({action:r.act,ticker:r.sym,date:r.d,shares:+r.qty,price:+r.px})});
@@ -32,7 +33,7 @@
           for(var i=0;i<var_.length;i++){var z=var_[i]; if(z.ticker===y.ticker&&z.action===y.action&&Math.abs(z.shares-y.shares)<1e-6&&Math.abs(z.price-y.price)<1e-6&&Math.abs(fark(z.date,y.date))<=1){var_.splice(i,1);return}}
           tx.push(y); net[y.ticker]=(net[y.ticker]||0)+(y.action==="sell"?-y.shares:+y.shares)})}
       Object.keys(net).forEach(function(t){if(net[t]>1e-6)pf[t]={shares:net[t]}});
-      return {acc:a[0],ad:a[1],k:pazar,boy:a[0].indexOf("midas")===0?boy:{},H:{transactions:tx},P:{portfolio:pf}}});
+      return {acc:a[0],ad:a[1],k:pazar,boy:boyu(a[0]),H:{transactions:tx},P:{portfolio:pf}}});
   }
   function sonFiyat(Q,BARS,t){var q=((Q&&Q.quotes)||{})[t], b=((BARS&&BARS.bars)||{})[t]; return +(q&&q.c)||(b&&b.length?+b[b.length-1][4]:0)||null}
 
@@ -42,7 +43,7 @@
     var cur=+((P&&P.portfolio&&P.portfolio[s.hisse])||{}).shares||0, al=0, sat=0;
     T.forEach(function(x){if(x.action==="buy")al+=+x.shares; else sat+=+x.shares});
     var s0=cur-al+sat; if(!(s0>1e-6))return null;                       /* sinyal günü elde değildi */
-    var p=+pors[(acc?acc+":":"")+s.hisse]||+(boy||{})[s.hisse]||varsayilan(pz,s.fiyat), tahmin=!p&&s.kalan!==0; if(!p)p=s0/4;      /* boy: telefondaki kutu → elle verilmiş → 1.200 $ / 10.000 TL (sinyal fiyatından) → eldekinin dörtte biri */
+    var p=+pors[(acc?acc+":":"")+s.hisse]||+(boy||{})[s.hisse]||varsayilan(pz,s.fiyat), tahmin=!p&&s.kalan!==0; if(!p)p=s0/4;      /* boy: telefondaki kutu → elle verilmiş → 1.200 $ / 20.000 TL (sinyal fiyatından) → eldekinin dörtte biri */
     var kal=s.kalan===null||s.kalan===undefined?Math.max(0,s0-p):Math.min(s0,s.kalan*p), hedef=s0-kal;
     var px=sonFiyat(Q,BARS,s.hisse), o={s:s,acc:acc||"",s0:s0,hedef:hedef,tahmin:tahmin,px:px,p:p,satilan:Math.min(sat,hedef)};
     if(!(hedef>1e-6)){o.d="uygun";return o}
@@ -63,7 +64,8 @@
   function hesap(SL,H,P,Q,pors){return topla(SL,[{acc:"",ad:"",H:H,P:P}],Q,null,pors)}
   function topla(SL,K,Q,BARS,pors){
     pors=pors||porsOku(); var D=[], by={}, acik, sonBar=(SL&&SL.son_bar)||"";
-    K.forEach(function(k){((SL&&SL.sinyaller)||[]).forEach(function(s){var o=durum(s,k.H,k.P,Q,pors,k.acc,BARS,k.boy,k.k); if(o){o.ad=k.ad;o.yeni=s.tarih>=sonBar;D.push(o)}})});
+    K.forEach(function(k){((SL&&SL.sinyaller)||[]).forEach(function(s){if(s.tf==="1s")return;   /* 1 saatlik kademe 28.12.2026'dan beri yalnız uyarı */
+      var o=durum(s,k.H,k.P,Q,pors,k.acc,BARS,k.boy,k.k); if(o){o.ad=k.ad;o.yeni=s.tarih>=sonBar;D.push(o)}})});
     D.forEach(function(o){if(o.d!=="bekliyor"&&o.d!=="kismen")return; var t=o.acc+":"+o.s.hisse, e=by[t];   /* hisse başına en ağır sinyal */
       if(!e||agir(o,e))by[t]=o});
     acik=Object.keys(by).map(function(t){return by[t]}).sort(function(a,b){return (a.s.kalan===0?0:1)-(b.s.kalan===0?0:1)||(a.s.bar<b.s.bar?-1:1)});

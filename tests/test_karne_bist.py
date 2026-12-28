@@ -82,3 +82,7 @@ def test_porsiyon_kutusu_deftere_girer(tmp_path, monkeypatch):
     monkeypatch.setattr(D.common, "load_json", lambda p, *a: {"pem": pem})
     d = {}
     assert D.porsiyon_al(d) == 1 and d["porsiyon"] == {"abd": {"AAA": 12}} and D.porsiyon_al(d) == 0
+    (tmp_path / "defter/inbox/porsiyon_abd.box.json").write_text(json.dumps(D.box_seal(dict(type="porsiyon", pazar="abd", boy={"CCC": 3}), pub)))
+    assert D.porsiyon_al(d) == 1 and d["porsiyon"]["abd"] == {"AAA": 12, "CCC": 3}      # kutuda olmayan korunur
+    (tmp_path / "defter/inbox/porsiyon_abd.box.json").write_text(json.dumps(D.box_seal(dict(type="porsiyon", pazar="abd", boy={"AAA": 0}), pub)))
+    assert D.porsiyon_al(d) == 1 and d["porsiyon"]["abd"] == {"CCC": 3}                 # 0 siler

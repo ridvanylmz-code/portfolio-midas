@@ -52,7 +52,7 @@ git clone --filter=blob:none https://github.com/ridvanylmz-code/portfolio-midas.
 - **Kenardaki porsiyon:** bir alt KRİTİK destekte yarım (etiket boyu büyütmez); Savunma ve risk-off'ta kullanılmaz.
 
 **Stop merdiveni (v2.7, 17.12.2026'dan BAĞLAYICI; kod `teknik/kod/merdiven.py`, araştırma `v27_stop_test.py`):** hisse başına 4 çizgi (yöntem `SECIM`), tetik = o periyodun bar **kapanışı** çizgi altında (fitil sayılmaz).
-- 15 dk → yalnız uyarı (satış yok) · 1 s → elde en fazla 2 porsiyon · 4 s → en fazla 1 porsiyon · haftalık (cuma kapanışı; cuma tatilse o haftanın son işlem günü, takvim `merdiven.py` TATIL) → tamamen çık. Satışlar birikimli, her kademe bir kez.
+- 15 dk ve 1 s → yalnız uyarı (satış yok; 1 s 28.12.2026'da kullanıcı kararıyla satıştan çıktı, sınama `teknik/arastirma/cikis_2026-12`) · 4 s → elde en fazla 1 porsiyon · haftalık (cuma kapanışı; cuma tatilse o haftanın son işlem günü, takvim `merdiven.py` TATIL) → tamamen çık. Satışlar birikimli, her kademe bir kez.
 - **Yürürlük:** 4 s ve haftalık stopta yalnız 17.12.2026 ve sonrasında kapanışla oluşan kırılım geçerli; daha önce kırılıp hâlâ altında olan hissede emirler düşmez ("eski kırılım" satırı). Fiyat çizgi üstüne kapanıp yeniden altına kapanırsa normal tetik (4 s: ≤1 porsiyon, haftalık: TAMAMEN ÇIK).
 - 4 s ve haftalık tetikte `analiz`/`yayinla` hissenin ve defterin **en üstüne** "⛔ <HİSSE>: SAT …" yazar; kullanıcıya çıktıda da ilk satır budur. Haftalık tetikte o hissenin tüm alım/satış emirleri düşer; geri giriş yalnız haftalık kapanış çizgi üstüne dönünce. 4 s tetikte geri alım 4 s kapanış çizgi üstüne dönmeden yok.
 - Çekirdek stop (KRİTİK destek) ayrıca geçerli; hangisi önce gelirse. Merdiven nakit bandından bağımsız uygulanır. "Altta başka destek var" diye ertelenmez.

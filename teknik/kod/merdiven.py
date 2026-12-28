@@ -2,7 +2,7 @@
 
 Her hissede 4 periyot çıkış çizgisi; tetik = o periyodun bar KAPANIŞI çizginin altında (fitil sayılmaz).
   15 dk → yalnız UYARI (satış yok; Pine alarmı)
-  1 s   → elde en fazla 2 porsiyon (4 üzerinden)
+  1 s   → yalnız UYARI (28.12.2026 kullanıcı kararı; sınama: teknik/arastirma/cikis_2026-12/SINAMA.md, kademe getiri eklemedi)
   4 s   → elde en fazla 1 porsiyon  · analizde hissenin EN ÜSTÜNDE "SAT"
   1 H   → tamamen çık (cuma kapanışı) · analizde hissenin EN ÜSTÜNDE "SAT — TAMAMEN ÇIK"; geri giriş yalnız haftalık kapanış çizgi üstüne dönünce
 Satışlar birikimli ve bir kez; çekirdek stop (KRİTİK destek) ayrıca geçerli, hangisi önce gelirse.
@@ -26,7 +26,7 @@ SECIM = {   # v27_stop_test: şans testi (p ≤ 0,10) + iki dönem geçenler; di
     'MIATK': {'4s': 'EMA50', '1H': 'EMA10'},
     'THYAO': {'4s': 'EMA89'},
 }
-KALAN = {'1s': 2, '4s': 1, '1H': 0}
+KALAN = {'4s': 1, '1H': 0}   # satış yapan kademeler; 15dk ve 1s yalnız uyarı
 YURURLUK = '2026-12-17'   # 4s ve haftalık: bu tarihten önce kapanışla kırılmış (ve o günden beri altında kalan) stop emir düşürmez (kullanıcı kararı 17.12.2026);
                           # çizgi üstüne kapanıp yeniden altına kapanırsa (yeni kırılım) geçerli olur          # tetikte elde kalacak en fazla porsiyon
 # Borsa tatilleri tek yerde: scripts/takvim.py (saat, rejim ve haftalık kapanış aynı takvimi okur).
@@ -127,9 +127,9 @@ def emirler(sym, M):
                           kosul=f"{x['kac_bar']} {'haftadır' if tf == '1H' else 'bardır'} altında (kırılım {x['kirilim_kapanis']}, {x['kirilim_fiyat']:.4g}). " +
                                 ("Cuma kapanışı çizgi üstüne çıkıp sonra yeniden altına kapanırsa → TAMAMEN ÇIK" if tf == '1H' else "4s kapanış çizgi üstüne çıkıp sonra yeniden altına kapanırsa → SAT, elde en fazla 1 porsiyon")))
             continue
-        if tf == '1s' and x['alti'] and not ust:
-            E.append(dict(tip='stop', merdiven=True, kalan=2, emir='Sat — elde en fazla 2 porsiyon (1s stop)', fiyat=x['seviye'], kaynak=f"1s {x['yontem']} {x['seviye']:.4g}",
-                          kosul=f"Son 1s kapanış {x['kapanis']:.4g} çizginin altında; geri alım 1s kapanış çizgi üstüne dönünce ve salınım teyidiyle"))
+        if tf == '1s':
+            E.append(dict(tip='uyari', merdiven=True, seviye=True, kalan=None, emir='Merdiven 1 saat: yalnız uyarı (satış yok)', fiyat=x['seviye'], kaynak=f"1 saat {x['yontem']}",
+                          kosul=f"Son 1s kapanış {x['kapanis']:.4g} çizginin {'altında' if x['alti'] else 'üstünde'}; satış kararı 4 saatlik ve haftalık çizgide"))
             continue
         E.append(dict(tip='uyari', merdiven=True, seviye=True, kalan=KALAN[tf], emir=f"Merdiven {TF_AD[tf]}: kapanış altı → elde en fazla {KALAN[tf]} porsiyon" if KALAN[tf] else 'Merdiven haftalık: cuma kapanışı altı → tamamen çık',
                       fiyat=x['seviye'], kaynak=f"{TF_AD[tf]} {x['yontem']}", kosul='Çizgi hareketli; güncel değer Pine "Claude Stop Merdiveni"nde'))
@@ -162,7 +162,7 @@ def pine():
             sat.append(f"    => {f(_kod(VARSAYILAN[tf])[i])}")
     return f'''//@version=6
 // Claude Stop Merdiveni (v2.7) — teknik/kod/merdiven.py pine ile üretilir; elle düzenleme.
-// Tetik = periyodun bar KAPANIŞI çizginin altında. 15dk: yalnız uyarı · 1s: elde en fazla 2 porsiyon · 4s: en fazla 1 · Haftalık: tamamen çık.
+// Tetik = periyodun bar KAPANIŞI çizginin altında. 15dk ve 1s: yalnız uyarı · 4s: en fazla 1 · Haftalık: tamamen çık.
 indicator("Claude Stop Merdiveni", overlay = true, max_labels_count = 100)
 {chr(10).join(sat)}
 f_cizgi(k, p, m) =>
@@ -184,7 +184,7 @@ f_htf(tf, k, p, m) =>
 [ld, cd, ld2, cd2, td] = f_htf("W", kd, pd, md)
 goster15 = input.bool(true, "15 dk çizgisi")
 plot(goster15 ? la : na, "15dk (uyarı)", color.new(color.gray, 30), 1, plot.style_stepline)
-plot(lb, "1s (→2 porsiyon)", color.new(color.orange, 0), 1, plot.style_stepline)
+plot(lb, "1s (uyarı)", color.new(color.orange, 0), 1, plot.style_stepline)
 plot(lc, "4s (→1 porsiyon)", color.new(color.red, 0), 2, plot.style_stepline)
 plot(ld, "Haftalık (→hepsi)", color.new(color.maroon, 0), 3, plot.style_stepline)
 kir(c, l, c2, l2) => c < l and not (c2 < l2)
@@ -198,7 +198,7 @@ f_al(kirildi, t, sent, msg) =>
         alert(syminfo.ticker + " — " + msg, alert.freq_all)
     yeni ? t : sent
 s15 := f_al(kir(ca, la, ca2, la2), ta_, s15, "15 dk stop UYARI (satış yok): kapanış " + str.tostring(ca) + " < " + str.tostring(la, format.mintick))
-s1 := f_al(kir(cb, lb, cb2, lb2), tb, s1, "1 saat stop: SAT, elde en fazla 2 porsiyon. Kapanış " + str.tostring(cb) + " < " + str.tostring(lb, format.mintick))
+s1 := f_al(kir(cb, lb, cb2, lb2), tb, s1, "1 saat stop UYARI (satış yok): kapanış " + str.tostring(cb) + " < " + str.tostring(lb, format.mintick))
 s4 := f_al(kir(cc, lc, cc2, lc2), tc, s4, "4 saat stop: SAT, elde en fazla 1 porsiyon. Kapanış " + str.tostring(cc) + " < " + str.tostring(lc, format.mintick))
 sw := f_al(kir(cd, ld, cd2, ld2), td, sw, "HAFTALIK STOP: TAMAMEN ÇIK. Cuma kapanışı " + str.tostring(cd) + " < " + str.tostring(ld, format.mintick))
 plotshape(ta.change(tc) != 0 and kir(cc, lc, cc2, lc2), "4s kırılım", shape.triangledown, location.abovebar, color.red, text = "4s SAT", size = size.tiny)
@@ -216,7 +216,7 @@ if barstate.islast
     table.cell(tb_, 2, 0, "Son kapanış", text_size = size.small)
     table.cell(tb_, 3, 0, "Eylem", text_size = size.small)
     f_sat(1, "15 dk", la, ca, "uyarı")
-    f_sat(2, "1 saat", lb, cb, "≤2 porsiyon")
+    f_sat(2, "1 saat", lb, cb, "uyarı")
     f_sat(3, "4 saat", lc, cc, "SAT ≤1 porsiyon")
     f_sat(4, "Haftalık", ld, cd, "TAMAMEN ÇIK")
 '''

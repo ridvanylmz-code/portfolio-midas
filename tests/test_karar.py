@@ -84,8 +84,8 @@ def test_porsiyon_boyu_ve_zaten_uygun():
 
 @js
 def test_elde_olmayan_geri_alinan_ve_donen():
-    s = [sig("BBB", "1H", "2026-12-18", 100, 0), sig("AAA", "1s", "2026-12-21", 100, 2, dict(tarih="2026-12-21", fiyat=101)),
-         sig("AAA", "1s", "2026-12-22", 100, 2, dict(tarih="2026-12-24", fiyat=104))]
+    s = [sig("BBB", "1H", "2026-12-18", 100, 0), sig("AAA", "4s", "2026-12-21", 100, 1, dict(tarih="2026-12-21", fiyat=101)),
+         sig("AAA", "4s", "2026-12-22", 100, 1, dict(tarih="2026-12-24", fiyat=104))]
     r = calis(s, [tx("sell", "AAA", "2026-12-23", 40, 95, undone=True)], {"AAA": 40}, {"AAA": 105})
     assert [x["d"] for x in r["hepsi"]] == ["anlik", "dondu"] and len(r["donen"]) == 1 and abs(r["donen"][0]["etki"] - 4) < 1e-9 and not r["acik"]
 
@@ -122,7 +122,7 @@ def test_dort_hesap_ayri_izlenir():
 
 @js
 def test_porsiyon_boyu_otomatik_gelir():
-    """Elle verilmiş boy yalnız Midas'ta; öteki hesapta varsayılan 1.200 $ / 10.000 TL (sinyal fiyatından); kutudaki sayı önceliklidir."""
+    """Elle verilmiş boy yalnız Midas'ta; öteki hesapta varsayılan 1.200 $ / 20.000 TL (sinyal fiyatından); kutudaki sayı önceliklidir."""
     I = dict(rows=[dict(acc=a, act="buy", sym="AAA", qty=40, px=9, d="2026-11-02") for a in ("midas_usd", "ibkr")], recon=[], porsiyon=dict(abd=dict(AAA=15)))
     v = dict(I=I, SL=dict(son_bar="2026-12-24", sinyaller=[sig("AAA", "4s", "2026-12-22", 100, 1)]))
     f = "K.topla(V.SL,K.kitaplar(V.I,'us'),{},null,%s).acik.map(function(o){return [o.ad,o.hedef,o.tahmin]})"
@@ -135,8 +135,8 @@ def test_varsayilan_porsiyon_telefon_ve_analiz_ayni(tmp_path):
     sys.path.insert(0, str(ROOT / "teknik"))
     import haftalik as HF
     m = re.search(r"PORSIYON=\{us:(\d+),bist:(\d+)\}", (ROOT / "docs/karar.js").read_text())
-    assert HF.PORSIYON == {"abd": int(m[1]), "bist": int(m[2])} == {"abd": 1200, "bist": 10000}
-    assert [HF.porsiyon_varsayilan("abd", 100), HF.porsiyon_varsayilan("abd", 400), HF.porsiyon_varsayilan("bist", 336), HF.porsiyon_varsayilan("bist", 25000)] == [12, 3, 30, 1]
+    assert HF.PORSIYON == {"abd": int(m[1]), "bist": int(m[2])} == {"abd": 1200, "bist": 20000}
+    assert [HF.porsiyon_varsayilan("abd", 100), HF.porsiyon_varsayilan("abd", 400), HF.porsiyon_varsayilan("bist", 336), HF.porsiyon_varsayilan("bist", 25000)] == [12, 3, 60, 1]
     f = tmp_path / "p.json"                                   # oto değere eşit sayı elle sayılmaz; değiştirilen sayı korunur
     f.write_text(json.dumps(dict(SASA=8000, THYAO=50, oto=dict(SASA=8000, THYAO=30))))
     assert HF.porsiyon_yukle("bist", str(f)) == {"THYAO": 50}
@@ -152,3 +152,22 @@ def test_varsayilan_porsiyonda_eksik_satilmis_sayilmaz():
     assert b["emirler"][0]["adet"] == 3
     I = [dict(zaman="2026-12-20T10:00", islem="SATIŞ", hisse="A", adet=6), dict(zaman="2026-12-21T10:00", islem="ALIŞ", hisse="A", adet=2), dict(zaman="2026-10-01T10:00", islem="SATIŞ", hisse="A", adet=9)]
     assert HF.son_satilan(I, "A", "2026-12-28") == 4
+
+
+@js
+def test_bir_saatlik_yalniz_uyari():
+    """28.12.2026 kararı: 1 saatlik kırılım satış üretmez; eski kayıtlar da gösterilmez."""
+    assert calis([sig("AAA", "1s", "2026-12-22", 100, 2)], [], {"AAA": 40}, {"AAA": 95})["hepsi"] == []
+    import merdiven as M
+    assert set(M.KALAN) == {"4s", "1H"}
+    x = dict(yontem="EMA89", seviye=10.0, kapanis=9.0, alti=True, kac_bar=1, gecerli=True, yeni=True, kirilim_kapanis="2026-12-22", kirilim_fiyat=9.0, kirilim_bar="2026-12-22")
+    ust, E = M.emirler("AAA", {"1s": x})
+    assert ust is None and all(e["tip"] != "stop" for e in E)
+
+
+@js
+def test_sabit_boy_hesap_basina():
+    I = dict(rows=[dict(acc=a, act="buy", sym=h, qty=40, px=9, d="2026-11-02") for a in ("midas_tr", "info_tr") for h in ("SASA", "YENI")], recon=[], porsiyon=dict(bist={"SASA": 10, "info_tr:SASA": 5}))
+    v = dict(I=I, SL=dict(son_bar="2026-12-24", sinyaller=[sig(h, "4s", "2026-12-22", 1000, 1) for h in ("SASA", "YENI")]))
+    r = node("K.topla(V.SL,K.kitaplar(V.I,'bist'),{},null,{}).hepsi.map(function(o){return [o.ad,o.s.hisse,o.p]})", v)
+    assert sorted(r) == [["Info-TR", "SASA", 5], ["Info-TR", "YENI", 20], ["Midas-TR", "SASA", 10], ["Midas-TR", "YENI", 20]]

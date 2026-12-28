@@ -25,7 +25,7 @@
   q.onclick = function () {
     var o = { sayfa: up + (cur === "bist" ? "bist/tg.html" : "tg.html"), bugun: up + "bugun.html", ad: cur === "bist" ? "BIST" : "ABD" };
     if (window.Menu) return Menu.yardim(o);
-    var j = document.createElement("script"); j.src = up + "menu.js?v=2"; j.onload = function () { Menu.yardim(o) }; document.head.appendChild(j);
+    var j = document.createElement("script"); j.src = up + "menu.js?v=3"; j.onload = function () { Menu.yardim(o) }; document.head.appendChild(j);
   };
   nav.appendChild(q);
   document.body.insertBefore(nav, document.body.firstChild);

@@ -48,7 +48,7 @@
         if(!planTarih||e.hafta<planTarih)planTarih=e.hafta;
         var f=+e.fiyat; if(/ESKİ kırılım/.test(e.emir))return;
         if(e.tip==="stop"&&/^SAT /i.test(e.emir)){      /* planın verdiği merdiven satışı: sinyal kaydında varsa oradan gelir, yoksa asla gizlenmez */
-          var mt=/haftalık/i.test(e.emir)?"1H":/\b4s\b/.test(e.emir)?"4s":"1s", tm=/TAMAMEN/.test(e.emir);
+          var mt=/haftalık/i.test(e.emir)?"1H":/\b4s\b/.test(e.emir)?"4s":"1s", tm=/TAMAMEN/.test(e.emir); if(mt==="1s")return;   /* 1 saatlik yalnız uyarı */
           if(!((x.SL&&x.SL.sinyaller)||[]).some(function(s){return s.hisse===t&&s.tf===mt}))ekle(t,"yap",{on:tm?0:1,tur:"sinyal",tam:tm,cls:"dn",ne:e.emir.replace(/^SAT\s*—\s*/i,"Sat: "),f:f>0?f:null,not:e.kosul});
           return}
         if(!(f>0))return;
@@ -67,7 +67,7 @@
         }else if(e.tip==="sigorta"){
           if(d>=0&&!/Risk-off/i.test(e.kosul||""))ekle(t,"yap",{on:6,tur:"al",cls:"acc",ne:"Sattıysan yarısını geri al",f:f,not:e.kosul});
         }else if(e.tip==="uyari"&&/^Merdiven/.test(e.emir)){
-          var tf=/1 saat/.test(e.emir)?"1s":/4 saat/.test(e.emir)?"4s":"1H";
+          var tf=/1 saat/.test(e.emir)?"1s":/4 saat/.test(e.emir)?"4s":"1H"; if(tf==="1s"){if(d<=0)ekle(t,"yakin",{on:7,cls:"warn",ne:"1 saatlik uyarı çizgisinin altında",f:f,u:d,not:"Satış yok; karar 4 saatlik ve haftalık çizgide"}); return}
           if(((x.SL&&x.SL.sinyaller)||[]).some(function(s){return s.hisse===t&&s.tf===tf&&s.tarih>=e.hafta}))return;   /* bu kırılım zaten kayıtta */
           if(d<=YAKIN)ekle(t,"yakin",{on:d<=0?1:3,cls:d<=0?"dn":"warn",ne:({"1s":"1 saatlik","4s":"4 saatlik","1H":"Haftalık"})[tf]+" stop çizgisi",f:f,u:d,
             not:(d<=0?"Fiyat plandaki çizginin altında; çizgi hareketli, kesin sinyal gece yazılır. ":"")+(tf==="1H"?"Hafta kapanışı":"Kapanış")+" altında kalırsa: "+e.emir.split("→").pop().trim()});

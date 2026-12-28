@@ -405,11 +405,12 @@ def box_open(env):
 
 
 def porsiyon_al(d):
-    """Kutudaki porsiyon boylarını (haftalik.py porsiyon_kutu) deftere alır; gece kaydı da çağırır. Dönüş: işlenen kutu sayısı."""
+    """Kutudaki porsiyon boylarını (haftalik.py porsiyon_kutu) deftere alır; gece kaydı da çağırır. Kutuda olmayan hisse korunur, 0 siler. Dönüş: işlenen kutu sayısı."""
     n = 0
     for p in sorted(common.path(INBOX).glob("porsiyon_*.box.json")) if common.path(INBOX).exists() else []:
         item = box_open(json.loads(p.read_text()))
-        d.setdefault("porsiyon", {})[item["pazar"]] = {k: v for k, v in item["boy"].items() if v}
+        b = {**d.setdefault("porsiyon", {}).get(item["pazar"], {}), **item["boy"]}
+        d["porsiyon"][item["pazar"]] = {k: v for k, v in b.items() if v}
         p.unlink()
         n += 1
     return n
