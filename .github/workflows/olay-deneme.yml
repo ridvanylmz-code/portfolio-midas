@@ -1,0 +1,15 @@
+name: Şirket olayları - veri denemesi
+# Bir kez: KAP robots kuralı ve tek sorgu, SEC 8-K örnekleri. Dosya yazmaz.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  dene:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+      - run: pip install -q requests && python teknik/arastirma/olay_2026-12/dene.py
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
