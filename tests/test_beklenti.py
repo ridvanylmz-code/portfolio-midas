@@ -29,6 +29,12 @@ def test_zarar_azalmasi_yukselis_sayilir():
     assert B.tahmin_yonu([[2, 1, 1], [1, 2, 2]], 60) == "karisik" and B.tahmin_yonu([[1, 1, None], None], 60) is None
 
 
+def test_yahoo_sifiri_eksik_ve_az_analist():
+    o = B.birlestir({"close": 20}, {"tahmin": [[0.0, 0.0, 1.83], [.48, .48, .51]], "analist": [1, 2]}, BUGUN)
+    assert o["tahmin"][0] is None and o["az"] and o["yon"] == "asagi"
+    assert "satis" not in B.birlestir(tv(revenue_fq=0, revenue_forecast_fq=111e3, earnings_per_share_fq=1, earnings_per_share_forecast_fq=1), {}, BUGUN)["son"]
+
+
 def test_birlestir_celiski_eski_bilanco_ve_bos():
     o = B.birlestir(tv(earnings_per_share_fq=.47, earnings_per_share_forecast_fq=-.1), {"ceyrek": [["2026-09-30", -.5, -.1]]}, BUGUN)
     assert o["celiski"] and o["son"]["satis"][2:] == [4.3, 1]

@@ -59,7 +59,7 @@ def birlestir(tv, yh, bugun):
     if tarih and timedelta(0) <= bugun - tarih <= timedelta(days=200):
         a, b, sg, sb = (sayi(tv.get(k)) for k in SUTUN[2:6])
         son = {"tarih": str(tarih)}
-        if sg is not None and sb and sb > 0:
+        if sg is not None and sb and sb >= 5e6:            # satışı yok denecek kadar az şirkette (ilaç geliştiren) yüzde anlamsız
             p = (sg / sb - 1) * 100
             son["satis"] = [y4(sg), y4(sb), round(p, 1), sinif(p, 2)]
         if a is not None and b is not None:
@@ -72,11 +72,14 @@ def birlestir(tv, yh, bugun):
         k = o.get("son", {}).get("kar")
         if k and k[2] is not None and C[-1][3] is not None and (bugun - datetime.fromisoformat(C[-1][0]).date()).days < 200 and k[2] * C[-1][3] < 0:
             o["celiski"] = True                         # iki kaynak kâr sürprizinde ters yönde: genelde tek seferlik kalemler
-    T = [t if t and sayi(t[0]) is not None else None for t in (yh.get("tahmin") or [None, None])]
+    # Yahoo eksik tahmini 0 yazıyor: tam sıfır "veri yok" sayılır
+    T = [[sayi(x) or None for x in t] if t and sayi(t[0]) else None for t in (yh.get("tahmin") or [None, None])]
     if any(T):
         o["tahmin"] = [t and [y4(sayi(x)) for x in t] for t in T]
         o["yon"] = tahmin_yonu(T, f)
         o["analist"] = yh.get("analist")
+        if max(o["analist"] or [0]) < 3:
+            o["az"] = True                              # 1–2 kişinin tahmini: yön zayıf bilgidir, takvimde etiketlenmez
     h, n = sayi(tv.get("price_target_average")), sayi(tv.get("recommendation_total"))
     if h and n and f:
         o["hedef"] = [y4(h), int(n), y4(f)]
@@ -92,9 +95,8 @@ def yahoo(sembol):
     t = x.eps_trend
     if t is not None and len(t) and "current" in t:
         o["tahmin"] = [[sayi(t.loc[p].get(k)) for k in ("current", "30daysAgo", "90daysAgo")] if p in t.index else None for p in ("0y", "+1y")]
-        e = x.earnings_estimate
-        if e is not None and "numberOfAnalysts" in e:
-            o["analist"] = [int(sayi(e.loc[p, "numberOfAnalysts"]) or 0) if p in e.index else 0 for p in ("0y", "+1y")]
+        E = [e for e in (x.earnings_estimate, x.revenue_estimate) if e is not None and "numberOfAnalysts" in e]      # ABD'de kâr tablosunda sayı boş gelebiliyor
+        o["analist"] = [max([int(sayi(float(e.loc[p, "numberOfAnalysts"])) or 0) for e in E if p in e.index] or [0]) for p in ("0y", "+1y")]
     return o
 
 

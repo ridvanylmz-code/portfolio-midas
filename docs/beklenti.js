@@ -11,7 +11,7 @@
   function kv(w,a,b,c,alt){var r=el("div","kv"),s=el("span",c||"",b); s.style.maxWidth="66%"; s.style.textAlign="right"; r.appendChild(el("span","",a)); if(alt){var m=el("div","",alt); m.style.cssText="font-weight:400;color:var(--mut);font-size:12.5px"; s.appendChild(m)} r.appendChild(s); w.appendChild(r)}
   /* s: 1 üstünde, -1 altında, 0 beklentiye yakın */
   function soz(s){return s===1?["beklentinin üstünde","up"]:s===-1?["beklentinin altında","dn"]:["beklentiye yakın",""]}
-  function etiket(D,t){var k=D&&D.symbols&&D.symbols[t], y=k&&YON[k.yon]; return y&&(k.yon==="yukari"||k.yon==="asagi")?["kâr tahmini "+y[0],y[1]]:null}
+  function etiket(D,t){var k=D&&D.symbols&&D.symbols[t], y=k&&YON[k.yon]; return y&&!k.az&&(k.yon==="yukari"||k.yon==="asagi")?["kâr tahmini "+y[0],y[1]]:null}
   function render(box,t,D,cur){
     var k=D&&D.symbols&&D.symbols[t], yok=D&&D.yok&&D.yok.indexOf(t)>=0; if(!k&&!yok)return false;
     var w=el("div"); w.style.marginBottom="16px"; w.appendChild(el("div","big","Bilanço ve beklenti")); box.appendChild(w);
@@ -26,7 +26,7 @@
     if(k.tahmin&&k.yon){var y=YON[k.yon]; kv(w,"Kâr tahmini, 3 ayda",y[0],y[1]);
       ["Bu yıl","Gelecek yıl"].forEach(function(ad,i){var x=k.tahmin[i], m=k.analist&&k.analist[i]; if(x&&x[2]!==null)kv(w,ad,kar(x[2])+" → "+kar(x[0]),"",(m?m+" analist":"")+(x[1]!==null?(m?" · ":"")+"1 ay önce "+kar(x[1]):""))})}
     if(k.hedef){var f=(k.hedef[0]/k.hedef[2]-1)*100; kv(w,"Ortalama hedef fiyat",cur+n(k.hedef[0],k.hedef[0]<100?2:0),"",k.hedef[1]+" analist · fiyatın "+yuzde(f)+(f>=0?" üstünde":" altında"))}
-    w.appendChild(el("div","sub","Tahminler hisse başına kârdır; kaynak TradingView ve Yahoo, son bakış "+tr(k.bakildi)+". Hedef fiyatlar genelde iyimserdir. Bilgi içindir, alım nedeni değildir.")).style.marginTop="8px";
+    w.appendChild(el("div","sub","Tahminler hisse başına kârdır; kaynak TradingView ve Yahoo, son bakış "+tr(k.bakildi)+". "+(k.az&&k.yon?"Tahmini yalnız 1–2 analist veriyor, zayıf bilgidir. ":"")+"Birleşme ve tek seferlik kalemler farkı büyütebilir; hedef fiyatlar genelde iyimserdir. Bilgi içindir, alım nedeni değildir.")).style.marginTop="8px";
     return true;
   }
   window.BeklentiView={render:render,etiket:etiket};
