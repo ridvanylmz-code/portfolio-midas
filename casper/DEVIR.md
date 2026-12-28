@@ -68,6 +68,7 @@ python3 casper/arastirma/denet.py <aynı klasör> 25           # kural denetimi,
 `arastirma/` altındaki öteki betikler 23.12.2026 stop, kademe, 20 bar ve aynı dip denemeleridir. Kayıt için saklandı; ara veri dosyaları ve yolları bu repoda yoktur, düzenlemeden çalışmaz.
 
 ## Açık kalanlar
+- **TradingView'e yüklenmeyi bekleyen v16** (Rıdvan, 28.12.2026: "Düzelt, henüz yükleme"; TradingView'de v15): "Geçmiş işaretler" kapalıyken eski stop, giriş ve hassas stop çizgileri de grafikte gizlenir. Güncel planın kesik çizgileri kalır; tarayıcı ve veri penceresi değerleri değişmez.
 - v15 renkleri 28.12.2026'da TradingView'e yüklendi (Rıdvan'ın isteği): bütün stoplar ve "1 porsiyon sat (hassas)" etiketi kırmızı, öteki seviyeler turkuaz (`TURKUAZ`). `main`'deki `casper.pine` ve `casper_yakin.pine` de v15.
 - Casper alarmı yok.
 - Aynı dip kuralı ve 20 bar gece barlarıyla test edilmedi. 15 dakika hiç test edilmedi.

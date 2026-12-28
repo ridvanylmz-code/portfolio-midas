@@ -52,3 +52,10 @@ def test_basarisiz_kirilimda_ayni_dip_yeni_tepeyle_kurulur():
     G, (p, e, S, hazir) = ta.tekrar(h, l, c, a, 20, 60, 61, 63, 51.75); assert len(G) == 1 and hazir and e == -1 and h[p] == 53.18 and S == 51.42
     G, son = ta.tekrar(np.r_[h, 53.6], np.r_[l, 52.5], np.r_[c, 53.5], np.r_[a, .8], 20, 60, 61, 63, 51.75); assert G[-1] == (64, 68, 51.42) and son[1] == 68
     assert not ta.tekrar(np.r_[h, 51.5], np.r_[l, 51.0], np.r_[c, 51.2], np.r_[a, .8], 20, 60, 61, 63, 51.75)[1][3]          # dip kırıldı: kurulum biter
+
+def test_gecmis_kapaliyken_eski_cizgiler_gizlenir():
+    """Grafikte çizilen her plot "Geçmiş işaretler" ayarına bağlı; tarayıcı değerleri her durumda açık."""
+    for f in ("casper.pine", "casper_yakin.pine"):
+        P = [x for x in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), f), encoding="utf-8").read().split("\n") if x.startswith("plot(")]
+        G = [x for x in P if not x.endswith("display = display.data_window + display.pine_screener)")]
+        assert len(G) == 3 and all("display = GEC ? " in x for x in G)

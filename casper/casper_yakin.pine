@@ -1,7 +1,7 @@
 //@version=6
 // Casper: dip -> ilk tepe (P1) -> geri çekilme -> P1 üstünde kapanış -> 1.00'de 1 porsiyon -> net yükselen dip stopu.
 // casper/tarama.py ile aynı kurallar. Yalnız alış, spot, izleme amaçlı. Kapanmış barla çalışır, geriye dönük değişmez.
-indicator("Casper - Yakın Dönem", "Casper Yakın v15", overlay = true, max_lines_count = 100, max_labels_count = 300, max_bars_back = 1000)
+indicator("Casper - Yakın Dönem", "Casper Yakın v16", overlay = true, max_lines_count = 100, max_labels_count = 300, max_bars_back = 1000)
 color TURKUAZ = #00CED1  // stoplar dışındaki bütün seviyeler; stoplar kırmızı
 
 string gK  = "Kural"
@@ -14,7 +14,7 @@ float  NATR = input.float(2.0, "Net dip: düşüş en az (ATR)", step = 0.5, gro
 float  NDON = input.float(0.5, "Net dip: dönüş, düşüşün en az", step = 0.05, group = gK, tooltip = "Kapanış düşüşün bu kadarını geri alınca dip kesinleşir, stop oraya çıkar. Önceki tepenin aşılması gerekmez.")
 string SMOD = input.string("Otomatik", "Hassas stop: 1 porsiyon", ["Otomatik", "Kapalı"], group = gK, tooltip = "Otomatik: her periyotta, grafiğin kendi barlarıyla. Düşüş en az 1,25 ATR ve yükselişin üçte biriyse hassas dip sayılır; altında kapanışta 1 porsiyon satılır (bir kez), kalanlar normal stopta kalır.")
 string gG  = "Görünüm"
-bool   GEC  = input.bool(true, "Geçmiş işaretler", group = gG)
+bool   GEC  = input.bool(true, "Geçmiş işaretler", group = gG, tooltip = "Kapalıyken eski etiketler ve eski stop, giriş çizgileri gizlenir. Güncel planın seviyeleri kalır.")
 bool   TAB  = input.bool(true, "Tablo", group = gG)
 
 string UST = timeframe.isweekly ? "1M" : timeframe.isdaily ? "1W" : "1D"
@@ -241,8 +241,9 @@ if GEC and sHas
     label.new(bar_index, high, "1 porsiyon sat (hassas)", style = label.style_label_down, color = color.red, textcolor = color.white, size = size.small)
 if GEC and sSat
     label.new(bar_index, high, "ÇIK", style = label.style_label_down, color = color.red, textcolor = color.white, size = size.small)
-plot(acik ? HL : na, "Stop", color.red, 2, plot.style_linebr)
-plot(bekler and not acik ? H : na, "Giriş seviyesi (P1)", TURKUAZ, 1, plot.style_linebr)
+// Geçmiş kapalıyken yalnız grafikten gizlenir; tarayıcı ve veri penceresi değerleri aynı kalır
+plot(acik ? HL : na, "Stop", color.red, 2, plot.style_linebr, display = GEC ? display.all : display.all - display.pane)
+plot(bekler and not acik ? H : na, "Giriş seviyesi (P1)", TURKUAZ, 1, plot.style_linebr, display = GEC ? display.all : display.all - display.pane)
 
 // 1.618 geçilince yalnız sıradaki seviye: 2.618, 3.618, 4.236 (sonrası çizilmez)
 float gB = (gP - gD) / 0.382
@@ -346,7 +347,7 @@ alertcondition(tBek, "Kırılım bekliyor (hepsi)", "Casper Yakın kırılım be
 alertcondition(sSat, "ÇIK: stop altında kapanış", "Casper Yakın çık: {{ticker}} {{interval}}")
 alertcondition(sHed, "1.00 görüldü: 1 porsiyon sat", "Casper Yakın 1.00: {{ticker}} {{interval}}")
 // Yeni sütun ve filtre sonda: var olan tarayıcı ayarları kaymasın
-plot(hAcik ? HL2 : na, "Hassas stop: 1 porsiyon", color.red, 1, plot.style_linebr, display = display.pane + display.data_window + display.pine_screener)
+plot(hAcik ? HL2 : na, "Hassas stop: 1 porsiyon", color.red, 1, plot.style_linebr, display = GEC ? display.pane + display.data_window + display.pine_screener : display.data_window + display.pine_screener)
 alertcondition(sHas, "Hassas stop: 1 porsiyon sat", "Casper Yakın hassas stop, 1 porsiyon sat: {{ticker}} {{interval}}")
 plot(ekVar ? H : na, "Yeni kurulum: giriş", display = display.data_window + display.pine_screener)
 plot(ekVar ? pl : na, "Yeni kurulum: stop", display = display.data_window + display.pine_screener)
