@@ -25,6 +25,18 @@ def test_birlesme_yonu():
     assert k("1.01,3.02", "Item 1.01 Indenture. 2.875% Convertible Senior Notes due 2033") == ("cevrilebilir", "onemli")
 
 
+def test_gercek_yanlislar():
+    """28.12.2026 taramasında görülen hatalar: bölünme, kredi iptali, tahvil metnindeki 'default', hisseli birleşme."""
+    assert k("1.01,2.01,5.01", "distribution of common stock") == ("tamamlandi", "onemli")
+    assert k("1.02", "Item 1.02 The term loan credit agreement was repaid and terminated. " + "x" * 900 + " merger agreement") is None
+    f = dict(date="2026-05-01")
+    assert O.alti_k(f, "Closes $125 million convertible bond offering. Customary exceptions include an event of default.", "u")["tur"] == "cevrilebilir"
+    assert O.alti_k(f, "The Company received a notice of default from its lender", "u")["tur"] == "temerrut"
+    assert O.alti_k(f, "Conference call. Risks include changes at the market level.", "u") is None
+    m = HEDEF.replace("$47.50 in cash", "0.1042 shares of Parent common stock and $26.25 in cash")
+    assert "nakit + hisse" in O.sekiz_k(dict(items="1.01", date="2026-05-01"), m, "Acme, Inc.", "u")["metin"]
+
+
 def test_kritik_maddeler_ve_onemsizler():
     assert k("4.02") == ("bilanco_hata", "kritik") and k("1.03,5.02") == ("iflas", "kritik")
     assert k("3.01", "notice of minimum bid price deficiency") == ("kot", "kritik")
@@ -39,9 +51,11 @@ def test_hedef_anlasma_bozulunca_geri_doner():
 
 
 def test_bist_basliklari():
-    for b, tur in {"X Şirketi tahsisli sermaye artırımı kararı aldı": "tahsisli", "X %100 bedelli sermaye artırımı başvurusu yaptı": "bedelli", "X bedelsiz sermaye artırımı": "bedelsiz",
+    for b, tur in {"X Şirketi tahsisli sermaye artırımı kararı aldı": "tahsisli", "X %100 bedelli sermaye artırımı başvurusu yaptı": "bedelli", "X bedelsiz sermaye artırımı": "bedelsiz", "SPK, X'in kira sertifikası başvurusuna onay verdi": "borc",
                    "X ile Y birleşmesine SPK'dan onay": "birlesme", "X hakkında işlem yasağı": "ceza", "X, bir kurumla satın alma sözleşmesi imzaladı": "sozlesme",
-                   "X paylarının %60'ı Y tarafından satın alındı": "satin_alma", "Bilanço analizi - X (Kurum)": None, "X 9 aylık net karı 5 TL": None, "KONKORDATO İLAN EDİLDİ: X": "iflas"}.items():
+                   "X paylarının %60'ı Y tarafından satın alındı": "satin_alma", "Bilanço analizi - X (Kurum)": None, "X 9 aylık net karı 5 TL": None, "KONKORDATO İLAN EDİLDİ: X": "iflas", "X, finansal yeniden yapılandırma başvurusunda bulundu": "yapilandirma",
+                   "X ile Y arasında 14.550.000 euro bedelli sözleşme imzalandı": "sozlesme", "VBTS kapsamında X.E payları açığa satışa ve kredili işlemlere konu edilemeyecek": "vbts",
+                   "X, 2026 yılı beklentilerini revize etti": "beklenti", "Sermaye Artırımından Elde Edilen Fonun Kullanımına İlişkin Rapor": None}.items():
         assert O.baslik(b) == tur, b
 
 

@@ -21,7 +21,7 @@ import dilution as D  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 CIKTI = {"abd": ROOT / "docs/data/olaylar.json", "bist": ROOT / "docs/bist/data/olaylar.json"}
-SURUM = 1                 # sınıflandırma değişince artır: bütün belgeler yeniden okunur
+SURUM = 3                 # sınıflandırma değişince artır: bütün belgeler yeniden okunur
 GERI, TEKRAR = 365, 10    # kaç gün geriye; aynı tür bu kadar gün içinde bir kez yazılır
 SIRA = {"kritik": 0, "onemli": 1, "bilgi": 2}
 KAYIT = {"S-3", "F-3", "S-1", "F-1"}
@@ -35,9 +35,10 @@ METIN = {
     "borc": "Yeni borç ya da kredi anlaşması", "yonetici": "Yönetici ya da yönetim kurulu değişikliği", "sozlesme": "Önemli sözleşme",
     "tahsisli": "Tahsisli sermaye artırımı; hisse sayısı artar", "bedelli": "Bedelli sermaye artırımı", "sermaye": "Sermaye artırımı", "bedelsiz": "Bedelsiz sermaye artırımı",
     "ceza": "Ceza, dava ya da tedbir haberi", "durdurma": "İşlem durdurma ya da yakın izleme", "birlesme": "Birleşme ya da bölünme", "teklif": "Pay alım teklifi",
+    "yapilandirma": "Finansal yeniden yapılandırma: şirket borcunun koşullarını bankalarla yeniden görüşüyor", "odeme": "Ödeme güçlüğü ya da gecikmiş ödeme haberi", "vbts": "Borsa tedbiri (VBTS): işlem kısıtı", "beklenti": "Şirket beklentisini değiştirdi",
     "temettu": "Temettü haberi", "geri_alim": "Pay geri alımı",
 }
-ONEM = {**{k: "kritik" for k in ("satin_alinan", "satin_alindi", "kot", "iflas", "bilanco_hata", "temerrut", "durdurma", "teklif")},
+ONEM = {**{k: "kritik" for k in ("satin_alinan", "satin_alindi", "kot", "iflas", "bilanco_hata", "temerrut", "durdurma", "teklif", "yapilandirma")},
         **{k: "bilgi" for k in ("borc", "yonetici", "sozlesme", "bedelsiz", "temettu", "geri_alim", "borsa")}}
 
 
@@ -51,7 +52,7 @@ def duz(t):
 
 
 def birlesme(metin, ad):
-    """(tür, nakit teklif) — 'satin_alinan': birleşme şirketi başvuranın İÇİNE giriyor; 'satin_alma': başvuran alıcı taraf; None: birleşme yok."""
+    """(tür, teklif metni) — 'satin_alinan': birleşme şirketi başvuranın İÇİNE giriyor; 'satin_alma': başvuran alıcı taraf; None: birleşme yok."""
     t = metin.lower()
     if not re.search(r"agreement and plan of merger|merger agreement|business combination agreement|tender offer", t):
         return None, None
@@ -60,21 +61,23 @@ def birlesme(metin, ad):
     if not hedef:
         return "satin_alma", None
     f = re.search(r"\$\s?(\d+(?:\.\d+)?)[^.$]{0,40}?in cash", t)
-    return "satin_alinan", float(f[1]) if f else None
+    karma = re.search(r"right to receive.{0,300}?(\d+\.\d+ (validly issued.{0,60}?)?(of a |fully )?shares?\b|exchange ratio)", t)
+    para = f"{float(f[1])}".replace(".", ",") if f else None
+    return "satin_alinan", (f"; {para} $ nakit + hisse" if para and karma else "; karşılığı hisse" if karma else f"; hisse başına {para} $ nakit" if para else "")
 
 
 def sekiz_k(f, metin, ad, url):
     """Bir 8-K → en önemli olay ya da None. metin: belge (gerekmediyse boş)."""
     m = set((f.get("items") or "").split(",")); t = metin.lower(); C = []
-    b, fiyat = birlesme(metin, ad) if m & {"1.01", "1.02", "2.01"} else (None, None)
+    b, teklif = birlesme(metin, ad) if m & {"1.01", "1.02", "2.01"} else (None, None)
     if "1.03" in m: C.append(("iflas", ""))
     if "4.02" in m: C.append(("bilanco_hata", ""))
     if "2.04" in m: C.append(("temerrut", ""))
-    if "2.01" in m: C.append(("satin_alindi" if "5.01" in m else "tamamlandi", ""))
+    if "2.01" in m: C.append(("satin_alindi" if {"3.01", "5.01"} <= m else "tamamlandi", ""))
     if "3.01" in m and "5.01" not in m: C.append(("borsa" if re.search(r"transfer (of )?(its|the|our)?.{0,30}listing|voluntar", t) else "kot", ""))
-    if "1.02" in m and "1.01" not in m and b: C.append(("birlesme_iptal", ""))
+    if "1.02" in m and "1.01" not in m and re.search(r"merger agreement|plan of merger", t[max(t.find("item 1.02"), 0):][:900]): C.append(("birlesme_iptal", ""))
     if "1.01" in m and "2.01" not in m:
-        if b == "satin_alinan": C.append((b, f"; hisse başına {str(fiyat).replace('.', ',')} $ nakit" if fiyat else ""))
+        if b == "satin_alinan": C.append((b, teklif))
         elif b and re.search(r"entered into an? (agreement and plan of merger|merger agreement|business combination)", t): C.append((b, ""))
         elif re.search(r"at[- ]the[- ]market|equity distribution agreement|open market sale", t): C.append(("atm", ""))
         elif re.search(r"convertible (senior )?notes", t[:6000]): C.append(("cevrilebilir", ""))
@@ -93,8 +96,8 @@ def sekiz_k(f, metin, ad, url):
 def alti_k(f, metin, url):
     """Yabancı şirketin 6-K eki (basın bülteni): yalnız açık kalıplar."""
     t = metin[:6000].lower()
-    for tur, k in (("temerrut", r"event of default|notice of default"), ("kot", r"(minimum bid|listing) (price )?(requirement|deficien|non-?compliance)"),
-                   ("atm", r"at[- ]the[- ]market"), ("cevrilebilir", r"convertible (senior )?(notes|debentures)"),
+    for tur, k in (("temerrut", r"(received|notice of) .{0,60}\bdefault"), ("kot", r"(minimum bid|listing) (price )?(requirement|deficien|non-?compliance)"),
+                   ("atm", r"at[- ]the[- ]market (offering|equity|program|issuance|sales)|\batm (offering|equity|program)"), ("cevrilebilir", r"convertible (senior )?(notes|debentures|bonds?)"),
                    ("hisse", r"(pricing|closing|announces?) (of )?(an? )?([\w$.-]+ ){0,5}(public|registered direct|equity) offering|private placement"),
                    ("satin_alma", r"(definitive|merger|arrangement) agreement (to|with)|agreement and plan of merger"), ("yonetici", r"appoint\w* .{0,60}chief (executive|financial)|steps? down|resign")):
         if re.search(k, t):
@@ -188,13 +191,13 @@ def abd(market):
 
 
 # ---------------------------------------------------------------- BIST (başlık → tür)
-ATLA = r"bilanço analizi|bülten[iı]? \(|günlük bülten|takas oranı|teknik öneri|toplantı notları|ziyaret notu|\(tablo\)|piyasalarda bugün|hedef fiyat|araştırma notu|net (kar|kâr|zarar)|endeks"
-BIST = [("iflas", r"konkordato|iflas"), ("durdurma", r"işlem sırası.*(kapat|durdur)|kottan çık|yakın izleme|gözaltı pazar"),
-        ("teklif", r"pay alım teklif|çağrı yükümlülü"), ("temerrut", r"temerrüt"),
+ATLA = r"bilanço analizi|bülten[iı]? \(|günlük bülten|takas oranı|teknik öneri|toplantı notları|ziyaret notu|\(tablo\)|piyasalarda bugün|hedef fiyat|araştırma notu|net (kar|kâr|zarar)|endeks|fonun kullanım|işlem görmeye başla|likidite sağlayıcı"
+BIST = [("iflas", r"konkordato|iflas"), ("yapilandirma", r"yeniden yapılandırma"), ("odeme", r"gecikmiş (maaş|borç|ödeme)|ödeme güçlüğü"), ("durdurma", r"işlem sırası.*(kapat|durdur)|kottan çık|yakın izleme|gözaltı pazar"),
+        ("teklif", r"pay alım teklif|çağrı yükümlülü"), ("temerrut", r"temerrüt"), ("vbts", r"\bvbts\b|brüt takas|açığa satışa ve kredili"), ("gecikme", r"finansal rapor.{0,60}ek süre"),
         ("ceza", r"para ceza|tedbir|işlem yasağı|soruşturma|\bdava|yasaklama|suç duyuru"), ("borsa", r"(yıldız|ana|alt) pazar"),
         ("birlesme", r"birleşme|bölünme"), ("cevrilebilir", r"paya dönüştürülebilir|şarta bağlı sermaye|şartlı sermaye"),
-        ("tahsisli", r"tahsisli"), ("bedelsiz", r"bedelsiz(?!.*bedelli)"), ("bedelli", r"bedelli"), ("sermaye", r"sermaye(si|sini)?\b.{0,40}?(artır|artış|artırım|çıkar)"),
-        ("satin_alma", r"(pay|hisse|şirket)\w*.{0,60}(satın al(?!ma söz)|devral)|pay devri"), ("borc", r"tahvil|borçlanma arac|ihraç tavan|eurobond|kredi (söz|anlaş)"),
+        ("tahsisli", r"tahsisli"), ("beklenti", r"beklenti\w* (revize|düşür|yükselt|güncelle)"), ("bedelsiz", r"bedelsiz(?!.*bedelli)"), ("bedelli", r"bedelli (sermaye|pay)|sermaye.{0,60}bedelli|rüçhan"), ("sermaye", r"sermaye(si|sini)?\b.{0,40}?(artır|artış|artırım|çıkar)"),
+        ("satin_alma", r"(pay|hisse|şirket)\w*.{0,60}(satın al(?!ma söz)|devral)|pay devri"), ("borc", r"tahvil|borçlanma arac|kira sertifika|sukuk|ihraç tavan|eurobond|kredi (söz|anlaş)"),
         ("temettu", r"temettü|k[aâ]r payı"), ("geri_alim", r"geri alım"), ("yonetici", r"genel müdür.*(ata|istifa|ayrıl)|yönetim kurulu.*(istifa|ata)"),
         ("sozlesme", r"sözleşme|anlaşma|ihale|sipariş|mutabakat")]
 
@@ -211,7 +214,7 @@ def baslik(b):
 
 
 def bist(dosyalar):
-    eski = oku(CIKTI["bist"]); H = dict(eski.get("hisseler") or {}); bas = str(date.today() - timedelta(days=GERI))
+    eski = oku(CIKTI["bist"]); H = dict(eski.get("hisseler") or {}) if eski.get("surum") == SURUM else {}; bas = str(date.today() - timedelta(days=GERI))
     for x in dosyalar:
         t, _, yol = x.partition("="); t = t.split(":")[-1].upper(); j = oku(yol); N = (j.get("data") or j).get("headlines")
         if N is None:
