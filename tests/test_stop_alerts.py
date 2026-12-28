@@ -170,3 +170,27 @@ def test_stop_alert_once_per_level_until_recovered(load):
     assert m.monitor.stop_tekrar([k], al, {"AAA": 1}) == ([k], ["AAA"])   # tekrar: yalnız rapor satırı
     assert m.monitor.stop_tekrar([k], [], {"AAA": 1}) == ([], [])         # üstüne döndü: yeniden kurulur
     assert m.monitor.stop_tekrar([k], [], {}) == ([k], [])                # fiyat yok: kayıt korunur
+
+
+def test_weekly_stop_summary_once_per_week(load, tmp_path, outbox):
+    from test_monitor import q, setup_root
+    from conftest import at
+    mon = load().monitor
+    setup_root(tmp_path, pf=base_portfolio(position_levels={"AAA": {"stop_loss": 105.0}}))
+    write_json(tmp_path, "docs/teknik/data/meta.json", {"hisseler": {"AAA": {"pazar": "us", "plan": "2026-11-06"},
+                                                                     "ZZZ": {"pazar": "us", "plan": "2026-11-06"}}})
+    write_json(tmp_path, "docs/teknik/data/salinim.json", [
+        {"hisse": h, "tip": "stop", "emir": "SAT — TAMAMEN ÇIK (haftalık stop)", "fiyat": 110, "fiyat_metin": "110"} for h in ("AAA", "ZZZ")])
+
+    def run(day, c=100.0, report=True):
+        now = at(2026, 11, day, 16, 30)
+        quotes = {t: q(c, now.timestamp()) for t in ("AAA", "BBB")}
+        mon.run(report=report, force=True, key="k", fetch=lambda t, k: quotes.get(t), status_fn=lambda k: {"isOpen": False}, now=now)
+        return [m for m in outbox() if "Haftalık stop özeti" in m]
+    assert run(9, report=False) == []                     # sessiz yenilemede gitmez
+    m = run(9)
+    assert len(m) == 1 and "AAA: $100.00 · stop $105.00 (%-4.8)" in m[0] and "TAMAMEN ÇIK" in m[0] and "ZZZ" not in m[0]
+    assert len(run(9)) == 1 and len(run(11)) == 1         # aynı hafta tekrar yok
+    assert len(run(16)) == 2                              # yeni hafta: yeniden hatırlatır
+    write_json(tmp_path, "docs/teknik/data/salinim.json", [])
+    assert len(run(23, c=200.0)) == 2                     # kırık ve bekleyen satış yok: mesaj yok

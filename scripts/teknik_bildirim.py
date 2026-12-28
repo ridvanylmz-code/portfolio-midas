@@ -104,6 +104,20 @@ def rapor_satirlari(pazar, quotes, now=None):
     return gecti + yakin
 
 
+def bekleyen_sat(pazar, eldeki, now=None):
+    """Haftalık stop özeti için: eldeki hisselerde plandaki 'SAT — …' (4 saat / haftalık merdiven) satırları."""
+    bugun = (now or datetime.now(timezone.utc)).astimezone(TZ[pazar]).date()
+    meta, out = oku(D / "meta.json", {}).get("hisseler", {}), []
+    for r in oku(D / "salinim.json", []):
+        h, m = r.get("hisse"), meta.get(r.get("hisse")) or {}
+        if m.get("pazar") != pazar or h not in eldeki or not str(r.get("emir", "")).startswith("SAT"):
+            continue
+        plan = date.fromisoformat(m.get("plan", bugun.isoformat()))
+        if (bugun - plan).days <= ESKI_GUN:
+            out.append(f"⛔ <b>{h}</b>: {common.e(r['emir'])} · çizgi {r.get('fiyat_metin', '')} · plan {plan:%d.%m}")
+    return out
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("pazar", choices=["us", "bist"])

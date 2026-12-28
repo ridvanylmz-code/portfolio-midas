@@ -231,6 +231,32 @@ def stop_tekrar(once, alerts, fresh):
     return once, [t for k, t in simdi.items() if k in once]
 
 
+def haftalik_stop(portfolio, quotes, now):
+    """Haftanın ilk raporunda bir kez: stopu hâlâ kırık hisseler + plandaki bekleyen SAT sinyalleri (Rıdvan 28.12.2026).
+    Kırık yoksa boş metin."""
+    kirik = []
+    for t in portfolio["portfolio"]:
+        q, stop = quotes.get(t), common.levels_for(portfolio, t)[0]
+        if stop and common.valid_quote(q) and float(q["c"]) <= stop:
+            p = float(q["c"])
+            kirik.append((p / stop - 1, f"{t}: {CUR}{p:,.2f} · stop {CUR}{stop:,.2f} (%{(p / stop - 1) * 100:.1f})"))
+    try:
+        import teknik_bildirim
+        plan = teknik_bildirim.bekleyen_sat("bist" if BIST else "us", portfolio["portfolio"], now)
+    except Exception as ex:
+        print(f"[WARN] haftalık stop, plan: {type(ex).__name__}")
+        plan = []
+    if not kirik and not plan:
+        return ""
+    s = ["<b>🛑 Haftalık stop özeti</b>"]
+    if plan:
+        s += ["", "<b>Plandaki satış sinyalleri</b>"] + plan
+    if kirik:
+        s += ["", f"<b>Stopu kırık ({len(kirik)})</b>"] + [common.e(x) for _, x in sorted(kirik)]
+        s += ["", "Seviyeyi yenilemek için işlem formu: stop_reset"]
+    return "\n".join(s)
+
+
 def earnings_alerts(portfolio, now):
     """Pozisyon ve izleme listesindeki hisselerin bilançosuna 3 gün (ve 0 gün) kala tek seferlik uyarı."""
     m = _market()
@@ -494,7 +520,7 @@ def run(report=False, force=False, key=None, fetch=fetch_quote, status_fn=market
     state = common.load_json(common.F_STATE, {}) or {}
     once = list(state.get("once", []))[-300:]  # tek seferlik alarmlar (bilanço) gün değişse de tekrarlanmaz
     if state.get("date") != et_date:
-        state = {"date": et_date, "sent": [], "reports": []}
+        state = {"date": et_date, "sent": [], "reports": [], "stop_hafta": state.get("stop_hafta")}
     state.setdefault("reports", [])
     state["once"] = once
     once, stop_eski = stop_tekrar(once, alerts, fresh)
@@ -525,6 +551,11 @@ def run(report=False, force=False, key=None, fetch=fetch_quote, status_fn=market
             state["sent"] = sorted(set(state["sent"]) | {a["key"] for a in alerts})
             state["once"] = once + [a["key"] for a in alerts if a.get("once")]
             state["reports"] = sorted(set(state["reports"]) | set(due))
+        hafta = "{}-{:02d}".format(*now.astimezone(IST if BIST else ET).isocalendar()[:2])
+        if state.get("stop_hafta") != hafta:
+            ozet = haftalik_stop(portfolio, fresh, now)
+            if not ozet or common.send_telegram(ozet, konu="stop"):
+                state["stop_hafta"] = hafta
     elif new_alerts:
         if common.send_telegram("<b>🚨 Portföy Alarmı</b>\n" + "\n".join(common.e(a["text"]) for a in new_alerts), konu="stop",
                                 grafik=[a["grafik"] for a in new_alerts if a.get("grafik")]):

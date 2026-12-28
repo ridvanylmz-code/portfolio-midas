@@ -9,7 +9,7 @@ Kural: eldeki her hisse için `stop = max(kayıtlı stop, ATR stop)`. **Yalnızc
   yeni stop fiyatın en az %0,5 altında ve hedefin altında olmalı; en az fiyatın %0,5'i kadar yükselmiyorsa taşınmaz.
 - Telegram: her yükselişte tek seferlik "🔼 stop yükseltildi" alarmı (key: `T:trail:<yeni stop>`).
 - **Kırılmış stopu yenileme (28.12.2026):** update-position `stop_reset` (hisse boş = hepsi). Yalnız günlük kapanışla kırılmış stop, kapanış − 2×ATR'ye iner; kırılmamış stopa dokunmaz; elle çalışır, undo ile geri alınır. Haftalık/4 s merdiven sinyalini kaldırmaz.
-- **Tekrar yok (28.12.2026):** aynı stop seviyesi bir kez bildirilir; fiyat üstüne dönüp yeniden kırarsa yeniden gider. Hâlâ kırık olanlar portföy raporunda tek satırdır.
+- **Tekrar yok (28.12.2026):** aynı stop seviyesi bir kez bildirilir; fiyat üstüne dönüp yeniden kırarsa yeniden gider. Hâlâ kırık olanlar portföy raporunda tek satırdır ve **haftanın ilk raporuyla birlikte toplu bir "Haftalık stop özeti"** mesajı gider (plandaki bekleyen SAT sinyalleriyle; `monitor.haftalik_stop`). Kırık yoksa mesaj gitmez.
 - Kapatma/açma: update-position iş akışı `trail_off` / `trail_on` (hisse bazlı; `position_levels[T].trail=false`). Geri alınabilir (undo).
 - Kayıt: `position_levels[T].stop_auto` = son otomatik yükseltme tarihi.
 - Dikkat: pozisyon kapanıp yeniden alınırsa saklı (yüksek) stop geri gelir; alışta mevcut uyarı çıkar.
