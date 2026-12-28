@@ -1,4 +1,4 @@
-name: Sektöre göre kıyas
+name: Sektöre göre kıyas ve beklenti
 
 # Hisseyi kendi sektörüyle kıyaslar (docs/data/kiyas.json, docs/bist/data/kiyas.json). Haftalık temel veri işi de aynı adımı çalıştırır;
 # bu iş yalnız betik değişince ya da elle, 25 dakikalık temel veri turunu beklemeden yeniler.
@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths:
       - scripts/kiyas.py
+      - scripts/beklenti.py
       - .github/workflows/kiyas.yml
 
 permissions:
@@ -22,14 +23,16 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - run: pip install -q requests pandas borsapy
+      - run: pip install -q requests pandas borsapy yfinance
       - run: |
           python scripts/kiyas.py --pazar abd
           python scripts/kiyas.py --pazar bist
+          python scripts/beklenti.py --pazar abd
+          python scripts/beklenti.py --pazar bist
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/data/kiyas.json docs/bist/data/kiyas.json
+          git add docs/data/kiyas.json docs/bist/data/kiyas.json docs/data/beklenti.json docs/bist/data/beklenti.json
           git diff --cached --quiet && exit 0
-          git commit -q -m "data: sektöre göre kıyas"
+          git commit -q -m "data: sektöre göre kıyas ve beklenti"
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done; exit 1

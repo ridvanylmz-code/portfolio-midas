@@ -49,7 +49,7 @@ jobs:
           python-version: "3.12"
 
       - name: Bağımlılıklar
-        run: pip install requests pandas borsapy
+        run: pip install requests pandas borsapy yfinance
 
       - name: BIST (İş Yatırım / borsapy)
         id: bist
@@ -71,17 +71,19 @@ jobs:
           python scripts/fundamentals.py fetch --market us
           python scripts/fundamentals.py apply --market us
 
-      - name: Sektörüne göre kıyas (TradingView taraması, iki istek)
+      - name: Sektörüne göre kıyas ve analist beklentisi (TradingView, Yahoo)
         continue-on-error: true
         run: |
           python scripts/kiyas.py --pazar abd || true
           python scripts/kiyas.py --pazar bist || true
+          python scripts/beklenti.py --pazar abd || true
+          python scripts/beklenti.py --pazar bist || true
 
       - name: Commit (yalnız temel veri dosyaları)
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in docs/data/karne.json docs/bist/data/karne.json docs/data/kiyas.json docs/bist/data/kiyas.json bist/mali.json market/tufe.json; do git add "$f" 2>/dev/null || true; done
+          for f in docs/data/karne.json docs/bist/data/karne.json docs/data/kiyas.json docs/bist/data/kiyas.json docs/data/beklenti.json docs/bist/data/beklenti.json bist/mali.json market/tufe.json; do git add "$f" 2>/dev/null || true; done
           git add bist/fundamentals.json docs/data/fundamentals.json docs/bist/data/analysis.json docs/data/analysis.json 2>/dev/null || true
           if git diff --cached --quiet; then echo "Değişiklik yok"; exit 0; fi
           git commit -m "data: temel veri"

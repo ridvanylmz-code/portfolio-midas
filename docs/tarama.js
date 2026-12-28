@@ -43,7 +43,8 @@
     else if(!x.P)kart(box,"Bilanço takvimi","Portföy kilitli; kendi hisselerin için parolayla aç.");
     else{
       var V=takvim(M,x.P,x.KRN,bist,bugun), c=kart(box,"Bilanço takvimi","Elindeki ve takip listendeki hisseler. Bilançodan 2 işlem günü önce 1 ticaret porsiyonu nakde alınır; yeni alım bilanço sonrasına kalır.");
-      V.yakin.forEach(function(o){satir(c,o.t,o.elde?"elinde":"takipte",gunAd(o.d)+" · "+(o.gun===0?"bugün":o.gun+" gün"),o.gun<=3?"dn":o.gun<=10?"warn":"")});
+      V.yakin.forEach(function(o){var r=satir(c,o.t,o.elde?"elinde":"takipte",gunAd(o.d)+" · "+(o.gun===0?"bugün":o.gun+" gün"),o.gun<=3?"dn":o.gun<=10?"warn":""), b=window.BeklentiView&&BeklentiView.etiket(x.BEK,o.t);
+        if(b)r.appendChild(el("div","sx-r2 "+b[1],b[0]+" (3 ay)"))});
       if(!V.yakin.length)c.appendChild(el("div","sx-s","Önümüzdeki "+GUN+" günde açıklanmış tarih yok."));
       if(V.uzak.length)c.appendChild(el("div","sx-r2","Daha sonra: "+V.uzak.map(function(o){return o.t+" "+gunAd(o.d)}).join(" · ")));
       if(V.yasal.length){var g={};V.yasal.forEach(function(o){(g[o.d]=g[o.d]||[]).push(o.t)});

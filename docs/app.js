@@ -12,6 +12,7 @@
   var FV=null;  /* finviz.json */
   var ISL=null;  /* defter/data/islem.json: 4 hesabın işlemleri (karar takibi) */
   var SLOG=null; /* sinyal_log.json (karar takibi) */
+  var BEK=null; /* beklenti.json (bilanço sürprizi, tahmin değişimi) */
   var KYS=null, SIRA=null; /* kiyas.json (sektörüne göre) · sektor_sira.json (haftalık sıra) */
   var OLY=null; /* olaylar.json (şirket olayları) */
   var KRN=null; /* karne.json (şirket karnesi, yalnız CFG.karne) */
@@ -404,6 +405,7 @@
     var noText=!T[cur]&&sub!=="teknik"&&!krn;
 
     if(sub==="temel"&&OLY&&window.OlayView)OlayView.render(box,cur,OLY,new Date().toLocaleDateString("en-CA",{timeZone:MKT.tz}));
+    if(sub==="temel"&&BEK&&window.BeklentiView)BeklentiView.render(box,cur,BEK,CFG.cur);
     if(sub!=="teknik"&&PEND.a){
       box.appendChild(el("div","empty","Yükleniyor…"));
     }else if(noText){
@@ -537,7 +539,7 @@
     try{SectorView.render($("sbody"),ctx)}catch(e){$("sbody").textContent="Piyasa görünümü hatası: "+e.message}
     try{SectorView.strip($("riskStrip"),GP,Q,M,hide,ctx);SectorView.risk($("riskBody"),ctx)}catch(e){$("riskBody").textContent="Risk hesabı hatası: "+e.message}
     [["taramaBody","tarama"],["takvimBody","takvim"]].forEach(function(x){var b=$(x[0]); b.textContent="";
-      try{TaramaView.render(b,{M:M,P:GP,KRN:KRN,bench:CFG.sector.bench,cur:CFG.cur,bolum:x[1]})}catch(e){b.textContent="Tarama hatası: "+e.message}});
+      try{TaramaView.render(b,{M:M,P:GP,KRN:KRN,BEK:BEK,bench:CFG.sector.bench,cur:CFG.cur,bolum:x[1]})}catch(e){b.textContent="Tarama hatası: "+e.message}});
   }
   /* Kayıt › İşlem gir: form bağlantısı, defter, haftalık plan ve son işlemler */
   function renderIslem(){
@@ -571,6 +573,7 @@
     bg(loadRaw(CFG.urls.bars),"b",function(j){BARS=j});
     if(CFG.urls.trend)bg(loadRaw(CFG.urls.trend),"t",function(j){TRENDD=j});
     if(CFG.finviz)bg(load("finviz.json",true),"f",function(j){FV=j});
+    if(window.BeklentiView)bg(load("beklenti.json",true),"bk",function(j){BEK=j});
     if(window.KiyasView)bg(load("kiyas.json",true),"ky",function(j){KYS=j});
     if(window.IsiView)bg(load("sektor_sira.json",true),"sr",function(j){SIRA=j});
     if(CFG.karne)bg(load("karne.json",true),"k",function(j){KRN=j});
