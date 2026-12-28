@@ -21,8 +21,8 @@
     L.forEach(function(p){var o=p[0],x=p[1],h=hukum(x[2],o),r=el("div","kys"),u=el("div","kys-u");
       u.appendChild(el("b","",o[1])); u.appendChild(el("span",h[1],h[0])); r.appendChild(u);
       if(x[2]!==null){var c=el("div","kys-c"), m=el("span"); c.appendChild(el("i")); m.style.left=Math.max(2,Math.min(98,x[2]))+"%"; c.appendChild(m); c.setAttribute("role","img"); c.setAttribute("aria-label","Benzerlerin yüzde "+x[2]+" kadarından iyi"); r.appendChild(c)}
-      r.appendChild(el("div","kys-a",(x[0]===null?(o[0]==="fk"?"Zarar ettiği için F/K yok":"Şirkette veri yok"):"Şirket "+f(x[0],o[2]))+" · sektör ortancası "+f(x[1],o[2]))); w.appendChild(r)});
-    w.appendChild(el("div","sub","Çubukta sağ taraf iyi, ortadaki çizgi sektörün ortası. Kaynak TradingView; "+(TR?"büyüme enflasyondan arındırılmadı. ":"")+"Karnedeki rakamlardan küçük farklar olabilir.")).style.marginTop="8px";
+      r.appendChild(el("div","kys-a",(x[0]===null?(o[0]==="fk"?"Zarar ettiği için F/K yok":"Şirkette veri yok"):"Şirket "+f(x[0],o[2])+((k.bizden||[]).indexOf(o[0])>=0?" (bilançodan)":""))+" · sektör ortancası "+f(x[1],o[2]))); w.appendChild(r)});
+    w.appendChild(el("div","sub","Çubukta sağ taraf iyi, ortadaki çizgi sektörün ortası. Kaynak TradingView; "+(TR?"büyüme enflasyondan arındırılmadı. ":"")+"“Bilançodan” yazan rakam TradingView’de hatalı göründüğü için SEC / KAP verisinden alındı.")).style.marginTop="8px";
     box.appendChild(w); return true;
   }
   window.KiyasView={render:render,hukum:hukum};

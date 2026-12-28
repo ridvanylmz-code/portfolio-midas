@@ -41,6 +41,28 @@ def sayi(x, arti):
     return float(x) if isinstance(x, (int, float)) and x == x and (x > 0 or not arti) else None
 
 
+def duzelt(x, f, pazar):
+    """Şirketin tarama rakamlarını bilanço verimizle (SEC / İş Yatırım, fundamentals.json) karşılaştırır; belirgin yanlışı onunla değiştirir ya da siler.
+    → (düzeltilmiş kayıt, değiştirilen sütunlar). TradingView yeni halka arzlarda çok yanlış yazabiliyor (WYFI: F/S 505, SEC'e göre 3,7)."""
+    x, d, f = dict(x), [], f or {}
+    m, s = x.get("market_cap_basic") or f.get("market_cap_basic"), f.get("total_revenue_ttm")
+    para = f.get("currency") in (None, "USD") if pazar == "abd" else True
+    for k, b in (("price_sales_ratio", m / s if m and para and s and s > 0 else None), ("price_book_ratio", m / f["equity"] if m and para and (f.get("equity") or 0) > 0 else None)):
+        if b and x.get(k) and x[k] > 0 and not 1 / 1.8 < x[k] / b < 1.8:
+            x[k] = b; d.append(k)
+    a, b = x.get("debt_to_equity"), f.get("debt_to_equity")
+    if isinstance(a, (int, float)) and isinstance(b, (int, float)) and "price_book_ratio" in d and abs(a - b) > .3:
+        x["debt_to_equity"] = b; d.append("debt_to_equity")
+    k = "total_revenue_yoy_growth_ttm"; a, b = x.get(k), f.get(k)
+    if isinstance(a, (int, float)) and isinstance(b, (int, float)) and a > -100 and b > -100:
+        o = (100 + a) / (100 + b)
+        if pazar == "abd" and not 1 / 1.1 < o < 1.1:
+            x[k] = b; d.append(k)
+        elif pazar == "bist" and not .5 < o < 2:         # bizim BIST büyümemiz reeldir, yerine konmaz; yalnız aşırı sapma silinir
+            x[k] = None
+    return x, d
+
+
 def kiyasla(x, benzer, en_az):
     """Bir şirket → {ölçü: [değer, ortanca, yüzde, n]}. yüzde: benzerlerin kaçından İYİ (0–100); eşitlik yarım sayılır."""
     o = {}
@@ -87,7 +109,8 @@ def main(argv=None):
     ap.add_argument("--pazar", choices=["abd", "bist"], required=True)
     p = ap.parse_args(argv).pazar
     import tvscan
-    rows = tvscan.screen([{"left": "market_cap_basic", "operation": "greater", "right": 3e8 if p == "abd" else 1e9}], SUTUN, limit=5000,
+    rows = tvscan.screen([{"left": "market_cap_basic", "operation": "greater", "right": 3e8 if p == "abd" else 1e9}]
+                         + ([{"left": "exchange", "operation": "in_range", "right": ["NASDAQ", "NYSE", "AMEX"]}] if p == "abd" else []), SUTUN, limit=5000,
                          market="america" if p == "abd" else "turkey", types=["stock", "dr"] if p == "abd" else ["stock"]) or []
     if len(rows) < 100:
         print(f"kıyas {p}: tarama yetersiz ({len(rows)}), eski dosya korunuyor", file=sys.stderr)
@@ -104,14 +127,23 @@ def main(argv=None):
     # küçük şirketler taban süzgecine takılır: kendi satırları ayrıca okunur, benzer sayılmaz
     eksik = sorted(sem - {r["name"] for r in rows})
     ek = {t: x for t, x in (tvscan.fetch(eksik, SUTUN, market="america" if p == "abd" else "turkey") or {}).items() if x.get("sector")} if eksik else {}
-    yok, S = {}, {}
+    F = json.loads((ROOT / ("docs/data" if p == "abd" else "bist") / "fundamentals.json").read_text(encoding="utf-8")).get("symbols") or {}
+    ad, yok, S = {r["name"]: r for r in rows}, {}, {}
     for t in sorted(sem):
-        S.update(uret(rows + ([{**ek[t], "name": t}] if t in ek else []), [t], p, {**g, t: g.get(t) or KB.grup_of({**ek[t], "name": t}, U)} if p == "bist" and t in ek else g, ga, yok))
+        x = ad.get(t) or ad.get(t.replace("-", ".")) or ek.get(t)
+        if not x:
+            yok[t] = "taramada yok"
+            continue
+        x, d = duzelt({**x, "name": t}, F.get(t), p)
+        gt = {**g, t: g.get(t) or KB.grup_of(x, U)} if p == "bist" else None
+        S.update(uret([r for r in rows if r["name"] != t] + [x], [t], p, gt, ga, yok))
+        if t in S and d:
+            S[t]["bizden"] = [o[0] for o in OLCU if o[1] in d]
     (YOL[p] / "kiyas.json").write_text(json.dumps({"updated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "kaynak": "TradingView", "yok": {t: n for t, n in yok.items() if n.startswith("benzer")}, "symbols": S},
                                                   ensure_ascii=False, separators=(",", ":")).replace('},"', '},\n"') + "\n", encoding="utf-8")
     print(f"kıyas {p}: {len(rows)} şirket tarandı, {len(S)}/{len(sem)} hisse · kıyaslanamayan {yok} · taban altı {[(t, ek[t].get('market_cap_basic'), ek[t].get('industry')) for t in ek]}")
     for t, x in list(S.items())[:60]:
-        print(f"  {t:6} {x['grup']} ({x['n']}) {x['olcu']}")
+        print(f"  {t:6} {x['grup']} ({x['n']}) {x['olcu']} {x.get('bizden', '')}")
     return 0
 
 

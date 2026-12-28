@@ -53,3 +53,13 @@ def test_isi_dort_hafta_oncesi():
     k = "global.window={};global.document={};require(%s);var I=window.IsiView,H={};['2026-11-20','2026-11-27','2026-12-04','2026-12-24'].forEach(function(g){H[g]={}});" % json.dumps(str(ROOT / "docs/isi.js"))
     k += "console.log(JSON.stringify([I.once({haftalar:H},'2026-12-24').gun,I.once({haftalar:{'2026-12-24':{}}},'2026-12-28'),I.once(null,'2026-12-28'),I.sy(-0.04),I.sy(12.4),I.sy(-3.25)]))"
     assert json.loads(subprocess.run([NODE, "-e", k], capture_output=True, text=True, check=True).stdout) == ["2026-11-27", None, None, "0,0", "+12", "−3,3"]
+
+
+def test_hatali_kaynak_bilancoyla_duzelir():
+    x = r("W", None, price_sales_ratio=505, price_book_ratio=81, debt_to_equity=1.2, total_revenue_yoy_growth_ttm=4450, market_cap_basic=368e6)
+    f = dict(total_revenue_ttm=98e6, equity=394e6, debt_to_equity=.1, total_revenue_yoy_growth_ttm=40.1, currency="USD")
+    y, d = K.duzelt(x, f, "abd")
+    assert round(y["price_sales_ratio"], 1) == 3.8 and round(y["price_book_ratio"], 2) == .93 and y["debt_to_equity"] == .1 and y["total_revenue_yoy_growth_ttm"] == 40.1 and len(d) == 4
+    assert K.duzelt({**x, "price_sales_ratio": 4, "price_book_ratio": 1, "total_revenue_yoy_growth_ttm": 41}, f, "abd")[1] == []      # yakınsa dokunma
+    assert K.duzelt(dict(total_revenue_yoy_growth_ttm=557), dict(total_revenue_yoy_growth_ttm=-2.5), "bist")[0]["total_revenue_yoy_growth_ttm"] is None
+    assert K.duzelt(x, None, "abd") == (x, [])
