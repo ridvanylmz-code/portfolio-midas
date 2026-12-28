@@ -5,9 +5,9 @@ Yeni oturum **önce bunu**, sonra `TARAMA.md`'yi okur. Bu dosyadaki kararları R
 ## Nerede ne var
 | Şey | Yer |
 |---|---|
-| Kod, testler, sonuçlar | Repo `ridvanylmz-code/portfolio-midas`, klasör `casper/`, dal **`main`** (Rıdvan'ın kararıyla 25.12.2026'da alındı; geliştirme dalı `claude/eager-shannon-rgxtef`) |
-| Casper (son 50 bar) | TradingView `USER;cdbaf00e88ae427ca439c81d59a43ffc`, adı **Casper v14**, kaynak `casper.pine` |
-| Casper - Yakın Dönem (son 20 bar) | TradingView `USER;63b225182cb945848bf10eeb0b864f3b`, adı **Casper Yakın v14**, kaynak `casper_yakin.pine` |
+| Kod, testler, sonuçlar | Repo `ridvanylmz-code/portfolio-midas`, klasör `casper/`, dal **`main`** (Rıdvan'ın kararıyla 25.12.2026'da alındı; eski geliştirme dalı 28.12.2026'da kapatıldı) |
+| Casper (son 50 bar) | TradingView `USER;cdbaf00e88ae427ca439c81d59a43ffc`, adı **Casper v15**, kaynak `casper.pine` |
+| Casper - Yakın Dönem (son 20 bar) | TradingView `USER;63b225182cb945848bf10eeb0b864f3b`, adı **Casper Yakın v15**, kaynak `casper_yakin.pine` |
 | Tarama | `tarama.py` → `tarama/son.md`, `tarama/son.csv` (23.12.2026, elle); güncel sonuç `casper-tarama` dalında |
 | BIST izleme listeleri | TradingView "Casper BIST100", "Casper BIST Tümü"; kaynak `listeler/` |
 | Kural ayrıntısı ve test tabloları | `TARAMA.md` |
@@ -54,7 +54,7 @@ Yeni oturum **önce bunu**, sonra `TARAMA.md`'yi okur. Bu dosyadaki kararları R
 
 ## Çalışma notları
 - Rıdvan grafiği **24 saat** görünümünde izler. ABD hissesini TradingView aracıyla kontrol ederken `session: "24h"`. Python verisi (Yahoo) gece barı içermez; seviyeler farklı çıkabilir.
-- İki Pine dosyası yalnız dip penceresi, ad ve tablo yerinde ayrılır (`test_tarama.py` denetler). Kural değişince ikisi, `tarama.py` ve `TARAMA.md` birlikte güncellenir; kısa addaki sürüm (v14) artırılır.
+- İki Pine dosyası yalnız dip penceresi, ad ve tablo yerinde ayrılır (`test_tarama.py` denetler). Kural değişince ikisi, `tarama.py` ve `TARAMA.md` birlikte güncellenir; kısa addaki sürüm (v15) artırılır.
 - `dip_test.py` içindeki `bul` bütün eski araştırmanın temeli; davranışını değiştirme.
 - Yeni sürümden sonra Rıdvan göstergeyi kaldırıp yeniden ekler ve adındaki sürüme bakar; telefon eski sürümde kalabiliyor (nedeni bulunamadı, bilgisayar tarayıcısı denenecek yol). Kural değiştiyse Casper alarmı yeniden kurulur.
 - Kural denetimi birkaç bin girişle yapılır (Rıdvan'ın isteği). Küçük görünüm değişiklikleri biriktirilip tek yüklemede gönderilir.
@@ -68,6 +68,6 @@ python3 casper/arastirma/denet.py <aynı klasör> 25           # kural denetimi,
 `arastirma/` altındaki öteki betikler 23.12.2026 stop, kademe, 20 bar ve aynı dip denemeleridir. Kayıt için saklandı; ara veri dosyaları ve yolları bu repoda yoktur, düzenlemeden çalışmaz.
 
 ## Açık kalanlar
-- **TradingView'e yüklenmeyi bekleyen v15** (Rıdvan, 25.12.2026: büyük bir değişiklikle toplu yüklenecek; TradingView'de ve `main`'de hâlâ v14, kod geliştirme dalında): iki göstergede de bütün stoplar (normal, hassas, yeni kurulumun stopu) kırmızı, öteki bütün seviye çizgileri, yazıları ve tablodaki karşılıkları turkuaz (`TURKUAZ`). "1 porsiyon sat (hassas)" etiketi de kırmızı; öteki etiketler değişmedi.
+- v15 renkleri 28.12.2026'da TradingView'e yüklendi (Rıdvan'ın isteği): bütün stoplar ve "1 porsiyon sat (hassas)" etiketi kırmızı, öteki seviyeler turkuaz (`TURKUAZ`). `main`'deki `casper.pine` ve `casper_yakin.pine` de v15.
 - Casper alarmı yok.
 - Aynı dip kuralı ve 20 bar gece barlarıyla test edilmedi. 15 dakika hiç test edilmedi.
