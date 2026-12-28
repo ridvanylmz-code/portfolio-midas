@@ -223,6 +223,14 @@ def _market():
         return None
 
 
+def stop_tekrar(once, alerts, fresh):
+    """Stop uyarısı seviye başına bir kez gider. Dönüş: (güncel once, daha önce bildirilmiş ve hâlâ kırık hisseler).
+    Fiyatı alınan hisse stopunun üstüne döndüyse kaydı silinir; yeniden kırılırsa yeniden bildirilir."""
+    simdi = {a["key"]: a["t"] for a in alerts if ":stop:" in a["key"]}
+    once = [k for k in once if ":stop:" not in k or k in simdi or k.split(":")[0] not in fresh]
+    return once, [t for k, t in simdi.items() if k in once]
+
+
 def earnings_alerts(portfolio, now):
     """Pozisyon ve izleme listesindeki hisselerin bilançosuna 3 gün (ve 0 gün) kala tek seferlik uyarı."""
     m = _market()
@@ -489,6 +497,8 @@ def run(report=False, force=False, key=None, fetch=fetch_quote, status_fn=market
         state = {"date": et_date, "sent": [], "reports": []}
     state.setdefault("reports", [])
     state["once"] = once
+    once, stop_eski = stop_tekrar(once, alerts, fresh)
+    state["once"] = once
     alerts = [a for a in alerts if not (a.get("once") and a["key"] in once)]
     new_alerts = [a for a in alerts if a["key"] not in state["sent"]]
 
@@ -507,6 +517,8 @@ def run(report=False, force=False, key=None, fetch=fetch_quote, status_fn=market
             tk = []
         if tk:
             text += "\n\n<b>📐 Teknik plan</b>\n" + "\n".join(tk)
+        if stop_eski:
+            text += "\n\n🛑 Stop altında (daha önce bildirildi): " + common.e(", ".join(stop_eski))
         # rapor sessiz gelir; içinde ilk kez görülen alarm varsa sesli
         if common.send_telegram(text, konu="rapor", sessiz=not new_alerts,
                                 grafik=[a["grafik"] for a in new_alerts if a.get("grafik")]):

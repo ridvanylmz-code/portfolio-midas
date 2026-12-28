@@ -385,6 +385,48 @@ def trail_stops(portfolio, quotes, market, today, market_open=None):
     return out
 
 
+def reset_broken_stops(portfolio, quotes, market, today, market_open=None, only=None):
+    """Kırılmış stopları güncel seviyeye indirir (update-position: stop_reset; Rıdvan 28.12.2026).
+
+    Yalnız son TAMAMLANMIŞ günlük kapanış kayıtlı stopu kırdıysa (kapanış ≤ stop) çalışır; kırılmamış stopa
+    dokunulmaz. Yeni stop = o kapanış − 2×ATR (market*.json). Seans açıkken kapanış = kotasyondaki `pc`.
+    Dönüş: (değişenler [{t, old, new, close}], atlananlar [(t, neden)])."""
+    try:
+        age = (today - datetime.fromisoformat(str((market or {}).get("updated"))).date()).days
+    except (TypeError, ValueError):
+        raise ValueError("Piyasa verisi okunamadı; stoplar yenilenmedi")
+    if age > TRAIL_MAX_AGE_DAYS:
+        raise ValueError(f"Piyasa verisi {age} günlük; stoplar yenilenmedi")
+    done, skipped = [], []
+    for t in [only] if only else list(portfolio["portfolio"]):
+        lv = portfolio["position_levels"].get(t) or {}
+        cur, _ = levels_for(portfolio, t)
+        row, q = (market.get("stocks") or {}).get(t) or {}, quotes.get(t) or {}
+        if cur is None:
+            continue
+        try:
+            last = float(q.get("c") or row["close"])
+            close = float(q["pc"]) if market_open else last
+            new = round(close - (float(row["close"]) - float(row["stop_atr"])), 4)   # kapanış − 2×ATR
+        except (KeyError, TypeError, ValueError):
+            skipped.append((t, "fiyat/ATR verisi yok"))
+            continue
+        if not all(math.isfinite(x) for x in (last, close, new)) or row.get("stale"):
+            skipped.append((t, "veri eski"))
+            continue
+        if close > cur:
+            continue
+        if lv.get("trail") is False and not only:
+            skipped.append((t, "stop elle yönetiliyor"))
+            continue
+        if not 0.5 * close <= new <= last * (1 - TRAIL_MIN_STEP):
+            skipped.append((t, "yeni seviye fiyata uymuyor"))
+            continue
+        portfolio["position_levels"].setdefault(t, {}).update(stop_loss=new, stop_auto=today.isoformat())
+        done.append({"t": t, "old": float(cur), "new": new, "close": close})
+    return done, skipped
+
+
 def zone_of(portfolio, t):
     """Alım bölgesi: eski biçim sayı (= fiyat ≤ değer) ya da {"below": x, "above": y}."""
     z = (portfolio.get("buy_zones") or {}).get(t)
@@ -420,7 +462,8 @@ def check_alerts(portfolio, fresh_quotes, market_open=None):
         price = float(q["c"])
         stop, target = levels_for(portfolio, t)
         if stop is not None and price <= stop:
-            out.append({"key": f"{t}:stop", "text": f"🛑 {t} stop seviyesinde: {CUR}{price:.2f} (stop {CUR}{stop:.2f})",
+            # once: aynı stop seviyesi bir kez bildirilir; fiyat stopun üstüne dönerse monitor yeniden kurar
+            out.append({"key": f"{t}:stop:{stop:.4f}", "once": True, "t": t, "text": f"🛑 {t} stop seviyesinde: {CUR}{price:.2f} (stop {CUR}{stop:.2f})",
                         "grafik": {"t": t, "ad": "Stop", "seviye": stop}})
         if target is not None and price >= target:
             out.append({"key": f"{t}:target", "text": f"🎯 {t} hedefe ulaştı: {CUR}{price:.2f} (hedef {CUR}{target:.2f})"})

@@ -87,7 +87,7 @@ def test_stop_target_zone_alerts_unaffected_by_market_state(load):
                         buy_zones={"BBB": {"below": 20.0}})
     q = {"AAA": {"c": 100.0, "dp": 9.0}, "BBB": {"c": 19.0}}
     got = {a["key"] for a in c.check_alerts(pf, q, False)}
-    assert {"AAA:stop", "AAA:target", "BBB:zone_below:20.0"} <= got
+    assert {"AAA:stop:105.0000", "AAA:target", "BBB:zone_below:20.0"} <= got
     assert not any("move" in k for k in got)
 
 
@@ -128,3 +128,45 @@ def test_overlay_recomputes_supertrend_distance(load, monkeypatch):
     assert trend.overlay_extended(out) == "pre"
     assert out["AAA"]["price"] == 98.0
     assert out["AAA"]["st15"]["dist_pct"] == round((98.0 - 95.0) / 98.0 * 100, 2)
+
+
+# ------------------------------------------------------------------ kırılmış stopu yenileme + tekrar uyarısı (28.12.2026)
+def test_reset_only_broken_by_close(load):
+    c = load().common
+    row = {"close": 100.0, "stop_atr": 92.0}
+    mk = {"updated": "2026-11-12T20:00:00+00:00", "stocks": {"AAA": row}}
+    run = lambda pf, q, mo: c.reset_broken_stops(pf, {"AAA": q}, mk, TODAY, market_open=mo)  # noqa: E731
+    pf = base_portfolio(position_levels={"AAA": {"stop_loss": 120.0}})
+    done, _ = run(pf, {"c": 100.0, "pc": 101.0}, False)
+    assert done[0]["new"] == 92.0 and pf["position_levels"]["AAA"]["stop_loss"] == 92.0
+    pf = base_portfolio(position_levels={"AAA": {"stop_loss": 95.0}})
+    assert run(pf, {"c": 100.0, "pc": 101.0}, False) == ([], [])          # kırılmamış stop gevşemez
+    pf = base_portfolio(position_levels={"AAA": {"stop_loss": 100.5}})
+    assert run(pf, {"c": 100.0, "pc": 101.0}, True) == ([], [])           # yalnız gün içi kırılma: kapanış üstte
+    pf = base_portfolio(position_levels={"AAA": {"stop_loss": 120.0}})
+    assert run(pf, {"c": 100.0, "pc": 101.0}, True)[0][0]["new"] == 93.0  # seansta önceki kapanış esas
+    pf = base_portfolio(position_levels={"AAA": {"stop_loss": 120.0, "trail": False}})
+    assert run(pf, {"c": 100.0}, False)[0] == [] and pf["position_levels"]["AAA"]["stop_loss"] == 120.0
+
+
+def test_stop_reset_action_and_undo(load, tmp_path, monkeypatch):
+    up = load().update_position
+    now = datetime(2026, 11, 12, 22, tzinfo=timezone.utc)
+    f = write_json(tmp_path, "m.json", {"updated": "2026-11-12T20:00:00+00:00", "stocks": {"AAA": {"close": 100.0, "stop_atr": 92.0}}})
+    write_json(tmp_path, "docs/data/quotes.json", {"market_open": False, "quotes": {"AAA": {"c": 100.0}}})
+    monkeypatch.setenv("MARKET_JSON", str(f))
+    pf, hist = base_portfolio(position_levels={"AAA": {"stop_loss": 120.0}}), {"transactions": [], "snapshots": []}
+    assert "120.00 → $92.00" in up.apply(pf, hist, "stop_reset", now=now)
+    up.apply(pf, hist, "undo", now=now)
+    assert pf["position_levels"]["AAA"]["stop_loss"] == 120.0
+
+
+def test_stop_alert_once_per_level_until_recovered(load):
+    m = load()
+    pf = base_portfolio(position_levels={"AAA": {"stop_loss": 105.0}})
+    al = m.common.check_alerts(pf, {"AAA": {"c": 100.0}}, False)
+    k = al[0]["key"]
+    assert m.monitor.stop_tekrar([], al, {"AAA": 1}) == ([], [])          # ilk kez: bildirilir
+    assert m.monitor.stop_tekrar([k], al, {"AAA": 1}) == ([k], ["AAA"])   # tekrar: yalnız rapor satırı
+    assert m.monitor.stop_tekrar([k], [], {"AAA": 1}) == ([], [])         # üstüne döndü: yeniden kurulur
+    assert m.monitor.stop_tekrar([k], [], {}) == ([k], [])                # fiyat yok: kayıt korunur

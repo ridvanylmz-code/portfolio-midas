@@ -17,6 +17,7 @@ Toplu giriş (hepsi ya da hiçbiri; satır sonu ya da ';' ile ayrılır; IN_BATC
 """
 import argparse
 import copy
+import json
 import os
 import sys
 from datetime import datetime, timedelta, timezone
@@ -28,7 +29,7 @@ import common  # noqa: E402
 ET = ZoneInfo("Europe/Istanbul" if common.MARKET == "bist" else "America/New_York")
 C = common.CUR
 ACTIONS = ("buy", "sell", "deposit", "withdraw", "dividend", "watch_add", "watch_remove", "watch_set", "undo",
-           "zone_below", "zone_above", "zone_clear", "trail_off", "trail_on")
+           "zone_below", "zone_above", "zone_clear", "trail_off", "trail_on", "stop_reset")
 PRICE_TOL = 0.15  # girilen fiyat son kapanıştan bu orandan fazla saparsa onaysız kabul edilmez
 EPS = 1e-9
 
@@ -160,6 +161,29 @@ def apply(portfolio, history, action, ticker=None, shares=None, price=None, amou
             lines.append("Değişiklik yok")
         if held:
             lines.append(f"ℹ️ Elde olduğu için listeye eklenmedi (portföyde kalıyor): {', '.join(held)}")
+        return "\n".join(lines)
+
+    if action == "stop_reset":
+        # Kapanışla kırılmış stopları güncel kapanış − 2×ATR'ye çeker; hisse boşsa eldekilerin tümü. undo ile geri alınır.
+        if t0 and t0 not in portfolio["portfolio"]:
+            raise ValueError(f"{t0} portföyde yok")
+        tx["before"] = {"position_levels": copy.deepcopy(portfolio["position_levels"])}
+        qf = common.load_json(f"{common.DATA_DIR}/quotes.json", {}) or {}
+        try:
+            with open(os.environ.get("MARKET_JSON", ""), encoding="utf-8") as f:
+                market = json.load(f)
+        except (OSError, ValueError):
+            market = None
+        done, skipped = common.reset_broken_stops(portfolio, quotes or qf.get("quotes", {}), market,
+                                                  now.astimezone(ET).date(), market_open=qf.get("market_open"), only=t0 or None)
+        if not done and not skipped:
+            raise ValueError("Kapanışla kırılmış stop yok; değişiklik yapılmadı")
+        tx["ticker"] = ",".join(d["t"] for d in done)
+        if done:
+            history["transactions"].append(tx)
+        lines = [f"🔄 Stoplar yenilendi ({len(done)} hisse, kapanış − 2×ATR)"]
+        lines += [f"{d['t']}: {C}{d['old']:,.2f} → {C}{d['new']:,.2f} (kapanış {C}{d['close']:,.2f})" for d in done]
+        lines += [f"⚠️ {t} yenilenmedi: {why}" for t, why in skipped]
         return "\n".join(lines)
 
     if action in ("buy", "sell", "watch_add", "watch_remove", "zone_below", "zone_above", "zone_clear", "trail_off", "trail_on"):

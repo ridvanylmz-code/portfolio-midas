@@ -18,6 +18,7 @@ Formlar: **Portföy Güncelle** (ABD, $, ABD saati) ve **Pozisyon Güncelle BIST
 | zone_above | hisse kodu | boş | bu fiyatı **geçince** alarm |
 | zone_clear | hisse kodu | boş | boş (bölge alarmlarını siler) |
 | trail_off / trail_on | hisse kodu | boş | boş (takip eden stopu kapatır/açar) |
+| stop_reset | boş = hepsi, ya da hisse kodu | boş | boş (yalnız kapanışla kırılmış stopları kapanış − 2×ATR'ye yeniler) |
 | undo | boş | boş | boş (son işlemi geri alır) |
 
 - **commission:** buy/sell komisyonu; boşsa 0.

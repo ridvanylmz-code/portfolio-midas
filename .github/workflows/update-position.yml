@@ -22,6 +22,7 @@ on:
           - zone_clear
           - trail_off
           - trail_on
+          - stop_reset
       symbol:
         description: 'Hisse kodu'
         required: false
@@ -92,6 +93,9 @@ jobs:
           esac
           git config user.name "portfolio-bot"
           git config user.email "portfolio-bot@users.noreply.github.com"
+          # stop_reset için ATR verisi
+          export MARKET_JSON="$RUNNER_TEMP/market.json"
+          git fetch -q --depth=1 origin market-data 2>/dev/null && git show FETCH_HEAD:market.json > "$MARKET_JSON" 2>/dev/null || rm -f "$MARKET_JSON"
           ok=0; rc=0
           for i in 1 2 3 4 5; do
             git fetch -q origin "$BRANCH" && git reset -q --hard "origin/$BRANCH"
