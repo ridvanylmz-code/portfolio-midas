@@ -229,7 +229,7 @@
     if (view === "sektor") { foldCard(c2, c2h, "nerede"); box.appendChild(c2) }
 
     window.__MK = M;
-    if (view === "sektor") sectors(box, G, gn);
+    if (view === "sektor") { if (window.IsiView) IsiView.render(box, M, ctx.SIRA, cfg, String(M.data_asof || M.updated).slice(0, 10)); sectors(box, G, gn) }
     else if (view === "sira") stocks(box, M, N, shr ? null : P, ctx.A);
     var ft = el("div", "note", "Veri: " + new Date(M.updated).toLocaleString("tr-TR", { timeZone: "Europe/Istanbul", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) +
       " (İstanbul) · kaynak " + Object.keys(M.sources || {}).map(function (k) { return k + " " + M.sources[k] }).join(", ") +

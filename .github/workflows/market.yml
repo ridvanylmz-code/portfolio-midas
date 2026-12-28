@@ -83,7 +83,7 @@ jobs:
           for i in 1 2 3 4; do
             git fetch -q origin main && git checkout -q -B main origin/main
             python scripts/sektor_log.py --pazar abd --market /tmp/m.json || exit 0
-            git add docs/data/sektor_log.json docs/bist/data/sektor_log.json 2>/dev/null || git add docs
+            git add docs/data/sektor_log.json docs/bist/data/sektor_log.json docs/data/sektor_sira.json docs/bist/data/sektor_sira.json 2>/dev/null || git add docs
             git commit -q -m "sektör kaydı: abd" && git push -q origin main && exit 0
             sleep $((i * 5))
           done

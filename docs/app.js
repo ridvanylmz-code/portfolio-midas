@@ -12,6 +12,7 @@
   var FV=null;  /* finviz.json */
   var ISL=null;  /* defter/data/islem.json: 4 hesabın işlemleri (karar takibi) */
   var SLOG=null; /* sinyal_log.json (karar takibi) */
+  var KYS=null, SIRA=null; /* kiyas.json (sektörüne göre) · sektor_sira.json (haftalık sıra) */
   var OLY=null; /* olaylar.json (şirket olayları) */
   var KRN=null; /* karne.json (şirket karnesi, yalnız CFG.karne) */
   var PEND={a:true,i:true,m:true,b:true};  /* arka planda yüklenen dosyalar: true = henüz gelmedi */
@@ -444,6 +445,7 @@
       if(krn){
         var ms0=M&&M.stocks&&M.stocks[cur];
         KarneView.render(box,cur,KRN,{trend:ms0&&ms0.trend});
+        if(KYS&&window.KiyasView)KiyasView.render(box,cur,KYS,CFG.cur==="₺");
         var dt=document.createElement("details"); dt.className="tx-d"; dt.appendChild(el("summary","","Tüm rakamlar, hedef ve dilüsyon")); box.appendChild(dt); box=dt;
       }
       ((d.fundamental&&d.fundamental.metrics)||[]).forEach(function(kv){
@@ -530,7 +532,7 @@
   function renderSector(){
     if(PEND.m)return;
     if(!window.SectorView)return;
-    var ctx={M:M,N:NOTES,A:A,P:P,Q:Q,BARS:BARS,KRN:KRN,hide:hide,bench:CFG.sector.bench,cur:CFG.cur,picksNote:CFG.sector.picksNote};
+    var ctx={M:M,N:NOTES,A:A,P:P,Q:Q,BARS:BARS,KRN:KRN,SIRA:SIRA,hide:hide,bench:CFG.sector.bench,cur:CFG.cur,picksNote:CFG.sector.picksNote};
     ctx.view=ALT.piyasa; ctx.yenile=renderSector; var GP=SectorView.paylas()?null:P;   /* paylaşım modunda portföye özel her şey gizli */
     try{SectorView.render($("sbody"),ctx)}catch(e){$("sbody").textContent="Piyasa görünümü hatası: "+e.message}
     try{SectorView.strip($("riskStrip"),GP,Q,M,hide,ctx);SectorView.risk($("riskBody"),ctx)}catch(e){$("riskBody").textContent="Risk hesabı hatası: "+e.message}
@@ -569,6 +571,8 @@
     bg(loadRaw(CFG.urls.bars),"b",function(j){BARS=j});
     if(CFG.urls.trend)bg(loadRaw(CFG.urls.trend),"t",function(j){TRENDD=j});
     if(CFG.finviz)bg(load("finviz.json",true),"f",function(j){FV=j});
+    if(window.KiyasView)bg(load("kiyas.json",true),"ky",function(j){KYS=j});
+    if(window.IsiView)bg(load("sektor_sira.json",true),"sr",function(j){SIRA=j});
     if(CFG.karne)bg(load("karne.json",true),"k",function(j){KRN=j});
     if(window.OlayView)bg(load("olaylar.json",true),"ol",function(j){OLY=j});
     bg(load((CFG.defterHref||"defter/index.html").replace("index.html","")+"data/islem.json",true,1),"is",function(j){ISL=j});

@@ -11,6 +11,7 @@ import sys
 from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import sektor_sira  # noqa: E402
 import takvim  # noqa: E402
 
 YOL = {"abd": "docs/data/sektor_log.json", "bist": "docs/bist/data/sektor_log.json"}
@@ -67,6 +68,7 @@ def main(argv=None):
     with open(yol, "w", encoding="utf-8") as f:
         f.write('{"alanlar": ' + json.dumps(log["alanlar"], ensure_ascii=False) + ',\n "haftalar": [\n'
                 + ",\n".join(json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in log["haftalar"]) + "\n]}\n")
+    sektor_sira.ekle(a.pazar, gun, sektor_sira.marketten(m))
     print(f"sektör kaydı: {gun} ({len(log['haftalar'])} hafta)")
     return 0
 

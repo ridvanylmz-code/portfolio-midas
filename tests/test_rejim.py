@@ -130,6 +130,7 @@ def test_sektor_kaydi_haftanin_son_kapanisi(an, beklenen):
 def test_sektor_kaydi_bir_kez(tmp_path, monkeypatch):
     y = tmp_path / "log.json"
     monkeypatch.setitem(sektor_log.YOL, "abd", str(y))
+    monkeypatch.setitem(sektor_log.sektor_sira.YOL, "abd", tmp_path / "sira.json")
     m = tmp_path / "m.json"
     m.write_text(json.dumps({"updated": "2026-12-26T01:22:00+00:00", "benchmarks": {"SPY": {"close": 740}}, "regime": {"score": 4, "max": 7},
                              "groups": [{"sym": "CIBR", "rank": 1, "rs": {"score": 22}, "trend": {"points": 7}, "verdict": "Ol", "close": 119}],

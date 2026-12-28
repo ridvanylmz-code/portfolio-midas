@@ -16,6 +16,7 @@ on:
       - scripts/fundamentals.py
       - scripts/karne.py
       - scripts/karne_bist.py
+      - scripts/kiyas.py
       - .github/workflows/fundamentals.yml
   workflow_dispatch:
     inputs:
@@ -71,11 +72,17 @@ jobs:
           python scripts/fundamentals.py fetch --market us
           python scripts/fundamentals.py apply --market us
 
+      - name: Sektörüne göre kıyas (TradingView taraması, iki istek)
+        continue-on-error: true
+        run: |
+          python scripts/kiyas.py --pazar abd || true
+          python scripts/kiyas.py --pazar bist || true
+
       - name: Commit (yalnız temel veri dosyaları)
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in docs/data/karne.json docs/bist/data/karne.json bist/mali.json market/tufe.json; do git add "$f" 2>/dev/null || true; done
+          for f in docs/data/karne.json docs/bist/data/karne.json docs/data/kiyas.json docs/bist/data/kiyas.json bist/mali.json market/tufe.json; do git add "$f" 2>/dev/null || true; done
           git add bist/fundamentals.json docs/data/fundamentals.json docs/bist/data/analysis.json docs/data/analysis.json 2>/dev/null || true
           if git diff --cached --quiet; then echo "Değişiklik yok"; exit 0; fi
           git commit -m "data: temel veri"

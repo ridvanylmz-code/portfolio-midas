@@ -1,0 +1,32 @@
+name: Sektör sırası - geçmiş haftalar
+
+# Isı tablosundaki "4 hafta öncesine göre" için geçmiş haftaların sırasını eski kapanışlardan hesaplar. Yalnız elle çalışır;
+# yeni haftaları sektor_log.py kendisi ekler, canlı kaydın üstüne yazılmaz.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sira:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests websocket-client
+      - run: |
+          git fetch -q --depth 1 origin market-data && git show FETCH_HEAD:market.json > /tmp/abd.json
+          git fetch -q --depth 1 origin market-bist-data && git show FETCH_HEAD:market-bist.json > /tmp/bist.json
+          python scripts/sektor_sira.py --pazar abd --market /tmp/abd.json
+          python scripts/sektor_sira.py --pazar bist --market /tmp/bist.json
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/sektor_sira.json docs/bist/data/sektor_sira.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "sektör sırası: geçmiş haftalar"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done; exit 1
