@@ -1,0 +1,19 @@
+name: Deneme - beklenti kaynakları
+on:
+  push:
+    branches: [main]
+    paths: [scripts/_dene_beklenti.py]
+permissions:
+  contents: read
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: pip install -q requests yfinance
+      - env:
+          FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
+        run: python scripts/_dene_beklenti.py
