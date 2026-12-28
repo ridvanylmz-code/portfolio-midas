@@ -1,6 +1,6 @@
 """Tek çizgi planını (27.12.2026 öncesi: kesişim bölgeleri) çizen Pine v6 göstergesinin kodunu üretir (Chrome gerektirmez).
 
-Kullanım: python3 pine.py bolgeler.csv cizgiler.csv > bolgeler.pine
+Kullanım: python3 pine.py bolgeler.csv cizgiler.csv [--bolgeli] > bolgeler.pine
   bolgeler.csv  analiz,ref,hisse,alt,ust,guc[,rol]   (her hissenin en son analizi kullanılır)
   cizgiler.csv  hisse,fiyat,tur                      (tur: SAT = satış, AL = geri alış, SIG = sigorta, STP = çekirdek stop)
 Üretilen kod TradingView'e MCP ile yazılır: ilk kez create-pine-script, sonra update-pine-script.
@@ -12,12 +12,24 @@ import pandas as pd
 G = {"KRİTİK": "K", "ÖNEMLİ": "O", "İzleme": "I"}
 
 
-def veri(bolgeler, cizgiler):
+def kod(bolgeler, cizgiler, bolgeli=False):
+    """TradingView'e yazılacak tam kaynak. bolgeli=True: 27.12.2026 öncesinin geniş bölgeli çizimi, ayrı gösterge olarak
+    (Rıdvan 28.12.2026: bir süre iki gösterge de güncellenir)."""
+    v, t = veri(bolgeler, cizgiler, bolgeli)
+    s = SABLON.replace("__VERI__", v).replace("__TARIH__", t)
+    return s.replace('"Claude Kesişim Bölgeleri", "Claude Bölgeler"', '"Claude Geniş Bölgeler", "Claude Geniş Bölgeler"') if bolgeli else s
+
+
+def veri(bolgeler, cizgiler, bolgeli=False):
     b = pd.read_csv(bolgeler)
     son = b.groupby("hisse").analiz.transform("max")
     b = b[b.analiz == son]
     c = pd.read_csv(cizgiler)
-    parca = [f"{r.hisse}|{r.fiyat:g}|{r.fiyat:g}|{r.tur}" for r in c.itertuples()]
+    parca = []
+    if bolgeli:                                          # bölgeler + sigorta/stop; tek SAT / GERİ AL çizgisi öteki göstergede
+        parca = [f"{r.hisse}|{r.alt:g}|{r.ust:g}|{G.get(r.guc, 'I')}" for r in b[b.hisse.isin(c.hisse)].itertuples()]
+        c = c[~c.tur.isin(["SAT", "AL"])]
+    parca += [f"{r.hisse}|{r.fiyat:g}|{r.fiyat:g}|{r.tur}" for r in c.itertuples()]
     tarih = ", ".join(f"{h} {a[8:10]}.{a[5:7]}" for h, a in b.groupby("hisse").analiz.max().items())
     # Uzun vadeli analizler (haftalık akıştan bağımsız; ör. SGO): veri/uzun_vade.csv  analiz,hisse,alt,ust,tur
     # tur: K/O/I bölge · AT al tetiği · BT B tetiği · US uzun vade stop · ZO/ZU zaman penceresi (alt/ust = başlangıç/bitiş YYYY-MM-DD)
@@ -107,5 +119,4 @@ if barstate.islast
 
 
 if __name__ == "__main__":
-    v, t = veri(sys.argv[1], sys.argv[2])
-    print(SABLON.replace("__VERI__", v).replace("__TARIH__", t))
+    print(kod(sys.argv[1], sys.argv[2], "--bolgeli" in sys.argv))

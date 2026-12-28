@@ -556,9 +556,7 @@ def cmd_yayinla(a):
     import karne_net as KR
     KR.yaz(os.path.join(VERI, 'emirler.csv'), [r for h in H for r in KR.emir_satirlari(T, p['ref'], h, *cz[h], p['hisseler'][h]['sigorta'], p['hisseler'][h]['stop'])], T, H)
     # 2) Pine
-    import pine
-    v, t = pine.veri(bf, cf); kod = pine.SABLON.replace('__VERI__', v).replace('__TARIH__', t)
-    open(os.path.join(IS, 'bolgeler.pine'), 'w').write(kod); cikti.append('is/bolgeler.pine')
+    cikti += pine_yaz()
     # 3) seviyeler + tahminler (repo: teknik/veri)
     sf = os.path.join(VERI, 'pano_seviyeler.json'); S = [r for r in json.load(open(sf)) if not (r.get('hafta') == T and r['hisse'] in H)]
     for h in H:
@@ -754,7 +752,7 @@ def izleme(meta, ALL):
     md += ['', 'Endeksler: ABD `AMEX:SPY` + `CBOE:VIX`; BIST `BIST:XU100`. Sektör korelasyonu ayda bir (`ind.py` çıktısı `cor`).', '',
            '## Claude alarmları (adlarında “(v2.x …)” — haftalıkta `alarm-sil` ile silinir)\n', '| Sembol | Seviye | Yön | Ad |', '|---|---|---|---|']
     md += [f"| {x['sembol']} | {tr(x['fiyat'])} | {'↑' if x['yon'] == 'cross_up' else '↓'} | {x['ad']} |" for x in ALL]
-    md += ['', '## Grafik', '', 'Bölgeler “Claude Kesişim Bölgeleri” Pine göstergesiyle (`USER;1a93bd48668a4240a5176742bd31f615`), layout Günlük_2. Grafikteki gösterge eski sürüme sabitlenebilir: kod güncellenince yeni sürüm gelmezse göstergeyi yeniden ekle.']
+    md += ['', '## Grafik', '', 'Bölgeler “Claude Kesişim Bölgeleri” Pine göstergesiyle (`USER;1a93bd48668a4240a5176742bd31f615`; geniş bölgeli eski çizim: “Claude Geniş Bölgeler”, `USER;c0eba2fd632b400fb67b22a734fbdffb`), layout Günlük_2. Grafikteki gösterge eski sürüme sabitlenebilir: kod güncellenince yeni sürüm gelmezse göstergeyi yeniden ekle.']
     open(os.path.join(IS, 'izleme_listesi.md'), 'w').write('\n'.join(md) + '\n')
 
 
@@ -923,18 +921,35 @@ def _alarm_anahtar(sembol, yon, fiyat, ad):
     return (sembol.split(':')[-1], yon, round(float(fiyat), 2), ad)
 
 
+# (dosya, son yüklenenin özeti, TradingView kimliği, ad, bölgeli mi). İkincisi geçici: Rıdvan "bir süre" ikisini de istiyor (28.12.2026)
+PINE = [('bolgeler.pine', 'pine_son.sha', 'USER;1a93bd48668a4240a5176742bd31f615', 'Claude Kesişim Bölgeleri', False),
+        ('genis_bolgeler.pine', 'pine_genis_son.sha', 'USER;c0eba2fd632b400fb67b22a734fbdffb', 'Claude Geniş Bölgeler', True)]
+
+
+def pine_yaz():
+    import pine
+    os.makedirs(IS, exist_ok=True)
+    for f, _, _, _, bolgeli in PINE:
+        with open(os.path.join(IS, f), 'w', encoding='utf-8') as d: d.write(pine.kod(os.path.join(VERI, 'bolgeler.csv'), os.path.join(VERI, 'cizgiler.csv'), bolgeli))
+    return ['is/' + x[0] for x in PINE]
+
+
 def cmd_pine_kontrol(a):
-    """Pine kaynağı repoda üretilir (yayinla → is/bolgeler.pine); TradingView'den okunmaz (madde 5).
-    Son yüklenenin özeti veri/pine_son.sha'da: aynıysa update-pine-script çağrısı atlanır."""
+    """İki göstergenin kaynağı repodaki csv'lerden üretilir (is/*.pine); TradingView'den okunmaz (madde 5).
+    Son yüklenenlerin özeti veri/pine_*son.sha'da: aynıysa update-pine-script çağrısı atlanır."""
     import hashlib
-    pf = os.path.join(IS, 'bolgeler.pine'); sf = os.path.join(VERI, 'pine_son.sha')
-    if not os.path.exists(pf): sys.exit('is/bolgeler.pine yok: önce yayinla')
-    oz = hashlib.sha256(re.sub(r'(?m)^ANALIZ = ".*"$', '', open(pf).read()).encode()).hexdigest()
-    if a.kaydet:
-        open(sf, 'w').write(oz + '\n'); print('Kaydedildi: veri/pine_son.sha (commit et)'); return
-    eski = open(sf).read().strip() if os.path.exists(sf) else ''
-    print('DEĞİŞMEDİ → update-pine-script ATLA (0 çağrı)' if oz == eski else
-          'DEĞİŞTİ → update-pine-script (1 çağrı; get-pine-script-source ÇAĞIRMA), sonra pine-kontrol --kaydet')
+    pine_yaz()
+    for f, sha, kimlik, ad, _ in PINE:
+        sf = os.path.join(VERI, sha)
+        with open(os.path.join(IS, f), encoding='utf-8') as d: oz = hashlib.sha256(re.sub(r'(?m)^ANALIZ = ".*"$', '', d.read()).encode()).hexdigest()
+        if a.kaydet:
+            if a.kaydet in ('hepsi', f):
+                with open(sf, 'w') as d: d.write(oz + '\n')
+                print(f'Kaydedildi: veri/{sha} (commit et)')
+            continue
+        eski = open(sf).read().strip() if os.path.exists(sf) else ''
+        print(f'{ad}: ' + ('DEĞİŞMEDİ → update-pine-script ATLA (0 çağrı)' if oz == eski else
+              f'DEĞİŞTİ → update-pine-script {kimlik} ← is/{f} (1 çağrı; get-pine-script-source ÇAĞIRMA), sonra pine-kontrol --kaydet {f}'))
 
 
 def cmd_alarm_fark(a):
@@ -983,7 +998,7 @@ if __name__ == '__main__':
     x = sp.add_parser('alarm-sil'); x.add_argument('--liste', required=True); x.add_argument('--pazar', required=True, choices=PAZAR)
     x = sp.add_parser('alarm-fark', help='yalnız değişen alarmları sil/kur'); x.add_argument('--liste', required=True); x.add_argument('--pazar', required=True, choices=PAZAR)
     x.add_argument('--yeni', help='varsayılan is/alarmlar_<pazar>.json'); x.add_argument('--min-gun', type=int, default=8, help='süresi bu kadar günden az kalan alarm yenilenir')
-    x = sp.add_parser('pine-kontrol', help='Pine değişti mi? değişmediyse update-pine-script atlanır'); x.add_argument('--kaydet', action='store_true', help='update başarılı olduktan sonra')
+    x = sp.add_parser('pine-kontrol', help='Pine değişti mi? değişmediyse update-pine-script atlanır'); x.add_argument('--kaydet', nargs='?', const='hepsi', choices=['hepsi'] + [p[0] for p in PINE], help='update başarılı olduktan sonra; dosya adı verilirse yalnız o')
     a = ap.parse_args(); os.makedirs(IS, exist_ok=True)
     if not os.environ.get('CI'): subprocess.run(['git', '-C', REPO, 'config', 'core.hooksPath', '.githooks'], check=False)   # push öncesi denetim (gonder_kontrol.py)
     {'veri': cmd_veri, 'puan': cmd_puan, 'analiz': cmd_analiz, 'yayinla': cmd_yayinla, 'kontrol': cmd_kontrol, 'pozisyon': cmd_pozisyon, 'hesaplar': cmd_hesaplar, 'pano': cmd_pano, 'alarm-sil': cmd_alarm_sil,
