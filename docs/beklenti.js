@@ -22,7 +22,7 @@
       if(s.kar&&!k.celiski)kv(w,"Hisse başı kâr",soz(s.kar[2])[0],soz(s.kar[2])[1],kar(s.kar[0])+", beklenti "+kar(s.kar[1]));
       if(s.kar&&k.celiski)kv(w,"Hisse başı kâr","kaynaklar farklı","warn","TradingView: "+soz(s.kar[2])[0]+", Yahoo: "+soz(k.ceyrek[k.ceyrek.length-1][3])[0])}
     var C=k.ceyrek||[]; if(C.length>1){var u=C.filter(function(c){return c[3]===1}).length, a=C.filter(function(c){return c[3]===-1}).length;
-      kv(w,"Son "+C.length+" çeyrek kâr",u+" kez üstünde, "+a+" kez altında",u>a?"up":a>u?"dn":"")}
+      kv(w,"Son "+C.length+" çeyrek kâr",u+" kez üstünde, "+a+" kez altında",u>a?"up":a>u?"dn":"",C.length-u-a?(C.length-u-a)+" kez beklentiye yakın":"")}
     if(k.tahmin&&k.yon){var y=YON[k.yon]; kv(w,"Kâr tahmini, 3 ayda",y[0],y[1]);
       ["Bu yıl","Gelecek yıl"].forEach(function(ad,i){var x=k.tahmin[i], m=k.analist&&k.analist[i]; if(x&&x[2]!==null)kv(w,ad,kar(x[2])+" → "+kar(x[0]),"",(m?m+" analist":"")+(x[1]!==null?(m?" · ":"")+"1 ay önce "+kar(x[1]):""))})}
     if(k.hedef){var f=(k.hedef[0]/k.hedef[2]-1)*100; kv(w,"Ortalama hedef fiyat",cur+n(k.hedef[0],k.hedef[0]<100?2:0),"",k.hedef[1]+" analist · fiyatın "+yuzde(f)+(f>=0?" üstünde":" altında"))}
