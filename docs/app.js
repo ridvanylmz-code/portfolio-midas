@@ -538,6 +538,9 @@
     ctx.view=ALT.piyasa; ctx.yenile=renderSector; var GP=SectorView.paylas()?null:P;   /* paylaşım modunda portföye özel her şey gizli */
     try{SectorView.render($("sbody"),ctx)}catch(e){$("sbody").textContent="Piyasa görünümü hatası: "+e.message}
     try{SectorView.strip($("riskStrip"),GP,Q,M,hide,ctx);SectorView.risk($("riskBody"),ctx)}catch(e){$("riskBody").textContent="Risk hesabı hatası: "+e.message}
+    if(window.YeniView&&$("yeniBody"))try{
+      var ys=[]; if(GP&&H&&SLOG&&window.KararView)ys=KararView.topla(SLOG,KararView.kitaplar(ISL,CFG.market,H,P),Q,BARS).acik.map(function(o){return {t:o.s.hisse,tam:o.s.kalan===0}});
+      YeniView.render($("yeniBody"),{M:M,P:GP,Q:Q,BEK:BEK,KYS:KYS,bench:CFG.sector.bench,cur:CFG.cur,book:GP&&M&&M.regime?SectorView.book(P,Q,M):null,sat:ys})}catch(e){$("yeniBody").textContent="Yeni hisse hatası: "+e.message}
     [["taramaBody","tarama"],["takvimBody","takvim"]].forEach(function(x){var b=$(x[0]); b.textContent="";
       try{TaramaView.render(b,{M:M,P:GP,KRN:KRN,BEK:BEK,bench:CFG.sector.bench,cur:CFG.cur,bolum:x[1]})}catch(e){b.textContent="Tarama hatası: "+e.message}});
   }

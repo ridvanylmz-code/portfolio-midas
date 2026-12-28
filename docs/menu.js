@@ -5,13 +5,13 @@
   if(window.Menu)return;
   var TABS=[
     {k:"portfoy",ad:"Portföy",soru:"Elimde ne var, ne kadar riskteyim?",alt:[["hisse","Hisseler"],["hesap","Hesaplar"],["risk","Risk"]]},
-    {k:"firsat",ad:"Fırsat",soru:"Sırada ne alabilirim?",alt:[["takip","Takip"],["tarama","Tarama"],["bilanco","Bilanço"]]},
+    {k:"firsat",ad:"Fırsat",soru:"Sırada ne alabilirim?",alt:[["takip","Takip"],["yeni","Yeni hisse"],["tarama","Tarama"],["bilanco","Bilanço"]]},
     {k:"analiz",ad:"Analiz",soru:"Bu hisse nasıl?",alt:[["momentum","Momentum"],["teknik","Teknik"],["temel","Temel"],["haber","Haber"]]},
     {k:"piyasa",ad:"Piyasa",soru:"Ortam alıma uygun mu?",alt:[["rejim","Rejim"],["sektor","Sektörler"],["sira","Hisse gücü"]]},
     {k:"kayit",ad:"Kayıt",soru:"Kurala uydum mu, ne kazandım?",alt:[["islem","İşlem gir"],["karar","Karar geçmişi"],["performans","Performans"]]}
   ];
   var ESKI={takip:"firsat/takip",sektor:"piyasa/sektor",poz:"portfoy/hesap"};   /* eski bağlantılar çalışmaya devam etsin */
-  var ZAMAN=[["Her gün","Bugün",null],["Alım düşünürken","Fırsat, sonra Portföy › Risk","firsat/takip"],["Hafta sonu","Piyasa ve haftalık plan","piyasa/rejim"],["Ay sonunda","Kayıt › Performans","kayit/performans"]];
+  var ZAMAN=[["Her gün","Bugün",null],["Alım düşünürken","Fırsat, sonra Portföy › Risk","firsat/takip"],["Hafta sonu","Piyasa ve haftalık plan","piyasa/rejim"],["Yeni hisse ararken","Fırsat › Yeni hisse","firsat/yeni"],["Ay sonunda","Kayıt › Performans","kayit/performans"]];
   var RENK=[["dn","Kırmızı","satış ya da kural ihlali; önce buna bak"],["warn","Sarı","seviyeye yaklaştı ya da dikkat ister"],["up","Yeşil","sorun yok ya da kâr"]];
   var TERIM=[["Porsiyon","Bir hissedeki alım satım birimi. Varsayılan ABD'de 1.200 $, BIST'te yeni hissede 20.000 TL karşılığı adet, eski hisselerde 28 Aralık 2026'daki adedin dörtte biri; elle değiştirilebilir. Tam pozisyon 4 porsiyondur: 2 çekirdek, 2 ticaret."],
     ["Stop merdiveni","4 saatlik kapanış kırılırsa en fazla 1 porsiyon kalır, haftalık kapanış kırılırsa tamamen çıkılır. 15 dakikalık ve 1 saatlik çizgiler yalnız uyarıdır."],
