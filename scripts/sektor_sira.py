@@ -117,7 +117,7 @@ def main(argv=None):
         g["uyeler"] = [D.get(u) for u in g["uye"]]
     gunler = [t for t, _ in D[bench]]
     son = [t for t, n in zip(gunler, gunler[1:]) if t.isocalendar()[:2] != n.isocalendar()[:2]]
-    if gunler[-1].weekday() == 4: son.append(gunler[-1])
+    if gunler[-1].weekday() == 4 or gunler[-1].isocalendar()[:2] != datetime.now(IST).date().isocalendar()[:2]: son.append(gunler[-1])   # tatille kısalan hafta da kapanmıştır
     for t in son[-a.hafta:]:
         S = hesapla(t, D[bench], G); d = oku(YOL[a.pazar]); k = str(t)
         canli = d["haftalar"].get(k) if k not in d["geriye"] else None
