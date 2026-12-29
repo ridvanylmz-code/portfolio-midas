@@ -1,66 +1,64 @@
 {
- "updated": "2026-12-27",
- "sections_date": "2026-12-27",
+ "updated": "2026-12-29",
+ "sections_date": "2026-12-29",
  "sections": {
   "veri": [
-   "Fiyatlar 24 Ara (Perşembe, yarım gün) normal seans kapanışı; 25 Ara Noel tatili, haftanın son kapanışı budur",
-   "Sektör tablosu market.json 26 Ara 01:22 UTC; grup getirileri son 7 günlük pencere, endeks haftası 18 Ara kapanışına göre",
-   "Temel veri ve dilüsyon 26 Ara (SEC EDGAR, FMP); trend taraması 26 Ara 05:47 UTC"
+   "Ara güncelleme: fiyatlar 29 Ara (Salı) normal seans kapanışı. Hafta kapanmadı, haftalık sinyaller geçici; son haftalık kapanış 24 Ara",
+   "1 Oca Cuma tatil: haftalık karar 31 Ara Perşembe kapanışıyla verilir",
+   "Sektör tablosu market.json 29 Ara 21:58 UTC; dilüsyon 29 Ara (SEC EDGAR), short ve içeriden işlem 29 Ara (Finviz)"
   ],
   "piyasa": [
-   "SPY $740,23 (+%0,8) · QQQ $680,84 (+%0,5) · IWM $268,07 (+%0,5) · RSP $217,85 (+%0,8), 24 Ara kapanışı",
-   "Hafta (18 Ara'ya göre): SPY +%1,8, QQQ +%0,4, IWM +%0,5, RSP +%1,3; 1 ay SPY +%5,3, 3 ay −%3,7"
+   "SPY $736,27 (−%0,3) · QQQ $674,72 (−%0,6) · IWM $266,58 (−%0,2) · RSP $217,38 (−%0,2), 29 Ara kapanışı",
+   "24 Ara kapanışına göre: SPY −%0,5, QQQ −%0,9, IWM −%0,6, RSP −%0,2"
   ],
   "teknik": [
-   "SPY 740,23: EMA89 (740,70) hemen altında, EMA233 (726,12) üstünde; SMA50 (738,6) ve SMA200 (737,0) geri alındı, RSI 56,8",
-   "QQQ SMA50 (672,8) üstünde, SMA200 (688,6) altında; yarı iletken (SMH) haftayı −%4,7 kapattı",
-   "VIX 14,82 (24 Ara), 20'nin altında; SMA50 üstündeki hisse oranı %49 (geçen hafta %40)"
+   "SPY 736,27: EMA89 (740,55), SMA50 (737,4) ve SMA200 (737,8) altına döndü; EMA233 (726,31) üstünde, RSI 54,5",
+   "QQQ SMA50 (671,2) üstünde, SMA200 (689,4) altında; yarı iletken (SMH) 29 Ara −%1,7",
+   "VIX 15,55 (29 Ara), 20’nin altında; SMA50 üstündeki hisse oranı %46 (24 Ara %49)"
   ],
   "rejim": [
-   "Nötr: SPY, EMA89'un 0,47 puan altında kapandı; EMA233 üstünde ve VIX 20 altında. Bot puanı 4/7 (nötr / seçici), genişlik %49",
-   "Nakit hedefi %30 (bant %20–40); bandın altındaysan yeni alım yok, satışlar önce fazla porsiyon ve kaçırılmış stoptan",
-   "Risk-on'a dönüş: SPY 741 (EMA89) üstü kapanış ve VIX 20 altı; risk-off: VIX 25 üstü ya da SPY < EMA89 < EMA233"
+   "Nötr, değişmedi: SPY EMA89 altında, EMA233 üstünde, VIX 20 altında. Bot puanı 4/7’den 2/7’ye indi, genişlik %46",
+   "Nakit hedefi %30 (bant %20–40); bandın altındaysan yeni alım yok, önce tetiklenen stop satışları",
+   "Risk-on’a dönüş: SPY 741 üstünde 3 kapanış ve VIX 20 altı; risk-off: VIX 25 üstü ya da SPY < EMA89 < EMA233"
   ],
   "makro": [
-   "23 Ara: Kasım çekirdek PCE aylık %0,2 (beklentiyle aynı), PCE yıllık %3,8 (beklenti %3,7); 3. çeyrek GSYH %4,3",
-   "Tüketici güveni 92,2 (beklenti 102); dayanıklı mal −%1,6 (beklenti −%0,6); yeni konut satışı aylık −%11,1: büyüme verisi zayıfladı",
-   "10 yıllık faiz %5,03, dolar endeksi 106,1: yüksek faiz küçük şirket ve borçlu YZ altyapısı için baskı"
+   "28 Ara: Dallas Fed imalat −1,9 (önceki 6,8); mal ticaret açığı 162,7 mlr $ (beklenti 147,2)",
+   "29 Ara: Case-Shiller 20 şehir konut fiyatı aylık +%0,2 (beklenti %0,1), yıllık %2,4",
+   "10 yıllık faiz %5,07, dolar endeksi 106,8: ikisi de yükseldi, borçlu YZ altyapısı ve küçük şirket için baskı",
+   "28 Ara: YZ hisseleri geriledi (Reuters); OpenAI’ın iç 4. çeyrek hedefini kaçırdığı haberi tedarikçileri vurdu (Stocktwits)"
   ],
   "sektor": [
-   "Lider: siber güvenlik (CIBR, RS +22, 7/7), iletişim (XLC), yazılım (IGV), savunma ve havacılık (ITA)",
-   "Zayıflayan: temel tüketim, sağlık, enerji, finans, biyoteknoloji (XBI liderlikten düştü)",
-   "Geride: Bitcoin (IBIT RS −22,7), bölgesel bankalar (KRE 0/7); bakır, nadir toprak ve uranyum toparlanıyor ama trend 0–1/7",
-   "Ayrışanlar: yarı iletken haftada −%4,7 iken yazılım ve siber güvenlik güçlendi; para YZ donanımından yazılıma kayıyor"
+   "Lider: siber güvenlik (CIBR, RS +21, 7/7, hafta +%3,2), iletişim (XLC), enerji (XLE), yazılım (IGV)",
+   "Zayıflayan: sağlık, temel tüketim, kamu hizmetleri, finans, biyoteknoloji",
+   "Geride: Bitcoin (IBIT RS −24), bakır (COPX), lityum (LIT), bölgesel bankalar (KRE)",
+   "Ayrışanlar: siber güvenlik yükselirken yarı iletken ve Bitcoin madencileri (WGMI RS −25) zayıf kaldı"
   ],
   "takip": [
-   "27 Ara: GKOS, KNSA, TENB, S (4 hisse, değişiklik yok); dördü de stop üstünde ve trend 7/7",
-   "Stoplar: GKOS 259,22 (yükseldi), S 31,37 (yükseldi), TENB 50,47, KNSA 100,48 (korunur)",
-   "5. yer boş: SPY 741 üstü kapanışla risk-on teyidi gelirse ilk aday P (RS +36, 7/7, dilüsyon düşük)"
+   "29 Ara: GKOS, KNSA, TENB, S (4 hisse, değişiklik yok); dördü de stop üstünde ve trend 7/7",
+   "Stoplar: S 33,40 ve TENB 53,59 (yükseldi); GKOS 259,22 ve KNSA 100,48 (korunur)",
+   "5. yer boş kalır: SPY 741 üstü dönüş gelmedi. En zayıf halka KNSA (RS +26, aday listesinde değil); hafta sonu BAH ile karşılaştırılacak"
   ],
   "pozisyon": [
-   "Semboller: CRWV, RKLB, SGML, TSLA, UAMY, WYFI (holdings.json 26 Ara); WYFI listeye geri döndü"
+   "Semboller: CRWV, RKLB, SGML, TSLA, WYFI (holdings.json 29 Ara); UAMY listeden çıktı",
+   "RKLB ve WYFI’de haftalık stop, SGML’de 4 saatlik stop tetikte; emirler Teknik Plan’da"
   ],
   "takvim": [
-   "28 Ara: mal ticaret dengesi, Dallas Fed imalat; 29 Ara: Case-Shiller konut fiyatı",
-   "30 Ara: Chicago PMI (beklenti 55,9); 31 Ara: haftalık işsizlik başvuruları (beklenti 190 bin); 1 Oca Yılbaşı tatili",
-   "5 Oca ISM imalat ve JOLTS; 7 Oca ISM hizmet; 8 Oca Aralık tarım dışı istihdam (beklenti 70 bin)"
+   "30 Ara: Chicago PMI (beklenti 56); 31 Ara: haftalık işsizlik başvuruları (beklenti 190 bin); 1 Oca Yılbaşı tatili",
+   "5 Oca ISM imalat ve JOLTS; 7 Oca ISM hizmet; 8 Oca Aralık tarım dışı istihdam (beklenti 67 bin)"
   ]
  },
  "groups": {
   "CIBR": {
-   "note": "24 Ara: TENB ve S buradan; ikisi aynı tema sayılır, birlikte tam boyut girme."
+   "note": "29 Ara: S yeni tepe yaptı, TENB 60’ı gördü; ikisi aynı tema sayılır, birlikte tam boyut girme."
   },
   "SMH": {
-   "note": "24 Ara: 18 Ara kapanışına göre −%4,7; önceki tepki söndü, para donanımdan yazılıma kayıyor."
+   "note": "28 Ara: YZ hisselerinde satış ve çip ihracat tasarısı tartışması grubu baskıladı."
   },
   "DTCR": {
-   "note": "24 Ara: CRWV ve WYFI ayrıştı; WYFI sermaye kaydı ve bulut uyarısıyla düştü."
+   "note": "28 Ara: OpenAI’ın iç hedefi kaçırdığı haberi bulut tedarikçilerini düşürdü; CRWV toparladı, WYFI toparlayamadı."
   },
-  "REMX": {
-   "note": "24 Ara: Çin misilleme beklentisi grubu oynatıyor; UAMY sıçraması bu habere bağlı."
-  },
-  "XBI": {
-   "note": "24 Ara: Trend hâlâ 7/7 ama göreli güç eksiye döndü, liderlikten düştü."
+  "UFO": {
+   "note": "29 Ara: RKLB, Iridium alımı sonrası gün içi yükselişini koruyamadı."
   }
  },
  "stocks": {}
