@@ -1,79 +1,79 @@
 {
- "updated": "2026-12-28T09:07:17+00:00",
+ "updated": "2026-12-29T22:20:03+00:00",
  "source": "İş Yatırım mali tabloları; TÜFE ile son bilanço ayının parasına çevrildi",
  "tufe_son": "2026-11",
  "medyan": {
   "SAVUNMA": {
-   "fk": 30.58,
-   "pd": 1.82
+   "fk": 32.22,
+   "pd": 1.85
   },
   "BANKA": {
-   "fk": 5.03,
-   "pd": 1.04
+   "fk": 5.15,
+   "pd": 1.06
   },
   "ENERJI": {
    "fk": null,
    "pd": null
   },
   "PERAKENDE": {
-   "fk": 12.92,
-   "pd": 0.91
+   "fk": 13.33,
+   "pd": 0.92
   },
   "ULASTIRMA": {
-   "fk": 10.07,
-   "pd": 0.7
+   "fk": 10.16,
+   "pd": 0.72
   },
   "INSAAT": {
-   "fk": 14.04,
+   "fk": 14.66,
    "pd": 1.15
   },
+  "GIDA": {
+   "fk": 10.6,
+   "pd": 0.82
+  },
   "METAL": {
-   "fk": 14.96,
+   "fk": 15.57,
    "pd": 0.52
   },
-  "GIDA": {
-   "fk": 10.31,
-   "pd": 0.8
-  },
   "OTOMOTIV": {
-   "fk": 11.35,
+   "fk": 11.69,
    "pd": 1.18
   },
   "TELEKOM": {
    "fk": null,
    "pd": null
   },
+  "ELEKTRIK": {
+   "fk": 8.27,
+   "pd": 0.62
+  },
   "HIZMET": {
-   "fk": 17.64,
+   "fk": 19.42,
    "pd": 1.12
   },
-  "ELEKTRIK": {
-   "fk": 7.68,
-   "pd": 0.61
+  "SANAYI": {
+   "fk": 15.55,
+   "pd": 1.24
   },
   "HOLDING": {
-   "fk": 4.63,
-   "pd": 0.99
-  },
-  "SANAYI": {
-   "fk": 14.94,
-   "pd": 1.25
-  },
-  "GYO": {
-   "fk": 4.93,
-   "pd": 0.42
+   "fk": 4.55,
+   "pd": 1.03
   },
   "KIMYA": {
-   "fk": 10.08,
-   "pd": 0.81
+   "fk": 10.07,
+   "pd": 0.82
   },
   "SAGLIK": {
-   "fk": 19.72,
-   "pd": 0.95
+   "fk": 16.79,
+   "pd": 0.86
+  },
+  "GYO": {
+   "fk": 5.01,
+   "pd": 0.44
   },
   "TEKNOLOJI": {
-   "fk": 8.99,
-   "pd": 1.99
+   "fk": 9.27,
+   "pd": 2.01
   }
  },
  "grup": {
@@ -81,12 +81,12 @@
   "AKSGY": "GYO",
   "ALARK": "HOLDING",
   "ALTNY": "SAVUNMA",
-  "BAHKM": "KIMYA",
+  "ASELS": "SAVUNMA",
   "BASGZ": "ELEKTRIK",
   "BIENY": "INSAAT",
   "BIMAS": "PERAKENDE",
   "BRSAN": "METAL",
-  "DEVA": "SAGLIK",
+  "CELHA": "METAL",
   "DMRGD": "GIDA",
   "DOHOL": "HOLDING",
   "EFOR": "GIDA",
@@ -145,7 +145,7 @@
     {
      "soru": "Ucuz mu?",
      "sonuc": "zayif",
-     "metin": "F/K 22,5 · PD/DD 2,10 · sektör F/K medyanı 7,7"
+     "metin": "F/K 22,9 · PD/DD 2,10 · sektör F/K medyanı 8,3"
     }
    ],
    "puan": {
@@ -266,7 +266,7 @@
      null
     ]
    },
-   "asof": "2026-12-28"
+   "asof": "2026-12-29"
   },
   "AKSGY": {
    "donem": "2026-09-30",
@@ -295,8 +295,8 @@
     },
     {
      "soru": "Ucuz mu?",
-     "sonuc": "iyi",
-     "metin": "F/K 4,5 · PD/DD 0,30 · sektör PD/DD medyanı 0,42"
+     "sonuc": "orta",
+     "metin": "F/K 4,6 · PD/DD 0,40 · sektör PD/DD medyanı 0,44"
     }
    ],
    "puan": {
@@ -418,7 +418,7 @@
      null
     ]
    },
-   "asof": "2026-12-28"
+   "asof": "2026-12-29"
   },
   "ALARK": {
    "donem": "2026-09-30",
@@ -448,7 +448,7 @@
     {
      "soru": "Ucuz mu?",
      "sonuc": "zayif",
-     "metin": "F/K 7,6 · PD/DD 0,40 · sektör F/K medyanı 4,6"
+     "metin": "F/K 7,5 · PD/DD 0,40 · sektör F/K medyanı 4,5"
     }
    ],
    "puan": {
@@ -571,7 +571,7 @@
      null
     ]
    },
-   "asof": "2026-12-28"
+   "asof": "2026-12-29"
   },
   "ALTNY": {
    "donem": "2026-09-30",
@@ -601,7 +601,7 @@
     {
      "soru": "Ucuz mu?",
      "sonuc": "orta",
-     "metin": "F/K yok (zarar) · PD/DD 2,00 · sektör PD/DD medyanı 1,82"
+     "metin": "F/K yok (zarar) · PD/DD 2,20 · sektör PD/DD medyanı 1,85"
     }
    ],
    "puan": {
@@ -722,51 +722,51 @@
      null
     ]
    },
-   "asof": "2026-12-28"
+   "asof": "2026-12-29"
   },
-  "BAHKM": {
+  "ASELS": {
    "donem": "2026-09-30",
    "para": "TRY",
    "dayanak": "son 12 ay",
    "sorular": [
     {
      "soru": "Kârlı mı?",
-     "sonuc": "zayif",
-     "metin": "net marj −%35,9 · faaliyet marjı −%16,0 · brüt marj %19"
+     "sonuc": "iyi",
+     "metin": "net marj %18,8 · faaliyet marjı %23,3 · brüt marj %32"
     },
     {
      "soru": "Büyüyor mu?",
-     "sonuc": "zayif",
-     "metin": "son 12 ay satış, reel −%27"
+     "sonuc": "iyi",
+     "metin": "son 12 ay satış, reel +%24"
     },
     {
      "soru": "Sağlam mı?",
-     "sonuc": "iyi",
-     "metin": "net nakitte · cari oran 5,0 · Altman 6,5"
+     "sonuc": "orta",
+     "metin": "net borç / FAVÖK 0,8 · cari oran 1,5 · Altman 3,7"
     },
     {
      "soru": "İyileşiyor mu?",
-     "sonuc": "orta",
-     "metin": "faaliyet marjı −23,9 puan · serbest nakit marjı +75,5 puan"
+     "sonuc": "zayif",
+     "metin": "faaliyet marjı +0,6 puan · serbest nakit marjı −21,9 puan"
     },
     {
      "soru": "Ucuz mu?",
-     "sonuc": "zayif",
-     "metin": "F/K yok (zarar) · PD/DD 6,90 · sektör PD/DD medyanı 0,81"
+     "sonuc": "orta",
+     "metin": "F/K 37,3 · PD/DD 5,40 · sektör F/K medyanı 32,2"
     }
    ],
    "puan": {
     "piotroski": [
-     4,
+     6,
      9
     ],
-    "altman": 6.54,
-    "beneish": -4.33
+    "altman": 3.72,
+    "beneish": -1.71
    },
    "kosullar": [
     [
      "Net kâr artıda",
-     false
+     true
     ],
     [
      "Faaliyet nakdi artıda",
@@ -786,7 +786,7 @@
     ],
     [
      "Cari oran arttı",
-     false
+     true
     ],
     [
      "Bedelli sermaye artırımı yok",
@@ -801,11 +801,10 @@
      false
     ]
    ],
-   "arti": [
-    "Serbest nakdin satışa oranı yüksek: %24",
-    "Brüt marj bir yılda +5,6 puan"
+   "arti": [],
+   "eksi": [
+    "Beneish −1,71 (sınır −1,78): kâr kalitesine bak; hızlı büyüyende yanlış alarm olabilir"
    ],
-   "eksi": [],
    "seri": {
     "donem": [
      "2024-03-31",
@@ -821,43 +820,43 @@
      "2026-09-30"
     ],
     "satis": [
-     190.5,
-     232.2,
-     251.9,
-     360.5,
-     268.1,
-     311.1,
-     321.3,
-     317.6,
-     163.1,
-     251.6,
-     185.6
+     30910.8,
+     36365.1,
+     37717.0,
+     90608.0,
+     33694.2,
+     41209.5,
+     42986.5,
+     106433.8,
+     38756.1,
+     54661.7,
+     58068.4
     ],
     "marj": [
-     18.5,
-     23.5,
-     9.1,
-     -2.6,
-     9.4,
-     14.2,
-     12.4,
-     -78.9,
-     11.2,
-     24.6,
-     13.0
+     17.9,
+     22.5,
+     19.3,
+     25.2,
+     17.4,
+     23.7,
+     20.7,
+     25.7,
+     19.6,
+     22.6,
+     22.0
     ],
     "sna": [
-     12.9,
-     13.2,
-     -809.4,
-     -27.5,
-     2.0,
-     -513.6,
-     -110.0,
-     454.2,
-     -4.9,
-     -129.6,
-     -99.1
+     -11125.0,
+     -8560.9,
+     -4287.4,
+     25247.3,
+     -2489.2,
+     3571.1,
+     -791.3,
+     13662.6,
+     -8155.5,
+     -10633.5,
+     -19661.8
     ],
     "hisse": [
      null,
@@ -873,7 +872,7 @@
      null
     ]
    },
-   "asof": "2026-12-28"
+   "asof": "2026-12-29"
   },
   "BASGZ": {
    "donem": "2026-09-30",
@@ -903,7 +902,7 @@
     {
      "soru": "Ucuz mu?",
      "sonuc": "orta",
-     "metin": "F/K 7,0 · PD/DD 0,60 · sektör F/K medyanı 7,7"
+     "metin": "F/K 7,6 · PD/DD 0,70 · sektör F/K medyanı 8,3"
     }
    ],
    "puan": {
@@ -1023,7 +1022,7 @@
      null
     ]
    },
-   "asof": "2026-12-28"
+   "asof": "2026-12-29"
   },
   "BIENY": {
    "donem": "2026-09-30",
@@ -1173,7 +1172,7 @@
      null
     ]
    },
-   "asof": "2026-12-28"
+   "asof": "2026-12-29"
   },
   "BIMAS": {
    "donem": "2026-09-30",
@@ -1203,7 +1202,7 @@
     {
      "soru": "Ucuz mu?",
      "sonuc": "orta",
-     "metin": "F/K 13,6 · PD/DD 2,10 · sektör F/K medyanı 12,9"
+     "metin": "F/K 14,1 · PD/DD 2,20 · sektör F/K medyanı 13,3"
     }
    ],
    "puan": {
@@ -1321,7 +1320,7 @@
      null
     ]
    },
-   "asof": "2026-12-28"
+   "asof": "2026-12-29"
   },
   "BRSAN": {
    "donem": "2026-09-30",
@@ -1351,7 +1350,7 @@
     {
      "soru": "Ucuz mu?",
      "sonuc": "zayif",
-     "metin": "F/K 24,2 · PD/DD 2,00 · sektör F/K medyanı 15,0"
+     "metin": "F/K 25,6 · PD/DD 2,10 · sektör F/K medyanı 15,6"
     }
    ],
    "puan": {
@@ -1471,46 +1470,46 @@
      null
     ]
    },
-   "asof": "2026-12-28"
+   "asof": "2026-12-29"
   },
-  "DEVA": {
+  "CELHA": {
    "donem": "2026-09-30",
    "para": "TRY",
    "dayanak": "son 12 ay",
    "sorular": [
     {
      "soru": "Kârlı mı?",
-     "sonuc": "orta",
-     "metin": "net marj −%2,6 · faaliyet marjı %7,7 · brüt marj %40"
+     "sonuc": "zayif",
+     "metin": "net marj −%25,5 · faaliyet marjı −%6,9 · brüt marj %9"
     },
     {
      "soru": "Büyüyor mu?",
-     "sonuc": "orta",
-     "metin": "son 12 ay satış, reel +%5"
+     "sonuc": "zayif",
+     "metin": "son 12 ay satış, reel −%7"
     },
     {
      "soru": "Sağlam mı?",
-     "sonuc": "iyi",
-     "metin": "net borç / FAVÖK 1,0 · cari oran 2,4 · Altman 6,6"
+     "sonuc": "orta",
+     "metin": "net borç / FAVÖK 1,7 · cari oran 0,9 · Altman 1,6"
     },
     {
      "soru": "İyileşiyor mu?",
-     "sonuc": "orta",
-     "metin": "faaliyet marjı +6,2 puan · serbest nakit marjı −27,9 puan"
+     "sonuc": "iyi",
+     "metin": "faaliyet marjı +4,2 puan · serbest nakit marjı +2,2 puan"
     },
     {
      "soru": "Ucuz mu?",
-     "sonuc": "orta",
-     "metin": "F/K yok (zarar) · PD/DD 0,50 · sektör PD/DD medyanı 0,95"
+     "sonuc": "zayif",
+     "metin": "F/K yok (zarar) · PD/DD 2,60 · sektör PD/DD medyanı 0,52"
     }
    ],
    "puan": {
     "piotroski": [
-     5,
+     2,
      9
     ],
-    "altman": 6.64,
-    "beneish": -2.25
+    "altman": 1.55,
+    "beneish": -1.88
    },
    "kosullar": [
     [
@@ -1523,19 +1522,19 @@
     ],
     [
      "Varlık kârlılığı arttı",
-     false
+     true
     ],
     [
      "Nakit akışı kârdan yüksek",
-     true
+     false
     ],
     [
      "Yükümlülük oranı azaldı",
-     true
+     false
     ],
     [
      "Cari oran arttı",
-     true
+     false
     ],
     [
      "Bedelli sermaye artırımı yok",
@@ -1543,19 +1542,15 @@
     ],
     [
      "Brüt marj arttı",
-     true
+     false
     ],
     [
      "Varlık devir hızı arttı",
      false
     ]
    ],
-   "arti": [
-    "Brüt marj bir yılda +5,6 puan"
-   ],
-   "eksi": [
-    "Ana iş kâr ediyor ama net sonuç zarar: finansman gideri, kur ya da enflasyon düzeltmesi kârı yiyor"
-   ],
+   "arti": [],
+   "eksi": [],
    "seri": {
     "donem": [
      "2024-03-31",
@@ -1571,43 +1566,43 @@
      "2026-09-30"
     ],
     "satis": [
-     7315.9,
-     5323.1,
-     6327.6,
-     6187.7,
-     6190.3,
-     5848.4,
-     5805.3,
-     6081.6,
-     6679.1,
-     6338.5,
-     6138.2
+     695.6,
+     543.7,
+     687.9,
+     748.5,
+     559.4,
+     711.5,
+     665.6,
+     717.8,
+     563.0,
+     579.6,
+     624.7
     ],
     "marj": [
-     13.3,
-     0.1,
-     15.7,
-     6.2,
-     4.7,
-     -3.2,
-     -2.5,
-     -2.0,
-     4.1,
-     17.1,
-     11.5
+     -9.9,
+     -28.6,
+     -27.7,
+     11.3,
+     -41.0,
+     -7.7,
+     -14.5,
+     15.0,
+     -17.8,
+     -21.9,
+     -8.2
     ],
     "sna": [
-     4134.0,
-     1417.6,
-     1109.3,
-     -3410.9,
-     4494.5,
-     1701.1,
-     1443.8,
-     -3932.0,
-     800.8,
-     331.7,
-     202.8
+     151.4,
+     -173.4,
+     147.0,
+     -35.7,
+     -55.6,
+     -466.1,
+     -110.6,
+     -3.0,
+     -140.0,
+     -145.1,
+     -274.4
     ],
     "hisse": [
      null,
@@ -1623,7 +1618,7 @@
      null
     ]
    },
-   "asof": "2026-12-28"
+   "asof": "2026-12-29"
   },
   "DMRGD": {
    "donem": "2026-09-30",
@@ -1653,7 +1648,7 @@
     {
      "soru": "Ucuz mu?",
      "sonuc": "zayif",
-     "metin": "F/K yok (zarar) · PD/DD 6,20 · sektör PD/DD medyanı 0,80"
+     "metin": "F/K yok (zarar) · PD/DD 6,10 · sektör PD/DD medyanı 0,82"
     }
    ],
    "puan": {
@@ -1776,7 +1771,7 @@
      null
     ]
    },
-   "asof": "2026-12-28"
+   "asof": "2026-12-29"
   },
   "DOFER": {
    "donem": "2026-09-30",
@@ -1926,7 +1921,7 @@
      null
     ]
    },
-   "asof": "2026-12-28"
+   "asof": "2026-12-29"
   },
   "DOHOL": {
    "donem": "2026-09-30",
@@ -1956,7 +1951,7 @@
     {
      "soru": "Ucuz mu?",
      "sonuc": "zayif",
-     "metin": "F/K 5,8 · PD/DD 0,50 · sektör F/K medyanı 4,6"
+     "metin": "F/K 5,8 · PD/DD 0,50 · sektör F/K medyanı 4,5"
     }
    ],
    "puan": {
@@ -2078,7 +2073,7 @@
      null
     ]
    },
-   "asof": "2026-12-28"
+   "asof": "2026-12-29"
   },
   "EFOR": {
    "donem": "2026-09-30",
@@ -2108,7 +2103,7 @@
     {
      "soru": "Ucuz mu?",
      "sonuc": "zayif",
-     "metin": "F/K yok (zarar) · PD/DD 5,80 · sektör PD/DD medyanı 0,80"
+     "metin": "F/K yok (zarar) · PD/DD 6,40 · sektör PD/DD medyanı 0,82"
     }
    ],
    "puan": {
@@ -2228,7 +2223,7 @@
      null
     ]
    },
-   "asof": "2026-12-28"
+   "asof": "2026-12-29"
   },
   "EMKEL": {
    "donem": "2026-06-30",
@@ -2258,7 +2253,7 @@
     {
      "soru": "Ucuz mu?",
      "sonuc": "yok",
-     "metin": "F/K yok (zarar) · PD/DD 0,70 · sektör kıyası yok"
+     "metin": "F/K yok (zarar) · PD/DD 0,60 · sektör kıyası yok"
     }
    ],
    "puan": {
@@ -2375,7 +2370,7 @@
      null
     ]
    },
-   "asof": "2026-12-28"
+   "asof": "2026-12-29"
   },
   "EMPAE": {
    "donem": "2026-09-30",
@@ -2404,8 +2399,8 @@
     },
     {
      "soru": "Ucuz mu?",
-     "sonuc": "zayif",
-     "metin": "F/K 38,4 · PD/DD 2,40 · sektör F/K medyanı 30,6"
+     "sonuc": "orta",
+     "metin": "F/K 39,6 · PD/DD 2,50 · sektör F/K medyanı 32,2"
     }
    ],
    "puan": {
@@ -2512,7 +2507,7 @@
      null
     ]
    },
-   "asof": "2026-12-28"
+   "asof": "2026-12-29"
   },
   "ENERY": {
    "donem": "2026-09-30",
@@ -2542,7 +2537,7 @@
     {
      "soru": "Ucuz mu?",
      "sonuc": "zayif",
-     "metin": "F/K 24,5 · PD/DD 2,20 · sektör F/K medyanı 7,7"
+     "metin": "F/K 25,0 · PD/DD 2,20 · sektör F/K medyanı 8,3"
     }
    ],
    "puan": {
@@ -2660,7 +2655,7 @@
      null
     ]
    },
-   "asof": "2026-12-28"
+   "asof": "2026-12-29"
   },
   "FROTO": {
    "donem": "2026-09-30",
@@ -2690,7 +2685,7 @@
     {
      "soru": "Ucuz mu?",
      "sonuc": "iyi",
-     "metin": "F/K 6,5 · PD/DD 1,10 · sektör F/K medyanı 11,3"
+     "metin": "F/K 6,7 · PD/DD 1,10 · sektör F/K medyanı 11,7"
     }
    ],
    "puan": {
@@ -2808,7 +2803,7 @@
      null
     ]
    },
-   "asof": "2026-12-28"
+   "asof": "2026-12-29"
   },
   "GMTAS": {
    "donem": "2026-09-30",
@@ -2838,7 +2833,7 @@
     {
      "soru": "Ucuz mu?",
      "sonuc": "zayif",
-     "metin": "F/K yok (zarar) · PD/DD 2,80 · sektör PD/DD medyanı 0,91"
+     "metin": "F/K yok (zarar) · PD/DD 2,80 · sektör PD/DD medyanı 0,92"
     }
    ],
    "puan": {
@@ -2958,7 +2953,7 @@
      null
     ]
    },
-   "asof": "2026-12-28"
+   "asof": "2026-12-29"
   },
   "HRKET": {
    "donem": "2026-09-30",
@@ -2988,7 +2983,7 @@
     {
      "soru": "Ucuz mu?",
      "sonuc": "zayif",
-     "metin": "F/K yok (zarar) · PD/DD 1,30 · sektör PD/DD medyanı 0,70"
+     "metin": "F/K yok (zarar) · PD/DD 1,30 · sektör PD/DD medyanı 0,72"
     }
    ],
    "puan": {
@@ -3108,7 +3103,7 @@
      null
     ]
    },
-   "asof": "2026-12-28"
+   "asof": "2026-12-29"
   },
   "KAYSE": {
    "donem": "2026-06-30",
@@ -3138,7 +3133,7 @@
     {
      "soru": "Ucuz mu?",
      "sonuc": "orta",
-     "metin": "F/K yok (zarar) · PD/DD 0,10 · sektör PD/DD medyanı 0,80"
+     "metin": "F/K yok (zarar) · PD/DD 0,10 · sektör PD/DD medyanı 0,82"
     }
    ],
    "puan": {
@@ -3253,7 +3248,7 @@
      null
     ]
    },
-   "asof": "2026-12-28"
+   "asof": "2026-12-29"
   },
   "KBORU": {
    "donem": "2026-09-30",
@@ -3282,8 +3277,8 @@
     },
     {
      "soru": "Ucuz mu?",
-     "sonuc": "orta",
-     "metin": "F/K 11,3 · PD/DD 0,90 · sektör F/K medyanı 14,9"
+     "sonuc": "iyi",
+     "metin": "F/K 11,4 · PD/DD 0,90 · sektör F/K medyanı 15,6"
     }
    ],
    "puan": {
@@ -3406,7 +3401,7 @@
      null
     ]
    },
-   "asof": "2026-12-28"
+   "asof": "2026-12-29"
   },
   "KLSER": {
    "donem": "2026-09-30",
@@ -3435,8 +3430,8 @@
     },
     {
      "soru": "Ucuz mu?",
-     "sonuc": "orta",
-     "metin": "F/K yok (zarar) · PD/DD 1,10 · sektör PD/DD medyanı 1,25"
+     "sonuc": "yok",
+     "metin": "F/K yok (zarar) · sektör kıyası yok"
     }
    ],
    "puan": {
@@ -3556,7 +3551,7 @@
      null
     ]
    },
-   "asof": "2026-12-28"
+   "asof": "2026-12-29"
   },
   "MIATK": {
    "donem": "2026-09-30",
@@ -3586,7 +3581,7 @@
     {
      "soru": "Ucuz mu?",
      "sonuc": "orta",
-     "metin": "F/K yok (zarar) · PD/DD 2,20 · sektör PD/DD medyanı 1,99"
+     "metin": "F/K yok (zarar) · PD/DD 2,20 · sektör PD/DD medyanı 2,01"
     }
    ],
    "puan": {
@@ -3709,7 +3704,7 @@
      null
     ]
    },
-   "asof": "2026-12-28"
+   "asof": "2026-12-29"
   },
   "MPARK": {
    "donem": "2026-09-30",
@@ -3739,7 +3734,7 @@
     {
      "soru": "Ucuz mu?",
      "sonuc": "iyi",
-     "metin": "F/K 12,0 · PD/DD 1,90 · sektör F/K medyanı 19,7"
+     "metin": "F/K 12,3 · PD/DD 2,00 · sektör F/K medyanı 16,8"
     }
    ],
    "puan": {
@@ -3857,87 +3852,91 @@
      null
     ]
    },
-   "asof": "2026-12-28"
+   "asof": "2026-12-29"
   },
   "PGSUS": {
    "donem": "2026-09-30",
    "para": "TRY",
-   "dayanak": "eksik dönem",
+   "dayanak": "son 12 ay",
    "sorular": [
     {
      "soru": "Kârlı mı?",
-     "sonuc": "yok",
-     "metin": "Kâr verisi yok"
+     "sonuc": "orta",
+     "metin": "net marj −%0,8 · faaliyet marjı %4,5 · brüt marj %10"
     },
     {
      "soru": "Büyüyor mu?",
-     "sonuc": "yok",
-     "metin": "Önceki dönem kurulamadı"
+     "sonuc": "orta",
+     "metin": "son 12 ay satış, enflasyon düşülünce +%5"
     },
     {
      "soru": "Sağlam mı?",
-     "sonuc": "yok",
-     "metin": "cari oran 1,0"
+     "sonuc": "zayif",
+     "metin": "net borç / FAVÖK 5,5 · cari oran 1,0 · Altman 0,9"
     },
     {
      "soru": "İyileşiyor mu?",
-     "sonuc": "yok",
-     "metin": "Geçen yıl verisi yok"
+     "sonuc": "zayif",
+     "metin": "faaliyet marjı −9,3 puan · serbest nakit marjı −2,5 puan"
     },
     {
      "soru": "Ucuz mu?",
      "sonuc": "zayif",
-     "metin": "F/K 33,0 · PD/DD 0,60 · sektör F/K medyanı 10,1"
+     "metin": "F/K 33,8 · PD/DD 0,60 · sektör F/K medyanı 10,2"
     }
    ],
    "puan": {
     "piotroski": [
-     0,
-     0
+     3,
+     9
     ],
-    "altman": null,
-    "beneish": null
+    "altman": 0.89,
+    "beneish": -2.35
    },
    "kosullar": [
     [
      "Net kâr artıda",
-     null
+     false
     ],
     [
      "Faaliyet nakdi artıda",
-     null
+     true
     ],
     [
      "Varlık kârlılığı arttı",
-     null
+     false
     ],
     [
      "Nakit akışı kârdan yüksek",
-     null
+     true
     ],
     [
      "Yükümlülük oranı azaldı",
-     null
+     false
     ],
     [
      "Cari oran arttı",
-     null
+     false
     ],
     [
      "Bedelli sermaye artırımı yok",
-     null
+     true
     ],
     [
      "Brüt marj arttı",
-     null
+     false
     ],
     [
      "Varlık devir hızı arttı",
-     null
+     false
     ]
    ],
-   "arti": [],
+   "arti": [
+    "Serbest nakdin satışa oranı yüksek: %20"
+   ],
    "eksi": [
+    "Brüt marj bir yılda −8,9 puan",
+    "Ana iş kâr ediyor ama net sonuç zarar: finansman gideri, kur ya da enflasyon düzeltmesi kârı yiyor",
     "Şirket dövizle raporluyor: büyümede kur etkisi de var"
    ],
    "seri": {
@@ -3945,6 +3944,11 @@
      "2024-03-31",
      "2024-06-30",
      "2024-09-30",
+     "2024-12-31",
+     "2025-03-31",
+     "2025-06-30",
+     "2025-09-30",
+     "2025-12-31",
      "2026-03-31",
      "2026-06-30",
      "2026-09-30"
@@ -3953,6 +3957,11 @@
      35508.4,
      47297.1,
      62531.4,
+     36622.9,
+     34873.0,
+     51614.9,
+     61931.7,
+     43187.5,
      37010.6,
      45823.9,
      67792.4
@@ -3961,6 +3970,11 @@
      -9.1,
      21.5,
      34.7,
+     9.5,
+     -10.2,
+     17.3,
+     26.9,
+     1.0,
      -16.8,
      -3.3,
      23.8
@@ -3969,6 +3983,11 @@
      13622.3,
      15068.9,
      21759.1,
+     6209.1,
+     8528.3,
+     13981.7,
+     13334.7,
+     4238.7,
      5057.4,
      5451.0,
      24433.6
@@ -3979,10 +3998,15 @@
      null,
      null,
      null,
+     null,
+     null,
+     null,
+     null,
+     null,
      null
     ]
    },
-   "asof": "2026-12-28"
+   "asof": "2026-12-29"
   },
   "POLHO": {
    "donem": "2026-09-30",
@@ -4011,8 +4035,8 @@
     },
     {
      "soru": "Ucuz mu?",
-     "sonuc": "zayif",
-     "metin": "F/K yok (zarar) · PD/DD 1,10 · sektör PD/DD medyanı 0,81"
+     "sonuc": "orta",
+     "metin": "F/K yok (zarar) · PD/DD 1,00 · sektör PD/DD medyanı 0,82"
     }
    ],
    "puan": {
@@ -4132,7 +4156,7 @@
      null
     ]
    },
-   "asof": "2026-12-28"
+   "asof": "2026-12-29"
   },
   "RYGYO": {
    "donem": "2026-09-30",
@@ -4162,7 +4186,7 @@
     {
      "soru": "Ucuz mu?",
      "sonuc": "zayif",
-     "metin": "F/K 3,5 · PD/DD 0,70 · sektör PD/DD medyanı 0,42"
+     "metin": "F/K 3,8 · PD/DD 0,80 · sektör PD/DD medyanı 0,44"
     }
    ],
    "puan": {
@@ -4286,7 +4310,7 @@
      null
     ]
    },
-   "asof": "2026-12-28"
+   "asof": "2026-12-29"
   },
   "RYSAS": {
    "donem": "2026-09-30",
@@ -4316,7 +4340,7 @@
     {
      "soru": "Ucuz mu?",
      "sonuc": "orta",
-     "metin": "F/K 11,8 · PD/DD 1,40 · sektör F/K medyanı 10,1"
+     "metin": "F/K 11,9 · PD/DD 1,40 · sektör F/K medyanı 10,2"
     }
    ],
    "puan": {
@@ -4437,7 +4461,7 @@
      null
     ]
    },
-   "asof": "2026-12-28"
+   "asof": "2026-12-29"
   },
   "SASA": {
    "donem": "2026-09-30",
@@ -4467,7 +4491,7 @@
     {
      "soru": "Ucuz mu?",
      "sonuc": "orta",
-     "metin": "F/K yok (zarar) · PD/DD 0,30 · sektör PD/DD medyanı 0,81"
+     "metin": "F/K yok (zarar) · PD/DD 0,30 · sektör PD/DD medyanı 0,82"
     }
    ],
    "puan": {
@@ -4587,7 +4611,7 @@
      null
     ]
    },
-   "asof": "2026-12-28"
+   "asof": "2026-12-29"
   },
   "SDTTR": {
    "donem": "2026-09-30",
@@ -4617,7 +4641,7 @@
     {
      "soru": "Ucuz mu?",
      "sonuc": "zayif",
-     "metin": "F/K yok (zarar) · PD/DD 2,30 · sektör PD/DD medyanı 1,82"
+     "metin": "F/K yok (zarar) · PD/DD 2,50 · sektör PD/DD medyanı 1,85"
     }
    ],
    "puan": {
@@ -4737,7 +4761,7 @@
      null
     ]
    },
-   "asof": "2026-12-28"
+   "asof": "2026-12-29"
   },
   "SMRTG": {
    "donem": "2026-09-30",
@@ -4766,8 +4790,8 @@
     },
     {
      "soru": "Ucuz mu?",
-     "sonuc": "iyi",
-     "metin": "F/K 11,0 · PD/DD 0,80 · sektör F/K medyanı 14,9"
+     "sonuc": "orta",
+     "metin": "F/K 11,7 · PD/DD 0,80 · sektör F/K medyanı 15,6"
     }
    ],
    "puan": {
@@ -4890,7 +4914,7 @@
      null
     ]
    },
-   "asof": "2026-12-28"
+   "asof": "2026-12-29"
   },
   "SOKM": {
    "donem": "2026-09-30",
@@ -4920,7 +4944,7 @@
     {
      "soru": "Ucuz mu?",
      "sonuc": "orta",
-     "metin": "F/K yok (zarar) · PD/DD 0,50 · sektör PD/DD medyanı 0,91"
+     "metin": "F/K yok (zarar) · PD/DD 0,50 · sektör PD/DD medyanı 0,92"
     }
    ],
    "puan": {
@@ -5038,7 +5062,7 @@
      null
     ]
    },
-   "asof": "2026-12-28"
+   "asof": "2026-12-29"
   },
   "TCELL": {
    "donem": "2026-09-30",
@@ -5068,7 +5092,7 @@
     {
      "soru": "Ucuz mu?",
      "sonuc": "yok",
-     "metin": "F/K 8,1 · PD/DD 0,50 · sektör kıyası yok"
+     "metin": "F/K 8,3 · PD/DD 0,60 · sektör kıyası yok"
     }
    ],
    "puan": {
@@ -5186,7 +5210,7 @@
      null
     ]
    },
-   "asof": "2026-12-28"
+   "asof": "2026-12-29"
   },
   "THYAO": {
    "donem": "2026-09-30",
@@ -5216,7 +5240,7 @@
     {
      "soru": "Ucuz mu?",
      "sonuc": "iyi",
-     "metin": "F/K 3,2 · PD/DD 0,40 · sektör F/K medyanı 10,1"
+     "metin": "F/K 3,2 · PD/DD 0,40 · sektör F/K medyanı 10,2"
     }
    ],
    "puan": {
@@ -5338,7 +5362,7 @@
      null
     ]
    },
-   "asof": "2026-12-28"
+   "asof": "2026-12-29"
   },
   "TKFEN": {
    "donem": "2026-09-30",
@@ -5368,7 +5392,7 @@
     {
      "soru": "Ucuz mu?",
      "sonuc": "zayif",
-     "metin": "F/K yok (zarar) · PD/DD 1,70 · sektör PD/DD medyanı 1,15"
+     "metin": "F/K yok (zarar) · PD/DD 1,60 · sektör PD/DD medyanı 1,15"
     }
    ],
    "puan": {
@@ -5488,7 +5512,7 @@
      null
     ]
    },
-   "asof": "2026-12-28"
+   "asof": "2026-12-29"
   },
   "TOASO": {
    "donem": "2026-09-30",
@@ -5518,7 +5542,7 @@
     {
      "soru": "Ucuz mu?",
      "sonuc": "iyi",
-     "metin": "F/K 8,2 · PD/DD 2,00 · sektör F/K medyanı 11,3"
+     "metin": "F/K 8,5 · PD/DD 2,00 · sektör F/K medyanı 11,7"
     }
    ],
    "puan": {
@@ -5640,7 +5664,7 @@
      null
     ]
    },
-   "asof": "2026-12-28"
+   "asof": "2026-12-29"
   },
   "TRENJ": {
    "donem": "2026-09-30",
@@ -5670,7 +5694,7 @@
     {
      "soru": "Ucuz mu?",
      "sonuc": "yok",
-     "metin": "F/K 10,5 · PD/DD 1,10 · sektör kıyası yok"
+     "metin": "F/K 10,7 · PD/DD 1,10 · sektör kıyası yok"
     }
    ],
    "puan": {
@@ -5790,7 +5814,7 @@
      null
     ]
    },
-   "asof": "2026-12-28"
+   "asof": "2026-12-29"
   },
   "TRGYO": {
    "donem": "2026-09-30",
@@ -5820,7 +5844,7 @@
     {
      "soru": "Ucuz mu?",
      "sonuc": "orta",
-     "metin": "F/K 11,4 · PD/DD 0,50 · sektör PD/DD medyanı 0,42"
+     "metin": "F/K 11,9 · PD/DD 0,50 · sektör PD/DD medyanı 0,44"
     }
    ],
    "puan": {
@@ -5943,7 +5967,7 @@
      null
     ]
    },
-   "asof": "2026-12-28"
+   "asof": "2026-12-29"
   },
   "TUPRS": {
    "donem": "2026-09-30",
@@ -5973,7 +5997,7 @@
     {
      "soru": "Ucuz mu?",
      "sonuc": "yok",
-     "metin": "F/K 5,1 · PD/DD 1,30 · sektör kıyası yok"
+     "metin": "F/K 5,4 · PD/DD 1,30 · sektör kıyası yok"
     }
    ],
    "puan": {
@@ -6093,7 +6117,7 @@
      null
     ]
    },
-   "asof": "2026-12-28"
+   "asof": "2026-12-29"
   }
  }
 }
