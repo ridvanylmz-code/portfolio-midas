@@ -32,7 +32,7 @@ Yeni oturum **önce bunu**, sonra `TARAMA.md`'yi okur. Bu dosyadaki kararları R
 7. **Normal stop** (net yükselen dip: düşüş ≥ %38,2 ve ≥ 2 ATR, kapanış düşüşün yarısını geri almış) altında kapanış → kalanların hepsi. Önceki tepenin aşılması aranmaz.
 8. Her periyot kendi iki stopunu kullanır. 1.00'den sonra günlükte haftalık, haftalıkta aylık dip. ÇIK, dönemin son barının kapanışında gelir; tatille kısalan haftada sonraki barda. 1.00 haberi fiyat değdiği an gelir, öteki bütün haberler bar kapanışında.
 9. 1.618 geçilince yalnız sıradaki Fibonacci çizilir: 2.618, 3.618, son 4.236. Satış kuralı değildir.
-10. Açık plan sürerken yeni kurulum noktalı, biraz soluk çizilir; kırılınca kesik çizgi. Açık planı değiştirmez, alarm vermez.
+10. Açık plan sürerken yeni kurulum noktalı, biraz soluk çizilir; kırılınca kesik çizgi, 0.618 ve 0.786 da eklenir (v17). Açık planı değiştirmez, alarm vermez.
 
 **Rıdvan'ın istemedikleri:** "ilk yükseliş en az 4 ATR" ya da "düşüş en az 2 ATR" giriş şartı · stop için "önceki tepe aşılsın" şartı · bütün periyotlara tek genel stop · göstergede elle stop seçimi.
 
@@ -54,7 +54,7 @@ Yeni oturum **önce bunu**, sonra `TARAMA.md`'yi okur. Bu dosyadaki kararları R
 
 ## Çalışma notları
 - Rıdvan grafiği **24 saat** görünümünde izler. ABD hissesini TradingView aracıyla kontrol ederken `session: "24h"`. Python verisi (Yahoo) gece barı içermez; seviyeler farklı çıkabilir.
-- İki Pine dosyası yalnız dip penceresi, ad ve tablo yerinde ayrılır (`test_tarama.py` denetler). Kural değişince ikisi, `tarama.py` ve `TARAMA.md` birlikte güncellenir; kısa addaki sürüm (v16) artırılır.
+- İki Pine dosyası yalnız dip penceresi, dipteki 2 ATR şartı, ad, seviye rengi ve tablo yerinde ayrılır (`test_tarama.py` denetler). Kural değişince ikisi, `tarama.py` ve `TARAMA.md` birlikte güncellenir; kısa addaki sürüm (v17) artırılır.
 - `dip_test.py` içindeki `bul` bütün eski araştırmanın temeli; davranışını değiştirme.
 - Yeni sürümden sonra Rıdvan göstergeyi kaldırıp yeniden ekler ve adındaki sürüme bakar; telefon eski sürümde kalabiliyor (nedeni bulunamadı, bilgisayar tarayıcısı denenecek yol). Kural değiştiyse Casper alarmı yeniden kurulur.
 - Kural denetimi birkaç bin girişle yapılır (Rıdvan'ın isteği). Küçük görünüm değişiklikleri biriktirilip tek yüklemede gönderilir.
@@ -68,8 +68,9 @@ python3 casper/arastirma/denet.py <aynı klasör> 25           # kural denetimi,
 `arastirma/` altındaki öteki betikler 23.12.2026 stop, kademe, 20 bar ve aynı dip denemeleridir. Kayıt için saklandı; ara veri dosyaları ve yolları bu repoda yoktur, düzenlemeden çalışmaz.
 
 ## Açık kalanlar
+- **TradingView'e yüklenmeyi bekleyen v17** (Rıdvan, 29.12.2026: "Henüz yükleme", sonraki büyük değişiklikle birlikte; TradingView ve `main` v16): açık plan sürerken kırılan yeni kurulumda 0.618 ve 0.786 da çizilir · normal Casper'ın seviyeleri koyu mavi (`#2962FF`; gerçek lacivert siyah zeminde okunmuyor), Casper Yakın turkuaz kalır. Al/sat kuralları değişmez.
 - **v16 (Rıdvan'ın onayı, 28.12.2026):** "Geçmiş işaretler" kapalıyken eski çizgiler de gizlenir · ÇIK haftanın/ayın son kapanışında · 1.00 haberi değdiği an · 1.00 sonrası stop adında "(haftalık kapanış)" ya da "(aylık kapanış)" · 40 haftadan kısa geçmişte haftalık yön "bilinmiyor" · Telegram özeti ve rapor grafikte açık kalan eski planı yazar (`tarama.py` › `acik_plan`).
 - **Uygulanmayacak (Rıdvan, 28.12.2026):** 1.00 sonrası stopu girişe çekmek ya da günlük kapanışla çalıştırmak.
-- Renkler (v15): bütün stoplar ve "1 porsiyon sat (hassas)" etiketi kırmızı, öteki seviyeler turkuaz (`TURKUAZ`).
+- Renkler: bütün stoplar ve "1 porsiyon sat (hassas)" etiketi iki göstergede de kırmızı; öteki seviyeler `SEVIYE` rengiyle çizilir.
 - Casper alarmı yok (28.12.2026'da bakıldı); ÇIK ve 1.00 haberi ancak grafikte "Any alert() function call" alarmı kurulursa gelir.
 - Aynı dip kuralı ve 20 bar gece barlarıyla test edilmedi. 15 dakika hiç test edilmedi.
