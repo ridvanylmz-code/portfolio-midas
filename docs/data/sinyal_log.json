@@ -1,5 +1,5 @@
 {
-"son_bar": "2026-12-28",
+"son_bar": "2026-12-29",
 "baslangic": "2026-12-17",
 "sinyaller": [
 {
@@ -142,29 +142,40 @@
 "tf": "1s"
 },
 {
-"id": "SGML|4s|2026-12-28 12:30",
-"hisse": "SGML",
-"tf": "4s",
-"tarih": "2026-12-28",
 "bar": "2026-12-28 12:30",
-"seviye": 3.9986,
+"donus": null,
 "fiyat": 3.96,
+"hisse": "SGML",
+"id": "SGML|4s|2026-12-28 12:30",
 "kalan": 1,
-"donus": null
+"seviye": 3.9986,
+"tarih": "2026-12-28",
+"tf": "4s"
 },
 {
+"bar": "2026-12-28 12:30",
+"donus": {
+"fiyat": 7.75,
+"tarih": "2026-12-28"
+},
+"fiyat": 7.51,
+"hisse": "WYFI",
 "id": "WYFI|4s|2026-12-28 12:30",
+"kalan": 1,
+"seviye": 7.63,
+"tarih": "2026-12-28",
+"tf": "4s"
+},
+{
+"id": "WYFI|4s|2026-12-29 12:30",
 "hisse": "WYFI",
 "tf": "4s",
-"tarih": "2026-12-28",
-"bar": "2026-12-28 12:30",
+"tarih": "2026-12-29",
+"bar": "2026-12-29 12:30",
 "seviye": 7.63,
-"fiyat": 7.51,
+"fiyat": 7.27,
 "kalan": 1,
-"donus": {
-"tarih": "2026-12-28",
-"fiyat": 7.75
-}
+"donus": null
 }
 ]
 }
