@@ -68,7 +68,7 @@ python3 casper/arastirma/denet.py <aynı klasör> 25           # kural denetimi,
 `arastirma/` altındaki öteki betikler 23.12.2026 stop, kademe, 20 bar ve aynı dip denemeleridir. Kayıt için saklandı; ara veri dosyaları ve yolları bu repoda yoktur, düzenlemeden çalışmaz.
 
 ## Açık kalanlar
-- **TradingView'e yüklenmeyi bekleyen v17** (Rıdvan, 29.12.2026: "Henüz yükleme", sonraki büyük değişiklikle birlikte; TradingView ve `main` v16): açık plan sürerken kırılan yeni kurulumda 0.618 ve 0.786 da çizilir · normal Casper'ın seviyeleri koyu mavi (`#2962FF`; gerçek lacivert siyah zeminde okunmuyor), Casper Yakın turkuaz kalır. Al/sat kuralları değişmez.
+- **TradingView'e yüklenmeyi bekleyen v17** (Rıdvan, 29.12.2026: "Henüz yükleme", sonraki büyük değişiklikle birlikte; TradingView ve `main` v16): açık plan sürerken kırılan yeni kurulumda 0.618 ve 0.786 da çizilir · normal Casper'ın seviyeleri açık pembe (`#FF80D5`; Rıdvan grafiğinde kullanmadığı bir renk istedi), Casper Yakın turkuaz kalır. Al/sat kuralları değişmez.
 - **v16 (Rıdvan'ın onayı, 28.12.2026):** "Geçmiş işaretler" kapalıyken eski çizgiler de gizlenir · ÇIK haftanın/ayın son kapanışında · 1.00 haberi değdiği an · 1.00 sonrası stop adında "(haftalık kapanış)" ya da "(aylık kapanış)" · 40 haftadan kısa geçmişte haftalık yön "bilinmiyor" · Telegram özeti ve rapor grafikte açık kalan eski planı yazar (`tarama.py` › `acik_plan`).
 - **Uygulanmayacak (Rıdvan, 28.12.2026):** 1.00 sonrası stopu girişe çekmek ya da günlük kapanışla çalıştırmak.
 - Renkler: bütün stoplar ve "1 porsiyon sat (hassas)" etiketi iki göstergede de kırmızı; öteki seviyeler `SEVIYE` rengiyle çizilir.

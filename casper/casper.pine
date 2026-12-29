@@ -2,7 +2,7 @@
 // Casper: dip -> ilk tepe (P1) -> geri çekilme -> P1 üstünde kapanış -> 1.00'de 1 porsiyon -> net yükselen dip stopu.
 // casper/tarama.py ile aynı kurallar. Yalnız alış, spot, izleme amaçlı. Kapanmış barla çalışır, geriye dönük değişmez; yalnız 1.00 haberi fiyat değdiği an gelir.
 indicator("Casper", "Casper v17", overlay = true, max_lines_count = 100, max_labels_count = 300, max_bars_back = 1000)
-color SEVIYE = #2962FF  // koyu mavi: stoplar dışındaki bütün seviyeler; stoplar kırmızı
+color SEVIYE = #FF80D5  // açık pembe: stoplar dışındaki bütün seviyeler; stoplar kırmızı
 
 string gK  = "Kural"
 int    N    = input.int(50, "Dip: son kaç bar", minval = 10, group = gK)

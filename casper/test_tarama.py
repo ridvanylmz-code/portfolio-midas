@@ -44,7 +44,7 @@ def test_indirme_yaz_saatini_borsa_saatine_cevirir(tmp_path, monkeypatch):
 
 def test_yakin_donem_gostergesi_yalniz_dip_penceresi_ve_adla_ayrilir():
     a, b = (open(os.path.join(os.path.dirname(os.path.abspath(__file__)), f)).read().split("\n") for f in ("casper.pine", "casper_yakin.pine")); F = [(x, y) for x, y in zip(a, b) if x != y]
-    assert len(a) == len(b) and [y.replace("Casper Yakın", "Casper").replace("Casper - Yakın Dönem", "Casper").replace("input.int(20,", "input.int(50,").replace("bottom_right", "top_right").replace("#00CED1  // turkuaz:", "#2962FF  // koyu mavi:").replace("ta.highest(high, N - 1)[1] - low >= KATR * atr and low <= lo // 50 barda bu şart hiçbir dibi elemiyor, 20 barda pek az eliyor", "low <= lo") for _, y in F] == [x for x, _ in F]
+    assert len(a) == len(b) and [y.replace("Casper Yakın", "Casper").replace("Casper - Yakın Dönem", "Casper").replace("input.int(20,", "input.int(50,").replace("bottom_right", "top_right").replace("#00CED1  // turkuaz:", "#FF80D5  // açık pembe:").replace("ta.highest(high, N - 1)[1] - low >= KATR * atr and low <= lo // 50 barda bu şart hiçbir dibi elemiyor, 20 barda pek az eliyor", "low <= lo") for _, y in F] == [x for x, _ in F]
 
 def test_basarisiz_kirilimda_ayni_dip_yeni_tepeyle_kurulur():
     """CRWV 23.12.2026: dip 51,05; 52,78 kırılır, stop altında kapanır; dip sağlam, yeni giriş 53,18, stop 51,42."""
