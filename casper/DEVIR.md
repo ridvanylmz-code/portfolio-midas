@@ -54,7 +54,7 @@ Yeni oturum **önce bunu**, sonra `TARAMA.md`'yi okur. Bu dosyadaki kararları R
 
 ## Çalışma notları
 - Rıdvan grafiği **24 saat** görünümünde izler. ABD hissesini TradingView aracıyla kontrol ederken `session: "24h"`. Python verisi (Yahoo) gece barı içermez; seviyeler farklı çıkabilir.
-- İki Pine dosyası yalnız dip penceresi, dipteki 2 ATR şartı, ad, seviye rengi ve tablo yerinde ayrılır (`test_tarama.py` denetler). Kural değişince ikisi, `tarama.py` ve `TARAMA.md` birlikte güncellenir; kısa addaki sürüm (v17) artırılır.
+- İki Pine dosyası yalnız dip penceresi, dipteki 2 ATR şartı, ad, seviye rengi ve tablo yerinde ayrılır (`test_tarama.py` denetler). Kural değişince ikisi, `tarama.py` ve `TARAMA.md` birlikte güncellenir; kısa addaki sürüm (v18) artırılır.
 - `dip_test.py` içindeki `bul` bütün eski araştırmanın temeli; davranışını değiştirme.
 - Yeni sürümden sonra Rıdvan göstergeyi kaldırıp yeniden ekler ve adındaki sürüme bakar; telefon eski sürümde kalabiliyor (nedeni bulunamadı, bilgisayar tarayıcısı denenecek yol). Kural değiştiyse Casper alarmı yeniden kurulur.
 - Kural denetimi birkaç bin girişle yapılır (Rıdvan'ın isteği). Küçük görünüm değişiklikleri biriktirilip tek yüklemede gönderilir.
@@ -68,6 +68,7 @@ python3 casper/arastirma/denet.py <aynı klasör> 25           # kural denetimi,
 `arastirma/` altındaki öteki betikler 23.12.2026 stop, kademe, 20 bar ve aynı dip denemeleridir. Kayıt için saklandı; ara veri dosyaları ve yolları bu repoda yoktur, düzenlemeden çalışmaz.
 
 ## Açık kalanlar
+- **TradingView'e yüklenmeyi bekleyen v18** (Rıdvan, 30.12.2026: sonraki büyük ya da toplu güncellemeyle; TradingView v17): açık bar dibe değdiği an dip etiketi ve tablo turuncu "Dip kırıldı, kurulum bar kapanınca iptal" yazar. Açık plan sürerken yazı yalnız yeni kurulumdan söz eder. Hesap ve al/sat kuralları kapanmış barla, değişmedi.
 - **v17 (29.12.2026'da Rıdvan'ın isteğiyle TradingView'e yüklendi; `main`'de v16):** açık plan sürerken kırılan yeni kurulumda 0.618 ve 0.786 da çizilir · normal Casper'ın seviyeleri açık pembe (`#FF80D5`; Rıdvan grafiğinde kullanmadığı bir renk istedi), Casper Yakın turkuaz kalır. Al/sat kuralları değişmez.
 - **v16 (Rıdvan'ın onayı, 28.12.2026):** "Geçmiş işaretler" kapalıyken eski çizgiler de gizlenir · ÇIK haftanın/ayın son kapanışında · 1.00 haberi değdiği an · 1.00 sonrası stop adında "(haftalık kapanış)" ya da "(aylık kapanış)" · 40 haftadan kısa geçmişte haftalık yön "bilinmiyor" · Telegram özeti ve rapor grafikte açık kalan eski planı yazar (`tarama.py` › `acik_plan`).
 - **Uygulanmayacak (Rıdvan, 28.12.2026):** 1.00 sonrası stopu girişe çekmek ya da günlük kapanışla çalıştırmak.

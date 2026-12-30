@@ -1,7 +1,7 @@
 //@version=6
 // Casper: dip -> ilk tepe (P1) -> geri çekilme -> P1 üstünde kapanış -> 1.00'de 1 porsiyon -> net yükselen dip stopu.
 // casper/tarama.py ile aynı kurallar. Yalnız alış, spot, izleme amaçlı. Kapanmış barla çalışır, geriye dönük değişmez; yalnız 1.00 haberi fiyat değdiği an gelir.
-indicator("Casper", "Casper v17", overlay = true, max_lines_count = 100, max_labels_count = 300, max_bars_back = 1000)
+indicator("Casper", "Casper v18", overlay = true, max_lines_count = 100, max_labels_count = 300, max_bars_back = 1000)
 color SEVIYE = #FF80D5  // açık pembe: stoplar dışındaki bütün seviyeler; stoplar kırmızı
 
 string gK  = "Kural"
@@ -239,6 +239,8 @@ if barstate.isconfirmed
 bool bekler = not na(D) and fz and not bitti
 // açık plan sürerken oluşan yeni kurulum: yalnız gösterilir, açık planın kuralını değiştirmez
 bool ekVar = acik and not na(D) and fz and not kendi
+// açık bar dibe değdi: kurulum bar kapanınca silinecek. Yalnız yazı; hesap kapanmış barla kalır
+bool kirik = not barstate.isconfirmed and not na(D) and low <= D
 bool hAcik = acik and HAS and not hs and HL2 > HL
 int  kalan = 4 - (hed ? 1 : 0) - (hs ? 1 : 0)
 if GEC and sGir
@@ -271,6 +273,11 @@ f_sev(float y, int x, string ad, color r) =>
 f_soluk(float y, int x, string ad, color r) =>
     LN.push(line.new(x, y, bar_index + 12, y, color = color.new(r, bitti ? 25 : 40), style = bitti ? line.style_dashed : line.style_dotted))
     LB.push(label.new(bar_index + 8, y, ad + "  " + f_yaz(y), style = label.style_label_lower_right, color = color.new(r, 100), textcolor = color.new(r, 10), size = size.small))
+// son çizilen dip etiketini uyarıya çevirir
+f_iptal(string yazi) =>
+    label l = LB.last()
+    l.set_text(yazi)
+    l.set_textcolor(color.orange)
 var table T = table.new(position.top_right, 2, 10, bgcolor = color.new(color.gray, 85), border_width = 1)
 f_sat(int i, string a, string b, color r) =>
     table.cell(T, 0, i, a, text_halign = text.align_left, text_size = size.small, text_color = chart.fg_color)
@@ -289,6 +296,8 @@ if barstate.islast
     if var1
         int x0 = math.max(acik ? gDb : Db, bar_index - 900)
         f_sev(d0, x0, "Dip 0", SEVIYE)
+        if kirik and not acik
+            f_iptal("Dip kırıldı  " + f_yaz(d0) + "\nkurulum bar kapanınca iptal")
         f_sev(e0, x0, acik ? "Giriş" : "Giriş: üstünde kapanış", SEVIYE)
         f_sev(s0, x0, HAS ? sAd + ": kalanların hepsi" : sAd, color.red)
         if hAcik
@@ -302,6 +311,8 @@ if barstate.islast
     if ekVar
         int x1 = math.max(Db, bar_index - 900)
         f_soluk(D, x1, "Yeni dip", SEVIYE)
+        if kirik
+            f_iptal("Yeni dip kırıldı  " + f_yaz(D) + "\nyeni kurulum bar kapanınca iptal")
         f_soluk(H, x1, bitti ? "Yeni giriş (kırıldı)" : "Yeni giriş", SEVIYE)
         f_soluk(pl, x1, "Yeni stop", color.red)
         if bitti // kırılmadan önce ekran sade kalsın
@@ -309,7 +320,7 @@ if barstate.islast
             f_soluk(D + (H - D) / 0.382 * 0.786, x1, "Yeni 0.786", SEVIYE)
         f_soluk(D + (H - D) / 0.382, x1, "Yeni 1.00", SEVIYE)
     if TAB
-        string du = acik ? ("Pozisyonda, " + str.tostring(kalan) + " porsiyon") : bekler ? "Kırılım bekliyor" : not na(D) and not bitti ? "Dip var, ilk tepe bekleniyor" : "Kurulum yok"
+        string du = acik ? ("Pozisyonda, " + str.tostring(kalan) + " porsiyon") : bekler ? (kirik ? "Dip kırıldı, bar kapanınca iptal" : "Kırılım bekliyor") : not na(D) and not bitti ? "Dip var, ilk tepe bekleniyor" : "Kurulum yok"
         f_sat(0, "Casper", du, acik ? color.teal : bekler ? color.orange : color.gray)
         f_sat(1, "Giriş", var1 ? f_yaz(e0) : "–", chart.fg_color)
         f_sat(2, HAS ? sAd + ": kalanların hepsi" : sAd == "Stop" ? "Stop (kapanışla)" : sAd, var1 ? f_yaz(s0) : "–", color.red)
@@ -320,7 +331,7 @@ if barstate.islast
         f_sat(7, "Son", son == "" ? "–" : son, chart.fg_color)
         if HAS
             f_sat(8, "Hassas stop: 1 porsiyon", hs and acik ? "satıldı" : hAcik ? f_yaz(HL2) : acik ? "henüz stopla aynı" : "–", color.red)
-        f_sat(9, "Yeni kurulum: giriş / stop", ekVar ? f_yaz(H) + " / " + f_yaz(pl) + (bitti ? " (kırıldı)" : "") : "–", SEVIYE)
+        f_sat(9, "Yeni kurulum: giriş / stop", ekVar ? f_yaz(H) + " / " + f_yaz(pl) + (kirik ? " (dip kırıldı, iptal)" : bitti ? " (kırıldı)" : "") : "–", kirik and ekVar ? color.orange : SEVIYE)
 
 // --- uyarılar: tek alarm yeter, koşul "Any alert() function call"
 string bas = "Casper " + syminfo.ticker + " " + timeframe.period + ": "
