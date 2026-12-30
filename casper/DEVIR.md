@@ -6,8 +6,8 @@ Yeni oturum **önce bunu**, sonra `TARAMA.md`'yi okur. Bu dosyadaki kararları R
 | Şey | Yer |
 |---|---|
 | Kod, testler, sonuçlar | Repo `ridvanylmz-code/portfolio-midas`, klasör `casper/`, dal **`main`** (Rıdvan'ın kararıyla 25.12.2026'da alındı; eski geliştirme dalı 28.12.2026'da kapatıldı) |
-| Casper (son 50 bar) | TradingView `USER;cdbaf00e88ae427ca439c81d59a43ffc`, adı **Casper v17**, kaynak `casper.pine` |
-| Casper - Yakın Dönem (son 20 bar) | TradingView `USER;63b225182cb945848bf10eeb0b864f3b`, adı **Casper Yakın v17**, kaynak `casper_yakin.pine` |
+| Casper (son 50 bar) | TradingView `USER;cdbaf00e88ae427ca439c81d59a43ffc`, adı **Casper v18**, kaynak `casper.pine` |
+| Casper - Yakın Dönem (son 20 bar) | TradingView `USER;63b225182cb945848bf10eeb0b864f3b`, adı **Casper Yakın v18**, kaynak `casper_yakin.pine` |
 | Tarama | `tarama.py` → `tarama/son.md`, `tarama/son.csv` (23.12.2026, elle); güncel sonuç `casper-tarama` dalında |
 | BIST izleme listeleri | TradingView "Casper BIST100", "Casper BIST Tümü"; kaynak `listeler/` |
 | Kural ayrıntısı ve test tabloları | `TARAMA.md` |
@@ -68,7 +68,7 @@ python3 casper/arastirma/denet.py <aynı klasör> 25           # kural denetimi,
 `arastirma/` altındaki öteki betikler 23.12.2026 stop, kademe, 20 bar ve aynı dip denemeleridir. Kayıt için saklandı; ara veri dosyaları ve yolları bu repoda yoktur, düzenlemeden çalışmaz.
 
 ## Açık kalanlar
-- **TradingView'e yüklenmeyi bekleyen v18** (Rıdvan, 30.12.2026: sonraki büyük ya da toplu güncellemeyle; TradingView v17): açık bar dibe değdiği an dip etiketi ve tablo turuncu "Dip kırıldı, kurulum bar kapanınca iptal" yazar. Açık plan sürerken yazı yalnız yeni kurulumdan söz eder. Hesap ve al/sat kuralları kapanmış barla, değişmedi.
+- **v18 (Rıdvan'ın isteğiyle TradingView'e yüklendi, 31.12.2026; `main`'de v16):** açık bar dibe değdiği an dip etiketi ve tablo turuncu "Dip kırıldı, kurulum bar kapanınca iptal" yazar. Açık plan sürerken yazı yalnız yeni kurulumdan söz eder. Hesap ve al/sat kuralları kapanmış barla, değişmedi.
 - **v17 (29.12.2026'da Rıdvan'ın isteğiyle TradingView'e yüklendi; `main`'de v16):** açık plan sürerken kırılan yeni kurulumda 0.618 ve 0.786 da çizilir · normal Casper'ın seviyeleri açık pembe (`#FF80D5`; Rıdvan grafiğinde kullanmadığı bir renk istedi), Casper Yakın turkuaz kalır. Al/sat kuralları değişmez.
 - **v16 (Rıdvan'ın onayı, 28.12.2026):** "Geçmiş işaretler" kapalıyken eski çizgiler de gizlenir · ÇIK haftanın/ayın son kapanışında · 1.00 haberi değdiği an · 1.00 sonrası stop adında "(haftalık kapanış)" ya da "(aylık kapanış)" · 40 haftadan kısa geçmişte haftalık yön "bilinmiyor" · Telegram özeti ve rapor grafikte açık kalan eski planı yazar (`tarama.py` › `acik_plan`).
 - **Uygulanmayacak (Rıdvan, 28.12.2026):** 1.00 sonrası stopu girişe çekmek ya da günlük kapanışla çalıştırmak.
