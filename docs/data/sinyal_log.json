@@ -1,5 +1,5 @@
 {
-"son_bar": "2026-12-30",
+"son_bar": "2026-12-31",
 "baslangic": "2026-12-17",
 "sinyaller": [
 {
@@ -178,25 +178,39 @@
 "tf": "4s"
 },
 {
-"id": "SGML|cekirdek|2026-12-30",
-"hisse": "SGML",
-"tf": "cekirdek",
-"tarih": "2026-12-30",
 "bar": "2026-12-30",
-"seviye": 3.8,
+"donus": {
+"tarih": "2026-12-31",
+"fiyat": 4.01
+},
 "fiyat": 3.75,
+"hisse": "SGML",
+"id": "SGML|cekirdek|2026-12-30",
 "kalan": null,
-"donus": null
+"seviye": 3.8,
+"tarih": "2026-12-30",
+"tf": "cekirdek"
 },
 {
-"id": "CRWV|4s|2026-12-30 12:30",
-"hisse": "CRWV",
-"tf": "4s",
-"tarih": "2026-12-30",
 "bar": "2026-12-30 12:30",
-"seviye": 54.5679,
+"donus": null,
 "fiyat": 53.83,
+"hisse": "CRWV",
+"id": "CRWV|4s|2026-12-30 12:30",
 "kalan": 1,
+"seviye": 54.5679,
+"tarih": "2026-12-30",
+"tf": "4s"
+},
+{
+"id": "CRWV|1H|2026-12-31 09:30",
+"hisse": "CRWV",
+"tf": "1H",
+"tarih": "2026-12-31",
+"bar": "2026-12-31 09:30",
+"seviye": 53.752,
+"fiyat": 51.55,
+"kalan": 0,
 "donus": null
 }
 ]
