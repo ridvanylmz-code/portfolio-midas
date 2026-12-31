@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T11:31:27+00:00",
+ "updated": "2026-12-31T19:00:25+00:00",
  "source": "SEC EDGAR (data.sec.gov submissions + XBRL companyfacts)",
  "method": "takip-listesi-tarama dilüsyon tablosu; shelf 3 yıl, satışlar (424B) 12 ay geriye; FCF = faaliyet nakit akışı − yatırım harcaması (son 12 ay); nakit ömrü = (nakit + kısa vadeli yatırım) / çeyreklik yakım",
  "errors": [],
@@ -123,6 +123,38 @@
    "checked": "2026-12-31",
    "role": "aday"
   },
+  "AMTM": {
+   "cik": 2011286,
+   "name": "Amentum Holdings, Inc.",
+   "risk": "Düşük",
+   "text": "2026-12-31 (SEC EDGAR); nakit $521 mn (2026-10-02), serbest nakit akışı yıllık $583 mn; serbest nakit akışı pozitif; etkin shelf: S-3ASR 2025-10-01 (genel kayıt; 12 ayda hisse satışı yok).",
+   "reasons": [
+    "serbest nakit akışı pozitif",
+    "etkin shelf: S-3ASR 2025-10-01 (genel kayıt; 12 ayda hisse satışı yok)"
+   ],
+   "fin": {
+    "unit": "USD",
+    "cash": 521000000,
+    "cash_date": "2026-10-02",
+    "ocf_ttm": 627000000,
+    "capex_ttm": 44000000,
+    "fcf_ttm": 583000000,
+    "fcf_basis": "yıllık",
+    "fcf_end": "2026-10-02",
+    "runway_q": null
+   },
+   "shelf": [
+    {
+     "form": "S-3ASR",
+     "date": "2025-10-01",
+     "url": "https://www.sec.gov/Archives/edgar/data/2011286/000162828025043444/amentum100125exfilingfees.htm"
+    }
+   ],
+   "takedowns": [],
+   "registrations": [],
+   "checked": "2026-12-31",
+   "role": "aday"
+  },
   "ANET": {
    "cik": 1596532,
    "name": "Arista Networks, Inc.",
@@ -169,52 +201,6 @@
    },
    "shelf": [],
    "takedowns": [],
-   "registrations": [],
-   "checked": "2026-12-31",
-   "role": "aday"
-  },
-  "ATI": {
-   "cik": 1018963,
-   "name": "ATI INC",
-   "risk": "Düşük",
-   "text": "2026-12-31 (SEC EDGAR); nakit $442 mn (2026-09-27), serbest nakit akışı son 12 ay $421 mn; serbest nakit akışı pozitif; 1 adet 424B türü belirlenemedi; okunanların hepsi borç ihracı; etkin shelf: S-3ASR 2024-02-23 (genel kayıt; 12 ayda hisse satışı yok).",
-   "reasons": [
-    "serbest nakit akışı pozitif",
-    "1 adet 424B türü belirlenemedi; okunanların hepsi borç ihracı",
-    "etkin shelf: S-3ASR 2024-02-23 (genel kayıt; 12 ayda hisse satışı yok)"
-   ],
-   "fin": {
-    "unit": "USD",
-    "cash": 442300000,
-    "cash_date": "2026-09-27",
-    "ocf_ttm": 730400000,
-    "capex_ttm": 309300000,
-    "fcf_ttm": 421100000,
-    "fcf_basis": "son 12 ay",
-    "fcf_end": "2026-09-27",
-    "runway_q": null
-   },
-   "shelf": [
-    {
-     "form": "S-3ASR",
-     "date": "2024-02-23",
-     "url": "https://www.sec.gov/Archives/edgar/data/1018963/000119312524044462/d774902ds3asr.htm"
-    }
-   ],
-   "takedowns": [
-    {
-     "form": "424B5",
-     "date": "2026-06-04",
-     "url": "https://www.sec.gov/Archives/edgar/data/1018963/000119312526257707/d45317d424b5.htm",
-     "kind": "borç"
-    },
-    {
-     "form": "424B3",
-     "date": "2026-06-03",
-     "url": "https://www.sec.gov/Archives/edgar/data/1018963/000119312526254656/d45317d424b3.htm",
-     "kind": "diğer"
-    }
-   ],
    "registrations": [],
    "checked": "2026-12-31",
    "role": "aday"
@@ -517,6 +503,38 @@
    "checked": "2026-12-31",
    "role": "aday"
   },
+  "CMBT": {
+   "cik": 1604481,
+   "name": "CMB.TECH NV",
+   "risk": "Düşük",
+   "text": "2026-12-31 (SEC EDGAR); nakit $155 mn (2025-06-30), serbest nakit akışı son 12 ay $241 mn; serbest nakit akışı pozitif; etkin shelf: F-3ASR 2025-08-20 (genel kayıt; 12 ayda hisse satışı yok).",
+   "reasons": [
+    "serbest nakit akışı pozitif",
+    "etkin shelf: F-3ASR 2025-08-20 (genel kayıt; 12 ayda hisse satışı yok)"
+   ],
+   "fin": {
+    "unit": "USD",
+    "cash": 155048000,
+    "cash_date": "2025-06-30",
+    "ocf_ttm": 281797000,
+    "capex_ttm": 40600000,
+    "fcf_ttm": 241197000,
+    "fcf_basis": "son 12 ay",
+    "fcf_end": "2025-06-30",
+    "runway_q": null
+   },
+   "shelf": [
+    {
+     "form": "F-3ASR",
+     "date": "2025-08-20",
+     "url": "https://www.sec.gov/Archives/edgar/data/1604481/000091957425005035/d11954542_f3-asr.htm"
+    }
+   ],
+   "takedowns": [],
+   "registrations": [],
+   "checked": "2026-12-31",
+   "role": "aday"
+  },
   "COKE": {
    "cik": 317540,
    "name": "Coca-Cola Consolidated, Inc.",
@@ -647,57 +665,6 @@
     }
    ],
    "takedowns": [],
-   "registrations": [],
-   "checked": "2026-12-31",
-   "role": "aday"
-  },
-  "DAL": {
-   "cik": 27904,
-   "name": "DELTA AIR LINES, INC.",
-   "risk": "Düşük",
-   "text": "2026-12-31 (SEC EDGAR); nakit $3,79 mlr (2026-09-30), serbest nakit akışı son 12 ay $3,52 mlr; serbest nakit akışı pozitif; 1 adet 424B türü belirlenemedi; okunanların hepsi borç ihracı; etkin shelf: S-3ASR 2026-07-10 (genel kayıt; 12 ayda hisse satışı yok).",
-   "reasons": [
-    "serbest nakit akışı pozitif",
-    "1 adet 424B türü belirlenemedi; okunanların hepsi borç ihracı",
-    "etkin shelf: S-3ASR 2026-07-10 (genel kayıt; 12 ayda hisse satışı yok)"
-   ],
-   "fin": {
-    "unit": "USD",
-    "cash": 3787000000,
-    "cash_date": "2026-09-30",
-    "ocf_ttm": 8000000000,
-    "capex_ttm": 4475000000,
-    "fcf_ttm": 3525000000,
-    "fcf_basis": "son 12 ay",
-    "fcf_end": "2026-09-30",
-    "runway_q": null
-   },
-   "shelf": [
-    {
-     "form": "S-3ASR",
-     "date": "2026-07-10",
-     "url": "https://www.sec.gov/Archives/edgar/data/27904/000168316826005455/delta_s3asr.htm"
-    },
-    {
-     "form": "S-3ASR",
-     "date": "2025-02-11",
-     "url": "https://www.sec.gov/Archives/edgar/data/27904/000168316825000932/delta_s3asr.htm"
-    }
-   ],
-   "takedowns": [
-    {
-     "form": "424B5",
-     "date": "2026-11-05",
-     "url": "https://www.sec.gov/Archives/edgar/data/27904/000119312526449991/d302291d424b5.htm",
-     "kind": "borç"
-    },
-    {
-     "form": "424B5",
-     "date": "2026-11-04",
-     "url": "https://www.sec.gov/Archives/edgar/data/27904/000119312526446344/d302291d424b5.htm",
-     "kind": "diğer"
-    }
-   ],
    "registrations": [],
    "checked": "2026-12-31",
    "role": "aday"
@@ -858,31 +825,6 @@
    "checked": "2026-12-31",
    "role": "aday"
   },
-  "FTDR": {
-   "cik": 1727263,
-   "name": "Frontdoor, Inc.",
-   "risk": "Düşük",
-   "text": "2026-12-31 (SEC EDGAR); nakit $581 mn (2026-09-30), serbest nakit akışı son 12 ay $393 mn; serbest nakit akışı pozitif.",
-   "reasons": [
-    "serbest nakit akışı pozitif"
-   ],
-   "fin": {
-    "unit": "USD",
-    "cash": 581000000,
-    "cash_date": "2026-09-30",
-    "ocf_ttm": 419000000,
-    "capex_ttm": 26000000,
-    "fcf_ttm": 393000000,
-    "fcf_basis": "son 12 ay",
-    "fcf_end": "2026-09-30",
-    "runway_q": null
-   },
-   "shelf": [],
-   "takedowns": [],
-   "registrations": [],
-   "checked": "2026-12-31",
-   "role": "aday"
-  },
   "GKOS": {
    "cik": 1192448,
    "name": "GLAUKOS Corp",
@@ -928,38 +870,6 @@
     "runway_q": null
    },
    "shelf": [],
-   "takedowns": [],
-   "registrations": [],
-   "checked": "2026-12-31",
-   "role": "aday"
-  },
-  "HON": {
-   "cik": 773840,
-   "name": "HONEYWELL INTERNATIONAL INC",
-   "risk": "Düşük",
-   "text": "2026-12-31 (SEC EDGAR); nakit $6,19 mlr (2026-09-30), serbest nakit akışı son 12 ay $967 mn; serbest nakit akışı pozitif; etkin shelf: S-3ASR 2024-10-24 (genel kayıt; 12 ayda hisse satışı yok).",
-   "reasons": [
-    "serbest nakit akışı pozitif",
-    "etkin shelf: S-3ASR 2024-10-24 (genel kayıt; 12 ayda hisse satışı yok)"
-   ],
-   "fin": {
-    "unit": "USD",
-    "cash": 6186000000,
-    "cash_date": "2026-09-30",
-    "ocf_ttm": 1947000000,
-    "capex_ttm": 980000000,
-    "fcf_ttm": 967000000,
-    "fcf_basis": "son 12 ay",
-    "fcf_end": "2026-09-30",
-    "runway_q": null
-   },
-   "shelf": [
-    {
-     "form": "S-3ASR",
-     "date": "2024-10-24",
-     "url": "https://www.sec.gov/Archives/edgar/data/773840/000119312524242800/d824212ds3asr.htm"
-    }
-   ],
    "takedowns": [],
    "registrations": [],
    "checked": "2026-12-31",
@@ -1339,38 +1249,6 @@
    "checked": "2026-12-31",
    "role": "aday"
   },
-  "LOAR": {
-   "cik": 2000178,
-   "name": "Loar Holdings Inc.",
-   "risk": "Düşük",
-   "text": "2026-12-31 (SEC EDGAR); nakit $159 mn (2026-09-30), serbest nakit akışı son 12 ay $137 mn; serbest nakit akışı pozitif; etkin shelf: S-3ASR 2025-05-01 (genel kayıt; 12 ayda hisse satışı yok).",
-   "reasons": [
-    "serbest nakit akışı pozitif",
-    "etkin shelf: S-3ASR 2025-05-01 (genel kayıt; 12 ayda hisse satışı yok)"
-   ],
-   "fin": {
-    "unit": "USD",
-    "cash": 159321000,
-    "cash_date": "2026-09-30",
-    "ocf_ttm": 136558000,
-    "capex_ttm": 0,
-    "fcf_ttm": 136558000,
-    "fcf_basis": "son 12 ay",
-    "fcf_end": "2026-09-30",
-    "runway_q": null
-   },
-   "shelf": [
-    {
-     "form": "S-3ASR",
-     "date": "2025-05-01",
-     "url": "https://www.sec.gov/Archives/edgar/data/2000178/000119312525110101/d61171ds3asr.htm"
-    }
-   ],
-   "takedowns": [],
-   "registrations": [],
-   "checked": "2026-12-31",
-   "role": "aday"
-  },
   "LQDA": {
    "cik": 1819576,
    "name": "Liquidia Corp",
@@ -1488,6 +1366,46 @@
    },
    "shelf": [],
    "takedowns": [],
+   "registrations": [],
+   "checked": "2026-12-31",
+   "role": "aday"
+  },
+  "MSI": {
+   "cik": 68505,
+   "name": "Motorola Solutions, Inc.",
+   "risk": "Orta",
+   "text": "2026-12-31 (SEC EDGAR); nakit $774 mn (2026-10-03), serbest nakit akışı son 12 ay $2,53 mlr; serbest nakit akışı pozitif; 1 adet 424B başvurusunun türü belirlenemedi; etkin shelf: S-3ASR 2024-02-23.",
+   "reasons": [
+    "serbest nakit akışı pozitif",
+    "1 adet 424B başvurusunun türü belirlenemedi",
+    "etkin shelf: S-3ASR 2024-02-23"
+   ],
+   "fin": {
+    "unit": "USD",
+    "cash": 774000000,
+    "cash_date": "2026-10-03",
+    "ocf_ttm": 2838000000,
+    "capex_ttm": 304000000,
+    "fcf_ttm": 2534000000,
+    "fcf_basis": "son 12 ay",
+    "fcf_end": "2026-10-03",
+    "runway_q": null
+   },
+   "shelf": [
+    {
+     "form": "S-3ASR",
+     "date": "2024-02-23",
+     "url": "https://www.sec.gov/Archives/edgar/data/68505/000119312524044520/d765490ds3asr.htm"
+    }
+   ],
+   "takedowns": [
+    {
+     "form": "424B5",
+     "date": "2026-08-06",
+     "url": "https://www.sec.gov/Archives/edgar/data/68505/000119312526336923/d162983d424b5.htm",
+     "kind": "diğer"
+    }
+   ],
    "registrations": [],
    "checked": "2026-12-31",
    "role": "aday"
@@ -1651,6 +1569,31 @@
      "url": "https://www.sec.gov/Archives/edgar/data/1321655/000132165524000139/a2024s-3.htm"
     }
    ],
+   "takedowns": [],
+   "registrations": [],
+   "checked": "2026-12-31",
+   "role": "aday"
+  },
+  "PPC": {
+   "cik": 802481,
+   "name": "PILGRIMS PRIDE CORP",
+   "risk": "Düşük",
+   "text": "2026-12-31 (SEC EDGAR); nakit $936 mn (2026-09-27), serbest nakit akışı son 12 ay $466 mn; serbest nakit akışı pozitif.",
+   "reasons": [
+    "serbest nakit akışı pozitif"
+   ],
+   "fin": {
+    "unit": "USD",
+    "cash": 935771000,
+    "cash_date": "2026-09-27",
+    "ocf_ttm": 975397000,
+    "capex_ttm": 509300000,
+    "fcf_ttm": 466097000,
+    "fcf_basis": "son 12 ay",
+    "fcf_end": "2026-09-27",
+    "runway_q": null
+   },
+   "shelf": [],
    "takedowns": [],
    "registrations": [],
    "checked": "2026-12-31",
@@ -1960,31 +1903,6 @@
    "checked": "2026-12-31",
    "role": "aday"
   },
-  "RYAAY": {
-   "cik": 1038683,
-   "name": "RYANAIR HOLDINGS PLC",
-   "risk": "Düşük",
-   "text": "2026-12-31 (SEC EDGAR); nakit EUR 3,86 mlr (2025-03-31), serbest nakit akışı yıllık EUR 1,86 mlr; serbest nakit akışı pozitif.",
-   "reasons": [
-    "serbest nakit akışı pozitif"
-   ],
-   "fin": {
-    "unit": "EUR",
-    "cash": 3863300000,
-    "cash_date": "2025-03-31",
-    "ocf_ttm": 3415700000,
-    "capex_ttm": 1552500000,
-    "fcf_ttm": 1863200000,
-    "fcf_basis": "yıllık",
-    "fcf_end": "2025-03-31",
-    "runway_q": null
-   },
-   "shelf": [],
-   "takedowns": [],
-   "registrations": [],
-   "checked": "2026-12-31",
-   "role": "aday"
-  },
   "S": {
    "cik": 1583708,
    "name": "SentinelOne, Inc.",
@@ -2063,69 +1981,6 @@
     }
    ],
    "takedowns": [],
-   "registrations": [],
-   "checked": "2026-12-31",
-   "role": "aday"
-  },
-  "SMMT": {
-   "cik": 1599298,
-   "name": "Summit Therapeutics Inc.",
-   "risk": "Yüksek",
-   "text": "2026-12-31 (SEC EDGAR); nakit $630 mn (2026-09-30), serbest nakit akışı son 12 ay −$527 mn; serbest nakit akışı negatif ve 12 ayda hisse/ATM satışı var; ATM programı: son 424B5 2026-07-23; ortak satışı (sulandırmaz): son 424B7 2026-11-04; etkin shelf: S-3ASR 2026-06-09.",
-   "reasons": [
-    "serbest nakit akışı negatif ve 12 ayda hisse/ATM satışı var",
-    "ATM programı: son 424B5 2026-07-23",
-    "ortak satışı (sulandırmaz): son 424B7 2026-11-04",
-    "etkin shelf: S-3ASR 2026-06-09"
-   ],
-   "fin": {
-    "unit": "USD",
-    "cash": 629787000,
-    "cash_date": "2026-09-30",
-    "ocf_ttm": -525167000,
-    "capex_ttm": 1714000,
-    "fcf_ttm": -526881000,
-    "fcf_basis": "son 12 ay",
-    "fcf_end": "2026-09-30",
-    "runway_q": 4.8
-   },
-   "shelf": [
-    {
-     "form": "S-3ASR",
-     "date": "2026-06-09",
-     "url": "https://www.sec.gov/Archives/edgar/data/1599298/000119312526263861/d124326ds3asr.htm"
-    },
-    {
-     "form": "S-3ASR",
-     "date": "2025-10-29",
-     "url": "https://www.sec.gov/Archives/edgar/data/1599298/000119312525256643/d79902ds3asr.htm"
-    },
-    {
-     "form": "S-3ASR",
-     "date": "2024-09-19",
-     "url": "https://www.sec.gov/Archives/edgar/data/1599298/000119312524222200/d879039ds3asr.htm"
-    }
-   ],
-   "takedowns": [
-    {
-     "form": "424B7",
-     "date": "2026-11-04",
-     "url": "https://www.sec.gov/Archives/edgar/data/1599298/000119312526447652/d170959d424b7.htm",
-     "kind": "ikincil"
-    },
-    {
-     "form": "424B5",
-     "date": "2026-07-23",
-     "url": "https://www.sec.gov/Archives/edgar/data/1599298/000119312526314210/d39231d424b5.htm",
-     "kind": "ATM"
-    },
-    {
-     "form": "424B5",
-     "date": "2026-06-10",
-     "url": "https://www.sec.gov/Archives/edgar/data/1599298/000119312526264471/d22910d424b5.htm",
-     "kind": "ATM"
-    }
-   ],
    "registrations": [],
    "checked": "2026-12-31",
    "role": "aday"
@@ -2430,6 +2285,31 @@
      "kind": "diğer"
     }
    ],
+   "registrations": [],
+   "checked": "2026-12-31",
+   "role": "aday"
+  },
+  "WPM": {
+   "cik": 1323404,
+   "name": "Wheaton Precious Metals Corp.",
+   "risk": "Düşük",
+   "text": "2026-12-31 (SEC EDGAR); nakit $1,15 mlr (2025-12-31), serbest nakit akışı yıllık $1,90 mlr; serbest nakit akışı pozitif.",
+   "reasons": [
+    "serbest nakit akışı pozitif"
+   ],
+   "fin": {
+    "unit": "USD",
+    "cash": 1153593000,
+    "cash_date": "2025-12-31",
+    "ocf_ttm": 1904981000,
+    "capex_ttm": 0,
+    "fcf_ttm": 1904981000,
+    "fcf_basis": "yıllık",
+    "fcf_end": "2025-12-31",
+    "runway_q": null
+   },
+   "shelf": [],
+   "takedowns": [],
    "registrations": [],
    "checked": "2026-12-31",
    "role": "aday"
