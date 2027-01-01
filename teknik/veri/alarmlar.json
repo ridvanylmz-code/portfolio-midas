@@ -100,162 +100,127 @@
  {
   "fiyat": 14.72,
   "yon": "cross_up",
-  "ad": "BIENY 14,72 — 1 porsiyon sat (v2.4 29.12)",
+  "ad": "BIENY 14,72 — 1 porsiyon sat (v2.4 31.12)",
   "mesaj": "Satış çizgisi (en yakın direnç). 1s RSI 70 / CCI +100 aşağı teyidi",
   "sembol": "BIST:BIENY"
  },
  {
-  "fiyat": 15.13,
+  "fiyat": 15.12,
   "yon": "cross_up",
-  "ad": "BIENY 15,13 — Sigorta (v2.4 29.12)",
+  "ad": "BIENY 15,12 — Sigorta (v2.4 31.12)",
   "mesaj": "15,00 + 0,15 ATR. Kapanış üstündeyse satılan ticaret porsiyonlarının yarısını ertesi gün geri al",
   "sembol": "BIST:BIENY"
  },
  {
-  "fiyat": 13.05,
+  "fiyat": 13.12,
   "yon": "cross_down",
-  "ad": "BIENY 13,05 — Sattığını geri al (yarım) (v2.4 29.12)",
+  "ad": "BIENY 13,12 — Sattığını geri al (yarım) (v2.4 31.12)",
   "mesaj": "Alış çizgisi (destek ortası). Çizgiye gelince 1s RSI 30 üstüne → yarım; 4s ST yeşilse tamamla. Yalnız satılmış porsiyon",
   "sembol": "BIST:BIENY"
  },
  {
-  "fiyat": 12.57,
+  "fiyat": 13.26,
   "yon": "cross_down",
-  "ad": "BIENY 12,57 — B hedefi 1 (uyarı) (v2.4 29.12)",
-  "mesaj": "12,57. 12,89 altı kapanış B tetiği; hedef 2 12,11",
+  "ad": "BIENY 13,26 — B hedefi 1 (uyarı) (v2.4 31.12)",
+  "mesaj": "13,26. 13,39 altı kapanış B tetiği; hedef 2 12,61",
   "sembol": "BIST:BIENY"
  },
  {
-  "fiyat": 12.76,
+  "fiyat": 12.85,
   "yon": "cross_down",
-  "ad": "BIENY 12,76 — 1 porsiyon çekirdek sat (kapanış) (v2.4 29.12)",
-  "mesaj": "12,89 − 0,15 ATR. Günlük kapanış altındaysa ertesi gün; RSI ≤ 25 / z ≤ −2,5 ise bir kez ertele, 5 işlem günü son sınır",
+  "ad": "BIENY 12,85 — 1 porsiyon çekirdek sat (kapanış) (v2.4 31.12)",
+  "mesaj": "12,97 − 0,15 ATR. Günlük kapanış altındaysa ertesi gün; RSI ≤ 25 / z ≤ −2,5 ise bir kez ertele, 5 işlem günü son sınır",
   "sembol": "BIST:BIENY"
  },
  {
-  "fiyat": 1.289,
+  "fiyat": 1.355,
   "yon": "cross_up",
-  "ad": "SASA 1,289 — 1 porsiyon sat (v2.4 29.12)",
+  "ad": "SASA 1,355 — 1 porsiyon sat (v2.4 31.12)",
   "mesaj": "Satış çizgisi (en yakın direnç). 1s RSI 70 / CCI +100 aşağı teyidi",
   "sembol": "BIST:SASA"
  },
  {
-  "fiyat": 1.4,
+  "fiyat": 1.38,
   "yon": "cross_up",
-  "ad": "SASA 1,40 — Sigorta (v2.4 29.12)",
-  "mesaj": "1,395 + 0,15 ATR (üstteki KRİTİK direnç). Kapanış üstündeyse satılan ticaret porsiyonlarının yarısını ertesi gün geri al",
+  "ad": "SASA 1,38 — Sigorta (v2.4 31.12)",
+  "mesaj": "1,373 + 0,15 ATR. Kapanış üstündeyse satılan ticaret porsiyonlarının yarısını ertesi gün geri al",
+  "sembol": "BIST:SASA"
+ },
+ {
+  "fiyat": 1.26,
+  "yon": "cross_down",
+  "ad": "SASA 1,26 — 1 porsiyon çekirdek sat (kapanış) (v2.4 31.12)",
+  "mesaj": "1,27 − 0,15 ATR. Günlük kapanış altındaysa ertesi gün; RSI ≤ 25 / z ≤ −2,5 ise bir kez ertele, 5 işlem günü son sınır",
   "sembol": "BIST:SASA"
  },
  {
   "fiyat": 1.17,
   "yon": "cross_down",
-  "ad": "SASA 1,17 — B hedefi 1 (uyarı) (v2.4 29.12)",
-  "mesaj": "1,17. 1,22 altı kapanış B tetiği; hedef 2 1,10 (uzatma)",
+  "ad": "SASA 1,17 — B hedefi 1 (uyarı) (v2.4 31.12)",
+  "mesaj": "1,17. 1,23 altı kapanış B tetiği; hedef 2 1,10 (uzatma)",
   "sembol": "BIST:SASA"
  },
  {
-  "fiyat": 1.22,
+  "fiyat": 4.0,
   "yon": "cross_down",
-  "ad": "SASA 1,22 — 4s merdiven: 4s kapanış altındaysa elde 1 porsiyon (v2.4 29.12)",
-  "mesaj": "4s Dip kırılımı n10. Aynı zamanda B tetiği (günlük kapanış). Çizgi hareketli",
-  "sembol": "BIST:SASA"
- },
- {
-  "yon": "cross_down",
-  "fiyat": 1.19,
-  "ad": "SASA 1,19 — 1 porsiyon çekirdek sat (kapanış) (v2.4 29.12)",
-  "mesaj": "Eski stop korundu (25.12). Günlük kapanış altındaysa ertesi gün; RSI ≤ 25 / z ≤ −2,5 ise bir kez ertele, 5 işlem günü son sınır",
-  "sembol": "BIST:SASA"
- },
- {
-  "fiyat": 3.65,
-  "yon": "cross_up",
-  "ad": "SMRTG 3,65 — 1 porsiyon sat (v2.4 29.12)",
-  "mesaj": "Satış çizgisi (en yakın direnç). 1s RSI 70 / CCI +100 aşağı teyidi",
-  "sembol": "BIST:SMRTG"
- },
- {
-  "fiyat": 3.48,
-  "yon": "cross_down",
-  "ad": "SMRTG 3,48 — Sattığını geri al (yarım) (v2.4 29.12)",
+  "ad": "SMRTG 4 — Sattığını geri al (yarım) (v2.4 31.12)",
   "mesaj": "Alış çizgisi (destek ortası). Çizgiye gelince 1s RSI 30 üstüne → yarım; 4s ST yeşilse tamamla. Yalnız satılmış porsiyon",
   "sembol": "BIST:SMRTG"
  },
  {
-  "fiyat": 3.31,
+  "fiyat": 3.57,
   "yon": "cross_down",
-  "ad": "SMRTG 3,31 — 1 porsiyon çekirdek sat (kapanış) (v2.4 29.12)",
-  "mesaj": "Eski stop korundu (25.12). Günlük kapanış altındaysa ertesi gün; RSI ≤ 25 / z ≤ −2,5 ise bir kez ertele, 5 işlem günü son sınır",
+  "ad": "SMRTG 3,57 — 1 porsiyon çekirdek sat (kapanış) (v2.4 31.12)",
+  "mesaj": "3,60 − 0,15 ATR. Günlük kapanış altındaysa ertesi gün; RSI ≤ 25 / z ≤ −2,5 ise bir kez ertele, 5 işlem günü son sınır",
   "sembol": "BIST:SMRTG"
  },
  {
-  "fiyat": 3.27,
+  "fiyat": 3.4,
   "yon": "cross_down",
-  "ad": "SMRTG 3,27 — B hedefi 1 (uyarı) (v2.4 29.12)",
-  "mesaj": "3,27. 3,31 altı kapanış B tetiği; hedef 2 —",
+  "ad": "SMRTG 3,40 — B hedefi 1 (uyarı) (v2.4 31.12)",
+  "mesaj": "3,40. 3,46 altı kapanış B tetiği; hedef 2 3,22 (16/23.12 dibi)",
   "sembol": "BIST:SMRTG"
  },
  {
-  "fiyat": 3.22,
-  "yon": "cross_down",
-  "ad": "SMRTG 3,22 — 4s merdiven: 4s kapanış altındaysa elde 1 porsiyon (v2.4 29.12)",
-  "mesaj": "4s Dip kırılımı n10. Çizgi hareketli",
-  "sembol": "BIST:SMRTG"
- },
- {
-  "fiyat": 22.23,
+  "fiyat": 23.21,
   "yon": "cross_up",
-  "ad": "MIATK 22,23 — 1 porsiyon sat (v2.4 29.12)",
+  "ad": "MIATK 23,21 — 1 porsiyon sat (v2.4 31.12)",
   "mesaj": "Satış çizgisi (en yakın direnç). 1s RSI 70 / CCI +100 aşağı teyidi",
   "sembol": "BIST:MIATK"
  },
  {
-  "fiyat": 22.73,
+  "fiyat": 23.7,
   "yon": "cross_up",
-  "ad": "MIATK 22,73 — Sigorta (v2.4 29.12)",
-  "mesaj": "22,59 + 0,15 ATR. Kapanış üstündeyse satılan ticaret porsiyonlarının yarısını ertesi gün geri al",
+  "ad": "MIATK 23,70 — Sigorta (v2.4 31.12)",
+  "mesaj": "23,56 + 0,15 ATR. Kapanış üstündeyse satılan ticaret porsiyonlarının yarısını ertesi gün geri al",
   "sembol": "BIST:MIATK"
  },
  {
   "fiyat": 21.62,
   "yon": "cross_down",
-  "ad": "MIATK 21,62 — 1 porsiyon çekirdek sat (kapanış) (v2.4 29.12)",
+  "ad": "MIATK 21,62 — 1 porsiyon çekirdek sat (kapanış) (v2.4 31.12)",
   "mesaj": "21,76 − 0,15 ATR. Günlük kapanış altındaysa ertesi gün; RSI ≤ 25 / z ≤ −2,5 ise bir kez ertele, 5 işlem günü son sınır",
   "sembol": "BIST:MIATK"
  },
  {
   "fiyat": 20.72,
   "yon": "cross_down",
-  "ad": "MIATK 20,72 — B hedefi 1 (uyarı) (v2.4 29.12)",
-  "mesaj": "20,72. 21,58 altı kapanış B tetiği; hedef 2 19,24 (07.12 dibi)",
+  "ad": "MIATK 20,72 — B hedefi 1 (uyarı) (v2.4 31.12)",
+  "mesaj": "20,72. 21,60 altı kapanış B tetiği; hedef 2 19,24 (07.12 dibi)",
   "sembol": "BIST:MIATK"
  },
  {
-  "fiyat": 304.02,
+  "fiyat": 331.32,
   "yon": "cross_down",
-  "ad": "THYAO 304,02 — Sattığını geri al (yarım) (v2.4 29.12)",
-  "mesaj": "Alış çizgisi (destek ortası). Çizgiye gelince 1s RSI 30 üstüne → yarım; 4s ST yeşilse tamamla. Yalnız satılmış porsiyon",
+  "ad": "THYAO 331,32 — B hedefi 1 (uyarı) (v2.4 31.12)",
+  "mesaj": "331,32. 333,50 altı kapanış B tetiği; hedef 2 326,25",
   "sembol": "BIST:THYAO"
  },
  {
-  "fiyat": 328.75,
+  "fiyat": 321.94,
   "yon": "cross_down",
-  "ad": "THYAO 328,75 — B hedefi 1 (uyarı) (v2.4 29.12)",
-  "mesaj": "328,75. 329,75 altı kapanış B tetiği; hedef 2 316,25",
-  "sembol": "BIST:THYAO"
- },
- {
-  "fiyat": 302.23,
-  "yon": "cross_down",
-  "ad": "THYAO 302,23 — 1 porsiyon çekirdek sat (kapanış) (v2.4 29.12)",
-  "mesaj": "Eski stop korundu (25.12). Günlük kapanış altındaysa ertesi gün; RSI ≤ 25 / z ≤ −2,5 ise bir kez ertele, 5 işlem günü son sınır",
-  "sembol": "BIST:THYAO"
- },
- {
-  "fiyat": 324.5,
-  "yon": "cross_down",
-  "ad": "THYAO 324,50 — 4s merdiven: 4s kapanış altındaysa elde 1 porsiyon (v2.4 29.12)",
-  "mesaj": "4s EMA89. Çizgi hareketli; güncel değer Pine \"Claude Stop Merdiveni\"nde",
+  "ad": "THYAO 321,94 — 1 porsiyon çekirdek sat (kapanış) (v2.4 31.12)",
+  "mesaj": "323,23 − 0,15 ATR. Günlük kapanış altındaysa ertesi gün; RSI ≤ 25 / z ≤ −2,5 ise bir kez ertele, 5 işlem günü son sınır",
   "sembol": "BIST:THYAO"
  }
 ]
