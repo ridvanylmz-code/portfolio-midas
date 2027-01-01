@@ -1,64 +1,65 @@
 {
- "updated": "2026-12-30",
- "sections_date": "2026-12-30",
+ "updated": "2027-01-02",
+ "sections_date": "2027-01-02",
  "sections": {
   "veri": [
-   "Ara güncelleme: fiyatlar 29 Ara Salı kapanışı (TradingView, 30 Ara gece çekildi). Hafta kapanmadı, haftalık sinyaller geçici",
-   "1 Oca tatil: haftalık karar 31 Ara Perşembe kapanışıyla verilir",
-   "Piyasa ve trend tabloları 29 Ara 21:53 UTC; temel veri İş Yatırım, 29 Ara; teknik plan 29 Ara ara güncellemesinden"
+   "Haftalık güncelleme: fiyatlar 31 Ara Perşembe kapanışı. 1 Oca tatildi, 31 Ara haftanın son işlem günü ve haftalık kapanış",
+   "Piyasa ve trend tabloları 1 Oca 21:44 UTC; temel veri İş Yatırım, 1 Oca; teknik plan 31 Ara kapanışıyla yenilendi"
   ],
   "piyasa": [
-   "29 Ara kapanış: XU100 11.476 (+%3,92), XU030 14.570 (+%4,20); 25 Ara'dan beri XU100 +%3,6",
-   "İşlem hacmi 137,7 milyar TL; endekste 98 hisse yükseldi. Artışın yaklaşık %29'u tek başına ASELS'ten",
-   "Takipte öne çıkanlar (29 Ara): RYGYO +%10,0, ALTNY +%8,6, BASGZ +%7,1, SDTTR +%6,4; düşen yalnız HRKET −%0,4"
+   "31 Ara kapanış: XU100 11.762 (+%2,13), XU030 14.915 (+%2,25); hafta XU100 +%6,2 (25 Ara 11.074)",
+   "İşlem hacmi 195,1 milyar TL (30 Ara 146,6); yükseliş artan hacimle geldi",
+   "Takipte haftanın güçlüleri: SMRTG +%27,1, ALTNY +%26,4, BASGZ +%19,0; düşen yalnız HRKET −%2,1 (son 5 işlem günü)"
   ],
   "teknik": [
-   "XU100 20G (11.041) ve 50G (11.154) üstüne çıktı; 200G 13.117 hâlâ uzakta, günlük trend 2/7",
-   "RSI 62, ADX 27 ve alıcı tarafı artık baskın; endeks günün en yükseğinden kapandı",
-   "Direnç 11.840 (EMA89) · destek 11.154 (50G), 11.041 (20G)"
+   "XU100 20G (11.151) ve 50G (11.152) üstünde, 200G 13.102 altında; günlük trend 2/7",
+   "RSI 68, ADX 26, alıcı tarafı baskın; kısa vadede ısınmış, EMA89'a %0,6 kaldı",
+   "Direnç 11.831 (EMA89), 12.365 (EMA233) · destek 11.151 (20G ve 50G aynı yerde)"
   ],
   "rejim": [
-   "Nötr, değişmedi: XU100 11.476 < EMA89 11.840 < EMA233 12.377, ADX 40 altında. Bot puanı 3/7, genişlik %41 (25 Ara %29)",
-   "Nakit hedefi %30 (bant %20–40); bandın altındaysan yeni alım yok, önce tetiklenen stop satışı",
-   "Dönüş şartı: EMA89 (11.840) üstünde 3 kapanış; tek günlük sıçrama rejimi değiştirmez"
+   "Nötr, değişmedi: XU100 11.762 < EMA89 11.831 < EMA233 12.365, ADX 26. Bot puanı 4/7, genişlik %54 (29 Ara %41)",
+   "Nakit hedefi %30 (bant %20–40); bandın altındaysan yeni alım yok, satışlar plandaki sırayla",
+   "Dönüş şartı: EMA89'un EMA233'ün de üstüne çıkması gerekir; fiyatın EMA89'u geçmesi tek başına risk-on yapmaz"
   ],
   "makro": [
-   "28 Ara: ekonomik güven Aralık'ta 95,9'a indi (Kasım 98,4), 2026'nın en düşüğü; reel kesim güveni 97,5",
-   "29 Ara yükselişinin nedenleri: ASELSAN'ın yeni iş bildirimleri, banka ve holding alımları, dışarıda artan risk iştahı",
-   "USD/TRY 51,69 (29 Ara), sakin; Brent 90,7 dolar"
+   "TCMB 10 Ara'da politika faizini %36'da tuttu; ilk toplantı 21 Oca",
+   "Aralık enflasyonu beklentisi aylık %0,75 (AA Finans), %0,79 (TCMB anketi); veri 4 Oca 10:00",
+   "USD/TRY 51,84 (31 Ara), son 1 ayda +%2,0; kur sakin",
+   "Fed tutanakları ek faiz artışı ihtimalini canlı tuttu; petrolde İran kaynaklı risk primi var (31 Ara)"
   ],
   "sektor": [
-   "29 Ara'nın güçlüleri: tüketici hizmetleri +%8,3, savunma ve elektronik +%6,5, perakende +%3,8",
-   "Göreli güçte en iyi: enerji (RS −1,7), ulaştırma (−2,5), elektrik (−3,0); endeks sıçrayınca bütün gruplar geride kaldı",
-   "En zayıf: sanayi (RS −12,3), kimya (−11,2), gıda (−11,0), telekom (−9,9)",
-   "Ayrışanlar: ENERY ve AHGAZ 7/7. Banka +%2,9, yatırım dışı (banka kuralı)"
+   "Göreli güçte lider: ulaştırma (RS +2,8), holding (+1,0), elektrik (−0,4), enerji (−0,5)",
+   "Haftanın sıçrayanları: savunma ve elektronik +%14,8, tüketici hizmetleri +%11,4, teknoloji +%10,3, elektrik +%10,2",
+   "En zayıf: telekom (RS −10,9), sanayi (−10,8), gıda (−8,8), inşaat (−8,5)",
+   "29 Ara'ya göre holding öne geçti, enerji geriledi. Banka +%5,1, yatırım dışı (banka kuralı)"
   ],
   "takip": [
-   "Liste değişmedi (32 hisse). Güçlüler: ENERY 7/7 (RS +31), AHGAZ 7/7 (RS +22), THYAO 7/7, TUPRS 6/7, TOASO 5/7",
-   "Liste dışı güçlü adaylar (izle, alım yok): QUICK 7/7, BRSAN 7/7, ASELS 5/7, POLHO 5/7",
-   "En zayıflar: EMKEL ve ALTIN RSI 31; EMKEL son haftada −%18,6"
+   "Liste değişmedi (32 hisse). 7/7: ENERY (RS +31), AHGAZ (+20), TUPRS (+13), THYAO (+11); 6/7: RYGYO, RYSAS, GMTAS",
+   "Liste dışı güçlü adaylar (izle, alım yok): CELHA 7/7, QUICK 7/7, METEN 7/7, ALARK 7/7, BIMAS 6/7",
+   "En zayıflar: EMKEL, ALTIN ve GMSTR 0/7"
   ],
   "pozisyon": [
-   "MIATK 21,80: 4s stop çizgisi 21,89 altında; plan SAT, elde en fazla 1 porsiyon. Endeks sıçrarken yalnız +%0,8",
-   "BIENY 14,20: 13,68 direncini geçti; satış çizgisi 14,72. Haftalık çizgi 13,34, 31 Ara kapanışı altındaysa tamamen çık",
-   "SMRTG 3,60: satış çizgisi 3,65 çok yakın; 4s stop 3,22",
-   "SASA 1,27: 1s çizginin üstüne döndü, satış çizgisi 1,289; 4s stop 1,22",
-   "THYAO 336,00: Trend modunda, satış yok; 4s stop 324,50, B tetiği 329,75",
-   "Çekirdek stoplar tetiklenmedi: BIENY 12,76 · MIATK 21,62 · SASA 1,19 · SMRTG 3,31 · THYAO 302,23"
+   "Yeni çıkış sinyali yok. MIATK'nin 4s satış sinyali 30 Ara'da düştü: kapanış çizginin üstüne döndü",
+   "SMRTG 4,13: haftalık çizginin (4,08) üstüne döndü, haftalık stop artık canlı. 8 Oca kapanışı çizginin altındaysa tamamen çık",
+   "SASA 1,35: satış çizgisi 1,355 bir adım yukarıda; 4s stop 1,22",
+   "BIENY 14,40: 30 Ara'da satış çizgisi 14,72'ye değdi, geri döndü; haftalık çizgi 13,54",
+   "MIATK 22,32: satış çizgisi 23,21; 4s stop 21,94 yakın",
+   "THYAO 344,00: Trend modunda, satış yok; 4s stop 326,80, haftalık çizgi 322,80",
+   "Çekirdek stoplar (günlük kapanış): BIENY 12,85 · MIATK 21,62 · SASA 1,26 · SMRTG 3,57 · THYAO 321,94"
   ],
   "takvim": [
-   "30 Ara: Kasım işsizlik oranı",
-   "31 Ara: Kasım dış ticaret, TCMB haftalık rezerv; yılın son işlem günü ve haftalık kapanış",
-   "1 Oca: Borsa kapalı",
-   "4 Oca: Aralık enflasyonu (Kasım yıllık %30,08, aylık %1,11)"
+   "4 Oca 10:00: Aralık enflasyonu (Kasım yıllık %30,08, aylık %1,11). BIST 30'da ASTOR yerine HALKB",
+   "8 Oca: ABD Aralık istihdamı; BIST haftalık kapanışı (stop kararı)",
+   "13 Oca: ABD enflasyonu",
+   "21 Oca 14:00: TCMB faiz kararı"
   ]
  },
  "groups": {
-  "SAVUNMA": {
-   "note": "29 Ara: ASELSAN'ın art arda gelen yeni iş bildirimleri grubu yükseltti."
+  "ULASTIRMA": {
+   "note": "31 Ara: THY, Air Europa azınlık payı için İspanya yatırım onayını ve AB dışı 16 ülkeden rekabet onaylarını aldı; Airbus siparişlerini değiştirdi."
   },
   "TEKNOLOJI": {
-   "note": "23 Ara: MIATK'nin Yıldız Pazar'a dönüş başvurusu uygun bulunmadı; 29 Ara sıçramasına katılamadı."
+   "note": "23 Ara: MIATK'nin Yıldız Pazar'a dönüş başvurusu uygun bulunmadı."
   }
  },
  "stocks": {}
