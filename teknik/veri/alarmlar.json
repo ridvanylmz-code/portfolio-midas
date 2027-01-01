@@ -112,17 +112,10 @@
   "sembol": "BIST:BIENY"
  },
  {
-  "fiyat": 13.12,
-  "yon": "cross_down",
-  "ad": "BIENY 13,12 — Sattığını geri al (yarım) (v2.4 31.12)",
-  "mesaj": "Alış çizgisi (destek ortası). Çizgiye gelince 1s RSI 30 üstüne → yarım; 4s ST yeşilse tamamla. Yalnız satılmış porsiyon",
-  "sembol": "BIST:BIENY"
- },
- {
   "fiyat": 13.26,
   "yon": "cross_down",
   "ad": "BIENY 13,26 — B hedefi 1 (uyarı) (v2.4 31.12)",
-  "mesaj": "13,26. 13,39 altı kapanış B tetiği; hedef 2 12,61",
+  "mesaj": "13,26. 13,39 altı kapanış B tetiği; hedef 2 12,61. Satılmış porsiyon varsa geri alış çizgisi 13,12 yakın",
   "sembol": "BIST:BIENY"
  },
  {
@@ -130,6 +123,13 @@
   "yon": "cross_down",
   "ad": "BIENY 12,85 — 1 porsiyon çekirdek sat (kapanış) (v2.4 31.12)",
   "mesaj": "12,97 − 0,15 ATR. Günlük kapanış altındaysa ertesi gün; RSI ≤ 25 / z ≤ −2,5 ise bir kez ertele, 5 işlem günü son sınır",
+  "sembol": "BIST:BIENY"
+ },
+ {
+  "fiyat": 13.54,
+  "yon": "cross_down",
+  "ad": "BIENY 13,54 — haftalık merdiven: CUMA kapanışı altındaysa tamamen çık (v2.4 31.12)",
+  "mesaj": "Çizgi hareketli; güncel değer Pine \"Claude Stop Merdiveni\"nde",
   "sembol": "BIST:BIENY"
  },
  {
@@ -161,6 +161,13 @@
   "sembol": "BIST:SASA"
  },
  {
+  "fiyat": 1.22,
+  "yon": "cross_down",
+  "ad": "SASA 1,22 — 4s merdiven: 4s kapanış altındaysa elde 1 porsiyon (v2.4 31.12)",
+  "mesaj": "Çizgi hareketli; güncel değer Pine \"Claude Stop Merdiveni\"nde",
+  "sembol": "BIST:SASA"
+ },
+ {
   "fiyat": 4.0,
   "yon": "cross_down",
   "ad": "SMRTG 4 — Sattığını geri al (yarım) (v2.4 31.12)",
@@ -179,6 +186,20 @@
   "yon": "cross_down",
   "ad": "SMRTG 3,40 — B hedefi 1 (uyarı) (v2.4 31.12)",
   "mesaj": "3,40. 3,46 altı kapanış B tetiği; hedef 2 3,22 (16/23.12 dibi)",
+  "sembol": "BIST:SMRTG"
+ },
+ {
+  "fiyat": 3.22,
+  "yon": "cross_down",
+  "ad": "SMRTG 3,22 — 4s merdiven: 4s kapanış altındaysa elde 1 porsiyon (v2.4 31.12)",
+  "mesaj": "Çizgi hareketli; güncel değer Pine \"Claude Stop Merdiveni\"nde",
+  "sembol": "BIST:SMRTG"
+ },
+ {
+  "fiyat": 4.08,
+  "yon": "cross_down",
+  "ad": "SMRTG 4,08 — haftalık merdiven: CUMA kapanışı altındaysa tamamen çık (v2.4 31.12)",
+  "mesaj": "Çizgi hareketli; güncel değer Pine \"Claude Stop Merdiveni\"nde",
   "sembol": "BIST:SMRTG"
  },
  {
@@ -210,6 +231,13 @@
   "sembol": "BIST:MIATK"
  },
  {
+  "fiyat": 21.94,
+  "yon": "cross_down",
+  "ad": "MIATK 21,94 — 4s merdiven: 4s kapanış altındaysa elde 1 porsiyon (v2.4 31.12)",
+  "mesaj": "Çizgi hareketli; güncel değer Pine \"Claude Stop Merdiveni\"nde",
+  "sembol": "BIST:MIATK"
+ },
+ {
   "fiyat": 331.32,
   "yon": "cross_down",
   "ad": "THYAO 331,32 — B hedefi 1 (uyarı) (v2.4 31.12)",
@@ -221,6 +249,20 @@
   "yon": "cross_down",
   "ad": "THYAO 321,94 — 1 porsiyon çekirdek sat (kapanış) (v2.4 31.12)",
   "mesaj": "323,23 − 0,15 ATR. Günlük kapanış altındaysa ertesi gün; RSI ≤ 25 / z ≤ −2,5 ise bir kez ertele, 5 işlem günü son sınır",
+  "sembol": "BIST:THYAO"
+ },
+ {
+  "fiyat": 326.78,
+  "yon": "cross_down",
+  "ad": "THYAO 326,78 — 4s merdiven: 4s kapanış altındaysa elde 1 porsiyon (v2.4 31.12)",
+  "mesaj": "Çizgi hareketli; güncel değer Pine \"Claude Stop Merdiveni\"nde",
+  "sembol": "BIST:THYAO"
+ },
+ {
+  "fiyat": 322.78,
+  "yon": "cross_down",
+  "ad": "THYAO 322,78 — haftalık merdiven: CUMA kapanışı altındaysa tamamen çık (v2.4 31.12)",
+  "mesaj": "Çizgi hareketli; güncel değer Pine \"Claude Stop Merdiveni\"nde",
   "sembol": "BIST:THYAO"
  }
 ]
