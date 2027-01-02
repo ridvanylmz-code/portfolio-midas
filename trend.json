@@ -1,0 +1,1848 @@
+{
+ "updated": "2027-01-02T06:01:45+00:00",
+ "count": 40,
+ "ok": 40,
+ "sources": {
+  "RKLB": "Alpaca (ön/sonrası dahil)",
+  "CRWV": "Alpaca (ön/sonrası dahil)",
+  "WYFI": "Alpaca (ön/sonrası dahil)",
+  "SGML": "Alpaca (ön/sonrası dahil)",
+  "TEAM": "Alpaca (ön/sonrası dahil)",
+  "MPC": "Alpaca (ön/sonrası dahil)",
+  "ELF": "Alpaca (ön/sonrası dahil)",
+  "ILMN": "Alpaca (ön/sonrası dahil)",
+  "AVTR": "Alpaca (ön/sonrası dahil)",
+  "GRAL": "Alpaca (ön/sonrası dahil)",
+  "ZS": "Alpaca (ön/sonrası dahil)",
+  "CVI": "Alpaca (ön/sonrası dahil)",
+  "DINO": "Alpaca (ön/sonrası dahil)",
+  "EL": "Alpaca (ön/sonrası dahil)",
+  "SXT": "Alpaca (ön/sonrası dahil)",
+  "MSTR": "Alpaca (ön/sonrası dahil)",
+  "OKTA": "Alpaca (ön/sonrası dahil)",
+  "QLYS": "Alpaca (ön/sonrası dahil)",
+  "RNG": "Alpaca (ön/sonrası dahil)",
+  "PAYC": "Alpaca (ön/sonrası dahil)",
+  "NOW": "Alpaca (ön/sonrası dahil)",
+  "PLTR": "Alpaca (ön/sonrası dahil)",
+  "CRM": "Alpaca (ön/sonrası dahil)",
+  "ZBRA": "Alpaca (ön/sonrası dahil)",
+  "NTAP": "Alpaca (ön/sonrası dahil)",
+  "IT": "Alpaca (ön/sonrası dahil)",
+  "CRL": "Alpaca (ön/sonrası dahil)",
+  "SHOP": "Alpaca (ön/sonrası dahil)",
+  "ANF": "Alpaca (ön/sonrası dahil)",
+  "SN": "Alpaca (ön/sonrası dahil)",
+  "CLF": "Alpaca (ön/sonrası dahil)",
+  "MRVL": "Alpaca (ön/sonrası dahil)",
+  "AMD": "Alpaca (ön/sonrası dahil)",
+  "NVDA": "Alpaca (ön/sonrası dahil)",
+  "TRGP": "Alpaca (ön/sonrası dahil)",
+  "GKOS": "Alpaca (ön/sonrası dahil)",
+  "KNSA": "Alpaca (ön/sonrası dahil)",
+  "S": "Alpaca (ön/sonrası dahil)",
+  "TENB": "Alpaca (ön/sonrası dahil)",
+  "TSLA": "Alpaca (ön/sonrası dahil)"
+ },
+ "log": [
+  "RKLB: Yahoo 429",
+  "CRWV: Yahoo 429",
+  "Yahoo bu ortamda erişilemez/engelli; kalan semboller Twelve Data ile (yavaş)"
+ ],
+ "tickers": {
+  "RKLB": {
+   "price": 51.65,
+   "bar_time": "2027-01-01T00:45+00:00",
+   "signal_bar": "2027-01-01T00:45+00:00",
+   "h4_bar": "2026-12-31T21:00+00:00",
+   "session_data": "extended",
+   "h4": {
+    "ema8": 52.5896,
+    "ema20": 53.8614,
+    "diff": -1.2718,
+    "dir": "down",
+    "cross": "down",
+    "cross_bars_ago": 23,
+    "bars": 120
+   },
+   "m15": {
+    "ema34": 51.8717,
+    "ema89": 52.3673,
+    "diff": -0.4956,
+    "dir": "down",
+    "cross": "down",
+    "cross_bars_ago": 48,
+    "bars": 2399
+   },
+   "elliott": {
+    "thr_pct": 3.5,
+    "pivots": 46,
+    "bias": "down",
+    "wave": 3,
+    "label": "Düşüş · Dalga 3 (güçlü itki)",
+    "start_price": 56.9,
+    "last_price": 51.21
+   },
+   "st15": {
+    "dir": "up",
+    "line": 51.3263,
+    "dist_pct": 0.63,
+    "bars_since_flip": 18
+   },
+   "state": "mixed",
+   "score": -1,
+   "events": [],
+   "chg_pct": -3.31
+  },
+  "CRWV": {
+   "price": 51.2191,
+   "bar_time": "2027-01-01T00:45+00:00",
+   "signal_bar": "2027-01-01T00:45+00:00",
+   "h4_bar": "2026-12-31T21:00+00:00",
+   "session_data": "extended",
+   "h4": {
+    "ema8": 52.9884,
+    "ema20": 54.0503,
+    "diff": -1.0619,
+    "dir": "down",
+    "cross": "down",
+    "cross_bars_ago": 3,
+    "bars": 120
+   },
+   "m15": {
+    "ema34": 51.5585,
+    "ema89": 52.4694,
+    "diff": -0.911,
+    "dir": "down",
+    "cross": "down",
+    "cross_bars_ago": 209,
+    "bars": 2400
+   },
+   "elliott": {
+    "thr_pct": 4.3,
+    "pivots": 32,
+    "bias": "down",
+    "wave": 1,
+    "label": "Düşüş · Dalga 1 oluşuyor",
+    "start_price": 60.27,
+    "last_price": 50.7
+   },
+   "st15": {
+    "dir": "up",
+    "line": 50.9516,
+    "dist_pct": 0.52,
+    "bars_since_flip": 18
+   },
+   "state": "mixed",
+   "score": -1,
+   "events": [],
+   "chg_pct": -4.85
+  },
+  "WYFI": {
+   "price": 6.28,
+   "bar_time": "2027-01-01T00:45+00:00",
+   "signal_bar": "2027-01-01T00:45+00:00",
+   "h4_bar": "2026-12-31T21:00+00:00",
+   "session_data": "extended",
+   "h4": {
+    "ema8": 6.5548,
+    "ema20": 7.1998,
+    "diff": -0.645,
+    "dir": "down",
+    "cross": "down",
+    "cross_bars_ago": 26,
+    "bars": 119
+   },
+   "m15": {
+    "ema34": 6.2873,
+    "ema89": 6.4907,
+    "diff": -0.2034,
+    "dir": "down",
+    "cross": "down",
+    "cross_bars_ago": 388,
+    "bars": 1447
+   },
+   "elliott": {
+    "thr_pct": 7.2,
+    "pivots": 36,
+    "bias": "down",
+    "wave": 5,
+    "label": "Düşüş · Dalga 5 (olgun, düzeltme riski)",
+    "start_price": 11.19,
+    "last_price": 6.08
+   },
+   "st15": {
+    "dir": "down",
+    "line": 6.2955,
+    "dist_pct": -0.25,
+    "bars_since_flip": 138
+   },
+   "state": "bearish",
+   "score": -3,
+   "events": [],
+   "chg_pct": -5.35
+  },
+  "SGML": {
+   "price": 4.0,
+   "bar_time": "2027-01-01T00:00+00:00",
+   "signal_bar": "2027-01-01T00:00+00:00",
+   "h4_bar": "2026-12-31T21:00+00:00",
+   "session_data": "extended",
+   "h4": {
+    "ema8": 3.8951,
+    "ema20": 3.9124,
+    "diff": -0.0173,
+    "dir": "down",
+    "cross": "down",
+    "cross_bars_ago": 13,
+    "bars": 118
+   },
+   "m15": {
+    "ema34": 3.9329,
+    "ema89": 3.8992,
+    "diff": 0.0337,
+    "dir": "up",
+    "cross": "up",
+    "cross_bars_ago": 10,
+    "bars": 1096
+   },
+   "elliott": {
+    "thr_pct": 4.1,
+    "pivots": 29,
+    "bias": "down",
+    "wave": 2,
+    "label": "Düşüş · Dalga 2 (düzeltme)",
+    "start_price": 4.44,
+    "last_price": 4.04
+   },
+   "st15": {
+    "dir": "up",
+    "line": 3.9111,
+    "dist_pct": 2.22,
+    "bars_since_flip": 29
+   },
+   "state": "mixed",
+   "score": 1,
+   "events": [],
+   "chg_pct": 6.95
+  },
+  "TEAM": {
+   "price": 127.99,
+   "bar_time": "2026-12-31T22:45+00:00",
+   "signal_bar": "2026-12-31T22:45+00:00",
+   "h4_bar": "2026-12-31T21:00+00:00",
+   "session_data": "extended",
+   "h4": {
+    "ema8": 127.9779,
+    "ema20": 127.9313,
+    "diff": 0.0465,
+    "dir": "up",
+    "cross": "up",
+    "cross_bars_ago": 10,
+    "bars": 112
+   },
+   "m15": {
+    "ema34": 127.497,
+    "ema89": 127.8093,
+    "diff": -0.3123,
+    "dir": "down",
+    "cross": "down",
+    "cross_bars_ago": 27,
+    "bars": 1101
+   },
+   "elliott": {
+    "thr_pct": 2.4,
+    "pivots": 34,
+    "bias": "up",
+    "wave": 2,
+    "label": "Yükseliş · Dalga 2 (düzeltme)",
+    "start_price": 125.0,
+    "last_price": 125.75
+   },
+   "st15": {
+    "dir": "down",
+    "line": 128.3823,
+    "dist_pct": -0.31,
+    "bars_since_flip": 27
+   },
+   "state": "mixed",
+   "score": -1,
+   "events": [],
+   "chg_pct": 0.1
+  },
+  "MPC": {
+   "price": 379.56,
+   "bar_time": "2026-12-31T22:45+00:00",
+   "signal_bar": "2026-12-31T22:45+00:00",
+   "h4_bar": "2026-12-31T21:00+00:00",
+   "session_data": "extended",
+   "h4": {
+    "ema8": 378.1704,
+    "ema20": 373.4393,
+    "diff": 4.7312,
+    "dir": "up",
+    "cross": "up",
+    "cross_bars_ago": 33,
+    "bars": 113
+   },
+   "m15": {
+    "ema34": 379.2011,
+    "ema89": 377.217,
+    "diff": 1.9841,
+    "dir": "up",
+    "cross": "up",
+    "cross_bars_ago": 110,
+    "bars": 1085
+   },
+   "elliott": {
+    "thr_pct": 2.0,
+    "pivots": 30,
+    "bias": "up",
+    "wave": 4,
+    "label": "Yükseliş · Dalga 4 (düzeltme)",
+    "start_price": 362.01,
+    "last_price": 377.73
+   },
+   "st15": {
+    "dir": "down",
+    "line": 382.1367,
+    "dist_pct": -0.68,
+    "bars_since_flip": 24
+   },
+   "state": "mixed",
+   "score": 1,
+   "events": [],
+   "chg_pct": 0.92
+  },
+  "ELF": {
+   "price": 95.5747,
+   "bar_time": "2026-12-31T22:30+00:00",
+   "signal_bar": "2026-12-31T22:30+00:00",
+   "h4_bar": "2026-12-31T21:00+00:00",
+   "session_data": "extended",
+   "h4": {
+    "ema8": 96.3475,
+    "ema20": 97.5641,
+    "diff": -1.2166,
+    "dir": "down",
+    "cross": "down",
+    "cross_bars_ago": 55,
+    "bars": 115
+   },
+   "m15": {
+    "ema34": 96.1983,
+    "ema89": 96.6928,
+    "diff": -0.4945,
+    "dir": "down",
+    "cross": "down",
+    "cross_bars_ago": 32,
+    "bars": 1079
+   },
+   "elliott": {
+    "thr_pct": 2.1,
+    "pivots": 35,
+    "bias": "down",
+    "wave": 2,
+    "label": "Düşüş · Dalga 2 (düzeltme)",
+    "start_price": 99.79,
+    "last_price": 96.72
+   },
+   "st15": {
+    "dir": "up",
+    "line": 95.3373,
+    "dist_pct": 0.25,
+    "bars_since_flip": 28
+   },
+   "state": "mixed",
+   "score": -1,
+   "events": [],
+   "chg_pct": -0.6
+  },
+  "ILMN": {
+   "price": 232.515,
+   "bar_time": "2026-12-31T21:00+00:00",
+   "signal_bar": "2026-12-31T21:00+00:00",
+   "h4_bar": "2026-12-31T21:00+00:00",
+   "session_data": "extended",
+   "h4": {
+    "ema8": 232.838,
+    "ema20": 232.3522,
+    "diff": 0.4859,
+    "dir": "up",
+    "cross": "up",
+    "cross_bars_ago": 34,
+    "bars": 100
+   },
+   "m15": {
+    "ema34": 231.9261,
+    "ema89": 232.6201,
+    "diff": -0.694,
+    "dir": "down",
+    "cross": "down",
+    "cross_bars_ago": 32,
+    "bars": 890
+   },
+   "elliott": {
+    "thr_pct": 2.0,
+    "pivots": 31,
+    "bias": "up",
+    "wave": 2,
+    "label": "Yükseliş · Dalga 2 (düzeltme)",
+    "start_price": 227.1405,
+    "last_price": 229.69
+   },
+   "st15": {
+    "dir": "down",
+    "line": 232.7712,
+    "dist_pct": -0.11,
+    "bars_since_flip": 47
+   },
+   "state": "mixed",
+   "score": -1,
+   "events": [],
+   "chg_pct": -0.32
+  },
+  "AVTR": {
+   "price": 13.9,
+   "bar_time": "2026-12-31T21:00+00:00",
+   "signal_bar": "2026-12-31T21:00+00:00",
+   "h4_bar": "2026-12-31T21:00+00:00",
+   "session_data": "extended",
+   "h4": {
+    "ema8": 13.9446,
+    "ema20": 13.9627,
+    "diff": -0.018,
+    "dir": "down",
+    "cross": "down",
+    "cross_bars_ago": 2,
+    "bars": 103
+   },
+   "m15": {
+    "ema34": 13.8297,
+    "ema89": 13.9132,
+    "diff": -0.0835,
+    "dir": "down",
+    "cross": "down",
+    "cross_bars_ago": 41,
+    "bars": 916
+   },
+   "elliott": {
+    "thr_pct": 2.0,
+    "pivots": 33,
+    "bias": "down",
+    "wave": 1,
+    "label": "Düşüş · Dalga 1 oluşuyor",
+    "start_price": 14.23,
+    "last_price": 13.73
+   },
+   "st15": {
+    "dir": "up",
+    "line": 13.7932,
+    "dist_pct": 0.77,
+    "bars_since_flip": 1
+   },
+   "state": "mixed",
+   "score": -1,
+   "events": [
+    "4s EMA ▼ kesişim",
+    "Supertrend ▲ döndü"
+   ],
+   "chg_pct": -0.36
+  },
+  "GRAL": {
+   "price": 84.0255,
+   "bar_time": "2026-12-31T23:15+00:00",
+   "signal_bar": "2026-12-31T23:15+00:00",
+   "h4_bar": "2026-12-31T21:00+00:00",
+   "session_data": "extended",
+   "h4": {
+    "ema8": 84.7347,
+    "ema20": 86.7073,
+    "diff": -1.9726,
+    "dir": "down",
+    "cross": "down",
+    "cross_bars_ago": 56,
+    "bars": 112
+   },
+   "m15": {
+    "ema34": 83.5248,
+    "ema89": 84.8721,
+    "diff": -1.3472,
+    "dir": "down",
+    "cross": "down",
+    "cross_bars_ago": 113,
+    "bars": 1060
+   },
+   "elliott": {
+    "thr_pct": 3.6,
+    "pivots": 28,
+    "bias": "down",
+    "wave": 3,
+    "label": "Düşüş · Dalga 3 (güçlü itki)",
+    "start_price": 95.39,
+    "last_price": 82.51
+   },
+   "st15": {
+    "dir": "down",
+    "line": 84.2157,
+    "dist_pct": -0.23,
+    "bars_since_flip": 49
+   },
+   "state": "bearish",
+   "score": -3,
+   "events": [],
+   "chg_pct": -0.52
+  },
+  "ZS": {
+   "price": 297.3465,
+   "bar_time": "2027-01-01T00:00+00:00",
+   "signal_bar": "2027-01-01T00:00+00:00",
+   "h4_bar": "2026-12-31T21:00+00:00",
+   "session_data": "extended",
+   "h4": {
+    "ema8": 300.3836,
+    "ema20": 296.0697,
+    "diff": 4.3139,
+    "dir": "up",
+    "cross": "up",
+    "cross_bars_ago": 37,
+    "bars": 119
+   },
+   "m15": {
+    "ema34": 301.6018,
+    "ema89": 302.2969,
+    "diff": -0.695,
+    "dir": "down",
+    "cross": "down",
+    "cross_bars_ago": 20,
+    "bars": 1399
+   },
+   "elliott": {
+    "thr_pct": 3.4,
+    "pivots": 31,
+    "bias": "down",
+    "wave": 3,
+    "label": "Düşüş · Dalga 3 (güçlü itki)",
+    "start_price": 313.54,
+    "last_price": 296.31
+   },
+   "st15": {
+    "dir": "down",
+    "line": 300.9625,
+    "dist_pct": -1.22,
+    "bars_since_flip": 43
+   },
+   "state": "mixed",
+   "score": -1,
+   "events": [],
+   "chg_pct": -2.34
+  },
+  "CVI": {
+   "price": 25.78,
+   "bar_time": "2026-12-31T23:45+00:00",
+   "signal_bar": "2026-12-31T23:45+00:00",
+   "h4_bar": "2026-12-31T21:00+00:00",
+   "session_data": "extended",
+   "h4": {
+    "ema8": 25.9475,
+    "ema20": 25.897,
+    "diff": 0.0505,
+    "dir": "up",
+    "cross": "up",
+    "cross_bars_ago": 15,
+    "bars": 108
+   },
+   "m15": {
+    "ema34": 25.9058,
+    "ema89": 25.9361,
+    "diff": -0.0304,
+    "dir": "down",
+    "cross": "down",
+    "cross_bars_ago": 4,
+    "bars": 898
+   },
+   "elliott": {
+    "thr_pct": 2.4,
+    "pivots": 38,
+    "bias": "down",
+    "wave": 1,
+    "label": "Düşüş · Dalga 1 oluşuyor",
+    "start_price": 26.62,
+    "last_price": 25.63
+   },
+   "st15": {
+    "dir": "down",
+    "line": 26.0102,
+    "dist_pct": -0.89,
+    "bars_since_flip": 20
+   },
+   "state": "mixed",
+   "score": -1,
+   "events": [
+    "15dk EMA ▼ kesişim"
+   ],
+   "chg_pct": -0.67
+  },
+  "DINO": {
+   "price": 89.76,
+   "bar_time": "2026-12-31T21:00+00:00",
+   "signal_bar": "2026-12-31T21:00+00:00",
+   "h4_bar": "2026-12-31T21:00+00:00",
+   "session_data": "extended",
+   "h4": {
+    "ema8": 89.8629,
+    "ema20": 89.176,
+    "diff": 0.687,
+    "dir": "up",
+    "cross": "up",
+    "cross_bars_ago": 33,
+    "bars": 112
+   },
+   "m15": {
+    "ema34": 90.0035,
+    "ema89": 89.7239,
+    "diff": 0.2796,
+    "dir": "up",
+    "cross": "up",
+    "cross_bars_ago": 287,
+    "bars": 928
+   },
+   "elliott": {
+    "thr_pct": 2.0,
+    "pivots": 34,
+    "bias": "up",
+    "wave": 2,
+    "label": "Yükseliş · Dalga 2 (düzeltme)",
+    "start_price": 86.3,
+    "last_price": 89.62
+   },
+   "st15": {
+    "dir": "down",
+    "line": 90.4459,
+    "dist_pct": -0.76,
+    "bars_since_flip": 14
+   },
+   "state": "mixed",
+   "score": 1,
+   "events": [],
+   "chg_pct": 0.25
+  },
+  "EL": {
+   "price": 100.1948,
+   "bar_time": "2026-12-31T22:15+00:00",
+   "signal_bar": "2026-12-31T22:15+00:00",
+   "h4_bar": "2026-12-31T21:00+00:00",
+   "session_data": "extended",
+   "h4": {
+    "ema8": 101.0818,
+    "ema20": 102.3931,
+    "diff": -1.3113,
+    "dir": "down",
+    "cross": "down",
+    "cross_bars_ago": 51,
+    "bars": 104
+   },
+   "m15": {
+    "ema34": 100.4963,
+    "ema89": 101.0988,
+    "diff": -0.6026,
+    "dir": "down",
+    "cross": "down",
+    "cross_bars_ago": 218,
+    "bars": 946
+   },
+   "elliott": {
+    "thr_pct": 2.0,
+    "pivots": 23,
+    "bias": "down",
+    "wave": 3,
+    "label": "Düşüş · Dalga 3 (güçlü itki)",
+    "start_price": 108.805,
+    "last_price": 99.76
+   },
+   "st15": {
+    "dir": "down",
+    "line": 100.818,
+    "dist_pct": -0.62,
+    "bars_since_flip": 57
+   },
+   "state": "bearish",
+   "score": -3,
+   "events": [],
+   "chg_pct": -0.89
+  },
+  "SXT": {
+   "price": 122.05,
+   "bar_time": "2026-12-31T21:00+00:00",
+   "signal_bar": "2026-12-31T21:00+00:00",
+   "h4_bar": "2026-12-31T21:00+00:00",
+   "session_data": "extended",
+   "h4": {
+    "ema8": 122.6497,
+    "ema20": 123.5119,
+    "diff": -0.8622,
+    "dir": "down",
+    "cross": "down",
+    "cross_bars_ago": 26,
+    "bars": 93
+   },
+   "m15": {
+    "ema34": 121.8566,
+    "ema89": 122.405,
+    "diff": -0.5483,
+    "dir": "down",
+    "cross": "down",
+    "cross_bars_ago": 243,
+    "bars": 817
+   },
+   "elliott": {
+    "thr_pct": 2.0,
+    "pivots": 22,
+    "bias": "up",
+    "wave": 2,
+    "label": "Yükseliş · Dalga 2 (düzeltme)",
+    "start_price": 120.98,
+    "last_price": 121.035
+   },
+   "st15": {
+    "dir": "down",
+    "line": 122.6238,
+    "dist_pct": -0.47,
+    "bars_since_flip": 26
+   },
+   "state": "bearish",
+   "score": -3,
+   "events": [],
+   "chg_pct": -1.15
+  },
+  "MSTR": {
+   "price": 64.13,
+   "bar_time": "2027-01-01T00:45+00:00",
+   "signal_bar": "2027-01-01T00:45+00:00",
+   "h4_bar": "2026-12-31T21:00+00:00",
+   "session_data": "extended",
+   "h4": {
+    "ema8": 64.2691,
+    "ema20": 63.4935,
+    "diff": 0.7756,
+    "dir": "up",
+    "cross": "up",
+    "cross_bars_ago": 25,
+    "bars": 120
+   },
+   "m15": {
+    "ema34": 64.5109,
+    "ema89": 64.9161,
+    "diff": -0.4051,
+    "dir": "down",
+    "cross": "down",
+    "cross_bars_ago": 26,
+    "bars": 2400
+   },
+   "elliott": {
+    "thr_pct": 4.4,
+    "pivots": 38,
+    "bias": "up",
+    "wave": 2,
+    "label": "Yükseliş · Dalga 2 (düzeltme)",
+    "start_price": 61.739,
+    "last_price": 63.02
+   },
+   "st15": {
+    "dir": "up",
+    "line": 63.6266,
+    "dist_pct": 0.78,
+    "bars_since_flip": 11
+   },
+   "state": "mixed",
+   "score": 1,
+   "events": [],
+   "chg_pct": 2.72
+  },
+  "OKTA": {
+   "price": 249.1,
+   "bar_time": "2027-01-01T00:45+00:00",
+   "signal_bar": "2027-01-01T00:45+00:00",
+   "h4_bar": "2026-12-31T21:00+00:00",
+   "session_data": "extended",
+   "h4": {
+    "ema8": 249.3168,
+    "ema20": 242.9692,
+    "diff": 6.3476,
+    "dir": "up",
+    "cross": "up",
+    "cross_bars_ago": 41,
+    "bars": 120
+   },
+   "m15": {
+    "ema34": 249.5181,
+    "ema89": 251.538,
+    "diff": -2.0199,
+    "dir": "down",
+    "cross": "down",
+    "cross_bars_ago": 33,
+    "bars": 1683
+   },
+   "elliott": {
+    "thr_pct": 4.2,
+    "pivots": 25,
+    "bias": "down",
+    "wave": 3,
+    "label": "Düşüş · Dalga 3 (güçlü itki)",
+    "start_price": 263.9999,
+    "last_price": 244.16
+   },
+   "st15": {
+    "dir": "down",
+    "line": 250.716,
+    "dist_pct": -0.65,
+    "bars_since_flip": 60
+   },
+   "state": "mixed",
+   "score": -1,
+   "events": [],
+   "chg_pct": -1.93
+  },
+  "QLYS": {
+   "price": 251.41,
+   "bar_time": "2026-12-31T21:00+00:00",
+   "signal_bar": "2026-12-31T21:00+00:00",
+   "h4_bar": "2026-12-31T21:00+00:00",
+   "session_data": "extended",
+   "h4": {
+    "ema8": 252.2514,
+    "ema20": 247.8872,
+    "diff": 4.3642,
+    "dir": "up",
+    "cross": "up",
+    "cross_bars_ago": 14,
+    "bars": 111
+   },
+   "m15": {
+    "ema34": 250.5019,
+    "ema89": 250.8791,
+    "diff": -0.3773,
+    "dir": "down",
+    "cross": "down",
+    "cross_bars_ago": 8,
+    "bars": 947
+   },
+   "elliott": {
+    "thr_pct": 3.8,
+    "pivots": 21,
+    "bias": "up",
+    "wave": 2,
+    "label": "Yükseliş · Dalga 2 (düzeltme)",
+    "start_price": 225.2036,
+    "last_price": 244.86
+   },
+   "st15": {
+    "dir": "up",
+    "line": 246.6868,
+    "dist_pct": 1.88,
+    "bars_since_flip": 3
+   },
+   "state": "mixed",
+   "score": 1,
+   "events": [
+    "15dk EMA ▼ kesişim",
+    "Supertrend ▲ döndü"
+   ],
+   "chg_pct": -2.22
+  },
+  "RNG": {
+   "price": 69.5731,
+   "bar_time": "2026-12-31T21:00+00:00",
+   "signal_bar": "2026-12-31T21:00+00:00",
+   "h4_bar": "2026-12-31T21:00+00:00",
+   "session_data": "extended",
+   "h4": {
+    "ema8": 70.9011,
+    "ema20": 70.8843,
+    "diff": 0.0168,
+    "dir": "up",
+    "cross": "up",
+    "cross_bars_ago": 22,
+    "bars": 103
+   },
+   "m15": {
+    "ema34": 70.8548,
+    "ema89": 71.0292,
+    "diff": -0.1744,
+    "dir": "down",
+    "cross": "down",
+    "cross_bars_ago": 17,
+    "bars": 867
+   },
+   "elliott": {
+    "thr_pct": 2.9,
+    "pivots": 28,
+    "bias": "down",
+    "wave": 1,
+    "label": "Düşüş · Dalga 1 oluşuyor",
+    "start_price": 73.36,
+    "last_price": 69.5731
+   },
+   "st15": {
+    "dir": "down",
+    "line": 71.9431,
+    "dist_pct": -3.41,
+    "bars_since_flip": 0
+   },
+   "state": "mixed",
+   "score": -1,
+   "events": [
+    "Supertrend ▼ döndü"
+   ],
+   "chg_pct": -3.06
+  },
+  "PAYC": {
+   "price": 251.2,
+   "bar_time": "2026-12-31T21:15+00:00",
+   "signal_bar": "2026-12-31T21:15+00:00",
+   "h4_bar": "2026-12-31T21:00+00:00",
+   "session_data": "extended",
+   "h4": {
+    "ema8": 251.075,
+    "ema20": 249.1899,
+    "diff": 1.8851,
+    "dir": "up",
+    "cross": "up",
+    "cross_bars_ago": 18,
+    "bars": 101
+   },
+   "m15": {
+    "ema34": 250.2384,
+    "ema89": 249.9318,
+    "diff": 0.3066,
+    "dir": "up",
+    "cross": "up",
+    "cross_bars_ago": 183,
+    "bars": 853
+   },
+   "elliott": {
+    "thr_pct": 2.0,
+    "pivots": 26,
+    "bias": "up",
+    "wave": 2,
+    "label": "Yükseliş · Dalga 2 (düzeltme)",
+    "start_price": 242.73,
+    "last_price": 247.52
+   },
+   "st15": {
+    "dir": "up",
+    "line": 248.875,
+    "dist_pct": 0.93,
+    "bars_since_flip": 3
+   },
+   "state": "bullish",
+   "score": 3,
+   "events": [
+    "Supertrend ▲ döndü"
+   ],
+   "chg_pct": -1.05
+  },
+  "NOW": {
+   "price": 81.3248,
+   "bar_time": "2027-01-01T00:45+00:00",
+   "signal_bar": "2027-01-01T00:45+00:00",
+   "h4_bar": "2026-12-31T21:00+00:00",
+   "session_data": "extended",
+   "h4": {
+    "ema8": 80.9218,
+    "ema20": 80.3532,
+    "diff": 0.5685,
+    "dir": "up",
+    "cross": "up",
+    "cross_bars_ago": 18,
+    "bars": 120
+   },
+   "m15": {
+    "ema34": 81.117,
+    "ema89": 81.0387,
+    "diff": 0.0783,
+    "dir": "up",
+    "cross": "up",
+    "cross_bars_ago": 7,
+    "bars": 2297
+   },
+   "elliott": {
+    "thr_pct": 2.0,
+    "pivots": 49,
+    "bias": "down",
+    "wave": 2,
+    "label": "Düşüş · Dalga 2 (düzeltme)",
+    "start_price": 82.67,
+    "last_price": 81.8253
+   },
+   "st15": {
+    "dir": "up",
+    "line": 80.8114,
+    "dist_pct": 0.63,
+    "bars_since_flip": 17
+   },
+   "state": "bullish",
+   "score": 3,
+   "events": [
+    "15dk EMA ▲ kesişim"
+   ],
+   "chg_pct": 0.4
+  },
+  "PLTR": {
+   "price": 209.18,
+   "bar_time": "2027-01-01T00:45+00:00",
+   "signal_bar": "2027-01-01T00:45+00:00",
+   "h4_bar": "2026-12-31T21:00+00:00",
+   "session_data": "extended",
+   "h4": {
+    "ema8": 210.1621,
+    "ema20": 208.5009,
+    "diff": 1.6611,
+    "dir": "up",
+    "cross": "up",
+    "cross_bars_ago": 41,
+    "bars": 120
+   },
+   "m15": {
+    "ema34": 209.7956,
+    "ema89": 210.9532,
+    "diff": -1.1576,
+    "dir": "down",
+    "cross": "down",
+    "cross_bars_ago": 34,
+    "bars": 2366
+   },
+   "elliott": {
+    "thr_pct": 2.4,
+    "pivots": 36,
+    "bias": "down",
+    "wave": 3,
+    "label": "Düşüş · Dalga 3 (güçlü itki)",
+    "start_price": 216.19,
+    "last_price": 206.62
+   },
+   "st15": {
+    "dir": "up",
+    "line": 208.4028,
+    "dist_pct": 0.37,
+    "bars_since_flip": 17
+   },
+   "state": "mixed",
+   "score": 1,
+   "events": [],
+   "chg_pct": -1.71
+  },
+  "CRM": {
+   "price": 152.08,
+   "bar_time": "2027-01-01T00:45+00:00",
+   "signal_bar": "2027-01-01T00:45+00:00",
+   "h4_bar": "2026-12-31T21:00+00:00",
+   "session_data": "extended",
+   "h4": {
+    "ema8": 153.0636,
+    "ema20": 154.4373,
+    "diff": -1.3737,
+    "dir": "down",
+    "cross": "down",
+    "cross_bars_ago": 80,
+    "bars": 120
+   },
+   "m15": {
+    "ema34": 152.089,
+    "ema89": 152.6995,
+    "diff": -0.6105,
+    "dir": "down",
+    "cross": "down",
+    "cross_bars_ago": 102,
+    "bars": 1918
+   },
+   "elliott": {
+    "thr_pct": 2.0,
+    "pivots": 31,
+    "bias": "down",
+    "wave": 2,
+    "label": "Düşüş · Dalga 2 (düzeltme)",
+    "start_price": 158.19,
+    "last_price": 153.19
+   },
+   "st15": {
+    "dir": "up",
+    "line": 151.499,
+    "dist_pct": 0.38,
+    "bars_since_flip": 18
+   },
+   "state": "mixed",
+   "score": -1,
+   "events": [],
+   "chg_pct": -0.56
+  },
+  "ZBRA": {
+   "price": 323.3,
+   "bar_time": "2026-12-31T21:30+00:00",
+   "signal_bar": "2026-12-31T21:30+00:00",
+   "h4_bar": "2026-12-31T21:00+00:00",
+   "session_data": "extended",
+   "h4": {
+    "ema8": 325.3497,
+    "ema20": 325.7094,
+    "diff": -0.3597,
+    "dir": "down",
+    "cross": "down",
+    "cross_bars_ago": 1,
+    "bars": 93
+   },
+   "m15": {
+    "ema34": 322.8565,
+    "ema89": 325.3043,
+    "diff": -2.4478,
+    "dir": "down",
+    "cross": "down",
+    "cross_bars_ago": 37,
+    "bars": 830
+   },
+   "elliott": {
+    "thr_pct": 2.0,
+    "pivots": 25,
+    "bias": "down",
+    "wave": 1,
+    "label": "Düşüş · Dalga 1 oluşuyor",
+    "start_price": 335.0,
+    "last_price": 319.8501
+   },
+   "st15": {
+    "dir": "down",
+    "line": 323.5239,
+    "dist_pct": -0.07,
+    "bars_since_flip": 80
+   },
+   "state": "bearish",
+   "score": -3,
+   "events": [
+    "4s EMA ▼ kesişim"
+   ],
+   "chg_pct": -0.72
+  },
+  "NTAP": {
+   "price": 202.05,
+   "bar_time": "2026-12-31T21:15+00:00",
+   "signal_bar": "2026-12-31T21:15+00:00",
+   "h4_bar": "2026-12-31T21:00+00:00",
+   "session_data": "extended",
+   "h4": {
+    "ema8": 202.955,
+    "ema20": 201.3493,
+    "diff": 1.6057,
+    "dir": "up",
+    "cross": "up",
+    "cross_bars_ago": 36,
+    "bars": 107
+   },
+   "m15": {
+    "ema34": 202.2703,
+    "ema89": 202.6321,
+    "diff": -0.3618,
+    "dir": "down",
+    "cross": "down",
+    "cross_bars_ago": 13,
+    "bars": 990
+   },
+   "elliott": {
+    "thr_pct": 2.0,
+    "pivots": 34,
+    "bias": "up",
+    "wave": 2,
+    "label": "Yükseliş · Dalga 2 (düzeltme)",
+    "start_price": 199.445,
+    "last_price": 200.08
+   },
+   "st15": {
+    "dir": "down",
+    "line": 203.638,
+    "dist_pct": -0.79,
+    "bars_since_flip": 27
+   },
+   "state": "mixed",
+   "score": -1,
+   "events": [],
+   "chg_pct": -1.95
+  },
+  "IT": {
+   "price": 175.83,
+   "bar_time": "2026-12-31T21:00+00:00",
+   "signal_bar": "2026-12-31T21:00+00:00",
+   "h4_bar": "2026-12-31T21:00+00:00",
+   "session_data": "extended",
+   "h4": {
+    "ema8": 176.1598,
+    "ema20": 175.4066,
+    "diff": 0.7532,
+    "dir": "up",
+    "cross": "up",
+    "cross_bars_ago": 12,
+    "bars": 101
+   },
+   "m15": {
+    "ema34": 175.5895,
+    "ema89": 175.4445,
+    "diff": 0.145,
+    "dir": "up",
+    "cross": "up",
+    "cross_bars_ago": 122,
+    "bars": 855
+   },
+   "elliott": {
+    "thr_pct": 2.0,
+    "pivots": 32,
+    "bias": "up",
+    "wave": 2,
+    "label": "Yükseliş · Dalga 2 (düzeltme)",
+    "start_price": 168.8,
+    "last_price": 174.56
+   },
+   "st15": {
+    "dir": "down",
+    "line": 176.4107,
+    "dist_pct": -0.33,
+    "bars_since_flip": 19
+   },
+   "state": "mixed",
+   "score": 1,
+   "events": [],
+   "chg_pct": -0.97
+  },
+  "CRL": {
+   "price": 358.59,
+   "bar_time": "2026-12-31T21:00+00:00",
+   "signal_bar": "2026-12-31T21:00+00:00",
+   "h4_bar": "2026-12-31T21:00+00:00",
+   "session_data": "extended",
+   "h4": {
+    "ema8": 359.3504,
+    "ema20": 357.7858,
+    "diff": 1.5645,
+    "dir": "up",
+    "cross": "up",
+    "cross_bars_ago": 33,
+    "bars": 103
+   },
+   "m15": {
+    "ema34": 357.4079,
+    "ema89": 358.54,
+    "diff": -1.132,
+    "dir": "down",
+    "cross": "down",
+    "cross_bars_ago": 19,
+    "bars": 909
+   },
+   "elliott": {
+    "thr_pct": 2.0,
+    "pivots": 29,
+    "bias": "up",
+    "wave": 2,
+    "label": "Yükseliş · Dalga 2 (düzeltme)",
+    "start_price": 345.97,
+    "last_price": 354.26
+   },
+   "st15": {
+    "dir": "up",
+    "line": 354.8424,
+    "dist_pct": 1.05,
+    "bars_since_flip": 0
+   },
+   "state": "mixed",
+   "score": 1,
+   "events": [
+    "Supertrend ▲ döndü"
+   ],
+   "chg_pct": -0.58
+  },
+  "SHOP": {
+   "price": 171.7552,
+   "bar_time": "2027-01-01T00:45+00:00",
+   "signal_bar": "2027-01-01T00:45+00:00",
+   "h4_bar": "2026-12-31T21:00+00:00",
+   "session_data": "extended",
+   "h4": {
+    "ema8": 173.6426,
+    "ema20": 174.6163,
+    "diff": -0.9737,
+    "dir": "down",
+    "cross": "down",
+    "cross_bars_ago": 2,
+    "bars": 120
+   },
+   "m15": {
+    "ema34": 172.0937,
+    "ema89": 173.5283,
+    "diff": -1.4346,
+    "dir": "down",
+    "cross": "down",
+    "cross_bars_ago": 70,
+    "bars": 1754
+   },
+   "elliott": {
+    "thr_pct": 2.4,
+    "pivots": 36,
+    "bias": "down",
+    "wave": 3,
+    "label": "Düşüş · Dalga 3 (güçlü itki)",
+    "start_price": 184.5,
+    "last_price": 169.3
+   },
+   "st15": {
+    "dir": "down",
+    "line": 173.3468,
+    "dist_pct": -0.93,
+    "bars_since_flip": 9
+   },
+   "state": "bearish",
+   "score": -3,
+   "events": [
+    "4s EMA ▼ kesişim"
+   ],
+   "chg_pct": -2.42
+  },
+  "ANF": {
+   "price": 185.25,
+   "bar_time": "2026-12-31T22:30+00:00",
+   "signal_bar": "2026-12-31T22:30+00:00",
+   "h4_bar": "2026-12-31T21:00+00:00",
+   "session_data": "extended",
+   "h4": {
+    "ema8": 185.9043,
+    "ema20": 186.2773,
+    "diff": -0.373,
+    "dir": "down",
+    "cross": "down",
+    "cross_bars_ago": 2,
+    "bars": 105
+   },
+   "m15": {
+    "ema34": 184.8924,
+    "ema89": 186.1269,
+    "diff": -1.2345,
+    "dir": "down",
+    "cross": "down",
+    "cross_bars_ago": 53,
+    "bars": 997
+   },
+   "elliott": {
+    "thr_pct": 2.6,
+    "pivots": 29,
+    "bias": "down",
+    "wave": 1,
+    "label": "Düşüş · Dalga 1 oluşuyor",
+    "start_price": 197.505,
+    "last_price": 182.21
+   },
+   "st15": {
+    "dir": "up",
+    "line": 184.1108,
+    "dist_pct": 0.61,
+    "bars_since_flip": 8
+   },
+   "state": "mixed",
+   "score": -1,
+   "events": [
+    "4s EMA ▼ kesişim",
+    "Supertrend ▲ döndü"
+   ],
+   "chg_pct": 0.52
+  },
+  "SN": {
+   "price": 237.31,
+   "bar_time": "2027-01-01T00:00+00:00",
+   "signal_bar": "2027-01-01T00:00+00:00",
+   "h4_bar": "2026-12-31T21:00+00:00",
+   "session_data": "extended",
+   "h4": {
+    "ema8": 241.6065,
+    "ema20": 243.8766,
+    "diff": -2.2701,
+    "dir": "down",
+    "cross": "down",
+    "cross_bars_ago": 5,
+    "bars": 114
+   },
+   "m15": {
+    "ema34": 239.9524,
+    "ema89": 242.3408,
+    "diff": -2.3884,
+    "dir": "down",
+    "cross": "down",
+    "cross_bars_ago": 51,
+    "bars": 1020
+   },
+   "elliott": {
+    "thr_pct": 2.3,
+    "pivots": 29,
+    "bias": "down",
+    "wave": 1,
+    "label": "Düşüş · Dalga 1 oluşuyor",
+    "start_price": 251.0,
+    "last_price": 237.31
+   },
+   "st15": {
+    "dir": "down",
+    "line": 241.4946,
+    "dist_pct": -1.76,
+    "bars_since_flip": 0
+   },
+   "state": "bearish",
+   "score": -3,
+   "events": [
+    "Supertrend ▼ döndü"
+   ],
+   "chg_pct": -2.83
+  },
+  "CLF": {
+   "price": 13.2,
+   "bar_time": "2027-01-01T00:45+00:00",
+   "signal_bar": "2027-01-01T00:45+00:00",
+   "h4_bar": "2026-12-31T21:00+00:00",
+   "session_data": "extended",
+   "h4": {
+    "ema8": 13.4243,
+    "ema20": 13.3777,
+    "diff": 0.0466,
+    "dir": "up",
+    "cross": "up",
+    "cross_bars_ago": 38,
+    "bars": 120
+   },
+   "m15": {
+    "ema34": 13.2336,
+    "ema89": 13.412,
+    "diff": -0.1784,
+    "dir": "down",
+    "cross": "down",
+    "cross_bars_ago": 53,
+    "bars": 1495
+   },
+   "elliott": {
+    "thr_pct": 2.4,
+    "pivots": 33,
+    "bias": "down",
+    "wave": 1,
+    "label": "Düşüş · Dalga 1 oluşuyor",
+    "start_price": 14.07,
+    "last_price": 12.98
+   },
+   "st15": {
+    "dir": "up",
+    "line": 13.0618,
+    "dist_pct": 1.05,
+    "bars_since_flip": 1
+   },
+   "state": "mixed",
+   "score": 1,
+   "events": [
+    "Supertrend ▲ döndü"
+   ],
+   "chg_pct": -3.33
+  },
+  "MRVL": {
+   "price": 155.0434,
+   "bar_time": "2027-01-01T00:45+00:00",
+   "signal_bar": "2027-01-01T00:45+00:00",
+   "h4_bar": "2026-12-31T21:00+00:00",
+   "session_data": "extended",
+   "h4": {
+    "ema8": 156.5602,
+    "ema20": 158.6587,
+    "diff": -2.0985,
+    "dir": "down",
+    "cross": "down",
+    "cross_bars_ago": 23,
+    "bars": 120
+   },
+   "m15": {
+    "ema34": 155.2458,
+    "ema89": 155.9956,
+    "diff": -0.7498,
+    "dir": "down",
+    "cross": "down",
+    "cross_bars_ago": 119,
+    "bars": 2392
+   },
+   "elliott": {
+    "thr_pct": 2.4,
+    "pivots": 48,
+    "bias": "down",
+    "wave": 3,
+    "label": "Düşüş · Dalga 3 (güçlü itki)",
+    "start_price": 165.69,
+    "last_price": 153.62
+   },
+   "st15": {
+    "dir": "down",
+    "line": 156.2546,
+    "dist_pct": -0.78,
+    "bars_since_flip": 35
+   },
+   "state": "bearish",
+   "score": -3,
+   "events": [],
+   "chg_pct": -1.8
+  },
+  "AMD": {
+   "price": 465.01,
+   "bar_time": "2027-01-01T00:45+00:00",
+   "signal_bar": "2027-01-01T00:45+00:00",
+   "h4_bar": "2026-12-31T21:00+00:00",
+   "session_data": "extended",
+   "h4": {
+    "ema8": 468.9685,
+    "ema20": 473.5271,
+    "diff": -4.5586,
+    "dir": "down",
+    "cross": "down",
+    "cross_bars_ago": 6,
+    "bars": 120
+   },
+   "m15": {
+    "ema34": 465.3218,
+    "ema89": 467.2416,
+    "diff": -1.9199,
+    "dir": "down",
+    "cross": "down",
+    "cross_bars_ago": 121,
+    "bars": 2399
+   },
+   "elliott": {
+    "thr_pct": 2.6,
+    "pivots": 42,
+    "bias": "down",
+    "wave": 1,
+    "label": "Düşüş · Dalga 1 oluşuyor",
+    "start_price": 487.99,
+    "last_price": 459.07
+   },
+   "st15": {
+    "dir": "down",
+    "line": 467.6798,
+    "dist_pct": -0.57,
+    "bars_since_flip": 38
+   },
+   "state": "bearish",
+   "score": -3,
+   "events": [],
+   "chg_pct": -1.53
+  },
+  "NVDA": {
+   "price": 134.45,
+   "bar_time": "2027-01-01T00:45+00:00",
+   "signal_bar": "2027-01-01T00:45+00:00",
+   "h4_bar": "2026-12-31T21:00+00:00",
+   "session_data": "extended",
+   "h4": {
+    "ema8": 136.082,
+    "ema20": 137.4364,
+    "diff": -1.3544,
+    "dir": "down",
+    "cross": "down",
+    "cross_bars_ago": 4,
+    "bars": 120
+   },
+   "m15": {
+    "ema34": 134.7803,
+    "ema89": 135.4426,
+    "diff": -0.6623,
+    "dir": "down",
+    "cross": "down",
+    "cross_bars_ago": 133,
+    "bars": 2400
+   },
+   "elliott": {
+    "thr_pct": 2.0,
+    "pivots": 40,
+    "bias": "down",
+    "wave": 3,
+    "label": "Düşüş · Dalga 3 (güçlü itki)",
+    "start_price": 143.5684,
+    "last_price": 133.91
+   },
+   "st15": {
+    "dir": "down",
+    "line": 135.1869,
+    "dist_pct": -0.55,
+    "bars_since_flip": 30
+   },
+   "state": "bearish",
+   "score": -3,
+   "events": [],
+   "chg_pct": -1.56
+  },
+  "TRGP": {
+   "price": 311.35,
+   "bar_time": "2026-12-31T22:15+00:00",
+   "signal_bar": "2026-12-31T22:15+00:00",
+   "h4_bar": "2026-12-31T21:00+00:00",
+   "session_data": "extended",
+   "h4": {
+    "ema8": 314.5175,
+    "ema20": 313.9039,
+    "diff": 0.6136,
+    "dir": "up",
+    "cross": "up",
+    "cross_bars_ago": 29,
+    "bars": 102
+   },
+   "m15": {
+    "ema34": 312.6761,
+    "ema89": 314.6628,
+    "diff": -1.9866,
+    "dir": "down",
+    "cross": "down",
+    "cross_bars_ago": 21,
+    "bars": 901
+   },
+   "elliott": {
+    "thr_pct": 2.0,
+    "pivots": 34,
+    "bias": "down",
+    "wave": 3,
+    "label": "Düşüş · Dalga 3 (güçlü itki)",
+    "start_price": 322.1274,
+    "last_price": 309.585
+   },
+   "st15": {
+    "dir": "down",
+    "line": 312.6291,
+    "dist_pct": -0.41,
+    "bars_since_flip": 27
+   },
+   "state": "mixed",
+   "score": -1,
+   "events": [],
+   "chg_pct": -2.3
+  },
+  "GKOS": {
+   "price": 273.18,
+   "bar_time": "2026-12-31T21:00+00:00",
+   "signal_bar": "2026-12-31T21:00+00:00",
+   "h4_bar": "2026-12-31T21:00+00:00",
+   "session_data": "extended",
+   "h4": {
+    "ema8": 273.8915,
+    "ema20": 274.2454,
+    "diff": -0.3539,
+    "dir": "down",
+    "cross": "down",
+    "cross_bars_ago": 2,
+    "bars": 101
+   },
+   "m15": {
+    "ema34": 271.7498,
+    "ema89": 273.3478,
+    "diff": -1.598,
+    "dir": "down",
+    "cross": "down",
+    "cross_bars_ago": 51,
+    "bars": 852
+   },
+   "elliott": {
+    "thr_pct": 2.0,
+    "pivots": 28,
+    "bias": "up",
+    "wave": 2,
+    "label": "Yükseliş · Dalga 2 (düzeltme)",
+    "start_price": 260.0001,
+    "last_price": 269.57
+   },
+   "st15": {
+    "dir": "up",
+    "line": 270.4218,
+    "dist_pct": 1.01,
+    "bars_since_flip": 1
+   },
+   "state": "mixed",
+   "score": -1,
+   "events": [
+    "4s EMA ▼ kesişim",
+    "Supertrend ▲ döndü"
+   ],
+   "chg_pct": -0.4
+  },
+  "KNSA": {
+   "price": 100.1069,
+   "bar_time": "2026-12-31T23:45+00:00",
+   "signal_bar": "2026-12-31T23:45+00:00",
+   "h4_bar": "2026-12-31T21:00+00:00",
+   "session_data": "extended",
+   "h4": {
+    "ema8": 102.4738,
+    "ema20": 103.6966,
+    "diff": -1.2228,
+    "dir": "down",
+    "cross": "down",
+    "cross_bars_ago": 5,
+    "bars": 102
+   },
+   "m15": {
+    "ema34": 101.1386,
+    "ema89": 102.7694,
+    "diff": -1.6307,
+    "dir": "down",
+    "cross": "down",
+    "cross_bars_ago": 51,
+    "bars": 866
+   },
+   "elliott": {
+    "thr_pct": 3.2,
+    "pivots": 25,
+    "bias": "down",
+    "wave": 4,
+    "label": "Düşüş · Dalga 4 (düzeltme)",
+    "start_price": 106.977,
+    "last_price": 100.1069
+   },
+   "st15": {
+    "dir": "down",
+    "line": 103.0578,
+    "dist_pct": -2.95,
+    "bars_since_flip": 27
+   },
+   "state": "bearish",
+   "score": -3,
+   "events": [],
+   "chg_pct": -3.43
+  },
+  "S": {
+   "price": 39.47,
+   "bar_time": "2027-01-01T00:45+00:00",
+   "signal_bar": "2027-01-01T00:45+00:00",
+   "h4_bar": "2026-12-31T21:00+00:00",
+   "session_data": "extended",
+   "h4": {
+    "ema8": 38.9138,
+    "ema20": 37.3669,
+    "diff": 1.5469,
+    "dir": "up",
+    "cross": "up",
+    "cross_bars_ago": 44,
+    "bars": 120
+   },
+   "m15": {
+    "ema34": 39.3768,
+    "ema89": 39.4021,
+    "diff": -0.0252,
+    "dir": "down",
+    "cross": "down",
+    "cross_bars_ago": 29,
+    "bars": 2125
+   },
+   "elliott": {
+    "thr_pct": 4.3,
+    "pivots": 23,
+    "bias": "up",
+    "wave": 4,
+    "label": "Yükseliş · Dalga 4 (düzeltme)",
+    "start_price": 30.8532,
+    "last_price": 38.62
+   },
+   "st15": {
+    "dir": "down",
+    "line": 39.6091,
+    "dist_pct": -0.35,
+    "bars_since_flip": 50
+   },
+   "state": "mixed",
+   "score": -1,
+   "events": [],
+   "chg_pct": 0.1
+  },
+  "TENB": {
+   "price": 62.1,
+   "bar_time": "2026-12-31T23:45+00:00",
+   "signal_bar": "2026-12-31T23:45+00:00",
+   "h4_bar": "2026-12-31T21:00+00:00",
+   "session_data": "extended",
+   "h4": {
+    "ema8": 61.4754,
+    "ema20": 59.828,
+    "diff": 1.6475,
+    "dir": "up",
+    "cross": "up",
+    "cross_bars_ago": 34,
+    "bars": 117
+   },
+   "m15": {
+    "ema34": 61.6566,
+    "ema89": 61.7375,
+    "diff": -0.0809,
+    "dir": "down",
+    "cross": "down",
+    "cross_bars_ago": 17,
+    "bars": 1330
+   },
+   "elliott": {
+    "thr_pct": 3.5,
+    "pivots": 37,
+    "bias": "up",
+    "wave": 2,
+    "label": "Yükseliş · Dalga 2 (düzeltme)",
+    "start_price": 54.01,
+    "last_price": 60.07
+   },
+   "st15": {
+    "dir": "up",
+    "line": 61.2004,
+    "dist_pct": 1.45,
+    "bars_since_flip": 4
+   },
+   "state": "mixed",
+   "score": 1,
+   "events": [
+    "Supertrend ▲ döndü"
+   ],
+   "chg_pct": -0.31
+  },
+  "TSLA": {
+   "price": 389.6,
+   "bar_time": "2027-01-01T00:45+00:00",
+   "signal_bar": "2027-01-01T00:45+00:00",
+   "h4_bar": "2026-12-31T21:00+00:00",
+   "session_data": "extended",
+   "h4": {
+    "ema8": 387.5689,
+    "ema20": 387.1123,
+    "diff": 0.4566,
+    "dir": "up",
+    "cross": "up",
+    "cross_bars_ago": 1,
+    "bars": 120
+   },
+   "m15": {
+    "ema34": 389.123,
+    "ema89": 387.7235,
+    "diff": 1.3995,
+    "dir": "up",
+    "cross": "up",
+    "cross_bars_ago": 33,
+    "bars": 2400
+   },
+   "elliott": {
+    "thr_pct": 2.0,
+    "pivots": 40,
+    "bias": "up",
+    "wave": 3,
+    "label": "Yükseliş · Dalga 3 (güçlü itki)",
+    "start_price": 379.78,
+    "last_price": 393.19
+   },
+   "st15": {
+    "dir": "up",
+    "line": 387.8122,
+    "dist_pct": 0.46,
+    "bars_since_flip": 20
+   },
+   "state": "bullish",
+   "score": 3,
+   "events": [
+    "4s EMA ▲ kesişim"
+   ],
+   "chg_pct": 0.57
+  }
+ }
+}
